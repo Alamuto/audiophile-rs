@@ -21,8 +21,8 @@ fn preparar(b: &mut Bancada, faixas: Vec<Faixa>, tipo: Tipo, filtro: usize) {
     b.ir(Tela::Verificacoes);
     // o Esc não fecha todos (um campo de texto dentro dele fica com a tecla): fecha como o "Cancelar"
     b.com_casca(|me, w, cx| {
-        if me.listas.dialogo.is_some() {
-            me.executar(&app::Acao::Lista(crate::listas::AcaoLista::Fechar), w, cx);
+        if me.dialogos.dialogo.is_some() {
+            me.executar(&app::Acao::Lista(crate::telas::playlists::AcaoLista::Fechar), w, cx);
         }
     });
     b.com_casca(|me, w, cx| {

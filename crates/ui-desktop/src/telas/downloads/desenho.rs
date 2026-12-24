@@ -1,9 +1,9 @@
 //! O plano da fila: o diálogo e os avisos em cima da lista de downloads.
 
-use crate::listas::AcaoLista;
-use crate::render::playlists::Estilo;
+use crate::render::dialogos::Estilo;
 use crate::render::*;
 use crate::telas::downloads::{AcaoDownloads, AoTerminar};
+use crate::telas::playlists::AcaoLista;
 
 fn a(x: AcaoDownloads) -> Acao {
     Acao::Downloads(x)

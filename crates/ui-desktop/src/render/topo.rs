@@ -3,7 +3,7 @@
 use super::*;
 use crate::abas::FIXAS;
 use crate::app::AcaoAba;
-use crate::listas::ItemSuspenso;
+use crate::dialogos::ItemSuspenso;
 
 const ALTURA_ABA: f32 = 30.0;
 

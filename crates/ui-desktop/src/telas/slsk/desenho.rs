@@ -9,9 +9,10 @@ use engine::soulseek::cliente::busca::Resultado;
 use engine::soulseek::cliente::transferencia::{EstadoTransf, IdTransf};
 use gpui_kit::{ElementId, uniform_list};
 
-use crate::listas::{AcaoLista, ItemSuspenso};
-use crate::render::playlists::Estilo;
+use crate::dialogos::ItemSuspenso;
+use crate::render::dialogos::Estilo;
 use crate::render::*;
+use crate::telas::playlists::AcaoLista;
 use crate::telas::slsk::{
     Aba, AcaoSlsk, LinhaRes, ListaUsuario, ModoBusca, Tom, bytes, plural, sem_perda, texto_conexao, texto_estado,
     velocidade,
@@ -1784,7 +1785,7 @@ impl Casca {
     // ------------------------------------------------------------------ transferências
 
     fn aba_transferencias(&mut self, envios: bool, v: &V, cx: &mut Context<Self>) -> Div {
-        let filtro = crate::listas::dobrar_busca(&self.slsk.filtro.read(cx).value());
+        let filtro = crate::telas::playlists::dobrar_busca(&self.slsk.filtro.read(cx).value());
         let mapa = if envios {
             &self.slsk.envios
         } else {
@@ -1802,13 +1803,13 @@ impl Casca {
             .values()
             .filter(|t| {
                 filtro.is_empty()
-                    || crate::listas::dobrar_busca(&format!("{} {}", t.usuario, t.caminho))
+                    || crate::telas::playlists::dobrar_busca(&format!("{} {}", t.usuario, t.caminho))
                         .split_whitespace()
                         .count()
                         > 0
-                        && filtro
-                            .split_whitespace()
-                            .all(|w| crate::listas::dobrar_busca(&format!("{} {}", t.usuario, t.caminho)).contains(w))
+                        && filtro.split_whitespace().all(|w| {
+                            crate::telas::playlists::dobrar_busca(&format!("{} {}", t.usuario, t.caminho)).contains(w)
+                        })
             })
             .map(|t| t.id)
             .collect();

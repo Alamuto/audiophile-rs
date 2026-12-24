@@ -7,8 +7,8 @@ use super::sem_janela::Bancada;
 use super::{Acao, Elemento, acoes_feitas};
 use crate::acesso_ui;
 use crate::app::{self, Tela};
-use crate::listas::AcaoLista;
 use crate::telas::config::{AcaoConfig, Chave, Secao};
+use crate::telas::playlists::AcaoLista;
 
 fn tocar(b: &mut Bancada, alvo: &str) -> Result<(), String> {
     b.acao(&Acao::Tocar { alvo: alvo.into() })
@@ -199,7 +199,7 @@ pub(super) fn foco(b: &mut Bancada) -> Result<Option<String>, String> {
     b.quadros(30);
     // com as animações ligadas ele ainda se despede por alguns quadros
     let mut aberto = true;
-    b.com_casca(|me, _, _| aberto = me.listas.dialogo.is_some() && !me.listas.dialogo_fechando);
+    b.com_casca(|me, _, _| aberto = me.dialogos.dialogo.is_some() && !me.dialogos.dialogo_fechando);
     if aberto {
         return Err("um Esc não fechou o diálogo".into());
     }

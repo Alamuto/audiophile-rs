@@ -257,11 +257,11 @@ impl Casca {
     }
 
     fn menu_aberto(&self) -> bool {
-        self.menu.is_some() || (self.listas.suspenso.is_some() && !self.listas.suspenso_fechando)
+        self.menu.is_some() || (self.dialogos.suspenso.is_some() && !self.dialogos.suspenso_fechando)
     }
 
     fn dialogo_aberto(&self) -> bool {
-        self.listas.dialogo.is_some() && !self.listas.dialogo_fechando
+        self.dialogos.dialogo.is_some() && !self.dialogos.dialogo_fechando
     }
 
     /// Tab, Shift Tab e as setas de um menu: o próximo controle, sem sair do menu ou do diálogo aberto.

@@ -4,6 +4,8 @@
 //! As faixas de uma playlist são guardadas pelo caminho (o banco explica por quê); aqui cada caminho
 //! vira um índice da coleção, ou `None` quando o arquivo saiu dela ("não encontrada").
 
+pub(crate) mod desenho;
+
 use std::collections::{HashMap, HashSet};
 use std::path::PathBuf;
 use std::rc::Rc;
@@ -18,6 +20,7 @@ use gpui_kit::component::input::{InputEvent, InputState};
 use gpui_kit::{AppContext, Context, Entity, PathPromptOptions, Subscription, Window};
 
 use crate::app::{Acao, Casca, Tela};
+use crate::dialogos::Dialogo;
 use crate::sons::Som;
 
 pub fn agora_s() -> i64 {
@@ -141,61 +144,6 @@ pub enum EdicaoRegra {
     Modelo(usize),
 }
 
-/// Um item do menu suspenso (o "+" da lista, o "…" das linhas, os seletores do editor de regras).
-#[derive(Debug, Clone, PartialEq)]
-pub struct ItemSuspenso {
-    pub icone: &'static str,
-    pub rotulo: String,
-    pub acao: Acao,
-    pub perigo: bool,
-    pub marcado: bool,
-    pub separador_antes: bool,
-    /// título de seção desenhado antes do item (com separador)
-    pub secao: Option<&'static str>,
-}
-
-impl ItemSuspenso {
-    pub fn novo(icone: &'static str, rotulo: impl Into<String>, acao: Acao) -> Self {
-        Self {
-            icone,
-            rotulo: rotulo.into(),
-            acao,
-            perigo: false,
-            marcado: false,
-            separador_antes: false,
-            secao: None,
-        }
-    }
-
-    pub fn com_secao(mut self, titulo: &'static str) -> Self {
-        self.separador_antes = true;
-        self.secao = Some(titulo);
-        self
-    }
-
-    pub fn perigo(mut self) -> Self {
-        self.perigo = true;
-        self
-    }
-
-    pub fn marcado(mut self, m: bool) -> Self {
-        self.marcado = m;
-        self
-    }
-
-    pub fn separado(mut self) -> Self {
-        self.separador_antes = true;
-        self
-    }
-}
-
-pub struct Suspenso {
-    pub itens: Vec<ItemSuspenso>,
-    pub x: f32,
-    pub y: f32,
-    pub largura: f32,
-}
-
 /// Para onde vai o nome digitado no diálogo de nome.
 #[derive(Debug, Clone, PartialEq)]
 pub enum DestinoNome {
@@ -217,132 +165,6 @@ pub struct EditorRegras {
     pub previa: Option<(String, usize, u64)>,
 }
 
-pub enum Dialogo {
-    Nome {
-        titulo: String,
-        botao: String,
-        destino: DestinoNome,
-    },
-    Regras(Box<EditorRegras>),
-    Confirmar {
-        titulo: String,
-        texto: String,
-        botao: String,
-        acao: Box<AcaoLista>,
-    },
-    /// O editor de informações (o estado fica em `Casca::editor`).
-    Editar,
-    /// trocar capa ou foto (em `Casca::imagens`)
-    Imagens,
-    /// Hora marcada e o que fazer quando a fila de downloads acabar.
-    PlanoDownloads,
-    /// Pastas e nomes do que chega.
-    Nomes,
-    /// Uma pergunta sobre qualquer ação do app (sem o vermelho do apagar).
-    Fazer {
-        icone: &'static str,
-        titulo: String,
-        texto: String,
-        botao: String,
-        acao: Box<crate::app::Acao>,
-    },
-    Faltando {
-        nome: String,
-        achadas: usize,
-        faltando: Vec<String>,
-    },
-    /// Álbuns de estúdio do artista que a coleção não tem (`None` enquanto o MusicBrainz responde);
-    /// `pedidos`: os que já foram mandados à esteira.
-    Faltam {
-        artista: String,
-        lista: Option<Result<Vec<core_pipeline::busca::faltando::AlbumQueFalta>, String>>,
-        pedidos: std::collections::BTreeSet<usize>,
-    },
-    // R2.6: serviços e integração
-    Servicos,
-    Lastfm,
-    LastfmEspera,
-    ListenBrainz,
-    Discord,
-    // R2.7: configurações
-    ItemDeLista(crate::telas::config::Lista),
-    Atalho(usize),
-    // R3.6: entrar no Soulseek
-    Soulseek,
-    /// por que a busca do Soulseek volta vazia
-    RedeSoulseek,
-    /// substitutas em dúvida: a entrada e a opção escolhida (`None`: deixa como está)
-    Substitutas(Vec<(core_store::substitutas::Falta, Option<usize>)>),
-    // R5.5: o que vai para um aparelho
-    Escolha(Box<crate::telas::aparelhos::EditorEscolha>),
-    /// a prévia de um relato (em `feedback.pronto`)
-    Relato,
-    /// o app caiu na sessão anterior
-    Queda,
-    /// uma ajuda curta do tutorial
-    Ajuda(crate::telas::guia::Topico),
-    /// a folha de atalhos do teclado (Ctrl /)
-    Atalhos,
-    /// `home_env` e `home_layout` da ficha do navegador dos plugins (campos em `Casca::campos_servico`)
-    FichaNavegador,
-    /// Um link de playlist na aba Plugins trouxe o máximo que o link mostra (`n`): pedir só essas ou trazer a
-    /// playlist inteira pela tela de trazer.
-    PlaylistGrande {
-        link: String,
-        nome: String,
-        n: usize,
-        youtube: bool,
-    },
-    /// "Converter o que falta" numa saída extra: a lista para conferir (em `Casca::saidas_ui`)
-    Saida,
-}
-
-impl Listas {
-    /// Põe um diálogo na tela. Sempre por aqui: é o que avisa a guarda de que ele acabou de aparecer.
-    pub fn mostrar(&mut self, d: Dialogo) {
-        self.dialogo = Some(d);
-        self.guarda.nova();
-    }
-}
-
-impl Dialogo {
-    /// O nome da variante e se um clique fora do cartão o fecha. Fecha só o que não guarda nada da pessoa;
-    /// arquivos escolhidos, texto digitado, marcas e confirmações de importar ou instalar só saem por Cancelar
-    /// ou Esc. Sem `_`: um diálogo novo decide aqui, e o fluxo `dialogos` da bancada cobra a captura dele.
-    pub fn regra(&self) -> (&'static str, bool) {
-        match self {
-            Dialogo::Nome { .. } => ("Nome", false),
-            Dialogo::Regras(_) => ("Regras", false),
-            Dialogo::Confirmar { .. } => ("Confirmar", true),
-            Dialogo::Editar => ("Editar", false),
-            Dialogo::Imagens => ("Imagens", false),
-            Dialogo::PlanoDownloads => ("PlanoDownloads", false),
-            Dialogo::Nomes => ("Nomes", false),
-            Dialogo::Fazer { .. } => ("Fazer", false),
-            Dialogo::Faltando { .. } => ("Faltando", true),
-            Dialogo::Faltam { .. } => ("Faltam", true),
-            Dialogo::Servicos => ("Servicos", true),
-            Dialogo::Lastfm => ("Lastfm", false),
-            Dialogo::LastfmEspera => ("LastfmEspera", false),
-            Dialogo::ListenBrainz => ("ListenBrainz", false),
-            Dialogo::Discord => ("Discord", false),
-            Dialogo::ItemDeLista(_) => ("ItemDeLista", false),
-            Dialogo::Atalho(_) => ("Atalho", false),
-            Dialogo::Soulseek => ("Soulseek", false),
-            Dialogo::RedeSoulseek => ("RedeSoulseek", true),
-            Dialogo::Substitutas(_) => ("Substitutas", false),
-            Dialogo::Escolha(_) => ("Escolha", false),
-            Dialogo::Relato => ("Relato", false),
-            Dialogo::Queda => ("Queda", false),
-            Dialogo::Ajuda(_) => ("Ajuda", true),
-            Dialogo::Atalhos => ("Atalhos", true),
-            Dialogo::FichaNavegador => ("FichaNavegador", false),
-            Dialogo::PlaylistGrande { .. } => ("PlaylistGrande", false),
-            Dialogo::Saida => ("Saida", false),
-        }
-    }
-}
-
 /// Uma linha da playlist aberta.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct ItemLista {
@@ -356,77 +178,6 @@ pub struct Ouvindo {
     pub caminho: String,
     pub id: i64,
     pub contada: bool,
-}
-
-/// O tempo que a pessoa leva para ver um diálogo: antes disso, um clique já estava a caminho de outra coisa.
-const CALMA: std::time::Duration = std::time::Duration::from_millis(350);
-/// Até quanto o mouse treme num clique; mais que isto é arrasto.
-const TREMOR: f32 = 4.0;
-
-/// Protege o diálogo aberto dos gestos sem querer: um clique que já estava a caminho quando ele apareceu não chega
-/// nele, e fora do cartão só conta apertar e soltar no mesmo lugar.
-#[derive(Default)]
-pub struct Guarda {
-    /// Muda a cada diálogo: é o id do elemento, então um aperto num diálogo não vira clique no seguinte.
-    pub geracao: u64,
-    variante: &'static str,
-    /// O primeiro quadro dele.
-    desde: Option<std::time::Instant>,
-    /// Já houve um primeiro clique com ele na tela (o segundo de um duplo que começou antes não vale).
-    viu_primeiro: bool,
-    aperto_fora: Option<gpui_kit::Point<gpui_kit::Pixels>>,
-}
-
-impl Guarda {
-    /// Um diálogo que acabou de abrir, mesmo que da mesma variante do anterior.
-    pub fn nova(&mut self) {
-        *self = Self {
-            geracao: self.geracao + 1,
-            ..Self::default()
-        };
-    }
-
-    /// A cada quadro com um diálogo. A troca de um diálogo por outro sem passar por `nova` também conta.
-    pub fn quadro(&mut self, variante: &'static str, agora: std::time::Instant) {
-        if self.variante != variante {
-            self.nova();
-            self.variante = variante;
-        }
-        self.desde.get_or_insert(agora);
-    }
-
-    /// A geração que já teve um quadro na tela.
-    pub fn geracao_vista(&self) -> Option<u64> {
-        self.desde.map(|_| self.geracao)
-    }
-
-    pub fn cedo(&self, agora: std::time::Instant) -> bool {
-        self.desde.is_none_or(|d| agora.saturating_duration_since(d) < CALMA)
-    }
-
-    /// Um aperto chegando ao diálogo. `false`: não pode passar.
-    pub fn apertou(&mut self, vezes: usize, agora: std::time::Instant) -> bool {
-        self.aperto_fora = None;
-        self.viu_primeiro |= vezes <= 1;
-        self.viu_primeiro && !self.cedo(agora)
-    }
-
-    pub fn apertou_fora(&mut self, p: gpui_kit::Point<gpui_kit::Pixels>) {
-        self.aperto_fora = Some(p);
-    }
-
-    pub fn moveu_fora(&mut self, p: gpui_kit::Point<gpui_kit::Pixels>) {
-        self.aperto_fora = self.aperto_fora.filter(|a| perto(*a, p));
-    }
-
-    /// Soltou fora do cartão: foi um clique?
-    pub fn soltou_fora(&mut self, p: gpui_kit::Point<gpui_kit::Pixels>) -> bool {
-        self.aperto_fora.take().is_some_and(|a| perto(a, p))
-    }
-}
-
-fn perto(a: gpui_kit::Point<gpui_kit::Pixels>, b: gpui_kit::Point<gpui_kit::Pixels>) -> bool {
-    f32::from(a.x - b.x).hypot(f32::from(a.y - b.y)) <= TREMOR
 }
 
 #[derive(Default)]
@@ -443,14 +194,6 @@ pub struct Listas {
     /// até quatro capas diferentes de cada playlist (para as miniaturas da lista)
     pub capas: HashMap<i64, Vec<String>>,
     pub semente: u64,
-    pub dialogo: Option<Dialogo>,
-    pub dialogo_fechando: bool,
-    pub guarda: Guarda,
-    /// A abertura do diálogo cujo conteúdo não coube e não tem lista própria: ele rola inteiro.
-    pub inteiro: std::rc::Rc<std::cell::Cell<Option<u64>>>,
-    pub erro_dialogo: Option<String>,
-    pub suspenso: Option<Suspenso>,
-    pub suspenso_fechando: bool,
     /// o menu de contexto está na página "Adicionar à playlist"
     pub pagina_menu: bool,
     /// retorno R9, item 11: playlists iguais a outra mais antiga (mesmo nome e faixas)
@@ -739,14 +482,14 @@ impl Casca {
         cx: &mut Context<Self>,
     ) {
         self.fechar_menu_ctx();
-        self.listas.suspenso = None;
-        self.listas.mostrar(Dialogo::Nome {
+        self.dialogos.suspenso = None;
+        self.dialogos.mostrar(Dialogo::Nome {
             titulo: titulo.into(),
             botao: botao.into(),
             destino,
         });
-        self.listas.dialogo_fechando = false;
-        self.listas.erro_dialogo = None;
+        self.dialogos.dialogo_fechando = false;
+        self.dialogos.erro_dialogo = None;
         let v = valor.to_owned();
         self.nome_lista.update(cx, |s, cx| {
             s.set_value(v, window, cx);
@@ -766,19 +509,6 @@ impl Casca {
         });
     }
 
-    /// Abre um diálogo sem campos de texto.
-    pub fn abrir_dialogo_simples(&mut self, d: Dialogo) {
-        self.fechar_menu_ctx();
-        self.listas.suspenso = None;
-        self.listas.erro_dialogo = None;
-        self.listas.mostrar(d);
-        self.listas.dialogo_fechando = false;
-        self.mola("dialogo", || crate::mola::Mola::de("smooth", 0.0))
-            .saltar_para(0.0);
-        self.alvo("dialogo", "smooth", 1.0);
-        self.tocar_som(Som::Atencao);
-    }
-
     fn abrir_regras(
         &mut self,
         id: Option<i64>,
@@ -789,7 +519,7 @@ impl Casca {
         cx: &mut Context<Self>,
     ) {
         self.fechar_menu_ctx();
-        self.listas.suspenso = None;
+        self.dialogos.suspenso = None;
         let mut subs = Vec::new();
         let mut valores = Vec::new();
         for r in &regras.regras {
@@ -800,7 +530,7 @@ impl Casca {
         let quanto = regras.limite.map_or(25, |l| l.quanto).to_string();
         let (limite, s) = self.campo_de_valor(&quanto, window, cx);
         subs.push(s);
-        self.listas.mostrar(Dialogo::Regras(Box::new(EditorRegras {
+        self.dialogos.mostrar(Dialogo::Regras(Box::new(EditorRegras {
             id,
             pasta,
             regras,
@@ -809,8 +539,8 @@ impl Casca {
             _assinaturas: subs,
             previa: None,
         })));
-        self.listas.dialogo_fechando = false;
-        self.listas.erro_dialogo = None;
+        self.dialogos.dialogo_fechando = false;
+        self.dialogos.erro_dialogo = None;
         let n = nome.to_owned();
         self.nome_lista.update(cx, |s, cx| {
             s.set_value(n, window, cx);
@@ -841,36 +571,6 @@ impl Casca {
         (e, sub)
     }
 
-    pub fn fechar_dialogo(&mut self, window: &mut Window, cx: &mut Context<Self>) {
-        if self.listas.dialogo.is_none() {
-            return;
-        }
-        // Esc num passo de serviço volta ao painel, não fecha tudo
-        if matches!(
-            self.listas.dialogo,
-            Some(Dialogo::Lastfm | Dialogo::LastfmEspera | Dialogo::ListenBrainz | Dialogo::Discord)
-        ) {
-            self.lastfm_espera = None;
-            self.listas.erro_dialogo = None;
-            self.listas.mostrar(Dialogo::Servicos);
-            return;
-        }
-        if matches!(self.listas.dialogo, Some(Dialogo::Editar))
-            && let Some(e) = &self.editor
-        {
-            e.cancelar.store(true, std::sync::atomic::Ordering::Relaxed);
-        }
-        if let Some(e) = &self.imagens {
-            e.cancelar.store(true, std::sync::atomic::Ordering::Relaxed);
-        }
-        self.listas.dialogo_fechando = true;
-        self.alvo("dialogo", "smooth", 0.0);
-        if self.reduzido {
-            self.listas.dialogo = None;
-        }
-        window.focus(&self.foco, cx);
-    }
-
     /// As regras como estão no editor (com os valores digitados).
     pub fn regras_do_editor(ed: &EditorRegras, cx: &gpui_kit::App) -> Regras {
         let mut r = ed.regras.clone();
@@ -889,14 +589,14 @@ impl Casca {
 
     fn confirmar_dialogo(&mut self, window: &mut Window, cx: &mut Context<Self>) {
         // já respondido, só terminando de sair: um segundo clique ou Enter não faz a ação de novo
-        if self.listas.dialogo_fechando {
+        if self.dialogos.dialogo_fechando {
             return;
         }
         let nome = self.nome_lista.read(cx).value().trim().to_owned();
-        match self.listas.dialogo.as_ref() {
+        match self.dialogos.dialogo.as_ref() {
             Some(Dialogo::Nome { destino, .. }) => {
                 if nome.is_empty() {
-                    self.listas.erro_dialogo = Some(tr!("Dê um nome.").into());
+                    self.dialogos.erro_dialogo = Some(tr!("Dê um nome.").into());
                     self.tocar_som(Som::Atencao);
                     return;
                 }
@@ -956,13 +656,13 @@ impl Casca {
             }
             Some(Dialogo::Regras(ed)) => {
                 if nome.is_empty() {
-                    self.listas.erro_dialogo = Some(tr!("Dê um nome à lista.").into());
+                    self.dialogos.erro_dialogo = Some(tr!("Dê um nome à lista.").into());
                     self.tocar_som(Som::Atencao);
                     return;
                 }
                 let regras = Self::regras_do_editor(ed, cx);
                 if let Some(e) = erro_nas_regras(&regras) {
-                    self.listas.erro_dialogo = Some(e);
+                    self.dialogos.erro_dialogo = Some(e);
                     self.tocar_som(Som::Atencao);
                     return;
                 }
@@ -1105,21 +805,6 @@ impl Casca {
         self.listas.menu_extras = false;
         self.listas.nova_no_menu = false;
         self.alvo("menu_ctx", "snappy", 0.0);
-    }
-
-    pub fn abrir_suspenso(&mut self, itens: Vec<ItemSuspenso>, x: f32, y: f32, largura: f32) {
-        self.listas.suspenso = Some(Suspenso { itens, x, y, largura });
-        self.listas.suspenso_fechando = false;
-        self.mola("suspenso", || crate::mola::Mola::de("snappy", 0.0))
-            .saltar_para(0.0);
-        self.alvo("suspenso", "snappy", 1.0);
-    }
-
-    pub fn fechar_suspenso(&mut self) {
-        if self.listas.suspenso.is_some() {
-            self.listas.suspenso_fechando = true;
-            self.alvo("suspenso", "snappy", 0.0);
-        }
     }
 
     // ------------------------------------------------------------------ ações
@@ -1426,7 +1111,7 @@ impl Casca {
                 }
             }
             AcaoLista::EscolherSubstituta(i, j) => {
-                if let Some(Dialogo::Substitutas(v)) = self.listas.dialogo.as_mut()
+                if let Some(Dialogo::Substitutas(v)) = self.dialogos.dialogo.as_mut()
                     && let Some(x) = v.get_mut(*i)
                 {
                     x.1 = *j;
@@ -1618,7 +1303,7 @@ impl Casca {
     /// árvore), Enter toca a partir da faixa, Delete tira a faixa (playlists guardadas).
     /// `false` quando a tecla não é desta tela.
     pub fn tecla_playlists(&mut self, tecla: &str, window: &mut Window, cx: &mut Context<Self>) -> bool {
-        if self.tela != Tela::Playlists || self.menu.is_some() || self.listas.dialogo.is_some() {
+        if self.tela != Tela::Playlists || self.menu.is_some() || self.dialogos.dialogo.is_some() {
             return false;
         }
         if matches!(tecla, "left" | "right") {
@@ -1730,10 +1415,10 @@ impl Casca {
     fn editar_regra(&mut self, e: &EdicaoRegra, window: &mut Window, cx: &mut Context<Self>) {
         // um campo novo precisa de janela para nascer; cria antes de pegar o editor emprestado
         let novo = matches!(e, EdicaoRegra::Adicionar).then(|| self.campo_de_valor("", window, cx));
-        let Some(Dialogo::Regras(ed)) = self.listas.dialogo.as_mut() else {
+        let Some(Dialogo::Regras(ed)) = self.dialogos.dialogo.as_mut() else {
             return;
         };
-        self.listas.erro_dialogo = None;
+        self.dialogos.erro_dialogo = None;
         match e {
             EdicaoRegra::Adicionar => {
                 if let Some((ent, sub)) = novo {
@@ -1874,7 +1559,7 @@ impl Casca {
         }
         self.avisar(partes.join(" · "), false);
         if manual && !duvidas.is_empty() {
-            if self.listas.dialogo.is_none() {
+            if self.dialogos.dialogo.is_none() {
                 let v: Vec<_> = duvidas.into_iter().map(|f| (f, Some(0))).collect();
                 self.abrir_dialogo_simples(Dialogo::Substitutas(v));
             } else if self.listas.sel == Some(id) {
@@ -2065,12 +1750,12 @@ impl Casca {
                         );
                         me.tocar_som(Som::Chegou);
                     } else {
-                        me.listas.mostrar(Dialogo::Faltando {
+                        me.dialogos.mostrar(Dialogo::Faltando {
                             nome: nomes.join(", "),
                             achadas,
                             faltando: faltando_tudo,
                         });
-                        me.listas.dialogo_fechando = false;
+                        me.dialogos.dialogo_fechando = false;
                         me.mola("dialogo", || crate::mola::Mola::de("smooth", 0.0))
                             .saltar_para(0.0);
                         me.alvo("dialogo", "smooth", 1.0);

@@ -71,7 +71,7 @@ impl Casca {
         }
         let gcols = ((util + 16.0) / (200.0 + 16.0)).floor().max(2.0) as usize;
         let gw = (util - 16.0 * (gcols as f32 - 1.0)) / gcols as f32;
-        let agora = crate::listas::agora_s();
+        let agora = crate::telas::playlists::agora_s();
 
         // Descobrir e Salvos
         let mut linha = div().flex().flex_wrap().gap(px(16.0));
@@ -87,7 +87,7 @@ impl Casca {
             (
                 i18n::tr(crate::telas::descobrir::SALVOS).into(),
                 if n_salvos > 0 {
-                    crate::listas::plural_faixas(n_salvos)
+                    crate::telas::playlists::plural_faixas(n_salvos)
                 } else {
                     tr!("Salve no Descobrir").into()
                 },
@@ -189,7 +189,7 @@ impl Casca {
         v: &V,
         cx: &mut Context<Self>,
     ) -> Div {
-        let l = k.albuns(c, crate::listas::agora_s());
+        let l = k.albuns(c, crate::telas::playlists::agora_s());
         let h = self.v("h_bus_volta", 0.0);
         let voltar = tipo(div(), t().tipo.callout)
             .id("bus_volta")
@@ -606,7 +606,7 @@ impl Casca {
             ]
             .map(|(id, rotulo, faixa)| {
                 let acao = Acao::Catalogo(crate::telas::catalogo::AcaoCatalogo::Trazer(q.to_owned(), faixa));
-                self.botao_dialogo(id, rotulo, crate::render::playlists::Estilo::Secundario, v, cx, acao)
+                self.botao_dialogo(id, rotulo, crate::render::dialogos::Estilo::Secundario, v, cx, acao)
             })
         });
         let conectado = self.slsk.conectado();
@@ -620,7 +620,7 @@ impl Casca {
         let botao = self.botao_dialogo(
             "bus_slsk",
             tr!("Buscar no Soulseek"),
-            crate::render::playlists::Estilo::Primario,
+            crate::render::dialogos::Estilo::Primario,
             v,
             cx,
             Acao::Busca(AcaoBusca::Soulseek),

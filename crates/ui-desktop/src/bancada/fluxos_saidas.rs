@@ -83,7 +83,7 @@ fn abrir_previa(b: &mut Bancada, botao: &str) -> Result<(), String> {
                 let mut tela = String::new();
                 b.com_casca(|me, _, _| {
                     let p = me.saidas_ui.previa.is_some();
-                    tela = format!("prévia aberta: {p}, diálogo: {}", me.listas.dialogo.is_some());
+                    tela = format!("prévia aberta: {p}, diálogo: {}", me.dialogos.dialogo.is_some());
                 });
                 return Err(format!("a prévia não ficou pronta (clicou em {onde}; {tela})"));
             }
@@ -108,8 +108,8 @@ pub fn faltam(b: &mut Bancada) -> Result<Option<String>, String> {
     let _ = std::fs::remove_dir_all(&raiz);
     let r = fazer(b, &raiz);
     b.com_casca(|me, w, cx| {
-        if me.listas.dialogo.is_some() {
-            me.executar(&app::Acao::Lista(crate::listas::AcaoLista::Fechar), w, cx);
+        if me.dialogos.dialogo.is_some() {
+            me.executar(&app::Acao::Lista(crate::telas::playlists::AcaoLista::Fechar), w, cx);
         }
         me.saidas_ui.previa = None;
         // a seção seguinte abre no alto

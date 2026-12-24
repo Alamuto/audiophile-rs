@@ -5,7 +5,7 @@
 use super::*;
 use std::rc::Rc;
 
-use crate::listas::AcaoLista;
+use crate::telas::playlists::AcaoLista;
 
 /// O que vai na mão durante o arrasto.
 #[derive(Clone)]
@@ -110,7 +110,7 @@ impl Casca {
                     .on_drop(cx.listener(move |me, d: &ArrastoFaixas, w, cx| {
                         me.arrasto_faixas.set(false);
                         me.executar(
-                            &super::playlists::l(AcaoLista::AdicionarA {
+                            &crate::telas::playlists::desenho::l(AcaoLista::AdicionarA {
                                 id,
                                 caminhos: d.caminhos.to_vec(),
                             }),
@@ -139,7 +139,7 @@ impl Casca {
             .on_drop(cx.listener(|me, d: &ArrastoFaixas, w, cx| {
                 me.arrasto_faixas.set(false);
                 me.executar(
-                    &super::playlists::l(AcaoLista::NovaPlaylist {
+                    &crate::telas::playlists::desenho::l(AcaoLista::NovaPlaylist {
                         pasta: None,
                         caminhos: d.caminhos.to_vec(),
                     }),

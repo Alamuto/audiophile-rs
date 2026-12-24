@@ -27,6 +27,7 @@ pub(crate) use crate::tokens::{Degrau, Papeis, t};
 pub(crate) mod arrastar;
 pub(crate) mod atalhos;
 pub(crate) mod colecao;
+pub(crate) mod dialogos;
 pub use colecao::COLUNAS;
 pub(crate) mod filtros_faixas;
 pub(crate) mod letras_massa;
@@ -34,7 +35,6 @@ pub(crate) use filtros_faixas::AcaoFacetas;
 pub(crate) use letras_massa::AcaoLetras;
 pub(crate) mod lateral;
 pub(crate) mod mini;
-pub(crate) mod playlists;
 pub(crate) mod topo;
 pub use crate::telas::inicio::desenho::Prateleiras;
 pub(crate) mod tocando;
@@ -584,7 +584,7 @@ impl Casca {
     /// As ilhas (visualizador e progresso) são pintadas por cima de tudo; o que cobre a janela inteira
     /// (a capa cheia, um diálogo) as esconde, senão a barra de baixo vaza através dele.
     pub(crate) fn ilhas_cobertas(&self) -> bool {
-        self.capa_cheia || self.listas.dialogo.is_some() || self.boas_vindas.is_some()
+        self.capa_cheia || self.dialogos.dialogo.is_some() || self.boas_vindas.is_some()
     }
 
     /// R8.9: diz à ilha do progresso o que pintar; se mudou, acorda a ilha.
@@ -2117,8 +2117,8 @@ impl Render for Casca {
         }
         movendo |= self.demo.is_some();
         // carregando num diálogo de serviço: o ícone gira
-        movendo |= matches!(self.listas.dialogo, Some(crate::listas::Dialogo::LastfmEspera))
-            || self.listas.erro_dialogo.as_deref().is_some_and(|e| e.ends_with('…'))
+        movendo |= matches!(self.dialogos.dialogo, Some(crate::dialogos::Dialogo::LastfmEspera))
+            || self.dialogos.erro_dialogo.as_deref().is_some_and(|e| e.ends_with('…'))
             // procurando a letra: o ícone gira (até a resposta, no máximo 25 s)
             || self.letra_pedida.as_ref().is_some_and(|(c, t)| {
                 t.elapsed().as_secs() < 25 && self.atual.as_ref().is_some_and(|a| &a.caminho == c)
@@ -2280,15 +2280,15 @@ impl Render for Casca {
         let capa_cheia = self.capa_cheia_vista(&v, largura, altura, cx);
         let voo = self.voo_vista(&v);
         let menu_ctx = self.menu_ctx_vista(&v, largura, altura, cx);
-        let antes = self.listas.guarda.geracao_vista();
+        let antes = self.dialogos.guarda.geracao_vista();
         let dialogo = self.dialogo_vista(&v, largura, altura, cx);
-        if dialogo.is_some() && self.listas.guarda.geracao_vista() != antes {
+        if dialogo.is_some() && self.dialogos.guarda.geracao_vista() != antes {
             // o foco pode ter ficado num campo que saiu da tela (o do passo anterior, o da página de antes): sem
             // isto o Esc e o Enter não chegam ao diálogo. Depois do desenho, quando os campos dele já existem.
             let casca = cx.entity().downgrade();
             window.defer(cx, move |w, cx| {
                 let _ = casca.update(cx, |me, cx| {
-                    if me.listas.dialogo.is_some() && !me.foco.contains_focused(w, cx) {
+                    if me.dialogos.dialogo.is_some() && !me.foco.contains_focused(w, cx) {
                         w.focus(&me.foco, cx);
                     }
                 });
@@ -2329,7 +2329,7 @@ impl Render for Casca {
                         "space" | "enter" => return,
                         // com um menu ou diálogo aberto o Esc é dele: um só aperto fecha
                         "escape"
-                            if me.menu.is_none() && me.listas.suspenso.is_none() && me.listas.dialogo.is_none() =>
+                            if me.menu.is_none() && me.dialogos.suspenso.is_none() && me.dialogos.dialogo.is_none() =>
                         {
                             w.focus(&me.foco, cx);
                             cx.notify();
@@ -2339,8 +2339,8 @@ impl Render for Casca {
                     }
                 }
                 // boas-vindas por cima de tudo: Esc pula (ou fecha o menu), Enter segue, ← volta
-                if me.boas_vindas.is_some() && !me.boas_vindas_fechando && me.listas.dialogo.is_none() {
-                    let menu = me.listas.suspenso.is_some() && !me.listas.suspenso_fechando;
+                if me.boas_vindas.is_some() && !me.boas_vindas_fechando && me.dialogos.dialogo.is_none() {
+                    let menu = me.dialogos.suspenso.is_some() && !me.dialogos.suspenso_fechando;
                     if menu {
                         if k.key == "escape" {
                             me.fechar_suspenso();
@@ -2352,20 +2352,20 @@ impl Render for Casca {
                     return;
                 }
                 // menu suspenso e diálogos de playlist: Esc fecha, Enter confirma; o resto é do campo
-                if me.listas.suspenso.is_some() && !me.listas.suspenso_fechando && k.key == "escape" {
+                if me.dialogos.suspenso.is_some() && !me.dialogos.suspenso_fechando && k.key == "escape" {
                     me.fechar_suspenso();
                     cx.notify();
                     return;
                 }
-                if me.listas.dialogo.is_some() && !me.listas.dialogo_fechando {
+                if me.dialogos.dialogo.is_some() && !me.dialogos.dialogo_fechando {
                     // capturando um atalho global: a tecla é o atalho
                     if me.tecla_no_atalho(k, w, cx) {
                         return;
                     }
                     match k.key.as_str() {
-                        "escape" => me.executar(&Acao::Lista(crate::listas::AcaoLista::Fechar), w, cx),
-                        "enter" if me.listas.suspenso.is_none() => {
-                            me.executar(&Acao::Lista(crate::listas::AcaoLista::Confirmar), w, cx)
+                        "escape" => me.executar(&Acao::Lista(crate::telas::playlists::AcaoLista::Fechar), w, cx),
+                        "enter" if me.dialogos.suspenso.is_none() => {
+                            me.executar(&Acao::Lista(crate::telas::playlists::AcaoLista::Confirmar), w, cx)
                         }
                         _ => {}
                     }
@@ -2524,7 +2524,7 @@ impl Render for Casca {
                         cx.notify();
                         return;
                     }
-                    (true, "/") => Acao::Lista(crate::listas::AcaoLista::VerAtalhos),
+                    (true, "/") => Acao::Lista(crate::telas::playlists::AcaoLista::VerAtalhos),
                     (false, "space") => Acao::TocarPausar,
                     (false, "f11") => Acao::AlternarCapaCheia,
                     (true, "l") => Acao::Painel(crate::app::Painel::Letra),

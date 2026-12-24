@@ -17,7 +17,7 @@ use crate::app::{self, Tela};
 type P = Point<Pixels>;
 /// Quantos `dialogos_N` há em `FLUXOS`.
 const FATIAS: usize = 8;
-const FONTE: &str = include_str!("../listas.rs");
+const FONTE: &str = include_str!("../dialogos.rs");
 
 /// As variantes de `enum Dialogo`, lidas do código.
 fn variantes() -> BTreeSet<String> {
@@ -99,10 +99,10 @@ fn aberto(b: &mut Bancada) -> Option<(&'static str, bool)> {
     let mut r = None;
     b.com_casca(|me, _, _| {
         r = me
-            .listas
+            .dialogos
             .dialogo
             .as_ref()
-            .filter(|_| !me.listas.dialogo_fechando)
+            .filter(|_| !me.dialogos.dialogo_fechando)
             .map(|d| d.regra());
     });
     r
@@ -126,9 +126,9 @@ fn abrir(b: &mut Bancada, captura: &str) -> Option<(&'static str, bool)> {
 /// Sem diálogo nem menu, no Início (direto: as saídas de verdade têm o seu teste em `conferir`).
 fn voltar(b: &mut Bancada) {
     b.com_casca(|me, w, cx| {
-        me.listas.dialogo = None;
-        me.listas.dialogo_fechando = false;
-        me.listas.suspenso = None;
+        me.dialogos.dialogo = None;
+        me.dialogos.dialogo_fechando = false;
+        me.dialogos.suspenso = None;
         me.executar(&app::Acao::FecharMenu, w, cx);
         me.executar(&app::Acao::Ir(Tela::Inicio), w, cx);
     });
@@ -304,7 +304,7 @@ fn conferir(b: &mut Bancada, captura: &str, nome: &'static str, fecha_fora: bool
     abrir(b, captura);
     esperar(b);
     apertar(b, ok, 1);
-    b.com_casca(|me, _, _| me.listas.dialogo = None);
+    b.com_casca(|me, _, _| me.dialogos.dialogo = None);
     reabrir(b, captura);
     esperar(b);
     soltar(b, ok, 1);
@@ -421,7 +421,7 @@ pub fn rodar(b: &mut Bancada, qual: &str) -> Result<Option<String>, String> {
 
 fn gestos(b: &mut Bancada, fatia: usize) -> Vec<String> {
     let mut erros = Vec::new();
-    for k in crate::render::playlists::CAPTURAS.iter().skip(fatia).step_by(FATIAS) {
+    for k in crate::bancada::capturas::CAPTURAS.iter().skip(fatia).step_by(FATIAS) {
         b.ir(Tela::Inicio);
         let Some((nome, fecha)) = abrir(b, k) else { continue };
         for e in conferir(b, k, nome, fecha) {
@@ -432,7 +432,7 @@ fn gestos(b: &mut Bancada, fatia: usize) -> Vec<String> {
 }
 
 fn cobertura(b: &mut Bancada, com_biblioteca: bool) -> Vec<String> {
-    let vistos: BTreeSet<&str> = crate::render::playlists::CAPTURAS
+    let vistos: BTreeSet<&str> = crate::bancada::capturas::CAPTURAS
         .iter()
         .filter_map(|k| {
             b.ir(Tela::Inicio);

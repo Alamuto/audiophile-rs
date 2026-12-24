@@ -15,7 +15,7 @@ use gpui_kit::{Context, Entity, Image, ImageFormat, PathPromptOptions, Window};
 use i18n::{tr, trf};
 
 use crate::app::{Acao, Casca};
-use crate::listas::{Dialogo, ItemSuspenso};
+use crate::dialogos::{Dialogo, ItemSuspenso};
 use crate::sons::Som;
 use crate::telas::slsk::plural;
 
@@ -327,7 +327,7 @@ impl Casca {
         let Some(e) = self.editor.as_mut() else { return };
         let feitos = Arc::new(AtomicUsize::new(0));
         e.feitos = Some(feitos.clone());
-        self.listas.erro_dialogo = None;
+        self.dialogos.erro_dialogo = None;
         let (v, k) = (e.caminhos.clone(), e.cancelar.clone());
         cx.spawn(async move |this, cx| {
             let k2 = k.clone();
@@ -361,7 +361,7 @@ impl Casca {
                 if let Some(e) = me.editor.as_mut().filter(|e| Arc::ptr_eq(&e.cancelar, &k)) {
                     e.feitos = None;
                     if erros.is_empty() {
-                        me.listas.dialogo_fechando = true;
+                        me.dialogos.dialogo_fechando = true;
                         me.alvo("dialogo", "smooth", 0.0);
                     }
                 }
@@ -375,7 +375,7 @@ impl Casca {
                             um = um
                         )
                     };
-                    me.listas.erro_dialogo = Some(t.clone());
+                    me.dialogos.erro_dialogo = Some(t.clone());
                     me.avisar(t, true);
                 } else if mudaram == 0 {
                     me.avisar(tr!("Já estava assim: nada foi gravado"), false);
@@ -440,7 +440,7 @@ impl Casca {
                             me.avisar(tr!("Nada encontrado"), false);
                         }
                     }
-                    Err(x) => me.listas.erro_dialogo = Some(x.to_string()),
+                    Err(x) => me.dialogos.erro_dialogo = Some(x.to_string()),
                 }
                 cx.notify();
             });

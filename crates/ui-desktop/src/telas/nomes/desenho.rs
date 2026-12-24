@@ -3,11 +3,11 @@
 use gpui_kit::{Context, Div, SharedString, div, px};
 
 use crate::app::{Acao, Casca};
-use crate::listas::AcaoLista;
-use crate::render::playlists::Estilo;
+use crate::render::dialogos::Estilo;
 use crate::render::*;
 use crate::telas::config::desenho::Linha;
 use crate::telas::nomes::{AcaoNomes, MODELOS, PARTES, Previa, previa, problema};
+use crate::telas::playlists::AcaoLista;
 
 fn a(x: AcaoNomes) -> Acao {
     Acao::Nomes(x)

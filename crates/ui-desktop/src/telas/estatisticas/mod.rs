@@ -73,12 +73,12 @@ fn montar(painel: Painel, c: Option<&Colecao>) -> Vista {
         .artistas
         .iter()
         .map(|k| {
-            let alvo = crate::listas::dobrar_busca(&k.nome);
+            let alvo = crate::telas::playlists::dobrar_busca(&k.nome);
             let tem = c.is_some_and(|c| {
                 [TipoArtista::Album, TipoArtista::Faixa].into_iter().any(|t| {
                     c.artistas(t)
                         .iter()
-                        .any(|a| crate::listas::dobrar_busca(&a.nome) == alvo)
+                        .any(|a| crate::telas::playlists::dobrar_busca(&a.nome) == alvo)
                 })
             });
             linha(k, None, None, if tem { Destino::Artista } else { Destino::Nenhum })
@@ -147,7 +147,7 @@ impl Casca {
             e.periodo,
             e.versao,
             colecao.as_ref().map_or(0, |c| Arc::as_ptr(c) as usize),
-            crate::listas::agora_s() / 3600,
+            crate::telas::playlists::agora_s() / 3600,
         );
         if e.contando || e.feita == Some(chave) {
             return;

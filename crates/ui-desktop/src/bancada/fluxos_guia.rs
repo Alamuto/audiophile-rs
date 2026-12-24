@@ -37,7 +37,7 @@ pub fn com_restauro(
         me.guia = GuiaUi::novo(&me.motor);
         me.boas_vindas = None;
         me.boas_vindas_fechando = false;
-        me.listas.dialogo = None;
+        me.dialogos.dialogo = None;
         me.executar(&app::Acao::Ir(Tela::Inicio), w, cx);
     });
     b.quadros(6);
@@ -108,7 +108,7 @@ fn do_zero(b: &mut Bancada, pasta: bool) {
         me.slsk.conta_ativa = None;
         me.guia = GuiaUi::novo(&me.motor);
         me.guia.marcas = Marcas::default();
-        me.listas.dialogo = None;
+        me.dialogos.dialogo = None;
         me.executar(&app::Acao::Ir(Tela::Inicio), w, cx);
         me.boas_vindas = Some(0);
         me.boas_vindas_fechando = false;
@@ -223,13 +223,13 @@ pub fn sem_nada(b: &mut Bancada) -> Result<Option<String>, String> {
         return Err("o botão de criar conta não está destacado".into());
     }
     clicar_visivel(b, "slsk_criar")?;
-    ate(b, "o diálogo da conta", |me| me.listas.dialogo.is_some())?;
+    ate(b, "o diálogo da conta", |me| me.dialogos.dialogo.is_some())?;
     b.quadros(30);
     b.acao(&Acao::Teclas {
         teclas: "escape".into(),
     })?;
     ate(b, "o diálogo fechar", |me| {
-        me.listas.dialogo.is_none() || me.listas.dialogo_fechando
+        me.dialogos.dialogo.is_none() || me.dialogos.dialogo_fechando
     })?;
     // a dica do Soulseek apareceu uma vez e não volta
     let mut vista = false;
@@ -296,7 +296,7 @@ pub fn retomar(b: &mut Bancada) -> Result<Option<String>, String> {
     // pela posição: com os alvos do dedo o menu passa da janela, e o item espera embaixo, na rolagem
     let mut item = None;
     b.com_casca(|me, _, _| {
-        let s = me.listas.suspenso.as_ref();
+        let s = me.dialogos.suspenso.as_ref();
         item = s.and_then(|s| s.itens.iter().position(|i| i.rotulo == tr!("Tutorial")));
     });
     clicar_visivel(
@@ -346,7 +346,7 @@ pub fn alvos(b: &mut Bancada) -> Result<Option<String>, String> {
             continue;
         }
         b.com_casca(|me, w, cx| {
-            me.listas.dialogo = None;
+            me.dialogos.dialogo = None;
             me.executar(&app::Acao::Guia(AcaoGuia::Ir(Passo::Celular, d)), w, cx);
         });
         b.quadros(20);

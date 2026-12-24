@@ -350,7 +350,7 @@ pub enum Acao {
     /// R7.10: copia um texto (Compartilhar no menu de uma faixa)
     Copiar(String),
     // R2.5
-    Lista(crate::listas::AcaoLista),
+    Lista(crate::telas::playlists::AcaoLista),
     // R2.6
     Servico(crate::telas::servicos::AcaoServico),
     Config(crate::telas::config::AcaoConfig),
@@ -725,12 +725,13 @@ pub struct Casca {
     pub prog: Option<gpui_kit::WeakEntity<crate::ilhas::Progresso>>,
 
     // R2.5
-    pub listas: crate::listas::Listas,
+    pub listas: crate::telas::playlists::Listas,
+    pub dialogos: crate::dialogos::Dialogos,
     /// o campo de nome dos diálogos de playlist (e do editor de regras)
     pub nome_lista: Entity<InputState>,
     /// o link da playlist do YouTube, na tela de trazer
     pub link_youtube: Entity<InputState>,
-    pub ouvindo: Option<crate::listas::Ouvindo>,
+    pub ouvindo: Option<crate::telas::playlists::Ouvindo>,
     /// a seção das configurações em que o app abre (depois de migrar, instalar ou atualizar)
     pub secao_inicial: Option<crate::telas::config::Secao>,
     /// capturas: o que abrir quando a coleção chegar (`--abrir`)
@@ -1060,7 +1061,7 @@ impl Casca {
             window,
             |this: &mut Self, _, ev: &InputEvent, window, cx| {
                 if matches!(ev, InputEvent::PressEnter { .. }) && this.listas.nova_no_menu {
-                    this.executar_lista(&crate::listas::AcaoLista::CriarNoMenu, window, cx);
+                    this.executar_lista(&crate::telas::playlists::AcaoLista::CriarNoMenu, window, cx);
                     cx.notify();
                 }
             },
@@ -1280,11 +1281,12 @@ impl Casca {
             vis: None,
             prog_estado: Default::default(),
             prog: None,
-            listas: crate::listas::Listas {
+            listas: crate::telas::playlists::Listas {
                 sel: (sessao.playlist > 0).then_some(sessao.playlist),
-                semente: crate::listas::agora_s() as u64 ^ 0x9e37_79b9_7f4a_7c15,
+                semente: crate::telas::playlists::agora_s() as u64 ^ 0x9e37_79b9_7f4a_7c15,
                 ..Default::default()
             },
+            dialogos: Default::default(),
             nome_lista,
             link_youtube,
             ouvindo: None,
@@ -2169,11 +2171,11 @@ impl Casca {
                 self.capa_cheia = false;
                 if let Some(c) = self.colecao.clone() {
                     // sem caixa nem acento ("Vinicius" acha "Vinícius")
-                    let alvo = crate::listas::dobrar_busca(nome.trim());
+                    let alvo = crate::telas::playlists::dobrar_busca(nome.trim());
                     let achar = |t: TipoArtista| {
                         c.artistas(t)
                             .iter()
-                            .position(|a| crate::listas::dobrar_busca(&a.nome) == alvo)
+                            .position(|a| crate::telas::playlists::dobrar_busca(&a.nome) == alvo)
                     };
                     let (tipo, i) = match achar(TipoArtista::Album) {
                         Some(i) => (TipoArtista::Album, Some(i)),
@@ -3321,7 +3323,7 @@ impl Casca {
             acao: Acao::CiclarRepetir,
         });
         {
-            use crate::listas::AcaoLista as L;
+            use crate::telas::playlists::AcaoLista as L;
             let pasta = self.pasta_da_selecao();
             let mut p = |icone, titulo: &str, detalhe: String, acao| {
                 v.push(ItemPaleta {
@@ -3380,7 +3382,7 @@ impl Casca {
                     secao: tr!("Playlists"),
                     icone: if pl.regras.is_empty() { "list-music" } else { "sparkles" },
                     titulo: pl.nome.clone(),
-                    detalhe: crate::listas::plural_faixas(n),
+                    detalhe: crate::telas::playlists::plural_faixas(n),
                     atalho: None,
                     acao: Acao::Lista(L::Selecionar(pl.id)),
                 });
@@ -3483,7 +3485,7 @@ impl Casca {
             titulo: tr!("Atalhos do teclado").into(),
             detalhe: String::new(),
             atalho: Some(tr!("Ctrl /")),
-            acao: Acao::Lista(crate::listas::AcaoLista::VerAtalhos),
+            acao: Acao::Lista(crate::telas::playlists::AcaoLista::VerAtalhos),
         });
         for tl in Tela::TODAS {
             v.push(ItemPaleta {

@@ -1,8 +1,9 @@
 //! A folha de atalhos (Ctrl /): todas as teclas do app numa tela só, por grupo.
 
-use super::playlists::{Estilo, l};
 use super::*;
-use crate::listas::AcaoLista;
+use crate::render::dialogos::Estilo;
+use crate::telas::playlists::AcaoLista;
+use crate::telas::playlists::desenho::l;
 
 /// Os grupos da folha: o título e, em cada linha, o que a tecla faz e a tecla.
 pub(crate) fn grupos() -> Vec<(&'static str, Vec<(&'static str, &'static str)>)> {

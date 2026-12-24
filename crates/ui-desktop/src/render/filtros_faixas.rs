@@ -6,7 +6,7 @@ use core_library::facetas::{Facetas, Qualidade, valores};
 use gpui_kit::ClickEvent;
 
 use super::*;
-use crate::listas::ItemSuspenso;
+use crate::dialogos::ItemSuspenso;
 
 /// Quantas opções um menu mostra (os mais comuns; o texto do filtro acha os outros).
 const OPCOES: usize = 200;

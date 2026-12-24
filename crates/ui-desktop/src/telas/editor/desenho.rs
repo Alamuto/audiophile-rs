@@ -4,10 +4,10 @@ use std::sync::atomic::Ordering;
 
 use core_pipeline::metadados::editor::Campo;
 
-use crate::listas::AcaoLista;
-use crate::render::playlists::Estilo;
+use crate::render::dialogos::Estilo;
 use crate::render::*;
 use crate::telas::editor::{AcaoEditor, nome_do_campo};
+use crate::telas::playlists::AcaoLista;
 
 const CAPA: f32 = 176.0;
 

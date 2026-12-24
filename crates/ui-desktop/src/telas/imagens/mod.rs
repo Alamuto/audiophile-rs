@@ -11,7 +11,7 @@ use engine::imagens::{Candidata, Disco, Opcao, somar_opcao};
 use gpui_kit::{Context, PathPromptOptions};
 
 use crate::app::Casca;
-use crate::listas::Dialogo;
+use crate::dialogos::Dialogo;
 use crate::sons::Som;
 
 #[derive(Debug, Clone, PartialEq)]
@@ -180,7 +180,7 @@ impl Casca {
                 let m = motor.clone();
                 let r = cx.background_executor().spawn(async move { m.baixar_opcao(&c) }).await;
                 let segue = this.update(cx, |me, cx| {
-                    let aberto = matches!(me.listas.dialogo, Some(Dialogo::Imagens)) && !me.listas.dialogo_fechando;
+                    let aberto = matches!(me.dialogos.dialogo, Some(Dialogo::Imagens)) && !me.dialogos.dialogo_fechando;
                     let Some(e) = me.imagens.as_mut().filter(|e| e.vez == vez && aberto) else {
                         return false;
                     };
@@ -296,10 +296,10 @@ impl Casca {
                 e.cancelar.store(true, Ordering::Relaxed);
                 self.avisar(texto, false);
                 self.tocar_som(Som::Chegou);
-                self.listas.dialogo_fechando = true;
+                self.dialogos.dialogo_fechando = true;
                 self.alvo("dialogo", "smooth", 0.0);
                 if self.reduzido {
-                    self.listas.dialogo = None;
+                    self.dialogos.dialogo = None;
                 }
             }
             Err(e) => self.avisar(trf!("Não deu: {e}", e = e), true),

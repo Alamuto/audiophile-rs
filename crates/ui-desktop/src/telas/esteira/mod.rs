@@ -333,7 +333,7 @@ impl Casca {
                         tr!("Cancelar todos"),
                     )
                 };
-                self.abrir_dialogo_simples(crate::listas::Dialogo::Fazer {
+                self.abrir_dialogo_simples(crate::dialogos::Dialogo::Fazer {
                     icone,
                     titulo,
                     texto: texto.to_owned(),
@@ -813,8 +813,8 @@ impl Casca {
     /// "Álbuns que faltam": os álbuns de estúdio do artista (MusicBrainz) que a coleção não tem, num
     /// diálogo onde cada um pode ser pedido à esteira.
     pub fn albuns_que_faltam(&mut self, artista: String, window: &mut Window, cx: &mut Context<Self>) {
-        use crate::listas::Dialogo;
-        self.listas.mostrar(Dialogo::Faltam {
+        use crate::dialogos::Dialogo;
+        self.dialogos.mostrar(Dialogo::Faltam {
             artista: artista.clone(),
             lista: None,
             pedidos: BTreeSet::new(),
@@ -834,7 +834,7 @@ impl Casca {
                 })
                 .await;
             let _ = this.update(cx, |me, cx| {
-                if let Some(Dialogo::Faltam { artista: x, lista, .. }) = me.listas.dialogo.as_mut()
+                if let Some(Dialogo::Faltam { artista: x, lista, .. }) = me.dialogos.dialogo.as_mut()
                     && *x == artista
                 {
                     *lista = Some(r);
@@ -847,12 +847,12 @@ impl Casca {
 
     /// Pede à esteira um álbum que falta (o i-ésimo do diálogo).
     pub fn pedir_que_falta(&mut self, i: usize, window: &mut Window, cx: &mut Context<Self>) {
-        use crate::listas::Dialogo;
+        use crate::dialogos::Dialogo;
         let Some(Dialogo::Faltam {
             artista,
             lista: Some(Ok(lista)),
             pedidos,
-        }) = self.listas.dialogo.as_ref()
+        }) = self.dialogos.dialogo.as_ref()
         else {
             return;
         };
@@ -870,7 +870,7 @@ impl Casca {
         }
         let titulo = a.titulo.clone();
         if self.esteira_pedir(consulta, Tipo::Album, true, cx) {
-            if let Some(Dialogo::Faltam { pedidos, .. }) = self.listas.dialogo.as_mut() {
+            if let Some(Dialogo::Faltam { pedidos, .. }) = self.dialogos.dialogo.as_mut() {
                 pedidos.insert(i);
             }
             self.avisar(
@@ -976,7 +976,7 @@ impl Casca {
     /// Um menu curto só com a esteira: completar o álbum, a discografia, ou achar versão melhor.
     pub fn menu_esteira(&mut self, alvo: AlvoEsteira, x: f32, y: f32) {
         use crate::app::Acao;
-        use crate::listas::ItemSuspenso;
+        use crate::dialogos::ItemSuspenso;
         let Some(c) = self.colecao.clone() else { return };
         let album_da_faixa = |id: i64| self.por_id.get(&id).map(|&fi| c.faixas[fi].album_idx);
         let valido = |a: &str| !a.is_empty() && !a.eq_ignore_ascii_case(core_library::colecao::varios_artistas());

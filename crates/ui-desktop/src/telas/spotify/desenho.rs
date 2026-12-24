@@ -9,8 +9,9 @@ use engine::spotify::{
 };
 
 use crate::render::colecao::plural;
-use crate::render::playlists::{Estilo, LINHA_PLAYLIST};
+use crate::render::dialogos::Estilo;
 use crate::render::*;
+use crate::telas::playlists::desenho::LINHA_PLAYLIST;
 use crate::telas::slsk::bytes;
 use crate::telas::slsk::desenho::AMBAR;
 use crate::telas::spotify::{AcaoSpotify, Fase, botoes_do_exportify};
@@ -427,7 +428,7 @@ impl Casca {
             Estilo::Secundario,
             v,
             cx,
-            Acao::Lista(crate::listas::AcaoLista::Fechar),
+            Acao::Lista(crate::telas::playlists::AcaoLista::Fechar),
         );
         let so = trf!("Pedir só as {a0}", a0 = num(n));
         let so = self.botao_dialogo(
@@ -448,7 +449,7 @@ impl Casca {
             Estilo::Primario,
             v,
             cx,
-            Acao::Lista(crate::listas::AcaoLista::Confirmar),
+            Acao::Lista(crate::telas::playlists::AcaoLista::Confirmar),
         );
         div()
             .flex()

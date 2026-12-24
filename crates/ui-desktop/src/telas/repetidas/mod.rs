@@ -20,7 +20,7 @@ use gpui_kit::{Bounds, Context, Pixels, Point, ScrollHandle, px};
 use i18n::{tr, trf};
 
 use crate::app::{Acao, Casca, Tela};
-use crate::listas::Dialogo;
+use crate::dialogos::Dialogo;
 use crate::sons::Som;
 use crate::telas::slsk::{bytes, plural};
 
@@ -990,7 +990,7 @@ impl Casca {
             return;
         };
         let nome = format!("audiophile.{}", f.extensao());
-        let rx = cx.prompt_for_new_path(&crate::listas::pasta_de_musica(), Some(&nome));
+        let rx = cx.prompt_for_new_path(&crate::telas::playlists::pasta_de_musica(), Some(&nome));
         let motor = self.motor.clone();
         cx.spawn(async move |this, cx| {
             let Ok(Ok(Some(mut p))) = rx.await else { return };

@@ -3,9 +3,9 @@
 use std::cell::RefCell;
 use std::time::Instant;
 
-use crate::listas::AcaoLista;
-use crate::render::playlists::Estilo;
+use crate::render::dialogos::Estilo;
 use crate::render::*;
+use crate::telas::playlists::AcaoLista;
 use crate::telas::servicos::{AcaoServico, Opcao};
 
 fn s(a: AcaoServico) -> Acao {
@@ -749,9 +749,10 @@ impl Casca {
         match self.campos_servico.get(i).cloned() {
             Some(e) => {
                 let secreto = matches!(
-                    self.listas.dialogo,
-                    Some(crate::listas::Dialogo::Lastfm | crate::listas::Dialogo::ListenBrainz)
-                ) || (matches!(self.listas.dialogo, Some(crate::listas::Dialogo::Soulseek)) && i == 1);
+                    self.dialogos.dialogo,
+                    Some(crate::dialogos::Dialogo::Lastfm | crate::dialogos::Dialogo::ListenBrainz)
+                ) || (matches!(self.dialogos.dialogo, Some(crate::dialogos::Dialogo::Soulseek))
+                    && i == 1);
                 div().flex().child(self.campo_com(&e, None, secreto, v))
             }
             None => div(),
@@ -759,7 +760,7 @@ impl Casca {
     }
 
     pub(crate) fn mensagem_dialogo(&self, v: &V) -> Option<Div> {
-        let e = self.listas.erro_dialogo.clone()?;
+        let e = self.dialogos.erro_dialogo.clone()?;
         // mensagens de andamento ("Falando com…") não são erro
         if e.ends_with('…') {
             Some(

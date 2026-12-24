@@ -11,7 +11,7 @@ use gpui_kit::component::input::InputState;
 use gpui_kit::{Context, Entity, Subscription, Window};
 
 use crate::app::Casca;
-use crate::listas::Dialogo;
+use crate::dialogos::Dialogo;
 
 /// (nome, modelo)
 pub const MODELOS: [(&str, &str); 4] = [
@@ -162,7 +162,7 @@ impl Casca {
     }
 
     fn escrever_modelo(&mut self, m: String, window: &mut Window, cx: &mut Context<Self>) {
-        self.listas.erro_dialogo = None;
+        self.dialogos.erro_dialogo = None;
         if let Some((e, _)) = &self.nomes_ui.campo {
             e.update(cx, |s, cx| s.set_value(m, window, cx));
         }
@@ -171,12 +171,12 @@ impl Casca {
     pub fn nomes_confirmar(&mut self, window: &mut Window, cx: &mut Context<Self>) {
         let m = self.modelo_digitado(cx);
         if let Some(p) = problema(&m) {
-            self.listas.erro_dialogo = Some(p.into());
+            self.dialogos.erro_dialogo = Some(p.into());
             cx.notify();
             return;
         }
         if let Err(e) = self.motor.mudar_config(|c| c.esteira.padrao_nomes = m) {
-            self.listas.erro_dialogo = Some(trf!("Não deu para gravar: {e}", e = e));
+            self.dialogos.erro_dialogo = Some(trf!("Não deu para gravar: {e}", e = e));
             cx.notify();
             return;
         }

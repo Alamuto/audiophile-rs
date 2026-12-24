@@ -11,7 +11,7 @@ use core_library::parecidas::{Evitar, parecidas};
 use gpui_kit::{Context, Window};
 
 use crate::app::{Acao, Casca};
-use crate::listas::ItemSuspenso;
+use crate::dialogos::ItemSuspenso;
 
 /// Quantas faixas a rádio põe de cada vez, e com quantas restantes ela renova.
 const LOTE: usize = 20;
@@ -163,7 +163,7 @@ impl Casca {
             ItemSuspenso::novo(
                 if amada { "heart-fill" } else { "heart" },
                 if amada { tr!("Tirar do Amei") } else { tr!("Amar") },
-                Acao::Lista(crate::listas::AcaoLista::Amar {
+                Acao::Lista(crate::telas::playlists::AcaoLista::Amar {
                     caminhos: vec![caminho.clone()],
                     amada: !amada,
                 }),

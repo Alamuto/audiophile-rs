@@ -11,8 +11,8 @@ use engine::servicos::{FaixaTocando, Sinal};
 use gpui_kit::{Context, Window};
 
 use crate::app::{Acao, Casca, Tela};
-use crate::listas::AcaoLista;
 use crate::sistema::{self, ComandoSistema, EstadoMidia, InfoMidia, OpcoesSistema, Sistema};
+use crate::telas::playlists::AcaoLista;
 
 /// Campo delimitado (`;a;;b;`) em texto para gente ("a, b").
 pub fn juntar(campo: &str) -> String {
@@ -584,7 +584,7 @@ impl Casca {
             }
             // já tentou há pouco e não tinha
             let trinta_dias = 30 * 24 * 3600;
-            if g.quando > crate::listas::agora_s() - trinta_dias {
+            if g.quando > crate::telas::playlists::agora_s() - trinta_dias {
                 return None;
             }
         }

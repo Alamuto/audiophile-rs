@@ -2,7 +2,7 @@
 
 use engine::plugins::{Efeito, Plugin, Situacao};
 
-use crate::render::playlists::Estilo;
+use crate::render::dialogos::Estilo;
 use crate::render::*;
 use crate::telas::config::desenho::{Bloco, Linha};
 use crate::telas::plugins::{AcaoPlugins, Quadro, icone_do_tipo, nome_do_tipo, pode_conferir};
@@ -674,7 +674,7 @@ impl Casca {
             Estilo::Secundario,
             v,
             cx,
-            Acao::Lista(crate::listas::AcaoLista::Fechar),
+            Acao::Lista(crate::telas::playlists::AcaoLista::Fechar),
         );
         let salvar = self.botao_dialogo(
             "dlg_ok",
@@ -682,7 +682,7 @@ impl Casca {
             Estilo::Primario,
             v,
             cx,
-            Acao::Lista(crate::listas::AcaoLista::Confirmar),
+            Acao::Lista(crate::telas::playlists::AcaoLista::Confirmar),
         );
         // o erro ao vivo já diz o que falta; o de salvar (bloqueio, disco) só quando os campos estão certos
         let erro_ao_vivo = previa.as_ref().is_some_and(|(e, _)| *e);

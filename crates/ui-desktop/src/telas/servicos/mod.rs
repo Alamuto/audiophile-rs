@@ -13,7 +13,7 @@ use gpui_kit::component::input::InputState;
 use gpui_kit::{AppContext, Context, Window};
 
 use crate::app::Casca;
-use crate::listas::Dialogo;
+use crate::dialogos::Dialogo;
 use crate::sons::Som;
 
 /// Opção liga/desliga do painel.
@@ -98,8 +98,8 @@ impl Casca {
             AcaoServico::Painel => self.abrir_dialogo_servico(Dialogo::Servicos, window, cx),
             AcaoServico::VoltarAoPainel => {
                 self.lastfm_espera = None;
-                self.listas.erro_dialogo = None;
-                self.listas.mostrar(Dialogo::Servicos);
+                self.dialogos.erro_dialogo = None;
+                self.dialogos.mostrar(Dialogo::Servicos);
             }
             AcaoServico::Conectar(s) => {
                 let d = match *s {
@@ -246,11 +246,11 @@ impl Casca {
             c.update(cx, |s, cx| s.focus(window, cx));
         }
         self.fechar_menu_ctx();
-        self.listas.suspenso = None;
-        let ja_aberto = self.listas.dialogo.is_some() && !self.listas.dialogo_fechando;
-        self.listas.erro_dialogo = None;
-        self.listas.mostrar(d);
-        self.listas.dialogo_fechando = false;
+        self.dialogos.suspenso = None;
+        let ja_aberto = self.dialogos.dialogo.is_some() && !self.dialogos.dialogo_fechando;
+        self.dialogos.erro_dialogo = None;
+        self.dialogos.mostrar(d);
+        self.dialogos.dialogo_fechando = false;
         if !ja_aberto {
             self.mola("dialogo", || crate::mola::Mola::de("smooth", 0.0))
                 .saltar_para(0.0);
@@ -266,19 +266,19 @@ impl Casca {
                 .map(|e| e.read(cx).value().trim().to_owned())
                 .unwrap_or_default()
         };
-        match self.listas.dialogo.as_ref() {
+        match self.dialogos.dialogo.as_ref() {
             Some(Dialogo::ItemDeLista(_) | Dialogo::Atalho(_)) => self.confirmar_config(window, cx),
             Some(Dialogo::Servicos) => self.fechar_dialogo(window, cx),
             Some(Dialogo::Lastfm) => {
                 let (chave, segredo) = (campo(self, 0, cx), campo(self, 1, cx));
                 if chave.len() != 32 || segredo.len() != 32 {
-                    self.listas.erro_dialogo = Some(
+                    self.dialogos.erro_dialogo = Some(
                         tr!("A chave e o segredo têm 32 letras e números cada. Copie os dois da página da API.").into(),
                     );
                     self.tocar_som(Som::Atencao);
                     return;
                 }
-                self.listas.erro_dialogo = Some(tr!("Falando com o Last.fm…").into());
+                self.dialogos.erro_dialogo = Some(tr!("Falando com o Last.fm…").into());
                 let motor = self.motor.clone();
                 cx.spawn_in(window, async move |this, cx| {
                     let r = cx
@@ -288,14 +288,14 @@ impl Casca {
                     let _ = this.update_in(cx, |me, _w, cx| {
                         match r {
                             Ok((url, token)) => {
-                                me.listas.erro_dialogo = None;
+                                me.dialogos.erro_dialogo = None;
                                 me.lastfm_espera = Some((url.clone(), token, Instant::now()));
-                                me.listas.mostrar(Dialogo::LastfmEspera);
+                                me.dialogos.mostrar(Dialogo::LastfmEspera);
                                 cx.open_url(&url);
                                 me.esperar_lastfm(cx);
                             }
                             Err(e) => {
-                                me.listas.erro_dialogo = Some(e.to_string());
+                                me.dialogos.erro_dialogo = Some(e.to_string());
                                 me.tocar_som(Som::Atencao);
                             }
                         }
@@ -317,12 +317,12 @@ impl Casca {
             Some(Dialogo::ListenBrainz) => {
                 let token = campo(self, 0, cx);
                 if token.len() < 20 {
-                    self.listas.erro_dialogo =
+                    self.dialogos.erro_dialogo =
                         Some(tr!("Cole o token inteiro (fica em listenbrainz.org/settings).").into());
                     self.tocar_som(Som::Atencao);
                     return;
                 }
-                self.listas.erro_dialogo = Some(tr!("Conferindo o token…").into());
+                self.dialogos.erro_dialogo = Some(tr!("Conferindo o token…").into());
                 let motor = self.motor.clone();
                 cx.spawn_in(window, async move |this, cx| {
                     let r = cx
@@ -332,13 +332,13 @@ impl Casca {
                     let _ = this.update_in(cx, |me, _w, cx| {
                         match r {
                             Ok(u) => {
-                                me.listas.erro_dialogo = None;
-                                me.listas.mostrar(Dialogo::Servicos);
+                                me.dialogos.erro_dialogo = None;
+                                me.dialogos.mostrar(Dialogo::Servicos);
                                 me.avisar(trf!("Conectado ao ListenBrainz como {u}", u = u), false);
                                 me.tocar_som(Som::Chegou);
                             }
                             Err(e) => {
-                                me.listas.erro_dialogo = Some(e.to_string());
+                                me.dialogos.erro_dialogo = Some(e.to_string());
                                 me.tocar_som(Som::Atencao);
                             }
                         }
@@ -350,7 +350,7 @@ impl Casca {
             Some(Dialogo::Discord) => {
                 let id = campo(self, 0, cx);
                 if !(17..=20).contains(&id.len()) || !id.bytes().all(|b| b.is_ascii_digit()) {
-                    self.listas.erro_dialogo = Some(
+                    self.dialogos.erro_dialogo = Some(
                         tr!("O ID do aplicativo tem de 17 a 20 números (Developer Portal → General Information).")
                             .into(),
                     );
@@ -363,12 +363,12 @@ impl Casca {
                 }) {
                     Ok(()) => {
                         self.reconfigurar_integracao();
-                        self.listas.erro_dialogo = None;
-                        self.listas.mostrar(Dialogo::Servicos);
+                        self.dialogos.erro_dialogo = None;
+                        self.dialogos.mostrar(Dialogo::Servicos);
                         self.avisar(tr!("Discord ligado: aparece no perfil quando algo tocar"), false);
                         self.tocar_som(Som::Chegou);
                     }
-                    Err(e) => self.listas.erro_dialogo = Some(e.to_string()),
+                    Err(e) => self.dialogos.erro_dialogo = Some(e.to_string()),
                 }
             }
             Some(Dialogo::FichaNavegador) => {
@@ -381,20 +381,20 @@ impl Casca {
                 let ruim = engine::plugins::navegador::conferir_home_env(&env).is_err()
                     || engine::plugins::navegador::subpasta_home(&layout, &versao).is_err();
                 if ruim {
-                    self.listas.erro_dialogo = None;
+                    self.dialogos.erro_dialogo = None;
                     self.tocar_som(Som::Atencao);
                     return;
                 }
                 self.plugins.quadro = None;
                 match self.motor.plugins().gravar_compat_do_navegador(&env, &layout) {
                     Ok(f) => {
-                        self.listas.erro_dialogo = None;
+                        self.dialogos.erro_dialogo = None;
                         self.fechar_dialogo(window, cx);
                         self.avisar(trf!("Ficha de {nome} salva", nome = f.nome), false);
                         self.tocar_som(Som::Chegou);
                     }
                     Err(e) => {
-                        self.listas.erro_dialogo = Some(e.to_string());
+                        self.dialogos.erro_dialogo = Some(e.to_string());
                         self.tocar_som(Som::Atencao);
                     }
                 }
@@ -418,8 +418,8 @@ impl Casca {
                 if desde.elapsed() > Duration::from_secs(300) {
                     let _ = this.update(cx, |me, cx| {
                         me.lastfm_espera = None;
-                        me.listas.mostrar(Dialogo::Lastfm);
-                        me.listas.erro_dialogo =
+                        me.dialogos.mostrar(Dialogo::Lastfm);
+                        me.dialogos.erro_dialogo =
                             Some(tr!("O tempo para autorizar acabou. Clique em Continuar para tentar de novo.").into());
                         cx.notify();
                     });
@@ -436,8 +436,8 @@ impl Casca {
                     match r {
                         Ok(Some(u)) => {
                             me.lastfm_espera = None;
-                            if matches!(me.listas.dialogo, Some(Dialogo::LastfmEspera)) {
-                                me.listas.mostrar(Dialogo::Servicos);
+                            if matches!(me.dialogos.dialogo, Some(Dialogo::LastfmEspera)) {
+                                me.dialogos.mostrar(Dialogo::Servicos);
                             }
                             me.avisar(trf!("Conectado ao Last.fm como {u}", u = u), false);
                             me.tocar_som(Som::Chegou);
@@ -447,8 +447,8 @@ impl Casca {
                         Ok(None) => false,
                         Err(e) => {
                             me.lastfm_espera = None;
-                            me.listas.mostrar(Dialogo::Lastfm);
-                            me.listas.erro_dialogo = Some(e.to_string());
+                            me.dialogos.mostrar(Dialogo::Lastfm);
+                            me.dialogos.erro_dialogo = Some(e.to_string());
                             cx.notify();
                             true
                         }

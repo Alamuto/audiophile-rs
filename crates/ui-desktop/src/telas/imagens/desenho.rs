@@ -4,10 +4,10 @@ use engine::imagens::{Opcao, Origem};
 use gpui_kit::{AnyElement, ClickEvent, Context, Div, ExternalPaths, ObjectFit, SharedString, Stateful, div, img, px};
 
 use crate::app::{Acao, Casca};
-use crate::listas::AcaoLista;
-use crate::render::playlists::Estilo;
+use crate::render::dialogos::Estilo;
 use crate::render::*;
 use crate::telas::imagens::{AcaoImagens, Alvo, Busca};
+use crate::telas::playlists::AcaoLista;
 
 const LADO: f32 = 132.0;
 

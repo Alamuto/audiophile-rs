@@ -5,7 +5,7 @@
 use super::Acao;
 use super::sem_janela::Bancada;
 use crate::app::{self, Detalhe, Tela};
-use crate::listas::AcaoLista;
+use crate::telas::playlists::AcaoLista;
 
 /// Os fluxos que a varredura roda.
 pub const FLUXOS: &[&str] = &[
@@ -86,7 +86,7 @@ pub(super) fn clicar_visivel(b: &mut Bancada, alvo: &str) -> Result<String, Stri
     let ate = std::time::Instant::now() + std::time::Duration::from_secs(3);
     let mut saindo = true;
     while saindo && std::time::Instant::now() < ate {
-        b.com_casca(|me, _, _| saindo = me.listas.dialogo_fechando);
+        b.com_casca(|me, _, _| saindo = me.dialogos.dialogo_fechando);
         if saindo {
             b.quadro();
             std::thread::sleep(std::time::Duration::from_millis(4));
@@ -459,7 +459,7 @@ fn link_da_playlist(b: &mut Bancada, album: bool) -> Result<Option<String>, Stri
         ))
     } else {
         let certo = matches!(detalhe, Some(Detalhe::Artista(..)))
-            && crate::listas::dobrar_busca(&nome) == crate::listas::dobrar_busca(&artista);
+            && crate::telas::playlists::dobrar_busca(&nome) == crate::telas::playlists::dobrar_busca(&artista);
         if tela == Tela::Artistas && certo {
             return Ok(None);
         }
@@ -508,7 +508,7 @@ fn baixar_popular(b: &mut Bancada) -> Result<Option<String>, String> {
     // com a esteira desligada nada é pedido (sem download de verdade)
     let (mut dialogo, mut avisou) = (false, false);
     b.com_casca(|me, _, _| {
-        dialogo = me.listas.dialogo.is_some();
+        dialogo = me.dialogos.dialogo.is_some();
         avisou = me.aviso.is_some();
     });
     if dialogo {
@@ -608,7 +608,7 @@ fn conferir_ficha(b: &mut Bancada) -> Result<Option<String>, String> {
     b.quadros(6);
     let mut campos = 0;
     b.com_casca(|me, _, _| {
-        if matches!(me.listas.dialogo, Some(crate::listas::Dialogo::FichaNavegador)) {
+        if matches!(me.dialogos.dialogo, Some(crate::dialogos::Dialogo::FichaNavegador)) {
             campos = me.campos_servico.len();
         }
     });
@@ -627,7 +627,7 @@ fn conferir_ficha(b: &mut Bancada) -> Result<Option<String>, String> {
     let mut ficou = (false, String::new(), String::new());
     b.com_casca(|me, _, cx| {
         ficou = (
-            matches!(me.listas.dialogo, Some(crate::listas::Dialogo::FichaNavegador)),
+            matches!(me.dialogos.dialogo, Some(crate::dialogos::Dialogo::FichaNavegador)),
             me.campos_servico
                 .first()
                 .map(|c| c.read(cx).value().to_string())
@@ -654,7 +654,7 @@ fn conferir_ficha(b: &mut Bancada) -> Result<Option<String>, String> {
     let mut fim = (true, String::new());
     b.com_casca(|me, _, _| {
         fim = (
-            me.listas.dialogo.is_some() && !me.listas.dialogo_fechando,
+            me.dialogos.dialogo.is_some() && !me.dialogos.dialogo_fechando,
             std::fs::read_to_string(me.motor.plugins().ficha_do_navegador()).unwrap_or_default(),
         );
     });
@@ -793,7 +793,7 @@ fn playlist_nos_plugins(b: &mut Bancada) -> Result<Option<String>, String> {
         b.quadros(6);
         let mut aberto = None;
         b.com_casca(|me, _, _| {
-            if let Some(crate::listas::Dialogo::PlaylistGrande { n, youtube, .. }) = &me.listas.dialogo {
+            if let Some(crate::dialogos::Dialogo::PlaylistGrande { n, youtube, .. }) = &me.dialogos.dialogo {
                 aberto = Some((*n, *youtube));
             }
         });
@@ -811,7 +811,7 @@ fn playlist_nos_plugins(b: &mut Bancada) -> Result<Option<String>, String> {
             clicar_visivel(b, "dlg_cancelar")?;
             b.quadros(8);
             let mut fechou = false;
-            b.com_casca(|me, _, _| fechou = me.listas.dialogo.is_none() || me.listas.dialogo_fechando);
+            b.com_casca(|me, _, _| fechou = me.dialogos.dialogo.is_none() || me.dialogos.dialogo_fechando);
             if !fechou {
                 return Err("Cancelar devia fechar o aviso".into());
             }

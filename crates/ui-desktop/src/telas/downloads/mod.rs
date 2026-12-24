@@ -15,7 +15,7 @@ use gpui_kit::{ClipboardItem, Context, Entity, Window};
 use i18n::{tr, trf};
 
 use crate::app::{Acao, Casca, Tela};
-use crate::listas::Dialogo;
+use crate::dialogos::Dialogo;
 use crate::sons::Som;
 use crate::telas::slsk::{bytes, plural};
 
@@ -160,7 +160,7 @@ impl Casca {
 
     fn downloads_passo(&mut self, window: &mut Window, cx: &mut Context<Self>) {
         let marcada = self.downloads_hora();
-        if marcada.is_some_and(|h| crate::listas::agora_s() >= h) {
+        if marcada.is_some_and(|h| crate::telas::playlists::agora_s() >= h) {
             self.downloads_comecar(cx);
         }
         self.downloads_espaco(cx);
@@ -190,8 +190,8 @@ impl Casca {
         }
         if let Some(t) = self.downloads_ui.fechar_em {
             // cancelar o diálogo cancela o fechamento
-            let aberto = !self.listas.dialogo_fechando
-                && matches!(&self.listas.dialogo, Some(Dialogo::Fazer { acao, .. })
+            let aberto = !self.dialogos.dialogo_fechando
+                && matches!(&self.dialogos.dialogo, Some(Dialogo::Fazer { acao, .. })
                     if **acao == Acao::Downloads(AcaoDownloads::FecharJa));
             if !aberto {
                 self.downloads_ui.fechar_em = None;
@@ -349,12 +349,12 @@ impl Casca {
             return;
         }
         let Some(quando) = engine::soulseek::proxima_hora(&texto) else {
-            self.listas.erro_dialogo = Some(tr!("Escreva a hora assim: 22:30").into());
+            self.dialogos.erro_dialogo = Some(tr!("Escreva a hora assim: 22:30").into());
             cx.notify();
             return;
         };
         if let Err(e) = self.motor.soulseek_mudar(|c| c.transferencias.comecar_em = quando) {
-            self.listas.erro_dialogo = Some(trf!("Não deu para gravar: {e}", e = e));
+            self.dialogos.erro_dialogo = Some(trf!("Não deu para gravar: {e}", e = e));
             cx.notify();
             return;
         }

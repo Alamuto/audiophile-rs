@@ -5,10 +5,11 @@ use std::time::Duration;
 
 use engine::guia::{Fatos, Passo, Situacao};
 
-use crate::listas::AcaoLista;
-use crate::render::playlists::{Estilo, l};
+use crate::render::dialogos::Estilo;
 use crate::render::*;
 use crate::telas::guia::{AcaoGuia, BotaoGuia, Destino, TomGuia, Topico, equivalencias};
+use crate::telas::playlists::AcaoLista;
+use crate::telas::playlists::desenho::l;
 use crate::telas::slsk::desenho::AMBAR;
 
 /// Largura da coluna.
@@ -837,7 +838,7 @@ impl Casca {
 
     /// A dica da primeira visita, no canto de baixo à direita (o cartão que acompanha fica à esquerda).
     pub(crate) fn guia_dica_vista(&mut self, v: &V, barra_em_cima: bool, cx: &mut Context<Self>) -> Option<AnyElement> {
-        if self.capa_cheia || self.listas.dialogo.is_some() {
+        if self.capa_cheia || self.dialogos.dialogo.is_some() {
             return None;
         }
         let (icone, texto) = self.guia_dica_agora()?;

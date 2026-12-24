@@ -190,7 +190,7 @@ impl Casca {
                             me.avisar(
                                 trf!(
                                     "{a0} pedidas: a esteira busca e baixa",
-                                    a0 = crate::listas::plural_faixas(n)
+                                    a0 = crate::telas::playlists::plural_faixas(n)
                                 ),
                                 false,
                             );

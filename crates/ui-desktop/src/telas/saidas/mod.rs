@@ -14,7 +14,7 @@ use gpui_kit::{Context, UniformListScrollHandle, Window};
 use i18n::tr;
 
 use crate::app::{Casca, Tela};
-use crate::listas::Dialogo;
+use crate::dialogos::Dialogo;
 use crate::telas::config::Secao;
 
 /// A conta da linha se refaz sozinha depois disto, com a tela aberta.
@@ -187,7 +187,7 @@ impl Casca {
     /// redesenha.
     pub fn saidas_tique(&mut self, cx: &mut Context<Self>) -> bool {
         // fechou a prévia: a leitura para e a conta da linha volta a andar, com o que a pessoa respondeu
-        if !matches!(self.listas.dialogo, Some(Dialogo::Saida))
+        if !matches!(self.dialogos.dialogo, Some(Dialogo::Saida))
             && let Some(p) = self.saidas_ui.previa.take()
         {
             self.saidas_ui.vistas.remove(&p.chave);

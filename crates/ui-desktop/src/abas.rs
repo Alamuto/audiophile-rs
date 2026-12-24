@@ -494,7 +494,7 @@ impl Casca {
                 }
             }
         };
-        self.executar_lista(&crate::listas::AcaoLista::Selecionar(id), window, cx);
+        self.executar_lista(&crate::telas::playlists::AcaoLista::Selecionar(id), window, cx);
     }
 
     /// A playlist inteligente "Amei", se existir.

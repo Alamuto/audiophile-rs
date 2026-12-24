@@ -211,7 +211,7 @@ impl Bancada {
         // um diálogo recém-aberto ignora o mouse por um instante (`listas::Guarda`): a pessoa também espera
         let mut cedo = false;
         self.com_casca(|me, _, cx| {
-            cedo = me.listas.dialogo.is_some() && me.listas.guarda.cedo(cx.background_executor().now());
+            cedo = me.dialogos.dialogo.is_some() && me.dialogos.guarda.cedo(cx.background_executor().now());
         });
         if cedo {
             self.cx.advance_clock(Duration::from_millis(400));
@@ -261,7 +261,7 @@ impl Bancada {
             });
         }
         self.com_casca(|me, w, cx| {
-            if let Some(d) = me.listas.dialogo.as_ref().filter(|_| !me.listas.dialogo_fechando) {
+            if let Some(d) = me.dialogos.dialogo.as_ref().filter(|_| !me.dialogos.dialogo_fechando) {
                 tracing::error!(dialogo = d.regra().0, "três Esc não fecharam o diálogo");
             }
             me.executar(&app::Acao::Ir(tela), w, cx)

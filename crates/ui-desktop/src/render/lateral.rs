@@ -12,7 +12,8 @@ use super::colecao::{cor_do_nome, cor_do_nome_girada};
 use super::*;
 use crate::abas::Lugar;
 use crate::app::{AcaoAba, Detalhe};
-use crate::listas::{AcaoLista, ItemSuspenso, NoArvore};
+use crate::dialogos::ItemSuspenso;
+use crate::telas::playlists::{AcaoLista, NoArvore};
 
 /// R7.9: o que se arrasta na Biblioteca (e a prévia que segue o mouse).
 #[derive(Clone)]

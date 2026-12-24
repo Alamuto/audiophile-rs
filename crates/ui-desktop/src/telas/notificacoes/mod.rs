@@ -343,7 +343,7 @@ fn agora_ms() -> i64 {
 }
 
 fn agora() -> i64 {
-    crate::listas::agora_s()
+    crate::telas::playlists::agora_s()
 }
 
 /// O número do dia, no relógio do computador.

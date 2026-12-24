@@ -4,7 +4,7 @@
 use std::time::{Duration, Instant};
 
 use crate::app::{Acao, Casca};
-use crate::listas::ItemSuspenso;
+use crate::dialogos::ItemSuspenso;
 
 /// Os minutos oferecidos (os mesmos do celular).
 pub const MINUTOS: [u32; 5] = [5, 15, 30, 45, 60];

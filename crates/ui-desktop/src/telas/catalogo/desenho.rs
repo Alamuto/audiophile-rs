@@ -2,7 +2,7 @@
 
 use engine::salvos::{Album, Artista};
 
-use crate::render::playlists::Estilo;
+use crate::render::dialogos::Estilo;
 use crate::render::*;
 use crate::telas::catalogo::{AcaoCatalogo, acao as a};
 use crate::telas::plugins::desenho::etiqueta;

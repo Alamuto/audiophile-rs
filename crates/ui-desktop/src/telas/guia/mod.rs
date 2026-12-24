@@ -13,7 +13,7 @@ use engine::soulseek::Estado;
 use gpui_kit::{Bounds, Context, Pixels, ScrollHandle, Window};
 
 use crate::app::{Acao, Casca, Tela};
-use crate::listas::Dialogo;
+use crate::dialogos::Dialogo;
 use crate::sons::Som;
 use crate::telas::config::{AcaoConfig, Secao};
 use crate::telas::slsk::{Aba, AcaoSlsk, TesteBusca, plural};
@@ -347,7 +347,7 @@ impl GuiaUi {
         let mut marcas = motor.guia_marcas();
         // quem já passou das boas-vindas antes de o tutorial existir: o convite conta a partir de agora
         if marcas.convite_em == 0 && motor.config().interface.boas_vindas {
-            marcas.convite_em = crate::listas::agora_s();
+            marcas.convite_em = crate::telas::playlists::agora_s();
             let _ = motor.guia_marcar(&marcas);
         }
         Self {
@@ -418,7 +418,7 @@ impl Casca {
     pub fn guia_convidado(&mut self) {
         if self.guia.marcas.convite_em == 0 {
             let m = Marcas {
-                convite_em: crate::listas::agora_s(),
+                convite_em: crate::telas::playlists::agora_s(),
                 ..self.guia.marcas.clone()
             };
             self.guia_guardar(m);
@@ -1131,7 +1131,7 @@ impl Casca {
         if self.guia.banco.is_none() || self.spotify.quadro.is_none() || !janela_ativa {
             return false;
         }
-        if self.boas_vindas.is_some() || !self.guia_fatos().lembrar(crate::listas::agora_s()) {
+        if self.boas_vindas.is_some() || !self.guia_fatos().lembrar(crate::telas::playlists::agora_s()) {
             return false;
         }
         let m = Marcas {

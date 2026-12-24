@@ -13,7 +13,7 @@ use engine::config::{Audio, Config};
 use gpui_kit::{Context, PathPromptOptions, Window};
 
 use crate::app::Casca;
-use crate::listas::Dialogo;
+use crate::dialogos::Dialogo;
 use crate::sons::Som;
 
 /// Seções da tela, na ordem da lateral.
@@ -1055,7 +1055,7 @@ impl Casca {
             AcaoConfig::MenuSaida => {
                 let atual = self.motor.config().audio.dispositivo.clone();
                 let mut itens = vec![{
-                    let mut i = crate::listas::ItemSuspenso::novo(
+                    let mut i = crate::dialogos::ItemSuspenso::novo(
                         "speaker",
                         tr!("Padrão do Windows"),
                         crate::app::Acao::Config(AcaoConfig::Saida(String::new())),
@@ -1064,7 +1064,7 @@ impl Casca {
                     i
                 }];
                 for d in self.player.dispositivos() {
-                    let mut i = crate::listas::ItemSuspenso::novo(
+                    let mut i = crate::dialogos::ItemSuspenso::novo(
                         "speaker",
                         if d.padrao {
                             trf!("{a0} (padrão agora)", a0 = d.nome)
@@ -1098,7 +1098,7 @@ impl Casca {
                     .iter()
                     .enumerate()
                     .map(|(i, (n, _))| {
-                        let mut it = crate::listas::ItemSuspenso::novo(
+                        let mut it = crate::dialogos::ItemSuspenso::novo(
                             "sliders-horizontal",
                             i18n::tr(n),
                             crate::app::Acao::Config(AcaoConfig::Predefinido(i)),
@@ -1125,12 +1125,12 @@ impl Casca {
             }
             AcaoConfig::MenuAutoEq => {
                 let itens = vec![
-                    crate::listas::ItemSuspenso::novo(
+                    crate::dialogos::ItemSuspenso::novo(
                         "folder-open",
                         tr!("Abrir arquivo do AutoEQ…"),
                         crate::app::Acao::Config(AcaoConfig::AutoEqArquivo),
                     ),
-                    crate::listas::ItemSuspenso::novo(
+                    crate::dialogos::ItemSuspenso::novo(
                         "clipboard-paste",
                         tr!("Colar perfil do AutoEQ"),
                         crate::app::Acao::Config(AcaoConfig::AutoEqColar),
@@ -1316,7 +1316,7 @@ impl Casca {
             AcaoConfig::MenuIdioma => {
                 let atual = self.motor.config().interface.idioma.clone();
                 let mut itens = vec![
-                    crate::listas::ItemSuspenso::novo(
+                    crate::dialogos::ItemSuspenso::novo(
                         "monitor",
                         nome_idioma("sistema"),
                         crate::app::Acao::Config(AcaoConfig::Idioma("sistema".into())),
@@ -1325,7 +1325,7 @@ impl Casca {
                 ];
                 for (k, _, _) in i18n::oferecidos() {
                     itens.push(
-                        crate::listas::ItemSuspenso::novo(
+                        crate::dialogos::ItemSuspenso::novo(
                             "languages",
                             nome_idioma(k),
                             crate::app::Acao::Config(AcaoConfig::Idioma((*k).into())),
@@ -1380,7 +1380,7 @@ impl Casca {
                     .and_then(|d| d.file_name().map(|n| n.to_string_lossy().into_owned()))
                     .unwrap_or_default();
                 let mut itens = vec![
-                    crate::listas::ItemSuspenso::novo(
+                    crate::dialogos::ItemSuspenso::novo(
                         "palette",
                         tr!("Padrão do Audiophile"),
                         crate::app::Acao::Config(AcaoConfig::Pacote(String::new())),
@@ -1395,7 +1395,7 @@ impl Casca {
                     };
                     let marcado = p.pasta == atual;
                     itens.push(
-                        crate::listas::ItemSuspenso::novo(
+                        crate::dialogos::ItemSuspenso::novo(
                             "package",
                             rotulo,
                             crate::app::Acao::Config(AcaoConfig::Pacote(p.pasta)),
@@ -1464,7 +1464,7 @@ impl Casca {
         let itens = crate::render::COLUNAS
             .iter()
             .map(|&(k, _, rotulo, _, _)| {
-                crate::listas::ItemSuspenso::novo(
+                crate::dialogos::ItemSuspenso::novo(
                     "columns-3",
                     i18n::tr(rotulo),
                     crate::app::Acao::Config(AcaoConfig::Alternar(Chave::Coluna(k))),
@@ -1941,7 +1941,7 @@ impl Casca {
 
     /// Enter / botão principal nos diálogos da tela de configurações.
     pub fn confirmar_config(&mut self, window: &mut Window, cx: &mut Context<Self>) {
-        match self.listas.dialogo.as_ref().map(|d| match d {
+        match self.dialogos.dialogo.as_ref().map(|d| match d {
             Dialogo::ItemDeLista(l) => (Some(*l), None),
             Dialogo::Atalho(i) => (None, Some(*i)),
             _ => (None, None),
@@ -1953,7 +1953,7 @@ impl Casca {
                     .map(|e| e.read(cx).value().trim().to_owned())
                     .unwrap_or_default();
                 if !texto.is_empty() && !engine::atualizacoes::endereco_valido(&texto) {
-                    self.listas.erro_dialogo = Some(tr!("O endereço precisa começar com https://").into());
+                    self.dialogos.erro_dialogo = Some(tr!("O endereço precisa começar com https://").into());
                     self.tocar_som(Som::Atencao);
                     return;
                 }
@@ -1969,7 +1969,7 @@ impl Casca {
                     .map(|e| e.read(cx).value().trim().to_owned())
                     .unwrap_or_default();
                 if !texto.is_empty() && sync::ponto::ler_relay(&texto).is_none() {
-                    self.listas.erro_dialogo = Some(tr!("O endereço precisa começar com https://").into());
+                    self.dialogos.erro_dialogo = Some(tr!("O endereço precisa começar com https://").into());
                     self.tocar_som(Som::Atencao);
                     return;
                 }
@@ -2012,7 +2012,7 @@ impl Casca {
                     texto.trim().to_owned()
                 };
                 if texto.trim().is_empty() {
-                    self.listas.erro_dialogo = Some(tr!("Escreva alguma coisa.").into());
+                    self.dialogos.erro_dialogo = Some(tr!("Escreva alguma coisa.").into());
                     self.tocar_som(Som::Atencao);
                     return;
                 }
@@ -2020,7 +2020,7 @@ impl Casca {
                     .iter()
                     .any(|x| x.eq_ignore_ascii_case(&texto))
                 {
-                    self.listas.erro_dialogo = Some(tr!("Já está na lista.").into());
+                    self.dialogos.erro_dialogo = Some(tr!("Já está na lista.").into());
                     self.tocar_som(Som::Atencao);
                     return;
                 }
@@ -2041,7 +2041,7 @@ impl Casca {
 
     /// Tecla apertada com o diálogo de atalho aberto. Devolve `true` se usou a tecla.
     pub fn tecla_no_atalho(&mut self, k: &gpui_kit::Keystroke, window: &mut Window, cx: &mut Context<Self>) -> bool {
-        let Some(&Dialogo::Atalho(i)) = self.listas.dialogo.as_ref() else {
+        let Some(&Dialogo::Atalho(i)) = self.dialogos.dialogo.as_ref() else {
             return false;
         };
         if k.key == "escape" {
@@ -2055,7 +2055,7 @@ impl Casca {
             Some(s) => {
                 let c = self.motor.config();
                 if let Some(j) = (0..ATALHOS.len()).find(|&j| j != i && atalho(&c, j).eq_ignore_ascii_case(&s)) {
-                    self.listas.erro_dialogo = Some(trf!("{s} já é “{a0}”.", s = s, a0 = i18n::tr(ATALHOS[j])));
+                    self.dialogos.erro_dialogo = Some(trf!("{s} já é “{a0}”.", s = s, a0 = i18n::tr(ATALHOS[j])));
                     self.tocar_som(Som::Atencao);
                 } else {
                     let _ = self.motor.mudar_config(|c| {
@@ -2069,7 +2069,7 @@ impl Casca {
                 }
             }
             None => {
-                self.listas.erro_dialogo =
+                self.dialogos.erro_dialogo =
                     Some(tr!("Use Ctrl, Alt ou Win junto com uma letra, número, seta, F1–F24 ou Espaço.").into());
                 self.tocar_som(Som::Atencao);
             }

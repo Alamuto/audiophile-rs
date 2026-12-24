@@ -13,6 +13,7 @@
 
 pub mod acesso;
 pub mod canal;
+pub mod capturas;
 #[cfg(feature = "bancada")]
 mod falsos;
 mod fluxos;
@@ -719,7 +720,7 @@ pub fn casos() -> Vec<String> {
     for i in 0..crate::telas::config::Secao::TODAS.len() {
         v.push(format!("abrir:config:{i}"));
     }
-    for k in crate::render::playlists::CAPTURAS {
+    for k in crate::bancada::capturas::CAPTURAS {
         v.push(format!("abrir:{k}"));
     }
     for k in fluxos::FLUXOS {

@@ -325,7 +325,7 @@ impl Casca {
     }
 
     fn perguntar_esquecer(&mut self, titulo: String, v: Vec<String>) {
-        self.abrir_dialogo_simples(crate::listas::Dialogo::Fazer {
+        self.abrir_dialogo_simples(crate::dialogos::Dialogo::Fazer {
             icone: "trash-2",
             titulo,
             texto: tr!("A escolha do que vai para ele some junto, e isto não dá para desfazer. Para voltar, só pareando de novo.").into(),
@@ -503,7 +503,7 @@ impl Casca {
     }
 
     pub fn executar_aparelhos(&mut self, a: &AcaoAparelhos, window: &mut Window, cx: &mut Context<Self>) {
-        use crate::listas::Dialogo;
+        use crate::dialogos::Dialogo;
         match a {
             AcaoAparelhos::LigarCanal(sim) => {
                 let r = self.motor.mudar_config(|c| c.rede.ligada = *sim);
@@ -611,7 +611,7 @@ impl Casca {
                 let Some(ap) = self.aparelhos.lista.iter().find(|a| a.id == *id) else {
                     return;
                 };
-                self.listas.mostrar(Dialogo::Escolha(Box::new(EditorEscolha {
+                self.dialogos.mostrar(Dialogo::Escolha(Box::new(EditorEscolha {
                     id: id.clone(),
                     nome: ap.nome.clone(),
                     s: Selecao::de(&ap.selecao),
@@ -622,7 +622,7 @@ impl Casca {
                 self.alvo("dialogo", "smooth", 1.0);
             }
             AcaoAparelhos::EscSalvar => {
-                let ed = match self.listas.dialogo.as_mut() {
+                let ed = match self.dialogos.dialogo.as_mut() {
                     Some(Dialogo::Escolha(ed)) if !ed.conferindo && ed.saida.is_none() => ed,
                     _ => return,
                 };
@@ -638,7 +638,7 @@ impl Casca {
                         .spawn(async move { motor.previa_da_escolha(&ap, &s) })
                         .await;
                     let _ = this.update_in(cx, |me, window, cx| {
-                        let Some(Dialogo::Escolha(ed)) = me.listas.dialogo.as_mut() else {
+                        let Some(Dialogo::Escolha(ed)) = me.dialogos.dialogo.as_mut() else {
                             return;
                         };
                         ed.conferindo = false;
@@ -653,14 +653,14 @@ impl Casca {
                 .detach();
             }
             AcaoAparelhos::EscConfirmar => {
-                let max = match self.listas.dialogo.as_ref() {
+                let max = match self.dialogos.dialogo.as_ref() {
                     Some(Dialogo::Escolha(ed)) => ed.saida.as_ref().map(|p| p.sair_arquivos),
                     _ => return,
                 };
                 self.gravar_escolha(max, window, cx);
             }
             outra => {
-                let Some(Dialogo::Escolha(ed)) = self.listas.dialogo.as_mut() else {
+                let Some(Dialogo::Escolha(ed)) = self.dialogos.dialogo.as_mut() else {
                     return;
                 };
                 let s = &mut ed.s;
@@ -696,15 +696,15 @@ impl Casca {
     /// Grava a escolha do diálogo. Se o celular a mudou no meio, junta as duas e deixa o diálogo aberto para
     /// a pessoa ver e salvar de novo.
     fn gravar_escolha(&mut self, sair: Option<usize>, window: &mut Window, cx: &mut Context<Self>) {
-        use crate::listas::Dialogo;
-        let ed = match self.listas.dialogo.as_ref() {
+        use crate::dialogos::Dialogo;
+        let ed = match self.dialogos.dialogo.as_ref() {
             Some(Dialogo::Escolha(ed)) => ed.clone(),
             _ => return,
         };
         let r = self
             .motor
             .aparelho_escolher_de(&ed.id, ed.s.clone(), Some(&ed.base), sair);
-        let aberto = match self.listas.dialogo.as_mut() {
+        let aberto = match self.dialogos.dialogo.as_mut() {
             Some(Dialogo::Escolha(ed)) => ed,
             _ => return,
         };

@@ -95,7 +95,7 @@ impl Casca {
                 .collect();
         }
         if d.feed.is_empty() {
-            d.semente = crate::listas::agora_s() as u64;
+            d.semente = crate::telas::playlists::agora_s() as u64;
             let pular: HashSet<i64> = d.vistas.union(&ocultas).copied().collect();
             d.feed = core_library::descobrir::feed(&c, d.genero.as_deref(), d.semente, 60, &pular);
             d.i = 0;

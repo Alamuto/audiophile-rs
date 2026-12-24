@@ -10,7 +10,7 @@ use gpui_kit::component::input::{InputState, TextareaState};
 use gpui_kit::{AppContext, Context, Entity, ScrollHandle, Window};
 
 use crate::app::{Acao, Casca, Tela};
-use crate::listas::Dialogo;
+use crate::dialogos::Dialogo;
 use crate::sons::Som;
 
 /// De quanto em quanto tempo a fila tenta sair (e o andamento é perguntado).

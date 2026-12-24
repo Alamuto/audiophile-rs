@@ -12,7 +12,7 @@ use gpui_kit::{Context, PathPromptOptions, Window};
 use i18n::{tr, trf};
 
 use crate::app::{Acao, Casca};
-use crate::listas::{Dialogo, ItemSuspenso};
+use crate::dialogos::{Dialogo, ItemSuspenso};
 use crate::sons::Som;
 
 #[derive(Debug, Clone, PartialEq)]
@@ -539,8 +539,11 @@ impl Casca {
             return;
         }
         // soltos com a pergunta de outros aberta: a pergunta passa a ser de todos
-        if let Some(Dialogo::Fazer { acao, .. }) =
-            self.listas.dialogo.as_ref().filter(|_| !self.listas.dialogo_fechando)
+        if let Some(Dialogo::Fazer { acao, .. }) = self
+            .dialogos
+            .dialogo
+            .as_ref()
+            .filter(|_| !self.dialogos.dialogo_fechando)
         {
             let antes = match &**acao {
                 Acao::Plugins(AcaoPlugins::Instalar(p)) => vec![p.clone()],

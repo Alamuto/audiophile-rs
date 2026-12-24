@@ -191,11 +191,11 @@ impl Casca {
                 self.pedir_popular(consulta.clone(), titulo, cx);
             }
             AcaoPagina::BaixarFaltando(l) => {
-                self.abrir_dialogo_simples(crate::listas::Dialogo::Fazer {
+                self.abrir_dialogo_simples(crate::dialogos::Dialogo::Fazer {
                     icone: "download",
                     titulo: trf!(
                         "Baixar {a0} que faltam?",
-                        a0 = crate::listas::plural_faixas(l.len())
+                        a0 = crate::telas::playlists::plural_faixas(l.len())
                     ),
                     texto: tr!(
                         "Elas vão para a esteira, uma de cada vez: primeiro os plugins, depois o Soulseek, com as mesmas regras de qualidade e a mesma pasta de destino. Dá para cancelar no meio."
@@ -270,7 +270,7 @@ impl Casca {
                     self.avisar(
                         trf!(
                             "{a0} em {a1}",
-                            a0 = crate::listas::plural_faixas(n),
+                            a0 = crate::telas::playlists::plural_faixas(n),
                             a1 = crate::telas::descobrir::SALVOS
                         ),
                         false,
@@ -301,7 +301,7 @@ impl Casca {
                 }
                 self.recarregar_listas();
                 self.avisar(
-                    trf!("{a0} em \"{PARA_CELULAR}\": marque essa playlist na escolha do aparelho para ela ficar guardada no celular", a0 = crate::listas::plural_faixas(caminhos.len()), PARA_CELULAR = PARA_CELULAR),
+                    trf!("{a0} em \"{PARA_CELULAR}\": marque essa playlist na escolha do aparelho para ela ficar guardada no celular", a0 = crate::telas::playlists::plural_faixas(caminhos.len()), PARA_CELULAR = PARA_CELULAR),
                     false,
                 );
             }

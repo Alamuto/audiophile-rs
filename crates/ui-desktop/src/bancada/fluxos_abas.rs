@@ -5,11 +5,12 @@ use super::Acao;
 use super::fluxos::clicar_visivel;
 use super::sem_janela::Bancada;
 use crate::app::{self, Tela};
-use crate::listas::{AcaoLista, Dialogo};
+use crate::dialogos::Dialogo;
+use crate::telas::playlists::AcaoLista;
 
 fn sem_dialogo(b: &mut Bancada, quando: &str) -> Result<(), String> {
     let mut aberto = false;
-    b.com_casca(|me, _, _| aberto = me.listas.dialogo.is_some() && !me.listas.dialogo_fechando);
+    b.com_casca(|me, _, _| aberto = me.dialogos.dialogo.is_some() && !me.dialogos.dialogo_fechando);
     if aberto {
         return Err(format!("abriu um diálogo {quando}"));
     }
@@ -22,7 +23,7 @@ fn teclas(b: &mut Bancada, t: &str) -> Result<(), String> {
 
 fn fechar_dialogo(b: &mut Bancada) {
     b.com_casca(|me, w, cx| {
-        if me.listas.dialogo.is_some() {
+        if me.dialogos.dialogo.is_some() {
             me.executar(&app::Acao::Lista(AcaoLista::Fechar), w, cx);
         }
         me.aviso = None;
@@ -283,7 +284,7 @@ pub fn duvidas(b: &mut Bancada) -> Result<Option<String>, String> {
     clicar_visivel(b, "sp_todas_sugeridas")?;
     b.quadros(3);
     let mut pergunta = false;
-    b.com_casca(|me, _, _| pergunta = matches!(me.listas.dialogo, Some(Dialogo::Fazer { .. })));
+    b.com_casca(|me, _, _| pergunta = matches!(me.dialogos.dialogo, Some(Dialogo::Fazer { .. })));
     if !pergunta {
         return Err("a ação em massa devia perguntar uma vez".into());
     }

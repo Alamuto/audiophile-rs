@@ -116,8 +116,8 @@ fn preparar(b: &mut Bancada) -> Result<PathBuf, String> {
         me.repetidas_ui.so_de = Some(pasta.to_string_lossy().into_owned());
         me.carregar_colecao(cx);
         me.executar(&app::Acao::Ir(Tela::Repetidas), w, cx);
-        if me.listas.dialogo.is_some() {
-            me.executar(&app::Acao::Lista(crate::listas::AcaoLista::Fechar), w, cx);
+        if me.dialogos.dialogo.is_some() {
+            me.executar(&app::Acao::Lista(crate::telas::playlists::AcaoLista::Fechar), w, cx);
         }
     });
     r?;
@@ -174,7 +174,7 @@ fn abertos(b: &mut Bancada) -> Vec<(i64, i64)> {
 
 fn sem_dialogo(b: &mut Bancada, quando: &str) -> Result<(), String> {
     let mut aberto = false;
-    b.com_casca(|me, _, _| aberto = me.listas.dialogo.is_some() && !me.listas.dialogo_fechando);
+    b.com_casca(|me, _, _| aberto = me.dialogos.dialogo.is_some() && !me.dialogos.dialogo_fechando);
     if aberto {
         return Err(format!("abriu um diálogo {quando}"));
     }
@@ -299,7 +299,7 @@ pub fn lote(b: &mut Bancada) -> Result<Option<String>, String> {
         b.quadros(2);
         let mut texto = String::new();
         b.com_casca(|me, _, _| {
-            if let Some(crate::listas::Dialogo::Fazer { titulo, texto: t, .. }) = &me.listas.dialogo {
+            if let Some(crate::dialogos::Dialogo::Fazer { titulo, texto: t, .. }) = &me.dialogos.dialogo {
                 texto = format!("{titulo} {t}");
             }
         });

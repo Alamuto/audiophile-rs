@@ -113,7 +113,7 @@ impl Prateleiras {
 impl Casca {
     fn prateleiras(&mut self) -> Option<Rc<Prateleiras>> {
         let c = self.colecao.clone()?;
-        let dia = crate::listas::agora_s() / 86_400;
+        let dia = crate::telas::playlists::agora_s() / 86_400;
         let chave = (Arc::as_ptr(&c) as usize, dia);
         if let Some(p) = &self.prateleiras
             && p.chave == chave
@@ -489,7 +489,10 @@ impl Casca {
             let sub = if inteligente {
                 tr!("Playlist inteligente").to_owned()
             } else {
-                trf!("Playlist · {a0}", a0 = crate::listas::plural_faixas(pl.faixas))
+                trf!(
+                    "Playlist · {a0}",
+                    a0 = crate::telas::playlists::plural_faixas(pl.faixas)
+                )
             };
             d = d.child(
                 div()

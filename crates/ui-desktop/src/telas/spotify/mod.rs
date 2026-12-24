@@ -13,7 +13,7 @@ use engine::spotify::{self, Andamento, Baixar, Conta, Decidido, Fila, ItemSpotif
 use gpui_kit::{Context, PathPromptOptions, ScrollHandle, Window};
 
 use crate::app::{Acao, Casca, Tela};
-use crate::listas::Dialogo;
+use crate::dialogos::Dialogo;
 use crate::sons::Som;
 use crate::telas::slsk::plural;
 

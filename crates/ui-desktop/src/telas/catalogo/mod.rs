@@ -242,7 +242,7 @@ impl Casca {
             Ok(None) => self.recusar(crate::telas::procurar::aviso_de_playlist()),
             Ok(Some((l, Some(n)))) => {
                 let youtube = core_meta::youtube::e_playlist(&link);
-                self.abrir_dialogo_simples(crate::listas::Dialogo::PlaylistGrande {
+                self.abrir_dialogo_simples(crate::dialogos::Dialogo::PlaylistGrande {
                     link,
                     nome: l.titulo,
                     n,

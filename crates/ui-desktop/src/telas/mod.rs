@@ -16,6 +16,7 @@ pub(crate) mod inicio;
 pub(crate) mod nomes;
 pub(crate) mod notificacoes;
 pub(crate) mod paginas;
+pub(crate) mod playlists;
 pub(crate) mod plugins;
 pub(crate) mod procurar;
 pub(crate) mod repetidas;

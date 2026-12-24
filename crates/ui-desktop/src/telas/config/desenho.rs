@@ -1,9 +1,9 @@
 //! Tela de configurações (R2.7): seções à esquerda, cartões à direita, busca que atravessa tudo.
 
-use crate::listas::AcaoLista;
-use crate::render::playlists::Estilo;
+use crate::render::dialogos::Estilo;
 use crate::render::*;
 use crate::telas::config::{AMOSTRAS, ATALHOS, AcaoConfig, Ajuste, Chave, Lista, Secao, TAMANHOS, atalho};
+use crate::telas::playlists::AcaoLista;
 
 fn c(a: AcaoConfig) -> Acao {
     Acao::Config(a)
@@ -50,7 +50,7 @@ impl Casca {
             }
             cx.notify();
         }
-        let consulta = crate::listas::dobrar_busca(&self.busca_config.read(cx).value());
+        let consulta = crate::telas::playlists::dobrar_busca(&self.busca_config.read(cx).value());
         let k = self.v("secao_cfg", 1.0).clamp(0.0, 1.0);
 
         // conteúdo: a seção escolhida, ou o que casa com a busca em todas
@@ -75,11 +75,11 @@ impl Casca {
             let mut achou = 0;
             for s in Secao::TODAS {
                 for mut b in self.blocos(s, v, cx) {
-                    let tb = crate::listas::dobrar_busca(&format!("{} {}", s.nome(), b.titulo));
+                    let tb = crate::telas::playlists::dobrar_busca(&format!("{} {}", s.nome(), b.titulo));
                     b.linhas.retain(|l| {
                         let t = format!(
                             "{tb} {}",
-                            crate::listas::dobrar_busca(&format!("{} {}", l.titulo, l.sub))
+                            crate::telas::playlists::dobrar_busca(&format!("{} {}", l.titulo, l.sub))
                         );
                         palavras.iter().all(|p| t.contains(p))
                     });

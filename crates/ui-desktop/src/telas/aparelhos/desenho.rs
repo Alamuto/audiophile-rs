@@ -4,10 +4,11 @@
 use core_model::Permission;
 use sync::aparelhos::{Aparelho, EstadoAparelho, nome_permissao};
 
-use crate::listas::{AcaoLista, Dialogo};
-use crate::render::playlists::Estilo;
+use crate::dialogos::Dialogo;
+use crate::render::dialogos::Estilo;
 use crate::render::*;
 use crate::telas::aparelhos::{AcaoAparelhos, gb, resumo};
+use crate::telas::playlists::AcaoLista;
 use crate::telas::slsk::desenho::{AMBAR, VERDE};
 use crate::telas::slsk::plural;
 use crate::telas::social::ha_quanto;
@@ -830,7 +831,7 @@ impl Casca {
     // ------------------------------------------------------------------ diálogo da escolha
 
     pub(crate) fn dialogo_escolha(&mut self, v: &V, altura: f32, cx: &mut Context<Self>) -> Div {
-        let Some(Dialogo::Escolha(ed)) = self.listas.dialogo.as_ref() else {
+        let Some(Dialogo::Escolha(ed)) = self.dialogos.dialogo.as_ref() else {
             return div();
         };
         if ed.saida.is_some() {
@@ -872,7 +873,7 @@ impl Casca {
                 cx.notify();
             }))
             .on_click(cx.listener(move |me, _, w, cx| me.executar(&a(AcaoAparelhos::EscTudo(!s.tudo)), w, cx)));
-        let s = match self.listas.dialogo.as_ref() {
+        let s = match self.dialogos.dialogo.as_ref() {
             Some(Dialogo::Escolha(ed)) => ed.s.clone(),
             _ => return div(),
         };
@@ -1166,7 +1167,7 @@ impl Casca {
 
     /// O passo antes de gravar quando a escolha tira músicas do aparelho: quantas, quanto espaço e quais.
     fn escolha_saida(&mut self, v: &V, altura: f32, cx: &mut Context<Self>) -> Div {
-        let Some(Dialogo::Escolha(ed)) = self.listas.dialogo.as_ref() else {
+        let Some(Dialogo::Escolha(ed)) = self.dialogos.dialogo.as_ref() else {
             return div();
         };
         let (nome, p) = (ed.nome.clone(), ed.saida.clone().unwrap_or_default());

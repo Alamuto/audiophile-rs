@@ -4,10 +4,10 @@
 use engine::relato::{Andamento, Envio, Gravidade, Tipo};
 use gpui_kit::component::input::Textarea;
 
-use crate::listas::AcaoLista;
-use crate::render::playlists::Estilo;
+use crate::render::dialogos::Estilo;
 use crate::render::*;
 use crate::telas::feedback::{AcaoFeedback, PERGUNTAS};
+use crate::telas::playlists::AcaoLista;
 use crate::telas::slsk::desenho::{AMBAR, VERDE};
 use crate::telas::social::ha_quanto;
 

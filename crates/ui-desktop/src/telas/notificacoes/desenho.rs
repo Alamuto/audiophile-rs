@@ -97,7 +97,7 @@ impl Casca {
         }
         for (i, (dia, ids)) in self
             .notificacoes
-            .por_dia(crate::listas::agora_s())
+            .por_dia(crate::telas::playlists::agora_s())
             .into_iter()
             .enumerate()
         {

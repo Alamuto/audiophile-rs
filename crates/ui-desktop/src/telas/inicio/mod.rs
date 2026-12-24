@@ -7,7 +7,7 @@ pub(crate) mod desenho;
 use gpui_kit::{Context, ScrollHandle, Window, point, px};
 
 use crate::app::{Acao, Casca};
-use crate::listas::ItemSuspenso;
+use crate::dialogos::ItemSuspenso;
 
 /// A ordem padrão das seções fixas.
 pub const PADRAO: [&str; 10] = [

@@ -22,7 +22,7 @@ use gpui_kit::component::input::InputState;
 use gpui_kit::{AppContext, Context, Entity, PathPromptOptions, Window};
 
 use crate::app::{Casca, Tela};
-use crate::listas::Dialogo;
+use crate::dialogos::Dialogo;
 use crate::sons::Som;
 
 /// Abas da tela do Soulseek.
@@ -130,7 +130,7 @@ impl Busca {
             return v.clone();
         }
         let avancado = (self.filtros.ativos() > 0).then(|| self.filtros.compilar());
-        let palavras: Vec<String> = crate::listas::dobrar_busca(filtro)
+        let palavras: Vec<String> = crate::telas::playlists::dobrar_busca(filtro)
             .split_whitespace()
             .map(str::to_owned)
             .collect();
@@ -152,7 +152,7 @@ impl Busca {
             if palavras.is_empty() {
                 return true;
             }
-            let alvo = crate::listas::dobrar_busca(&format!("{} {}", r.usuario, r.caminho));
+            let alvo = crate::telas::playlists::dobrar_busca(&format!("{} {}", r.usuario, r.caminho));
             palavras.iter().all(|p| alvo.contains(p.as_str()))
         };
         let mut grupos: Vec<(String, String, Vec<usize>)> = Vec::new();
@@ -333,7 +333,7 @@ impl ListaUsuario {
 
     /// Pastas que casam com o filtro (no caminho ou num arquivo dela).
     pub fn filtradas(&self, filtro: &str) -> Vec<usize> {
-        let palavras: Vec<String> = crate::listas::dobrar_busca(filtro)
+        let palavras: Vec<String> = crate::telas::playlists::dobrar_busca(filtro)
             .split_whitespace()
             .map(str::to_owned)
             .collect();
@@ -343,10 +343,10 @@ impl ListaUsuario {
                     return true;
                 }
                 let p = &self.pastas[i].0;
-                let mut alvo = crate::listas::dobrar_busca(&p.caminho);
+                let mut alvo = crate::telas::playlists::dobrar_busca(&p.caminho);
                 for a in &p.arquivos {
                     alvo.push(' ');
-                    alvo.push_str(&crate::listas::dobrar_busca(&a.caminho));
+                    alvo.push_str(&crate::telas::playlists::dobrar_busca(&a.caminho));
                 }
                 palavras.iter().all(|w| alvo.contains(w.as_str()))
             })
@@ -1335,7 +1335,7 @@ impl Casca {
             }
             AcaoSlsk::ModoConta(criar) => {
                 self.slsk.criando = *criar;
-                self.listas.erro_dialogo = None;
+                self.dialogos.erro_dialogo = None;
             }
             AcaoSlsk::VerRede => {
                 // um "a rede respondeu" de horas atrás não diz nada de agora
@@ -1977,7 +1977,7 @@ impl Casca {
                 }
                 me.slsk.teste = TesteBusca::Vazia(token);
                 // não atropela um diálogo aberto
-                if me.listas.dialogo.is_none() {
+                if me.dialogos.dialogo.is_none() {
                     me.abrir_rede_slsk();
                 }
                 cx.notify();
@@ -1994,12 +1994,13 @@ impl Casca {
     /// Entrar no Soulseek pelo diálogo (usuário e senha).
     pub fn confirmar_soulseek(&mut self, usuario: String, senha: String) {
         if usuario.is_empty() || senha.is_empty() {
-            self.listas.erro_dialogo = Some(tr!("Preencha o usuário e a senha.").into());
+            self.dialogos.erro_dialogo = Some(tr!("Preencha o usuário e a senha.").into());
             self.tocar_som(Som::Atencao);
             return;
         }
         if usuario.chars().count() > 30 || usuario.starts_with(' ') || usuario.ends_with(' ') {
-            self.listas.erro_dialogo = Some(tr!("O nome de usuário tem até 30 letras, sem espaço nas pontas.").into());
+            self.dialogos.erro_dialogo =
+                Some(tr!("O nome de usuário tem até 30 letras, sem espaço nas pontas.").into());
             self.tocar_som(Som::Atencao);
             return;
         }
@@ -2011,15 +2012,15 @@ impl Casca {
             })
         });
         if let Err(e) = r {
-            self.listas.erro_dialogo = Some(trf!("Não deu para gravar: {e}", e = e));
+            self.dialogos.erro_dialogo = Some(trf!("Não deu para gravar: {e}", e = e));
             return;
         }
         self.guia_trocou_conta(&antes, &usuario);
-        self.listas.erro_dialogo = None;
-        self.listas.dialogo_fechando = true;
+        self.dialogos.erro_dialogo = None;
+        self.dialogos.dialogo_fechando = true;
         self.alvo("dialogo", "smooth", 0.0);
         if self.reduzido {
-            self.listas.dialogo = None;
+            self.dialogos.dialogo = None;
         }
         self.slsk.testar = true;
         self.slsk.teste = TesteBusca::Nenhum;
@@ -2066,7 +2067,7 @@ impl Casca {
         let antes = self.slsk.novos.len();
         self.slsk.novos.retain(|_, t| t.elapsed() < Duration::from_secs(3));
         let mut mudou = antes != self.slsk.novos.len() || self.slsk_ausente_auto();
-        if self.listas.dialogo.is_none()
+        if self.dialogos.dialogo.is_none()
             && self.slsk.conectando_desde.is_some()
             && matches!(self.slsk.estado, Estado::Conectando)
             && self.slsk.rx.is_none()

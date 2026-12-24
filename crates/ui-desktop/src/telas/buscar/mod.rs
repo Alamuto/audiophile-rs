@@ -155,8 +155,8 @@ pub fn lembrar(historico: &mut Vec<String>, q: &str) -> bool {
     if q.chars().count() < 2 {
         return false;
     }
-    let chave = crate::listas::dobrar_busca(q);
-    historico.retain(|h| crate::listas::dobrar_busca(h) != chave);
+    let chave = crate::telas::playlists::dobrar_busca(q);
+    historico.retain(|h| crate::telas::playlists::dobrar_busca(h) != chave);
     historico.insert(0, q.to_owned());
     historico.truncate(HISTORICO_MAX);
     true
