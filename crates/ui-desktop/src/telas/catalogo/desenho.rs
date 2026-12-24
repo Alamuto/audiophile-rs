@@ -52,7 +52,8 @@ impl Lista {
 
 impl Casca {
     /// Uma linha de catálogo, que acende sob o cursor.
-    pub(crate) fn linha_de_fora(&mut self, id: (&'static str, usize), v: &V, cx: &mut Context<Self>) -> Stateful<Div> {
+    pub(crate) fn linha_de_fora(&mut self, id: (&'static str, usize), ds: &mut Desenho) -> Stateful<Div> {
+        let v = ds.v;
         let hk = format!("h_{}{}", id.0, id.1);
         let h = self.v(&hk, 0.0);
         div()
@@ -66,7 +67,7 @@ impl Casca {
             .flex()
             .items_center()
             .gap(px(12.0))
-            .on_hover(cx.listener(move |me, e: &bool, _, cx| {
+            .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
                 me.alvo(&hk, "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();
             }))
@@ -90,14 +91,8 @@ impl Casca {
             )
     }
 
-    fn linha_disco(
-        &mut self,
-        onde: Lista,
-        i: usize,
-        (al, tem): (&Album, bool),
-        v: &V,
-        cx: &mut Context<Self>,
-    ) -> Stateful<Div> {
+    fn linha_disco(&mut self, onde: Lista, i: usize, (al, tem): (&Album, bool), ds: &mut Desenho) -> Stateful<Div> {
+        let v = ds.v;
         let [id, id_guardar, id_pedir, id_dispensar] = onde.ids();
         let salvo = self.salvos().tem_album(&al.grupo);
         let mut sub = vec![al.artista.clone()];
@@ -114,8 +109,7 @@ impl Casca {
                 tr!("Guardar para depois")
             },
             salvo,
-            v,
-            cx,
+            ds,
             a(AcaoCatalogo::Guardar(al.clone())),
         );
         let pedir = if tem {
@@ -128,8 +122,7 @@ impl Casca {
                 "download",
                 tr!("Pedir"),
                 true,
-                v,
-                cx,
+                ds,
                 a(AcaoCatalogo::Pedir(al.clone())),
             )
             .into_any_element()
@@ -140,12 +133,11 @@ impl Casca {
                 "x",
                 tr!("Dispensar"),
                 false,
-                v,
-                cx,
+                ds,
                 a(AcaoCatalogo::Dispensar(al.grupo.clone())),
             )
         });
-        self.linha_de_fora((id, i), v, cx)
+        self.linha_de_fora((id, i), ds)
             .child(quadrado("disc-3", false, v))
             .child(Self::textos_catalogo(&al.titulo, &sub.join(" · "), v))
             .child(pedir)
@@ -153,14 +145,8 @@ impl Casca {
             .children(dispensar)
     }
 
-    fn linha_artista_catalogo(
-        &mut self,
-        salvo: bool,
-        i: usize,
-        ar: &Artista,
-        v: &V,
-        cx: &mut Context<Self>,
-    ) -> Stateful<Div> {
+    fn linha_artista_catalogo(&mut self, salvo: bool, i: usize, ar: &Artista, ds: &mut Desenho) -> Stateful<Div> {
+        let v = ds.v;
         let segue = self.salvos().tem_artista(&ar.mbid);
         let (id, id_discos, id_seguir) = if salvo {
             ("cat_seg", "cat_seg_d", "cat_seg_s")
@@ -172,8 +158,7 @@ impl Casca {
             "disc-album",
             tr!("Álbuns que faltam"),
             false,
-            v,
-            cx,
+            ds,
             Acao::AlbunsQueFaltam(ar.nome.clone()),
         );
         let seguir = self.mini_botao(
@@ -185,8 +170,7 @@ impl Casca {
                 tr!("Acompanhar: avisa quando sair disco novo")
             },
             segue,
-            v,
-            cx,
+            ds,
             a(AcaoCatalogo::Acompanhar(ar.clone())),
         );
         let sub = if ar.sobre.is_empty() {
@@ -194,7 +178,7 @@ impl Casca {
         } else {
             ar.sobre.as_str()
         };
-        self.linha_de_fora((id, i), v, cx)
+        self.linha_de_fora((id, i), ds)
             .child(quadrado("user-round", true, v))
             .child(Self::textos_catalogo(&ar.nome, sub, v))
             .child(discos)
@@ -213,8 +197,9 @@ impl Casca {
     }
 
     /// A aba Catálogo.
-    pub(crate) fn aba_catalogo(&mut self, q: &str, p: f32, util: f32, v: &V, cx: &mut Context<Self>) -> Div {
-        self.catalogo_procurar(q, cx);
+    pub(crate) fn aba_catalogo(&mut self, q: &str, p: f32, util: f32, ds: &mut Desenho) -> Div {
+        let v = ds.v;
+        self.catalogo_procurar(q, ds.cx);
         let achados = match self.catalogo_ui.achados.clone() {
             None => {
                 return Self::vazio_slsk(
@@ -232,8 +217,7 @@ impl Casca {
                     Some("rotate-ccw"),
                     tr!("Tentar de novo"),
                     true,
-                    v,
-                    cx,
+                    ds,
                     a(AcaoCatalogo::TentarDeNovo),
                 );
                 return Self::vazio_slsk(
@@ -260,15 +244,13 @@ impl Casca {
         let mut corpo = div().flex().flex_col().gap(px(26.0));
         if !achados.artistas.is_empty() {
             let l = achados.artistas.iter().enumerate();
-            let l = l
-                .map(|(i, x)| self.linha_artista_catalogo(false, i, x, v, cx))
-                .collect();
+            let l = l.map(|(i, x)| self.linha_artista_catalogo(false, i, x, ds)).collect();
             corpo = corpo.child(Self::entrar(Self::secao_catalogo(tr!("Artistas"), l, util, v), 1, p));
         }
         if !achados.albuns.is_empty() {
             let l = achados.albuns.iter().enumerate();
             let l = l
-                .map(|(i, (x, tem))| self.linha_disco(Lista::Achados, i, (x, *tem), v, cx))
+                .map(|(i, (x, tem))| self.linha_disco(Lista::Achados, i, (x, *tem), ds))
                 .collect();
             corpo = corpo.child(Self::entrar(Self::secao_catalogo(tr!("Álbuns"), l, util, v), 2, p));
         }
@@ -276,7 +258,8 @@ impl Casca {
     }
 
     /// O que a pessoa guardou, na busca vazia. `None`: nada ainda.
-    pub(crate) fn guardados(&mut self, p: f32, util: f32, v: &V, cx: &mut Context<Self>) -> Option<Div> {
+    pub(crate) fn guardados(&mut self, p: f32, util: f32, ds: &mut Desenho) -> Option<Div> {
+        let v = ds.v;
         let s = self.salvos();
         if s.artistas.is_empty() && s.albuns.is_empty() && s.novidades.is_empty() {
             return None;
@@ -290,12 +273,12 @@ impl Casca {
                 continue;
             }
             let l = lista.iter().enumerate();
-            let l = l.map(|(i, x)| self.linha_disco(onde, i, (x, false), v, cx)).collect();
+            let l = l.map(|(i, x)| self.linha_disco(onde, i, (x, false), ds)).collect();
             corpo = corpo.child(Self::entrar(Self::secao_catalogo(titulo, l, util, v), 1, p));
         }
         if !s.artistas.is_empty() {
             let l = s.artistas.iter().enumerate();
-            let l = l.map(|(i, x)| self.linha_artista_catalogo(true, i, x, v, cx)).collect();
+            let l = l.map(|(i, x)| self.linha_artista_catalogo(true, i, x, ds)).collect();
             corpo = corpo.child(Self::entrar(
                 Self::secao_catalogo(tr!("Você acompanha"), l, util, v),
                 2,
@@ -306,14 +289,14 @@ impl Casca {
     }
 
     /// Colaram um link na busca.
-    pub(crate) fn buscar_link(&mut self, link: &str, p: f32, v: &V, cx: &mut Context<Self>) -> Div {
+    pub(crate) fn buscar_link(&mut self, link: &str, p: f32, ds: &mut Desenho) -> Div {
+        let v = ds.v;
         let faixa = core_meta::links::e_de_faixa(link);
         let botao = self.botao_dialogo(
             "bus_link",
             tr!("Trazer"),
             Estilo::Primario,
-            v,
-            cx,
+            ds,
             a(AcaoCatalogo::Link(link.to_owned())),
         );
         let playlist = core_meta::links::e_playlist_legivel(link);

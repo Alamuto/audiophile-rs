@@ -8,7 +8,8 @@ use crate::dialogos::ItemSuspenso;
 const ALTURA_ABA: f32 = 30.0;
 
 impl Casca {
-    pub(crate) fn barra_topo(&mut self, v: &V, window: &mut Window, cx: &mut Context<Self>) -> Div {
+    pub(crate) fn barra_topo(&mut self, ds: &mut Desenho, window: &mut Window) -> Div {
+        let v = ds.v;
         let pode_voltar = !self.abas.atual().atras.is_empty() || self.detalhe.is_some();
         let voltar = {
             let h = self.v("h_topo_voltar", 0.0);
@@ -33,11 +34,11 @@ impl Casca {
                 ))
                 .tooltip(|w, cx| Tooltip::new(tr!("Voltar (Alt ←)")).build(w, cx))
                 .botao_a11y(tr!("Voltar (Alt ←)"))
-                .on_hover(cx.listener(|me, e: &bool, _, cx| {
+                .on_hover(ds.cx.listener(|me, e: &bool, _, cx| {
                     me.alvo("h_topo_voltar", "snappy", if *e { 1.0 } else { 0.0 });
                     cx.notify();
                 }))
-                .on_click(cx.listener(|me, _, w, cx| {
+                .on_click(ds.cx.listener(|me, _, w, cx| {
                     me.voltar_completo(w, cx);
                     cx.notify();
                 }))
@@ -59,7 +60,7 @@ impl Casca {
             .overflow_x_scroll()
             .track_scroll(&self.abas_rolagem);
         for i in visiveis {
-            abas = abas.child(self.aba_vista(i, v, window, cx));
+            abas = abas.child(self.aba_vista(i, ds, window));
         }
         if !escondidas.is_empty() {
             abas = abas.child(self.acao_topo(
@@ -67,8 +68,7 @@ impl Casca {
                 "chevrons-down",
                 tr!("Mais abas"),
                 escondidas.len(),
-                v,
-                cx,
+                ds,
                 move |me, w, _| me.menu_mais_abas(&escondidas, w),
             ));
         }
@@ -86,8 +86,7 @@ impl Casca {
                 "bell",
                 tr!("Notificações (Ctrl N)"),
                 self.notificacoes.nao_lidas(),
-                v,
-                cx,
+                ds,
                 |me, w, cx| me.ir_pela_aba(Tela::Notificacoes, w, cx),
             ))
             .child(self.acao_topo(
@@ -95,8 +94,7 @@ impl Casca {
                 "users",
                 tr!("Amigos e conversas do Soulseek (Ctrl 0)"),
                 self.social.nao_lidas_privadas() + self.social.nao_lidas_salas(),
-                v,
-                cx,
+                ds,
                 |me, w, cx| me.ir_pela_aba(Tela::Comunidade, w, cx),
             ))
             .child(self.acao_topo(
@@ -104,8 +102,7 @@ impl Casca {
                 "megaphone",
                 tr!("Feedback: relatar um problema ou sugerir"),
                 0,
-                v,
-                cx,
+                ds,
                 |me, w, cx| me.ir_pela_aba(Tela::Feedback, w, cx),
             ))
             .child(self.acao_topo(
@@ -113,8 +110,7 @@ impl Casca {
                 "settings",
                 tr!("Configurações (Ctrl ,)"),
                 0,
-                v,
-                cx,
+                ds,
                 |me, w, cx| me.ir_pela_aba(Tela::Config, w, cx),
             ))
             .child(self.acao_topo(
@@ -122,8 +118,7 @@ impl Casca {
                 Tela::Estatisticas.icone(),
                 tr!("Estatísticas: o que você mais ouviu"),
                 0,
-                v,
-                cx,
+                ds,
                 |me, w, cx| me.ir_pela_aba(Tela::Estatisticas, w, cx),
             ))
             .child(self.acao_topo(
@@ -131,8 +126,7 @@ impl Casca {
                 "circle-user-round",
                 tr!("Você: ferramentas, Tutorial e Feedback"),
                 0,
-                v,
-                cx,
+                ds,
                 |me, w, _| me.menu_voce(w),
             ));
 
@@ -168,7 +162,8 @@ impl Casca {
             .child(direita)
     }
 
-    fn aba_vista(&mut self, i: usize, v: &V, window: &mut Window, cx: &mut Context<Self>) -> Stateful<Div> {
+    fn aba_vista(&mut self, i: usize, ds: &mut Desenho, window: &mut Window) -> Stateful<Div> {
+        let v = ds.v;
         let aba = self.abas.lista[i].clone();
         let ativa = i == self.abas.ativa;
         let (rotulo, icone) = self.rotulo_da_aba(&aba);
@@ -197,7 +192,7 @@ impl Casca {
                 v.ac_a(0.07 * h)
             })
             .when(ativa, |d| d.border_1().border_color(hsla(com_alfa(v.p.outline, 0.8))))
-            .on_hover(cx.listener(move |me, e: &bool, _, cx| {
+            .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
                 me.alvo(&format!("h_aba{i}"), "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();
             }));
@@ -212,7 +207,7 @@ impl Casca {
                         .min_w_0()
                         .child(Entrada::nova(&self.buscar.campo, v).limpavel()),
                 )
-                .on_click(cx.listener(|me, _, w, cx| {
+                .on_click(ds.cx.listener(|me, _, w, cx| {
                     me.buscar.campo.update(cx, |s, cx| s.focus(w, cx));
                 }));
         }
@@ -239,11 +234,11 @@ impl Casca {
                         .child(ico("x", 12.0, cor_t))
                         .tooltip(|w, cx| Tooltip::new(tr!("Fechar (Ctrl W)")).build(w, cx))
                         .botao_a11y(tr!("Fechar (Ctrl W)"))
-                        .on_hover(cx.listener(move |me, e: &bool, _, cx| {
+                        .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
                             me.alvo(&format!("h_aba_x{i}"), "snappy", if *e { 1.0 } else { 0.0 });
                             cx.notify();
                         }))
-                        .on_click(cx.listener(move |me, _, w, cx| {
+                        .on_click(ds.cx.listener(move |me, _, w, cx| {
                             cx.stop_propagation();
                             me.executar(&Acao::Aba(AcaoAba::Fechar(i)), w, cx);
                             cx.notify();
@@ -257,7 +252,7 @@ impl Casca {
                 };
                 Tooltip::new(atalho).build(w, cx)
             })
-            .on_click(cx.listener(move |me, _, w, cx| {
+            .on_click(ds.cx.listener(move |me, _, w, cx| {
                 me.executar(&Acao::Aba(AcaoAba::Ativar(i)), w, cx);
                 if me.tela == Tela::Buscar {
                     me.buscar.campo.update(cx, |s, cx| s.focus(w, cx));
@@ -273,10 +268,10 @@ impl Casca {
         icone: &'static str,
         dica: &'static str,
         contador: usize,
-        v: &V,
-        cx: &mut Context<Self>,
+        ds: &mut Desenho,
         f: impl Fn(&mut Self, &mut Window, &mut Context<Self>) + 'static,
     ) -> Stateful<Div> {
+        let v = ds.v;
         let h = self.v(&format!("h_{id}"), 0.0);
         div()
             .id(id)
@@ -315,11 +310,11 @@ impl Casca {
             })
             .tooltip(move |w, cx| Tooltip::new(dica).build(w, cx))
             .botao_a11y(dica)
-            .on_hover(cx.listener(move |me, e: &bool, _, cx| {
+            .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
                 me.alvo(&format!("h_{id}"), "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();
             }))
-            .on_click(cx.listener(move |me, _, w, cx| {
+            .on_click(ds.cx.listener(move |me, _, w, cx| {
                 f(me, w, cx);
                 cx.notify();
             }))

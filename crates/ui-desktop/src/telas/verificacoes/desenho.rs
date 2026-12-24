@@ -33,10 +33,10 @@ impl Casca {
         icone: &'static str,
         rotulo: &str,
         primario: bool,
-        v: &V,
-        cx: &mut Context<Self>,
+        ds: &mut Desenho,
         acao: Acao,
     ) -> Stateful<Div> {
+        let v = ds.v;
         let chave = format!("h_{}{}", id.0, id.1);
         let h = self.v(&chave, 0.0);
         let (fundo, frente) = if primario {
@@ -64,18 +64,19 @@ impl Casca {
         }
         d.botao_a11y(rotulo.clone())
             .child(rotulo)
-            .on_hover(cx.listener(move |me, e: &bool, _, cx| {
+            .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
                 me.alvo(&chave, "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();
             }))
             .on_mouse_down(MouseButton::Left, |_, _, cx| cx.stop_propagation())
-            .on_click(cx.listener(move |me, _, w, cx| {
+            .on_click(ds.cx.listener(move |me, _, w, cx| {
                 cx.stop_propagation();
                 me.executar(&acao, w, cx);
             }))
     }
 
-    pub(crate) fn tela_verificacoes(&mut self, p: f32, v: &V, cx: &mut Context<Self>) -> Div {
+    pub(crate) fn tela_verificacoes(&mut self, p: f32, ds: &mut Desenho) -> Div {
+        let v = ds.v;
         if self.verificacoes_ui.estado.is_none() {
             self.verificacoes_reler();
         }
@@ -90,8 +91,8 @@ impl Casca {
                 tr!("Versões melhores, dados e letras, perguntando só aos seus plugins. Nada muda sem você aceitar."),
                 v,
             ));
-        let painel = self.verif_painel(v, cx);
-        let agenda = self.verif_agenda(v, cx);
+        let painel = self.verif_painel(ds);
+        let agenda = self.verif_agenda(ds);
         let mut corpo = div()
             .w_full()
             .flex()
@@ -101,8 +102,8 @@ impl Casca {
             .child(Self::entrar(topo, 0, p))
             .child(Self::entrar(painel, 1, p))
             .child(Self::entrar(agenda, 2, p));
-        corpo = self.verif_resultados(corpo, p, v, cx);
-        corpo = self.verif_trocas(corpo, v, cx);
+        corpo = self.verif_resultados(corpo, p, ds);
+        corpo = self.verif_trocas(corpo, ds);
         div().size_full().child(
             div()
                 .id("verif_rola")
@@ -127,7 +128,8 @@ impl Casca {
     }
 
     /// "Verificar agora", ou o andamento com pausar e cancelar; e o resumo da última.
-    fn verif_painel(&mut self, v: &V, cx: &mut Context<Self>) -> Div {
+    fn verif_painel(&mut self, ds: &mut Desenho) -> Div {
+        let v = ds.v;
         let cfg = self.motor.config();
         let cfg = &cfg.verificacoes;
         let mut cartao = Self::verif_cartao(v);
@@ -177,8 +179,7 @@ impl Casca {
                     Some(if pausada { "play" } else { "pause" }),
                     if pausada { tr!("Continuar") } else { tr!("Pausar") },
                     false,
-                    v,
-                    cx,
+                    ds,
                     a(AcaoVerif::Pausar(!pausada)),
                 );
                 let cancelar = self.botao(
@@ -190,8 +191,7 @@ impl Casca {
                         tr!("Cancelar")
                     },
                     false,
-                    v,
-                    cx,
+                    ds,
                     a(AcaoVerif::Cancelar),
                 );
                 cartao = cartao
@@ -289,8 +289,7 @@ impl Casca {
                             Some("shield-check"),
                             tr!("Verificar agora"),
                             true,
-                            v,
-                            cx,
+                            ds,
                             a(AcaoVerif::Verificar),
                         ),
                         tr!("Ligue ao menos uma das verificações abaixo"),
@@ -302,8 +301,7 @@ impl Casca {
                         Some("shield-check"),
                         tr!("Verificar agora"),
                         true,
-                        v,
-                        cx,
+                        ds,
                         a(AcaoVerif::Verificar),
                     )
                     .into_any_element()
@@ -314,8 +312,7 @@ impl Casca {
                         Some("rotate-ccw"),
                         tr!("Verificar tudo de novo"),
                         false,
-                        v,
-                        cx,
+                        ds,
                         a(AcaoVerif::DeNovo),
                     )
                 });
@@ -342,7 +339,8 @@ impl Casca {
     }
 
     /// Quais verificações, os modos automáticos e a agenda.
-    fn verif_agenda(&mut self, v: &V, cx: &mut Context<Self>) -> Div {
+    fn verif_agenda(&mut self, ds: &mut Desenho) -> Div {
+        let v = ds.v;
         let c = self.motor.config();
         let cfg = c.verificacoes.clone();
         let mut cartao = Self::verif_cartao(v);
@@ -384,8 +382,11 @@ impl Casca {
                 .cursor_pointer()
                 .botao_a11y(tp.nome())
                 .child(chave)
-                .on_click(cx.listener(move |me, _, w, cx| me.executar(&a(AcaoVerif::Ligar(tp)), w, cx)));
-            let auto = self.ficha_verif(("verif_sozinho", i), sozinho, ligada, v, cx, a(AcaoVerif::Sozinho(tp)));
+                .on_click(
+                    ds.cx
+                        .listener(move |me, _, w, cx| me.executar(&a(AcaoVerif::Ligar(tp)), w, cx)),
+                );
+            let auto = self.ficha_verif(("verif_sozinho", i), sozinho, ligada, ds, a(AcaoVerif::Sozinho(tp)));
             cartao = cartao.child(
                 div()
                     .id(("verif_linha", i))
@@ -420,16 +421,14 @@ impl Casca {
             atual,
             t().medida("label-min"),
             Agenda::TODAS.iter().map(|x| a(AcaoVerif::Agenda(*x))).collect(),
-            v,
-            cx,
+            ds,
         );
         let menos = self.mini_botao(
             ("verif_hora", 0),
             "minus",
             tr!("Uma hora antes"),
             false,
-            v,
-            cx,
+            ds,
             a(AcaoVerif::Hora(-1)),
         );
         let mais = self.mini_botao(
@@ -437,8 +436,7 @@ impl Casca {
             "plus",
             tr!("Uma hora depois"),
             false,
-            v,
-            cx,
+            ds,
             a(AcaoVerif::Hora(1)),
         );
         let hora = div()
@@ -487,10 +485,10 @@ impl Casca {
         id: (&'static str, usize),
         ligada: bool,
         habilitada: bool,
-        v: &V,
-        cx: &mut Context<Self>,
+        ds: &mut Desenho,
         acao: Acao,
     ) -> Stateful<Div> {
+        let v = ds.v;
         let k = if ligada { 1.0 } else { 0.0 };
         let frente = hsla(cor::misturar(v.p.text_muted, v.acento, k));
         tipo(div(), t().tipo.caption)
@@ -511,10 +509,11 @@ impl Casca {
             .child(ico(if ligada { "check" } else { "sparkles" }, 12.0, frente))
             .child(if ligada { tr!("Automático") } else { tr!("Só sugerir") })
             .botao_a11y(tr!("Automático ou só sugerir"))
-            .on_click(cx.listener(move |me, _, w, cx| me.executar(&acao, w, cx)))
+            .on_click(ds.cx.listener(move |me, _, w, cx| me.executar(&acao, w, cx)))
     }
 
-    fn verif_resultados(&mut self, mut corpo: Div, p: f32, v: &V, cx: &mut Context<Self>) -> Div {
+    fn verif_resultados(&mut self, mut corpo: Div, p: f32, ds: &mut Desenho) -> Div {
+        let v = ds.v;
         let pend: Vec<Pendente> = self
             .verificacoes_ui
             .estado
@@ -535,8 +534,7 @@ impl Casca {
             filtro,
             t().medida("label-min") * 0.8,
             (0..4).map(|i| a(AcaoVerif::Filtro(i))).collect(),
-            v,
-            cx,
+            ds,
         );
         let tipo_f = self.verificacoes_ui.tipo_do_filtro();
         let lista: Vec<&Pendente> = pend.iter().filter(|x| tipo_f.is_none_or(|t| x.tipo() == t)).collect();
@@ -552,8 +550,7 @@ impl Casca {
                 "check",
                 tr!("Aceitar todas"),
                 true,
-                v,
-                cx,
+                ds,
                 a(AcaoVerif::AceitarTodas),
             );
             let ign = self.botao_verif(
@@ -561,8 +558,7 @@ impl Casca {
                 "eye-off",
                 tr!("Ignorar todas"),
                 false,
-                v,
-                cx,
+                ds,
                 a(AcaoVerif::IgnorarTodas),
             );
             let nunca = self.botao_verif(
@@ -570,8 +566,7 @@ impl Casca {
                 "ban",
                 tr!("Nunca mais sugerir"),
                 false,
-                v,
-                cx,
+                ds,
                 a(AcaoVerif::NuncaTodas),
             );
             barra = barra.child(todas).child(ign).child(nunca);
@@ -603,7 +598,7 @@ impl Casca {
         let mostrar = self.verificacoes_ui.mostrando.max(PAGINA);
         let total = lista.len();
         for (n, x) in lista.into_iter().take(mostrar).enumerate() {
-            let c = self.verif_item(n, x, v, cx);
+            let c = self.verif_item(n, x, ds);
             corpo = corpo.child(Self::entrar(c, 4 + n.min(6), p));
         }
         if total > mostrar {
@@ -612,8 +607,7 @@ impl Casca {
                 Some("chevron-down"),
                 tr!("Mostrar mais"),
                 false,
-                v,
-                cx,
+                ds,
                 a(AcaoVerif::MostrarMais),
             );
             corpo = corpo.child(div().flex().justify_center().child(mais));
@@ -621,7 +615,8 @@ impl Casca {
         corpo
     }
 
-    fn verif_item(&mut self, n: usize, x: &Pendente, v: &V, cx: &mut Context<Self>) -> Div {
+    fn verif_item(&mut self, n: usize, x: &Pendente, ds: &mut Desenho) -> Div {
+        let v = ds.v;
         let ocupado = self.verificacoes_ui.fazendo.contains(&x.id);
         let (icone, tom) = match x.tipo() {
             Tipo::Versoes => ("audio-lines", t().tom_ok),
@@ -633,8 +628,7 @@ impl Casca {
             "eye-off",
             tr!("Ignorar"),
             false,
-            v,
-            cx,
+            ds,
             a(AcaoVerif::Ignorar(x.id.clone())),
         );
         let nunca = self.mini_botao(
@@ -642,8 +636,7 @@ impl Casca {
             "ban",
             tr!("Nunca mais sugerir"),
             false,
-            v,
-            cx,
+            ds,
             a(AcaoVerif::Nunca(x.id.clone())),
         );
         let mut cartao = Self::verif_cartao(v).opacity(if ocupado { 0.6 } else { 1.0 }).child(
@@ -685,8 +678,7 @@ impl Casca {
                     "refresh-cw",
                     tr!("Trocar"),
                     true,
-                    v,
-                    cx,
+                    ds,
                     a(AcaoVerif::Aceitar(x.id.clone())),
                 );
                 cartao = cartao
@@ -723,8 +715,7 @@ impl Casca {
                         "check",
                         tr!("Aceitar"),
                         false,
-                        v,
-                        cx,
+                        ds,
                         a(AcaoVerif::AceitarCampo(x.id.clone(), d.campo)),
                     );
                     let agora = if d.agora.is_empty() {
@@ -776,8 +767,7 @@ impl Casca {
                         "check",
                         tr!("Aceitar a faixa toda"),
                         true,
-                        v,
-                        cx,
+                        ds,
                         a(AcaoVerif::Aceitar(x.id.clone())),
                     );
                     cartao = cartao.child(div().flex().justify_end().child(tudo));
@@ -815,8 +805,7 @@ impl Casca {
                     "check",
                     tr!("Guardar"),
                     true,
-                    v,
-                    cx,
+                    ds,
                     a(AcaoVerif::Aceitar(x.id.clone())),
                 );
                 let instr = self.botao_verif(
@@ -824,8 +813,7 @@ impl Casca {
                     "mic-vocal",
                     tr!("É instrumental"),
                     false,
-                    v,
-                    cx,
+                    ds,
                     a(AcaoVerif::Instrumental(x.caminho.clone(), true)),
                 );
                 cartao = cartao
@@ -855,7 +843,8 @@ impl Casca {
     }
 
     /// As trocas feitas pelas verificações, com desfazer; e o "esquecer as recusas".
-    fn verif_trocas(&mut self, mut corpo: Div, v: &V, cx: &mut Context<Self>) -> Div {
+    fn verif_trocas(&mut self, mut corpo: Div, ds: &mut Desenho) -> Div {
+        let v = ds.v;
         let e = self.verificacoes_ui.estado.clone().unwrap_or_default();
         if e.trocas.is_empty() && e.nunca.is_empty() && e.instrumentais.is_empty() {
             return corpo;
@@ -875,8 +864,7 @@ impl Casca {
                 "undo-2",
                 tr!("Desfazer"),
                 false,
-                v,
-                cx,
+                ds,
                 a(AcaoVerif::Desfazer(tr_.pedido.clone())),
             );
             cartao = cartao.child(
@@ -913,8 +901,7 @@ impl Casca {
                 "x",
                 tr!("Não é instrumental"),
                 false,
-                v,
-                cx,
+                ds,
                 a(AcaoVerif::Instrumental(c.clone(), false)),
             );
             cartao = cartao.child(
@@ -940,8 +927,7 @@ impl Casca {
                 "refresh-cw",
                 &trf!("Voltar a sugerir as {n} recusadas", n = e.nunca.len()),
                 false,
-                v,
-                cx,
+                ds,
                 a(AcaoVerif::EsquecerNunca),
             );
             cartao = cartao.child(div().flex().child(esquecer));

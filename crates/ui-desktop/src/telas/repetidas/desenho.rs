@@ -24,7 +24,8 @@ fn motivo(q: PorQue) -> &'static str {
 }
 
 impl Casca {
-    pub(crate) fn tela_repetidas(&mut self, p: f32, v: &V, cx: &mut Context<Self>) -> Div {
+    pub(crate) fn tela_repetidas(&mut self, p: f32, ds: &mut Desenho) -> Div {
+        let v = ds.v;
         let filtro = self.repetidas_ui.filtro;
         let seg = self.segmentos(
             "rep_filtro",
@@ -37,8 +38,7 @@ impl Casca {
             filtro,
             172.0,
             (0..4).map(|i| a(AcaoRepetidas::Filtro(i))).collect(),
-            v,
-            cx,
+            ds,
         );
         let topo = div()
             .flex()
@@ -59,8 +59,7 @@ impl Casca {
                 Some("undo-2"),
                 tr!("Desfazer a última"),
                 false,
-                v,
-                cx,
+                ds,
                 a(AcaoRepetidas::Desfazer(None)),
             )
         });
@@ -74,7 +73,7 @@ impl Casca {
         match (self.repetidas(), self.repetidas_cartoes()) {
             (Some(abertos), Some(cartoes)) => {
                 if let Some(l) = self.repetidas_ui.lote.clone() {
-                    let faixa = self.repetidas_andamento(&l, v, cx);
+                    let faixa = self.repetidas_andamento(&l, ds);
                     corpo = corpo.child(faixa.mb(px(VAO)));
                 }
                 if abertos.is_empty() && cartoes.is_empty() {
@@ -103,18 +102,18 @@ impl Casca {
                         p,
                     ));
                 } else {
-                    let resumo = self.repetidas_resumo(&abertos, desfazer, v, cx);
+                    let resumo = self.repetidas_resumo(&abertos, desfazer, ds);
                     corpo = corpo.child(Self::entrar(resumo.mb(px(VAO)), 1, p));
                     let total = cartoes.len();
                     let mostrar = self.repetidas_ui.mostrando.max(PAGINA);
                     for (n, x) in cartoes.into_iter().take(mostrar).enumerate() {
                         let cartao = match x {
                             Cartao::Aberto(g) => {
-                                let c = self.repetidas_grupo(&g, v, cx);
+                                let c = self.repetidas_grupo(&g, ds);
                                 Self::entrar(div().pb(px(VAO)).child(c), 2 + n.min(6), p)
                             }
                             Cartao::Resolvido(chave, n, titulo, texto, altura, k) => {
-                                self.repetidas_resolvido(chave, n, titulo, texto, altura, k, v, cx)
+                                self.repetidas_resolvido(chave, n, titulo, texto, altura, k, ds)
                             }
                         };
                         corpo = corpo.child(cartao);
@@ -125,8 +124,7 @@ impl Casca {
                             Some("chevron-down"),
                             tr!("Mostrar mais"),
                             false,
-                            v,
-                            cx,
+                            ds,
                             a(AcaoRepetidas::MostrarMais),
                         );
                         corpo = corpo.child(div().flex().justify_center().child(mais));
@@ -150,10 +148,10 @@ impl Casca {
                 .size_full()
                 .overflow_y_scroll()
                 .track_scroll(&self.repetidas_ui.rolagem)
-                .on_mouse_move(cx.listener(|me, ev: &MouseMoveEvent, _, _| {
+                .on_mouse_move(ds.cx.listener(|me, ev: &MouseMoveEvent, _, _| {
                     me.repetidas_ui.mouse = Some((ev.position, std::time::Instant::now()));
                 }))
-                .on_hover(cx.listener(|me, dentro: &bool, _, cx| {
+                .on_hover(ds.cx.listener(|me, dentro: &bool, _, cx| {
                     if !*dentro {
                         me.repetidas_ui.mouse = None;
                         if me.repetidas_recolher() {
@@ -166,13 +164,8 @@ impl Casca {
     }
 
     /// Quantos faltam, quanto libera, a ação em massa, o "Desfazer" e as teclas.
-    fn repetidas_resumo(
-        &mut self,
-        abertos: &[Grupo],
-        desfazer: Option<Stateful<Div>>,
-        v: &V,
-        cx: &mut Context<Self>,
-    ) -> Div {
+    fn repetidas_resumo(&mut self, abertos: &[Grupo], desfazer: Option<Stateful<Div>>, ds: &mut Desenho) -> Div {
+        let v = ds.v;
         let r = self.repetidas_resta(abertos);
         let ignoradas = self.repetidas_ui.filtro == IGNORADAS;
         let na_fila = self.repetidas_ui.na_fila();
@@ -183,8 +176,7 @@ impl Casca {
                 Some("sparkles"),
                 tr!("Ficar com as sugeridas"),
                 true,
-                v,
-                cx,
+                ds,
                 a(AcaoRepetidas::Sugeridas),
             )
         });
@@ -263,17 +255,10 @@ impl Casca {
     }
 
     /// A ação em massa em andamento: quanto já foi, e parar.
-    fn repetidas_andamento(&mut self, l: &Lote, v: &V, cx: &mut Context<Self>) -> Div {
+    fn repetidas_andamento(&mut self, l: &Lote, ds: &mut Desenho) -> Div {
+        let v = ds.v;
         let frac = l.feitas as f32 / l.total.max(1) as f32;
-        let parar = self.botao(
-            "rep_parar",
-            Some("x"),
-            tr!("Parar"),
-            false,
-            v,
-            cx,
-            a(AcaoRepetidas::Parar),
-        );
+        let parar = self.botao("rep_parar", Some("x"), tr!("Parar"), false, ds, a(AcaoRepetidas::Parar));
         div()
             .p(px(16.0))
             .rounded(px(t().raio.card))
@@ -320,16 +305,15 @@ impl Casca {
         texto: String,
         altura: f32,
         k: f32,
-        v: &V,
-        cx: &mut Context<Self>,
+        ds: &mut Desenho,
     ) -> Div {
+        let v = ds.v;
         let desfazer = self.mini_botao(
             ("rep_volta", chave as usize),
             "undo-2",
             tr!("Desfazer"),
             true,
-            v,
-            cx,
+            ds,
             a(AcaoRepetidas::Desfazer(Some(n))),
         );
         div()
@@ -380,7 +364,8 @@ impl Casca {
         .size_full()
     }
 
-    fn repetidas_grupo(&mut self, grupo: &Grupo, v: &V, cx: &mut Context<Self>) -> Div {
+    fn repetidas_grupo(&mut self, grupo: &Grupo, ds: &mut Desenho) -> Div {
+        let v = ds.v;
         let Some(c) = self.colecao.clone() else { return div() };
         let g: Vec<usize> = grupo.ids.iter().filter_map(|i| self.por_id.get(i).copied()).collect();
         if g.is_empty() {
@@ -397,8 +382,7 @@ impl Casca {
                 "undo-2",
                 tr!("Voltar para a lista"),
                 true,
-                v,
-                cx,
+                ds,
                 a(AcaoRepetidas::Voltar(grupo.chave())),
             )
         } else {
@@ -407,8 +391,7 @@ impl Casca {
                 "eye-off",
                 tr!("Não são repetidas"),
                 false,
-                v,
-                cx,
+                ds,
                 a(AcaoRepetidas::Ignorar(grupo.chave())),
             )
         };
@@ -419,8 +402,7 @@ impl Casca {
             "scan-search",
             tr!("Comparar no Verificador"),
             false,
-            v,
-            cx,
+            ds,
             a(AcaoRepetidas::Comparar(f0.id)),
         );
         let mut cartao = div()
@@ -466,21 +448,20 @@ impl Casca {
         for i in g {
             let f = &c.faixas[i];
             let (id, caminho) = (f.id, f.caminho.clone());
-            let capa = self.capa_grade_el(f.capa.as_deref(), 40.0, t().raio.small, v, cx);
+            let capa = self.capa_grade_el(f.capa.as_deref(), 40.0, t().raio.small, ds);
             let trecho = self.trecho.de(std::path::Path::new(&caminho));
-            let tocar = self.trecho_mini_botao(("rep_tocar", id as usize), trecho, &grupo.ids, id, v, cx);
+            let tocar = self.trecho_mini_botao(("rep_tocar", id as usize), trecho, &grupo.ids, id, ds);
             let pasta = self.mini_botao(
                 ("rep_pasta", id as usize),
                 "folder-search",
                 tr!("Mostrar na pasta"),
                 false,
-                v,
-                cx,
+                ds,
                 Acao::MostrarNaPasta(caminho.clone()),
             );
             let sugerida = id == grupo.sugerida && !grupo.ignorado;
             let marcada = cursor == Some(id);
-            let ficar = (!grupo.ignorado).then(|| self.repetidas_ficar_el(id, sugerida, v, cx));
+            let ficar = (!grupo.ignorado).then(|| self.repetidas_ficar_el(id, sugerida, ds));
             let hk = format!("h_rep{id}");
             let h = self.v(&hk, 0.0);
             cartao = cartao.child(
@@ -497,7 +478,7 @@ impl Casca {
                     .flex_wrap()
                     .items_center()
                     .gap(px(12.0))
-                    .on_hover(cx.listener(move |me, e: &bool, _, cx| {
+                    .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
                         me.alvo(&hk, "snappy", if *e { 1.0 } else { 0.0 });
                         cx.notify();
                     }))
@@ -561,15 +542,15 @@ impl Casca {
         no_ar: Option<crate::trecho_ui::NoAr>,
         ids: &[i64],
         id: i64,
-        v: &V,
-        cx: &mut Context<Self>,
+        ds: &mut Desenho,
     ) -> Option<Stateful<Div>> {
+        let v = ds.v;
         let acao = self.trecho_da_copia(ids, id)?;
         let (icone, dica) = match no_ar {
             Some(_) => ("square", tr!("Parar")),
             None => ("play", tr!("Ouvir um trecho")),
         };
-        let b = self.mini_botao(el, icone, dica, no_ar.is_some(), v, cx, acao);
+        let b = self.mini_botao(el, icone, dica, no_ar.is_some(), ds, acao);
         let Some(x) = no_ar else { return Some(b) };
         let (trilho, cor) = (v.ac_a(0.25), v.ac());
         Some(
@@ -605,7 +586,8 @@ impl Casca {
     }
 
     /// "Ficar com esta": um botão com texto (é a ação da tela), cheio na sugerida.
-    fn repetidas_ficar_el(&mut self, id: i64, sugerida: bool, v: &V, cx: &mut Context<Self>) -> Stateful<Div> {
+    fn repetidas_ficar_el(&mut self, id: i64, sugerida: bool, ds: &mut Desenho) -> Stateful<Div> {
+        let v = ds.v;
         let chave = format!("h_rep_ficar{id}");
         let h = self.v(&chave, 0.0);
         let (fundo, frente) = if sugerida {
@@ -629,11 +611,11 @@ impl Casca {
             .child(ico("check", 14.0, frente))
             .child(tr!("Ficar com esta"))
             .botao_a11y(tr!("Ficar com esta"))
-            .on_hover(cx.listener(move |me, e: &bool, _, cx| {
+            .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
                 me.alvo(&chave, "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();
             }))
-            .on_click(cx.listener(move |me, _, w, cx| {
+            .on_click(ds.cx.listener(move |me, _, w, cx| {
                 me.executar(&a(AcaoRepetidas::Ficar(id)), w, cx);
             }))
     }

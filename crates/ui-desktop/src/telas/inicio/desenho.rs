@@ -127,7 +127,8 @@ impl Casca {
         Some(p)
     }
 
-    pub(crate) fn tela_inicio(&mut self, p: f32, v: &V, largura: f32, cx: &mut Context<Self>) -> Div {
+    pub(crate) fn tela_inicio(&mut self, p: f32, ds: &mut Desenho, largura: f32) -> Div {
+        let v = ds.v;
         use crate::telas::inicio::{AcaoInicio, FILTROS, filtro_aceita};
         let hora = chrono_hora();
         let saudacao = match hora {
@@ -144,8 +145,7 @@ impl Casca {
                 Some("graduation-cap"),
                 tr!("Como começar"),
                 true,
-                v,
-                cx,
+                ds,
                 Acao::Guia(crate::telas::guia::AcaoGuia::Abrir),
             )
         } else {
@@ -154,8 +154,7 @@ impl Casca {
                 Some("shuffle"),
                 tr!("Tocar tudo no aleatório"),
                 true,
-                v,
-                cx,
+                ds,
                 Acao::TocarTudo,
             )
         };
@@ -164,8 +163,7 @@ impl Casca {
             Some(if editando { "check" } else { "sliders-horizontal" }),
             if editando { tr!("Pronto") } else { tr!("Personalizar") },
             false,
-            v,
-            cx,
+            ds,
             Acao::Inicio(AcaoInicio::Editar),
         );
         let topo = div()
@@ -215,11 +213,11 @@ impl Casca {
                         d.child(ico(icone, 14.0, if ativa { V::h(v.sobre) } else { v.fraco() }))
                     })
                     .child(i18n::tr(nome))
-                    .on_hover(cx.listener(move |me, e: &bool, _, cx| {
+                    .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
                         me.alvo(&hk, "snappy", if *e { 1.0 } else { 0.0 });
                         cx.notify();
                     }))
-                    .on_click(cx.listener(move |me, _, w, cx| {
+                    .on_click(ds.cx.listener(move |me, _, w, cx| {
                         me.executar(&Acao::Inicio(AcaoInicio::Filtro(chave)), w, cx);
                     })),
             );
@@ -228,9 +226,9 @@ impl Casca {
         // chip "Faixas": a tela Faixas da biblioteca (a mesma, com os filtros dela) no lugar das prateleiras
         if filtro == "faixas" && !editando {
             let faixas = if self.colecao.as_ref().is_some_and(|c| !c.faixas.is_empty()) {
-                self.tela_faixas(p, v, largura - 74.0, cx)
+                self.tela_faixas(p, ds, largura - 74.0)
             } else {
-                self.colecao_vazia(Tela::Faixas, p, v, cx)
+                self.colecao_vazia(Tela::Faixas, p, ds)
             };
             return div()
                 .size_full()
@@ -244,7 +242,7 @@ impl Casca {
                 ))
                 .child(div().flex_1().min_h_0().child(faixas));
         }
-        self.spotify_reler(cx);
+        self.spotify_reler(ds.cx);
         let mut corpo = div().flex().flex_col().gap(px(30.0)).pb(px(40.0));
         corpo = corpo.child(Self::entrar(
             div().flex().flex_col().gap(px(18.0)).child(topo).child(pilulas),
@@ -253,11 +251,11 @@ impl Casca {
         ));
         let mut n = 1;
         if self.cartao_feedback() && !editando {
-            let c = self.cartao_opiniao(v, cx);
+            let c = self.cartao_opiniao(ds);
             corpo = corpo.child(Self::entrar(c, n, p));
             n += 1;
         } else if self.guia.lembrete && !editando {
-            let c = self.cartao_guia_inicio(v, cx);
+            let c = self.cartao_guia_inicio(ds);
             corpo = corpo.child(Self::entrar(c, n, p));
             n += 1;
         }
@@ -275,7 +273,7 @@ impl Casca {
                 continue;
             }
             let Some((titulo, sub, el, rola)) =
-                self.secao_inicio(&chave, pr.as_deref(), &mut usados, cols, w, util, v, cx)
+                self.secao_inicio(&chave, pr.as_deref(), &mut usados, cols, w, util, ds)
             else {
                 continue;
             };
@@ -293,8 +291,7 @@ impl Casca {
                     editando,
                     pos,
                     total,
-                    v,
-                    cx,
+                    ds,
                 )
             };
             corpo = corpo.child(Self::entrar(s, n, p));
@@ -306,8 +303,7 @@ impl Casca {
                 Some("plus"),
                 tr!("Adicionar da biblioteca"),
                 false,
-                v,
-                cx,
+                ds,
                 Acao::Inicio(AcaoInicio::MenuAdicionar),
             );
             corpo = corpo.child(Self::entrar(div().flex().child(b), n, p));
@@ -332,9 +328,9 @@ impl Casca {
         cols: usize,
         w: f32,
         util: f32,
-        v: &V,
-        cx: &mut Context<Self>,
+        ds: &mut Desenho,
     ) -> Option<(String, Option<String>, Div, bool)> {
+        let v = ds.v;
         const NO_CARROSSEL: usize = 18;
         let mut tirar = |l: &[usize]| -> Vec<usize> {
             l.iter()
@@ -343,13 +339,13 @@ impl Casca {
                 .take(NO_CARROSSEL)
                 .collect()
         };
-        let album_linha = |me: &mut Self, l: Vec<usize>, cx: &mut Context<Self>| -> Option<Div> {
-            (!l.is_empty()).then(|| me.linha_albuns(&l, w, v, cx))
+        let album_linha = |me: &mut Self, l: Vec<usize>, ds: &mut Desenho| -> Option<Div> {
+            (!l.is_empty()).then(|| me.linha_albuns(&l, w, ds))
         };
         let s = |x: &str| x.to_owned();
         match chave {
             "continuar" => {
-                let c = self.cartao_continuar(v, cx)?;
+                let c = self.cartao_continuar(ds)?;
                 Some((s(tr!("Continue de onde parou")), None, div().child(c), false))
             }
             "numeros" => Some((s(tr!("Sua coleção")), None, self.numeros_colecao(v), false)),
@@ -360,14 +356,14 @@ impl Casca {
                     (
                         s(tr!("Tocadas há pouco")),
                         None,
-                        self.faixas_recentes(&l, util, v, cx),
+                        self.faixas_recentes(&l, util, ds),
                         false,
                     )
                 })
             }
             "albuns_ouvidos" => {
                 let l = tirar(&pr?.albuns_recentes);
-                album_linha(self, l, cx).map(|e| (s(tr!("Álbuns que você ouviu")), None, e, true))
+                album_linha(self, l, ds).map(|e| (s(tr!("Álbuns que você ouviu")), None, e, true))
             }
             "artistas" => {
                 let pr = pr?;
@@ -382,12 +378,7 @@ impl Casca {
                         tr!("Artistas da sua coleção")
                     };
                     let nomes = pr.artistas.clone();
-                    (
-                        s(titulo),
-                        None,
-                        self.linha_artistas(&nomes, NO_CARROSSEL, w, v, cx),
-                        true,
-                    )
+                    (s(titulo), None, self.linha_artistas(&nomes, NO_CARROSSEL, w, ds), true)
                 })
             }
             "genero" => {
@@ -398,7 +389,7 @@ impl Casca {
                     .as_ref()
                     .map(|c| c.generos[g].nome.clone())
                     .unwrap_or_default();
-                album_linha(self, l, cx).map(|e| {
+                album_linha(self, l, ds).map(|e| {
                     (
                         trf!("Porque você ouve {nome}", nome = nome),
                         Some(s(tr!("Do seu gênero favorito, os que menos tocaram"))),
@@ -409,15 +400,15 @@ impl Casca {
             }
             "chegaram" => {
                 let l = tirar(&pr?.chegaram);
-                album_linha(self, l, cx).map(|e| (s(tr!("Chegaram há pouco")), None, e, true))
+                album_linha(self, l, ds).map(|e| (s(tr!("Chegaram há pouco")), None, e, true))
             }
             "mais_tocados" => {
                 let l = tirar(&pr?.mais_tocados);
-                album_linha(self, l, cx).map(|e| (s(tr!("Seus mais tocados")), None, e, true))
+                album_linha(self, l, ds).map(|e| (s(tr!("Seus mais tocados")), None, e, true))
             }
             "redescobrir" => {
                 let l = tirar(&pr?.redescobrir);
-                album_linha(self, l, cx).map(|e| {
+                album_linha(self, l, ds).map(|e| {
                     (
                         s(tr!("Para redescobrir")),
                         Some(s(tr!("Na coleção, mas quase nunca tocados · muda a cada dia"))),
@@ -428,14 +419,7 @@ impl Casca {
             }
             "playlists" => {
                 let ids: Vec<i64> = self.listas.playlists.iter().map(|p| p.id).take(NO_CARROSSEL).collect();
-                (!ids.is_empty()).then(|| {
-                    (
-                        s(tr!("Suas playlists")),
-                        None,
-                        self.linha_playlists(&ids, w, v, cx),
-                        true,
-                    )
-                })
+                (!ids.is_empty()).then(|| (s(tr!("Suas playlists")), None, self.linha_playlists(&ids, w, ds), true))
             }
             k if k.starts_with("pl:") => {
                 let id: i64 = k[3..].parse().ok()?;
@@ -450,13 +434,13 @@ impl Casca {
                     .filter(|a| vistos.insert(*a))
                     .take(NO_CARROSSEL)
                     .collect();
-                album_linha(self, albuns, cx).map(|e| (nome, Some(s(tr!("Da sua playlist"))), e, true))
+                album_linha(self, albuns, ds).map(|e| (nome, Some(s(tr!("Da sua playlist"))), e, true))
             }
             k if k.starts_with("ge:") => {
                 let c = self.colecao.clone()?;
                 let g = c.generos.iter().find(|g| g.nome == k[3..])?;
                 let l: Vec<usize> = g.albuns.iter().copied().take(NO_CARROSSEL).collect();
-                album_linha(self, l, cx).map(|e| (g.nome.clone(), Some(s(tr!("Gênero"))), e, true))
+                album_linha(self, l, ds).map(|e| (g.nome.clone(), Some(s(tr!("Gênero"))), e, true))
             }
             k if k.starts_with("ar:") => {
                 let c = self.colecao.clone()?;
@@ -465,7 +449,7 @@ impl Casca {
                     .filter(|&a| c.albuns[a].artista.eq_ignore_ascii_case(nome))
                     .take(NO_CARROSSEL)
                     .collect();
-                album_linha(self, l, cx).map(|e| (nome.to_owned(), Some(s(tr!("Artista"))), e, true))
+                album_linha(self, l, ds).map(|e| (nome.to_owned(), Some(s(tr!("Artista"))), e, true))
             }
             _ => {
                 let _ = cols;
@@ -475,7 +459,8 @@ impl Casca {
     }
 
     /// Cartões de playlist (capa empilhada com o mosaico, nome, quantas faixas).
-    pub(crate) fn linha_playlists(&mut self, ids: &[i64], w: f32, v: &V, cx: &mut Context<Self>) -> Div {
+    pub(crate) fn linha_playlists(&mut self, ids: &[i64], w: f32, ds: &mut Desenho) -> Div {
+        let v = ds.v;
         let mut d = div().flex().gap(px(VAO));
         for &id in ids {
             let Some(pl) = self.listas.playlist(id).cloned() else {
@@ -485,7 +470,7 @@ impl Casca {
             let inteligente = !pl.regras.trim().is_empty();
             let chave = format!("h_ini_pl{id}");
             let h = self.v(&chave, 0.0);
-            let mosaico = self.mosaico_capas(capas, inteligente, w, v, cx);
+            let mosaico = self.mosaico_capas(capas, inteligente, w, ds);
             let sub = if inteligente {
                 tr!("Playlist inteligente").to_owned()
             } else {
@@ -517,11 +502,11 @@ impl Casca {
                             .truncate()
                             .child(sub),
                     )
-                    .on_hover(cx.listener(move |me, e: &bool, _, cx| {
+                    .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
                         me.alvo(&chave, "snappy", if *e { 1.0 } else { 0.0 });
                         cx.notify();
                     }))
-                    .on_click(cx.listener(move |me, _, w, cx| {
+                    .on_click(ds.cx.listener(move |me, _, w, cx| {
                         let lugar = crate::abas::Lugar {
                             tela: Tela::Playlists,
                             detalhe: None,
@@ -548,9 +533,9 @@ impl Casca {
         editando: bool,
         pos: usize,
         total: usize,
-        v: &V,
-        cx: &mut Context<Self>,
+        ds: &mut Desenho,
     ) -> Div {
+        let v = ds.v;
         use crate::telas::inicio::AcaoInicio;
         let k = chave.to_owned();
         let mut acoes = div().flex().items_center().gap(px(4.0));
@@ -588,7 +573,7 @@ impl Casca {
                     "chevron-up",
                     tr!("Subir"),
                     AcaoInicio::Mover(k.clone(), -1),
-                    cx,
+                    ds.cx,
                 ));
             }
             if pos + 1 < total {
@@ -598,7 +583,7 @@ impl Casca {
                     "chevron-down",
                     tr!("Descer"),
                     AcaoInicio::Mover(k.clone(), 1),
-                    cx,
+                    ds.cx,
                 ));
             }
             acoes = acoes.child(botao(
@@ -611,7 +596,7 @@ impl Casca {
                     tr!("Esconder do Início")
                 },
                 AcaoInicio::Alternar(k.clone()),
-                cx,
+                ds.cx,
             ));
             if k.contains(':') {
                 acoes = acoes.child(botao(
@@ -620,7 +605,7 @@ impl Casca {
                     "x",
                     tr!("Tirar do Início"),
                     AcaoInicio::Tirar(k.clone()),
-                    cx,
+                    ds.cx,
                 ));
             }
         } else {
@@ -632,7 +617,7 @@ impl Casca {
                         "chevron-left",
                         tr!("Voltar"),
                         AcaoInicio::Rolar(k.clone(), -1),
-                        cx,
+                        ds.cx,
                     ))
                     .child(botao(
                         self,
@@ -640,7 +625,7 @@ impl Casca {
                         "chevron-right",
                         tr!("Avançar"),
                         AcaoInicio::Rolar(k.clone(), 1),
-                        cx,
+                        ds.cx,
                     ));
             }
             acoes = acoes.child(botao(
@@ -649,7 +634,7 @@ impl Casca {
                 "ellipsis",
                 tr!("Opções da seção"),
                 AcaoInicio::MenuSecao(k.clone()),
-                cx,
+                ds.cx,
             ));
         }
         let corpo: AnyElement = if rola && !editando {
@@ -747,23 +732,16 @@ impl Casca {
             .child(conteudo)
     }
 
-    pub(crate) fn linha_albuns(&mut self, albuns: &[usize], w: f32, v: &V, cx: &mut Context<Self>) -> Div {
+    pub(crate) fn linha_albuns(&mut self, albuns: &[usize], w: f32, ds: &mut Desenho) -> Div {
         let mut d = div().flex().gap(px(VAO));
         for &a in albuns {
-            d = d.child(self.cartao_album(a, w, v, cx).flex_none());
+            d = d.child(self.cartao_album(a, w, ds).flex_none());
         }
         d
     }
 
-    pub(crate) fn linha_artistas(
-        &mut self,
-        nomes: &[String],
-        cols: usize,
-        w: f32,
-        v: &V,
-        cx: &mut Context<Self>,
-    ) -> Div {
-        self.linha_artistas_de(nomes, 0, cols, w, v, cx)
+    pub(crate) fn linha_artistas(&mut self, nomes: &[String], cols: usize, w: f32, ds: &mut Desenho) -> Div {
+        self.linha_artistas_de(nomes, 0, cols, w, ds)
     }
 
     /// Como `linha_artistas`, com os ids começando em `base` (para empilhar várias linhas numa grade).
@@ -773,9 +751,9 @@ impl Casca {
         base: usize,
         cols: usize,
         w: f32,
-        v: &V,
-        cx: &mut Context<Self>,
+        ds: &mut Desenho,
     ) -> Div {
+        let v = ds.v;
         let lado = (w - 24.0).clamp(72.0, 148.0);
         let mut d = div().flex().gap(px(VAO));
         for (i, nome) in nomes.iter().take(cols).enumerate() {
@@ -812,11 +790,11 @@ impl Casca {
                             .text_color(hsla(cor::misturar(v.p.text, v.acento, 0.6 * h)))
                             .child(nome.clone()),
                     )
-                    .on_hover(cx.listener(move |me, e: &bool, _, cx| {
+                    .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
                         me.alvo(&chave, "snappy", if *e { 1.0 } else { 0.0 });
                         cx.notify();
                     }))
-                    .on_click(cx.listener(move |me, _, w, cx| {
+                    .on_click(ds.cx.listener(move |me, _, w, cx| {
                         me.executar(&Acao::AbrirArtistaDoNome(n.clone()), w, cx);
                     })),
             );
@@ -825,19 +803,13 @@ impl Casca {
     }
 
     /// Faixas tocadas há pouco em colunas de linhas compactas; o clique toca a lista a partir dali.
-    pub(crate) fn faixas_recentes(&mut self, fis: &[usize], util: f32, v: &V, cx: &mut Context<Self>) -> Div {
-        self.faixas_grade(fis, util, 2, v, cx)
+    pub(crate) fn faixas_recentes(&mut self, fis: &[usize], util: f32, ds: &mut Desenho) -> Div {
+        self.faixas_grade(fis, util, 2, ds)
     }
 
     /// As faixas em colunas de linhas compactas, até `linhas` linhas (a aba Faixas da busca usa muitas).
-    pub(crate) fn faixas_grade(
-        &mut self,
-        fis: &[usize],
-        util: f32,
-        linhas: usize,
-        v: &V,
-        cx: &mut Context<Self>,
-    ) -> Div {
+    pub(crate) fn faixas_grade(&mut self, fis: &[usize], util: f32, linhas: usize, ds: &mut Desenho) -> Div {
+        let v = ds.v;
         let Some(c) = self.colecao.clone() else { return div() };
         let colunas = if util > 1100.0 { 3 } else { 2 };
         let fis: Vec<usize> = fis.iter().copied().take(colunas * linhas).collect();
@@ -849,7 +821,7 @@ impl Casca {
             let chave = format!("h_ini_fx{pos}");
             let h = self.v(&chave, 0.0);
             let esta = self.atual.as_ref().is_some_and(|a| a.id == f.id);
-            let capa = self.capa_grade_el(f.capa.as_deref(), 48.0, t().raio.small, v, cx);
+            let capa = self.capa_grade_el(f.capa.as_deref(), 48.0, t().raio.small, ds);
             let ids = ids.clone();
             // o artista leva à página dele (busca e Início)
             let artista = self
@@ -858,8 +830,7 @@ impl Casca {
                     f.artistas_texto(),
                     v.fraco(),
                     f.artistas.first().map(|a| Acao::AbrirArtistaDoNome(a.clone())),
-                    v,
-                    cx,
+                    ds,
                 )
                 .text_size(px(t().tipo.caption.tamanho));
             grade = grade.child(
@@ -911,18 +882,18 @@ impl Casca {
                             )
                             .child(artista),
                     )
-                    .on_hover(cx.listener(move |me, e: &bool, _, cx| {
+                    .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
                         me.alvo(&chave, "snappy", if *e { 1.0 } else { 0.0 });
                         cx.notify();
                     }))
                     .on_mouse_down(
                         MouseButton::Right,
-                        cx.listener(move |me, e: &MouseDownEvent, _, cx| {
+                        ds.cx.listener(move |me, e: &MouseDownEvent, _, cx| {
                             me.menu_da_faixa(fi, Vec::new(), f32::from(e.position.x), f32::from(e.position.y));
                             cx.notify();
                         }),
                     )
-                    .on_click(cx.listener(move |me, _, w, cx| {
+                    .on_click(ds.cx.listener(move |me, _, w, cx| {
                         me.executar(
                             &Acao::TocarIds {
                                 ids: ids.to_vec(),
@@ -939,7 +910,8 @@ impl Casca {
     }
 
     /// "Continue de onde parou": a faixa carregada (pausada ou tocando); o clique abre o Tocando agora.
-    fn cartao_continuar(&mut self, v: &V, cx: &mut Context<Self>) -> Option<Stateful<Div>> {
+    fn cartao_continuar(&mut self, ds: &mut Desenho) -> Option<Stateful<Div>> {
+        let v = ds.v;
         let a = self.atual.clone()?;
         let tocando = self.inst.estado == Estado::Tocando;
         let h = self.v("h_continuar", 0.0);
@@ -978,11 +950,11 @@ impl Casca {
                         ),
                 )
                 .child(ico("chevron-right", 18.0, v.fraco()))
-                .on_hover(cx.listener(|me, e: &bool, _, cx| {
+                .on_hover(ds.cx.listener(|me, e: &bool, _, cx| {
                     me.alvo("h_continuar", "snappy", if *e { 1.0 } else { 0.0 });
                     cx.notify();
                 }))
-                .on_click(cx.listener(|me, _, _, cx| {
+                .on_click(ds.cx.listener(|me, _, _, cx| {
                     me.ir(Tela::Tocando);
                     cx.notify();
                 })),

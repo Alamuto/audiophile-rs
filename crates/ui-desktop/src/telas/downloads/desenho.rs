@@ -11,7 +11,8 @@ fn a(x: AcaoDownloads) -> Acao {
 
 impl Casca {
     /// Hora marcada, o que vem depois e pouco espaço.
-    pub(crate) fn avisos_downloads(&mut self, v: &V, cx: &mut Context<Self>) -> Option<Div> {
+    pub(crate) fn avisos_downloads(&mut self, ds: &mut Desenho) -> Option<Div> {
+        let v = ds.v;
         let mut col = div().flex().flex_col().gap(px(8.0));
         let mut algum = false;
         let faixa = |cor: Cor| {
@@ -31,8 +32,7 @@ impl Casca {
                 Some("play"),
                 tr!("Começar já"),
                 false,
-                v,
-                cx,
+                ds,
                 a(AcaoDownloads::ComecarJa),
             );
             col = col.child(
@@ -58,8 +58,7 @@ impl Casca {
                 "x",
                 tr!("Cancelar"),
                 false,
-                v,
-                cx,
+                ds,
                 a(AcaoDownloads::AoTerminar(AoTerminar::Nada)),
             );
             col = col.child(
@@ -83,7 +82,8 @@ impl Casca {
         algum.then_some(col)
     }
 
-    pub(crate) fn dialogo_plano_downloads(&mut self, v: &V, cx: &mut Context<Self>) -> Div {
+    pub(crate) fn dialogo_plano_downloads(&mut self, ds: &mut Desenho) -> Div {
+        let v = ds.v;
         let Some(hora) = self.downloads_ui.hora.clone() else {
             return div();
         };
@@ -105,23 +105,20 @@ impl Casca {
                 .iter()
                 .map(|x| a(AcaoDownloads::AoTerminar(*x)))
                 .collect(),
-            v,
-            cx,
+            ds,
         );
         let cancelar = self.botao_dialogo(
             "dlg_cancelar",
             tr!("Cancelar"),
             Estilo::Secundario,
-            v,
-            cx,
+            ds,
             Acao::Lista(AcaoLista::Fechar),
         );
         let ok = self.botao_dialogo(
             "dlg_ok",
             tr!("Pronto"),
             Estilo::Primario,
-            v,
-            cx,
+            ds,
             Acao::Lista(AcaoLista::Confirmar),
         );
         let nota = |s: &'static str| tipo(div(), t().tipo.caption).mt(px(6.0)).text_color(v.tenue()).child(s);

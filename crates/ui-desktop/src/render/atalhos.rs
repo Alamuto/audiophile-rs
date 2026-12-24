@@ -75,7 +75,8 @@ pub(crate) fn grupos() -> Vec<(&'static str, Vec<(&'static str, &'static str)>)>
 }
 
 impl Casca {
-    pub(crate) fn dialogo_atalhos(&mut self, v: &V, altura: f32, cx: &mut Context<Self>) -> Div {
+    pub(crate) fn dialogo_atalhos(&mut self, ds: &mut Desenho, altura: f32) -> Div {
+        let v = ds.v;
         let mut colunas = div().flex().flex_wrap().gap(px(t().esp("x6")));
         for (titulo, linhas) in grupos() {
             let mut g = div()
@@ -103,14 +104,7 @@ impl Casca {
             }
             colunas = colunas.child(g);
         }
-        let fechar = self.botao_dialogo(
-            "atalhos_ok",
-            tr!("Entendi"),
-            Estilo::Primario,
-            v,
-            cx,
-            l(AcaoLista::Fechar),
-        );
+        let fechar = self.botao_dialogo("atalhos_ok", tr!("Entendi"), Estilo::Primario, ds, l(AcaoLista::Fechar));
         div()
             .flex()
             .flex_col()

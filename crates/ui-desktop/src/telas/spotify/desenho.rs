@@ -89,8 +89,9 @@ fn par(titulo: String, sub: &str, v: &V) -> Div {
 }
 
 impl Casca {
-    pub(crate) fn tela_spotify(&mut self, p: f32, v: &V, cx: &mut Context<Self>) -> Div {
-        self.spotify_ao_mostrar(cx);
+    pub(crate) fn tela_spotify(&mut self, p: f32, ds: &mut Desenho) -> Div {
+        let v = ds.v;
+        self.spotify_ao_mostrar(ds.cx);
         let fase = self.spotify.fase();
         let youtube = self.spotify.youtube && fase != Fase::Andamento;
         let topo = Self::cabecalho(
@@ -115,14 +116,14 @@ impl Casca {
         let k = self.v("spotify_fase", 1.0).clamp(0.0, 1.0);
         let corpo = match fase {
             _ if self.spotify.quadro.is_none() => div(),
-            Fase::Inicio if youtube => self.youtube_passos(p, v, cx),
-            Fase::Inicio => self.spotify_passos(p, v, cx),
-            Fase::Lendo => self.spotify_lendo(v, cx),
-            Fase::Previa => self.spotify_previa_vista(p, v, cx),
-            Fase::Andamento => self.spotify_andamento_vista(p, v, cx),
+            Fase::Inicio if youtube => self.youtube_passos(p, ds),
+            Fase::Inicio => self.spotify_passos(p, ds),
+            Fase::Lendo => self.spotify_lendo(ds),
+            Fase::Previa => self.spotify_previa_vista(p, ds),
+            Fase::Andamento => self.spotify_andamento_vista(p, ds),
         };
         // o botão da prévia fica à vista, com qualquer número de playlists
-        let pe = (fase == Fase::Previa).then(|| self.spotify_previa_pe(v, cx));
+        let pe = (fase == Fase::Previa).then(|| self.spotify_previa_pe(ds));
         let rola = div()
             .id("spotify_rola")
             .flex_1()
@@ -167,9 +168,9 @@ impl Casca {
         icone: &'static str,
         nome: &str,
         acao: AcaoSpotify,
-        v: &V,
-        cx: &mut Context<Self>,
+        ds: &mut Desenho,
     ) -> Stateful<Div> {
+        let v = ds.v;
         let hk = format!("h_{chave}");
         let h = self.v(&hk, 0.0);
         tipo(div(), t().tipo.caption)
@@ -189,24 +190,24 @@ impl Casca {
             .child(ico(icone, 13.0, if h > 0.5 { v.ac() } else { v.fraco() }))
             .botao_a11y(nome.to_owned())
             .child(nome.to_owned())
-            .on_hover(cx.listener(move |me, e: &bool, _, cx| {
+            .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
                 me.alvo(&hk, "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();
             }))
-            .on_click(cx.listener(move |me, _, w, cx| me.executar(&s(acao.clone()), w, cx)))
+            .on_click(ds.cx.listener(move |me, _, w, cx| me.executar(&s(acao.clone()), w, cx)))
     }
 
     // ------------------------------------------------------------------ os passos
 
-    fn spotify_passos(&mut self, p: f32, v: &V, cx: &mut Context<Self>) -> Div {
+    fn spotify_passos(&mut self, p: f32, ds: &mut Desenho) -> Div {
+        let v = ds.v;
         let (comecar, exportar) = botoes_do_exportify(i18n::atual());
         let abrir = self.botao(
             "sp_exportify",
             Some("external-link"),
             tr!("Abrir o Exportify"),
             true,
-            v,
-            cx,
+            ds,
             s(AcaoSpotify::Exportify),
         );
         let passo = |n: usize, titulo: &str, texto: String, extra: Option<AnyElement>| {
@@ -247,7 +248,7 @@ impl Casca {
         let pulso = if self.aparencia.reduzido {
             1.0
         } else {
-            self.agendar_tique(TIQUE, cx);
+            self.agendar_tique(TIQUE, ds.cx);
             pulso_lento()
         };
         let espera = tipo(div(), t().tipo.callout)
@@ -292,8 +293,7 @@ impl Casca {
             Some("folder-open"),
             tr!("Escolher arquivo"),
             false,
-            v,
-            cx,
+            ds,
             s(AcaoSpotify::Escolher),
         );
         let soltar = div()
@@ -318,7 +318,7 @@ impl Casca {
                 let acento = v.acento;
                 move |d, _, _, _| d.border_color(hsla(acento)).bg(hsla(com_alfa(acento, 0.08)))
             })
-            .on_drop(cx.listener(|me, p: &gpui_kit::ExternalPaths, w, cx| {
+            .on_drop(ds.cx.listener(|me, p: &gpui_kit::ExternalPaths, w, cx| {
                 if let Some(a) = p.paths().first() {
                     me.executar(&s(AcaoSpotify::Ler(a.clone())), w, cx);
                 }
@@ -330,8 +330,7 @@ impl Casca {
             Some("external-link"),
             tr!("Pedir ao Spotify"),
             false,
-            v,
-            cx,
+            ds,
             s(AcaoSpotify::DadosDaConta),
         );
         let historico = div()
@@ -349,7 +348,7 @@ impl Casca {
                 v,
             ))
             .child(pedir);
-        let voltar = self.voltar_ao_andamento(v, cx);
+        let voltar = self.voltar_ao_andamento(ds);
         div()
             .flex()
             .flex_col()
@@ -380,15 +379,14 @@ impl Casca {
     }
 
     /// Só quando já trouxe alguma coisa antes.
-    fn voltar_ao_andamento(&mut self, v: &V, cx: &mut Context<Self>) -> Option<Stateful<Div>> {
+    fn voltar_ao_andamento(&mut self, ds: &mut Desenho) -> Option<Stateful<Div>> {
         (self.spotify.outro && self.spotify.trouxe()).then(|| {
             self.botao(
                 "sp_voltar",
                 Some("arrow-left"),
                 tr!("Voltar ao andamento"),
                 false,
-                v,
-                cx,
+                ds,
                 s(AcaoSpotify::Cancelar),
             )
         })
@@ -402,9 +400,9 @@ impl Casca {
         nome: &str,
         n: usize,
         youtube: bool,
-        v: &V,
-        cx: &mut Context<Self>,
+        ds: &mut Desenho,
     ) -> Div {
+        let v = ds.v;
         use crate::telas::catalogo::AcaoCatalogo;
         let titulo = trf!("Esta playlist pode ter mais de {a0} músicas", a0 = num(n));
         let texto = if youtube {
@@ -426,8 +424,7 @@ impl Casca {
             "dlg_cancelar",
             tr!("Cancelar"),
             Estilo::Secundario,
-            v,
-            cx,
+            ds,
             Acao::Lista(crate::telas::playlists::AcaoLista::Fechar),
         );
         let so = trf!("Pedir só as {a0}", a0 = num(n));
@@ -435,8 +432,7 @@ impl Casca {
             "dlg_so",
             &so,
             Estilo::Secundario,
-            v,
-            cx,
+            ds,
             Acao::Catalogo(AcaoCatalogo::PedirPlaylist(link.to_owned())),
         );
         let trazer = self.botao_dialogo(
@@ -447,8 +443,7 @@ impl Casca {
                 tr!("Trazer do Spotify")
             },
             Estilo::Primario,
-            v,
-            cx,
+            ds,
             Acao::Lista(crate::telas::playlists::AcaoLista::Confirmar),
         );
         div()
@@ -495,15 +490,15 @@ impl Casca {
     }
 
     /// O começo do YouTube: o campo do link e o que acontece com ele.
-    fn youtube_passos(&mut self, p: f32, v: &V, cx: &mut Context<Self>) -> Div {
+    fn youtube_passos(&mut self, p: f32, ds: &mut Desenho) -> Div {
+        let v = ds.v;
         let campo = self.campo(&self.spotify.link_youtube.clone(), None, v);
         let ler = self.botao(
             "yt_ler",
             Some("arrow-right"),
             tr!("Ler a playlist"),
             true,
-            v,
-            cx,
+            ds,
             s(AcaoSpotify::LerYouTube),
         );
         let link = Self::cartao_spotify_caixa(v)
@@ -547,7 +542,7 @@ impl Casca {
                 tr!("Trazer de novo atualiza"),
                 tr!("A mesma playlist trazida outra vez ganha só as músicas novas, sem repetir nada."),
             ));
-        let voltar = self.voltar_ao_andamento(v, cx);
+        let voltar = self.voltar_ao_andamento(ds);
         div()
             .flex()
             .flex_col()
@@ -558,13 +553,14 @@ impl Casca {
             .child(Self::entrar(explica, 2, p))
     }
 
-    fn spotify_lendo(&mut self, v: &V, cx: &mut Context<Self>) -> Div {
+    fn spotify_lendo(&mut self, ds: &mut Desenho) -> Div {
+        let v = ds.v;
         let (feitos, total) = self
             .spotify
             .lendo
             .as_ref()
             .map_or((0, 0), |x| (x.0.load(Ordering::Relaxed), x.1.load(Ordering::Relaxed)));
-        self.agendar_tique(TIQUE, cx);
+        self.agendar_tique(TIQUE, ds.cx);
         let youtube = self.spotify.youtube;
         let texto = if total > 0 {
             trf!(
@@ -582,8 +578,7 @@ impl Casca {
             Some("x"),
             tr!("Cancelar"),
             false,
-            v,
-            cx,
+            ds,
             s(AcaoSpotify::Cancelar),
         );
         let texto = match self.spotify.links_total {
@@ -640,9 +635,9 @@ impl Casca {
         nome: &str,
         sub: String,
         total: usize,
-        v: &V,
-        cx: &mut Context<Self>,
+        ds: &mut Desenho,
     ) -> Stateful<Div> {
+        let v = ds.v;
         let k0 = if self.spotify.trazer.contains(chave) { 1.0 } else { 0.0 };
         let (hk, mk) = (format!("h_sp_l{n}"), format!("k_sp_l{n}"));
         let h = self.v(&hk, 0.0);
@@ -701,18 +696,18 @@ impl Casca {
                     .child(num(total)),
             )
             .botao_a11y(nome.to_owned())
-            .on_hover(cx.listener(move |me, e: &bool, _, cx| {
+            .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
                 me.alvo(&hk, "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();
             }))
-            .on_click(cx.listener(move |me, _, w, cx| me.executar(&acao, w, cx)))
+            .on_click(ds.cx.listener(move |me, _, w, cx| me.executar(&acao, w, cx)))
     }
 
-    fn limites_spotify(&mut self, id: &'static str, atual: usize, v: &V, cx: &mut Context<Self>) -> Div {
+    fn limites_spotify(&mut self, id: &'static str, atual: usize, ds: &mut Desenho) -> Div {
         const NOMES: [(&str, &str); 4] = [("", "50"), ("", "100"), ("", "200"), ("", "500")];
         let i = LIMITES.iter().position(|x| *x == atual).unwrap_or(1);
         let acoes = LIMITES.iter().map(|x| s(AcaoSpotify::Limite(*x))).collect();
-        self.segmentos(id, &NOMES, i, 60.0, acoes, v, cx)
+        self.segmentos(id, &NOMES, i, 60.0, acoes, ds)
     }
 
     fn linha_ajuste(titulo: String, sub: &str, controle: impl IntoElement, v: &V) -> Div {
@@ -724,7 +719,8 @@ impl Casca {
             .child(div().flex_none().child(controle))
     }
 
-    fn spotify_previa_vista(&mut self, p: f32, v: &V, cx: &mut Context<Self>) -> Div {
+    fn spotify_previa_vista(&mut self, p: f32, ds: &mut Desenho) -> Div {
+        let v = ds.v;
         let Some(pr) = self.spotify.previa.clone() else {
             return div();
         };
@@ -771,7 +767,7 @@ impl Casca {
             if l.apagada {
                 partes.push(tr!("você apagou esta playlist aqui").to_owned());
             }
-            lista = lista.child(self.linha_previa(n, &l.chave, icone, &nome, partes.join(" · "), l.itens.len(), v, cx));
+            lista = lista.child(self.linha_previa(n, &l.chave, icone, &nome, partes.join(" · "), l.itens.len(), ds));
         }
         if pr.ouvidas() > 0 {
             lista = lista.child(self.linha_previa(
@@ -781,8 +777,7 @@ impl Casca {
                 tr!("O que você já ouviu → Histórico"),
                 tr!("Entra marcado como vindo do Spotify e não vai para o Last.fm").to_owned(),
                 pr.ouvidas(),
-                v,
-                cx,
+                ds,
             ));
         }
         let sem_nome = pr.fonte == Fonte::Exportify && playlists > 0;
@@ -816,13 +811,13 @@ impl Casca {
         };
         let i = escolhas.iter().position(|x| *x == self.spotify.baixar).unwrap_or(0);
         let acoes = escolhas.iter().map(|x| s(AcaoSpotify::Baixar(*x))).collect();
-        let quais = self.segmentos("sp_baixar", opcoes, i, 140.0, acoes, v, cx);
+        let quais = self.segmentos("sp_baixar", opcoes, i, 140.0, acoes, ds);
         let sub_dias = match c.baixar.div_ceil(self.spotify.limite.max(1)) {
             0 => String::new(),
             1 => tr!("Tudo cabe num dia só").to_owned(),
             n => trf!("Leva cerca de {a0} dias. Dá para pausar quando quiser.", a0 = num(n)),
         };
-        let limites = self.limites_spotify("sp_limite", self.spotify.limite, v, cx);
+        let limites = self.limites_spotify("sp_limite", self.spotify.limite, ds);
         let mut ajustes = Self::cartao_spotify_caixa(v).gap(px(16.0)).child(Self::linha_ajuste(
             tr!("Baixar o que falta").into(),
             if youtube {
@@ -846,15 +841,15 @@ impl Casca {
             .child(Self::entrar(lista, 3, p))
     }
 
-    fn spotify_previa_pe(&mut self, v: &V, cx: &mut Context<Self>) -> Div {
+    fn spotify_previa_pe(&mut self, ds: &mut Desenho) -> Div {
+        let v = ds.v;
         let ocupado = self.spotify.aplicando;
         let cancelar = self.botao(
             "sp_cancelar",
             None,
             tr!("Cancelar"),
             false,
-            v,
-            cx,
+            ds,
             s(AcaoSpotify::Cancelar),
         );
         let trazer = self.botao(
@@ -866,8 +861,7 @@ impl Casca {
                 tr!("Trazer para o Audiophile")
             },
             true,
-            v,
-            cx,
+            ds,
             s(AcaoSpotify::Aplicar),
         );
         let trazer = if self.spotify.trazer.is_empty() {
@@ -892,7 +886,8 @@ impl Casca {
 
     // ------------------------------------------------------------------ o andamento
 
-    fn spotify_andamento_vista(&mut self, p: f32, v: &V, cx: &mut Context<Self>) -> Div {
+    fn spotify_andamento_vista(&mut self, p: f32, ds: &mut Desenho) -> Div {
+        let v = ds.v;
         let Some(q) = &self.spotify.quadro else {
             return div();
         };
@@ -998,13 +993,12 @@ impl Casca {
                 Some("workflow"),
                 tr!("Ligar a Esteira"),
                 true,
-                v,
-                cx,
+                ds,
                 s(AcaoSpotify::ConfigEsteira),
             );
             cartao = cartao.child(div().flex().child(b));
         } else if a.na_fila > 0 {
-            let limites = self.limites_spotify("sp_limite2", fila.limite, v, cx);
+            let limites = self.limites_spotify("sp_limite2", fila.limite, ds);
             let (ic, nome) = if fila.pausada {
                 ("play", tr!("Continuar"))
             } else {
@@ -1015,8 +1009,7 @@ impl Casca {
                 Some(ic),
                 nome,
                 fila.pausada,
-                v,
-                cx,
+                ds,
                 s(AcaoSpotify::Pausar(!fila.pausada)),
             );
             let dias = a.na_fila.div_ceil(fila.limite.max(1));
@@ -1038,8 +1031,7 @@ impl Casca {
                 Some("workflow"),
                 tr!("Abrir a Esteira"),
                 false,
-                v,
-                cx,
+                ds,
                 Acao::Ir(Tela::Esteira),
             );
             avisos.push(Self::linha_ajuste(
@@ -1055,8 +1047,7 @@ impl Casca {
                 Some("refresh-cw"),
                 tr!("Tentar de novo"),
                 false,
-                v,
-                cx,
+                ds,
                 s(AcaoSpotify::TentarDeNovo),
             );
             avisos.push(Self::linha_ajuste(
@@ -1071,7 +1062,7 @@ impl Casca {
         let conferir = (!duvidas.is_empty()).then(|| {
             let mut lista = Self::cartao_spotify_caixa(v).p(px(8.0));
             for i in &duvidas {
-                lista = lista.child(self.duvida_spotify(i, v, cx));
+                lista = lista.child(self.duvida_spotify(i, ds));
             }
             let massa = (a.conferir > 1).then(|| {
                 let d = div().flex().flex_none().flex_wrap().gap(px(8.0));
@@ -1083,8 +1074,7 @@ impl Casca {
                     Some("download"),
                     tr!("Baixar todas"),
                     false,
-                    v,
-                    cx,
+                    ds,
                     s(AcaoSpotify::DecidirTodas(false)),
                 ))
                 .child(self.botao(
@@ -1092,8 +1082,7 @@ impl Casca {
                     Some("check"),
                     tr!("Ficar com as sugeridas"),
                     false,
-                    v,
-                    cx,
+                    ds,
                     s(AcaoSpotify::DecidirTodas(true)),
                 ))
             });
@@ -1129,8 +1118,7 @@ impl Casca {
             Some("library"),
             tr!("Ver as playlists"),
             false,
-            v,
-            cx,
+            ds,
             Acao::Ir(Tela::Playlists),
         );
         let outro = self.botao(
@@ -1138,8 +1126,7 @@ impl Casca {
             Some("refresh-cw"),
             tr!("Trazer outro arquivo"),
             false,
-            v,
-            cx,
+            ds,
             s(AcaoSpotify::OutroArquivo),
         );
         let youtube = self.botao(
@@ -1147,8 +1134,7 @@ impl Casca {
             Some("link"),
             tr!("Trazer do YouTube"),
             false,
-            v,
-            cx,
+            ds,
             s(AcaoSpotify::AbrirYouTube(None)),
         );
         let pe = div()
@@ -1179,7 +1165,8 @@ impl Casca {
     }
 
     /// Uma dúvida: a faixa do Spotify, as parecidas da coleção e as respostas.
-    fn duvida_spotify(&mut self, i: &ItemSpotify, v: &V, cx: &mut Context<Self>) -> Div {
+    fn duvida_spotify(&mut self, i: &ItemSpotify, ds: &mut Desenho) -> Div {
+        let v = ds.v;
         let col = self.colecao.clone();
         let id = i.id;
         let resposta = |caminho, baixar| AcaoSpotify::Decidir { id, caminho, baixar };
@@ -1188,16 +1175,14 @@ impl Casca {
             "download",
             tr!("Nenhuma, baixar"),
             resposta(None, true),
-            v,
-            cx,
+            ds,
         );
         let fora = self.pilula_spotify(
             format!("sp_fora{id}"),
             "x",
             tr!("Deixar de fora"),
             resposta(None, false),
-            v,
-            cx,
+            ds,
         );
         let mut d = div().p(px(12.0)).flex().flex_col().gap(px(8.0)).child(
             div()
@@ -1242,8 +1227,7 @@ impl Casca {
                 "check",
                 tr!("É esta"),
                 resposta(Some(cam.clone()), false),
-                v,
-                cx,
+                ds,
             );
             d = d.child(
                 div()
@@ -1278,14 +1262,9 @@ impl Casca {
     // ------------------------------------------------------------------ fora da tela
 
     /// Uma faixa do Spotify que a playlist ainda espera: apagada, sem ações.
-    pub(crate) fn linha_que_falta(
-        &mut self,
-        n: usize,
-        i: &ItemSpotify,
-        v: &V,
-        cx: &mut Context<Self>,
-    ) -> Stateful<Div> {
-        let capa = self.capa_grade_el(None, 36.0, t().raio.small, v, cx);
+    pub(crate) fn linha_que_falta(&mut self, n: usize, i: &ItemSpotify, ds: &mut Desenho) -> Stateful<Div> {
+        let v = ds.v;
+        let capa = self.capa_grade_el(None, 36.0, t().raio.small, ds);
         let estado = if i.situacao == SituacaoSpotify::Conferir {
             tr!("Para conferir")
         } else if !i.pedido.is_empty() {
@@ -1360,9 +1339,9 @@ impl Casca {
     }
 
     /// O selo no topo da playlist; leva ao andamento.
-    pub(crate) fn selo_que_faltam(&mut self, n: usize, v: &V, cx: &mut Context<Self>) -> Stateful<Div> {
+    pub(crate) fn selo_que_faltam(&mut self, n: usize, ds: &mut Desenho) -> Stateful<Div> {
         let texto = trf!("Esperando {a0} do Spotify", a0 = plural(n, tr!("faixa"), tr!("faixas")));
-        self.pilula_spotify("pl_do_spotify".into(), "download", &texto, AcaoSpotify::Abrir, v, cx)
+        self.pilula_spotify("pl_do_spotify".into(), "download", &texto, AcaoSpotify::Abrir, ds)
     }
 }
 

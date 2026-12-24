@@ -16,9 +16,9 @@ struct Achados {
 }
 
 impl Casca {
-    pub(crate) fn tela_buscar(&mut self, p: f32, v: &V, largura: f32, cx: &mut Context<Self>) -> Div {
+    pub(crate) fn tela_buscar(&mut self, p: f32, ds: &mut Desenho, largura: f32) -> Div {
         let util = (largura - 72.0 - 16.0).max(320.0);
-        let q = self.buscar.campo.read(cx).value().trim().to_string();
+        let q = self.buscar.campo.read(ds.cx).value().trim().to_string();
         let Some(c) = self.colecao.clone() else {
             return div();
         };
@@ -26,13 +26,13 @@ impl Casca {
         let w = (util - VAO * (cols as f32 - 1.0)) / cols as f32;
         let corpo = if q.is_empty() {
             match self.buscar.categoria {
-                Some(k) => self.buscar_categoria(k, &c, p, util, cols, w, v, cx),
-                None => self.buscar_explorar(&c, p, util, v, cx),
+                Some(k) => self.buscar_categoria(k, &c, p, util, cols, w, ds),
+                None => self.buscar_explorar(&c, p, util, ds),
             }
         } else if core_pipeline::esteira::e_link(&q) {
-            self.buscar_link(&q, p, v, cx)
+            self.buscar_link(&q, p, ds)
         } else {
-            self.buscar_resultados(&q, &c, p, util, cols, w, v, cx)
+            self.buscar_resultados(&q, &c, p, util, cols, w, ds)
         };
         div().size_full().image_cache(self.capas_lru.clone()).child(
             div()
@@ -45,14 +45,8 @@ impl Casca {
     }
 
     /// Vazia: as categorias para explorar.
-    fn buscar_explorar(
-        &mut self,
-        c: &Arc<core_library::colecao::Colecao>,
-        p: f32,
-        util: f32,
-        v: &V,
-        cx: &mut Context<Self>,
-    ) -> Div {
+    fn buscar_explorar(&mut self, c: &Arc<core_library::colecao::Colecao>, p: f32, util: f32, ds: &mut Desenho) -> Div {
+        let v = ds.v;
         let mut corpo = div().flex().flex_col().gap(px(30.0));
         corpo = corpo.child(Self::entrar(
             Self::cabecalho(
@@ -64,9 +58,9 @@ impl Casca {
             p,
         ));
         if !self.buscar.recentes.is_empty() {
-            corpo = corpo.child(Self::entrar(self.buscas_recentes(v, cx), 0, p));
+            corpo = corpo.child(Self::entrar(self.buscas_recentes(ds), 0, p));
         }
-        if let Some(g) = self.guardados(p, util, v, cx) {
+        if let Some(g) = self.guardados(p, util, ds) {
             corpo = corpo.child(g);
         }
         let gcols = ((util + 16.0) / (200.0 + 16.0)).floor().max(2.0) as usize;
@@ -103,7 +97,7 @@ impl Casca {
             ),
         ];
         for (k, (nome, sub, icone, acao)) in cartoes.into_iter().enumerate() {
-            linha = linha.child(self.cartao_explorar(&format!("exd{k}"), &nome, Some(&sub), icone, gw, acao, cx));
+            linha = linha.child(self.cartao_explorar(&format!("exd{k}"), &nome, Some(&sub), icone, gw, acao, ds.cx));
         }
         corpo = corpo.child(Self::entrar(Self::prateleira(tr!("Descobrir"), None, linha, v), 1, p));
 
@@ -125,7 +119,7 @@ impl Casca {
                 cat.icone(),
                 gw,
                 Acao::Busca(AcaoBusca::Categoria(Some(cat))),
-                cx,
+                ds.cx,
             ));
         }
         corpo = corpo.child(Self::entrar(
@@ -148,17 +142,17 @@ impl Casca {
                 detalhe: Some(crate::app::Detalhe::Genero(gi)),
                 playlist: None,
             });
-            grade = grade.child(self.cartao_explorar(&format!("exg{k}"), &nome, Some(&sub), "tag", gw, acao, cx));
+            grade = grade.child(self.cartao_explorar(&format!("exg{k}"), &nome, Some(&sub), "tag", gw, acao, ds.cx));
         }
         if !gs.is_empty() {
             corpo = corpo.child(Self::entrar(Self::prateleira(tr!("Gêneros"), None, grade, v), 3, p));
         }
 
         // décadas
-        let ds = crate::telas::buscar::decadas(c);
-        if ds.len() > 1 {
+        let decadas = crate::telas::buscar::decadas(c);
+        if decadas.len() > 1 {
             let mut grade = div().flex().flex_wrap().gap(px(16.0));
-            for (k, (d, n)) in ds.into_iter().rev().enumerate() {
+            for (k, (d, n)) in decadas.into_iter().rev().enumerate() {
                 let cat = Categoria::Decada(d);
                 let sub = crate::telas::colecao::desenho::plural(n, tr!("álbum"), tr!("álbuns"));
                 grade = grade.child(self.cartao_explorar(
@@ -168,7 +162,7 @@ impl Casca {
                     cat.icone(),
                     gw,
                     Acao::Busca(AcaoBusca::Categoria(Some(cat))),
-                    cx,
+                    ds.cx,
                 ));
             }
             corpo = corpo.child(Self::entrar(Self::prateleira(tr!("Décadas"), None, grade, v), 4, p));
@@ -186,9 +180,9 @@ impl Casca {
         _util: f32,
         cols: usize,
         w: f32,
-        v: &V,
-        cx: &mut Context<Self>,
+        ds: &mut Desenho,
     ) -> Div {
+        let v = ds.v;
         let l = k.albuns(c, crate::telas::playlists::agora_s());
         let h = self.v("h_bus_volta", 0.0);
         let voltar = tipo(div(), t().tipo.callout)
@@ -210,11 +204,14 @@ impl Casca {
                     .child(ico("chevron-left", 18.0, v.fraco())),
             )
             .child(tr!("Explorar"))
-            .on_hover(cx.listener(|me, e: &bool, _, cx| {
+            .on_hover(ds.cx.listener(|me, e: &bool, _, cx| {
                 me.alvo("h_bus_volta", "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();
             }))
-            .on_click(cx.listener(|me, _, w, cx| me.executar(&Acao::Busca(AcaoBusca::Categoria(None)), w, cx)));
+            .on_click(
+                ds.cx
+                    .listener(|me, _, w, cx| me.executar(&Acao::Busca(AcaoBusca::Categoria(None)), w, cx)),
+            );
         let mut corpo = div().flex().flex_col().gap(px(24.0));
         corpo = corpo.child(Self::entrar(
             div()
@@ -243,7 +240,7 @@ impl Casca {
         }
         let mut grade = div().flex().flex_col().gap(px(28.0));
         for linha in l.chunks(cols) {
-            grade = grade.child(self.linha_albuns(linha, w, v, cx));
+            grade = grade.child(self.linha_albuns(linha, w, ds));
         }
         corpo.child(Self::entrar(grade, 1, p))
     }
@@ -258,9 +255,9 @@ impl Casca {
         util: f32,
         cols: usize,
         w: f32,
-        v: &V,
-        cx: &mut Context<Self>,
+        ds: &mut Desenho,
     ) -> Div {
+        let v = ds.v;
         let nomes: Vec<(i64, String)> = self
             .listas
             .playlists
@@ -295,7 +292,7 @@ impl Casca {
                 .flex_col()
                 .gap(px(14.0))
                 .child(tipo(div(), t().tipo.title1).truncate().child(format!("“{q}”")))
-                .child(self.abas_resultado(aba, &contagem, v, cx)),
+                .child(self.abas_resultado(aba, &contagem, ds)),
             0,
             p,
         ));
@@ -331,35 +328,35 @@ impl Casca {
                     let atraso = pos + 1;
                     match secao {
                         1 if !a.faixas.is_empty() => {
-                            let el = self.faixas_grade(&a.faixas, util, 2, v, cx);
+                            let el = self.faixas_grade(&a.faixas, util, 2, ds);
                             corpo = corpo.child(Self::entrar(
-                                self.secao_resultado(tr!("Faixas"), 1, a.faixas.len(), el, v, cx),
+                                self.secao_resultado(tr!("Faixas"), 1, a.faixas.len(), el, ds),
                                 atraso,
                                 p,
                             ));
                         }
                         2 if !a.albuns.is_empty() => {
                             let l: Vec<usize> = a.albuns.iter().copied().take(cols).collect();
-                            let el = self.linha_albuns(&l, w, v, cx);
+                            let el = self.linha_albuns(&l, w, ds);
                             corpo = corpo.child(Self::entrar(
-                                self.secao_resultado(tr!("Álbuns"), 2, a.albuns.len(), el, v, cx),
+                                self.secao_resultado(tr!("Álbuns"), 2, a.albuns.len(), el, ds),
                                 atraso,
                                 p,
                             ));
                         }
                         3 if !a.artistas.is_empty() => {
-                            let el = self.linha_artistas(&a.artistas, cols, w, v, cx);
+                            let el = self.linha_artistas(&a.artistas, cols, w, ds);
                             corpo = corpo.child(Self::entrar(
-                                self.secao_resultado(tr!("Artistas"), 3, a.artistas.len(), el, v, cx),
+                                self.secao_resultado(tr!("Artistas"), 3, a.artistas.len(), el, ds),
                                 atraso,
                                 p,
                             ));
                         }
                         4 if !a.playlists.is_empty() => {
                             let l: Vec<i64> = a.playlists.iter().copied().take(cols).collect();
-                            let el = self.linha_playlists(&l, w, v, cx);
+                            let el = self.linha_playlists(&l, w, ds);
                             corpo = corpo.child(Self::entrar(
-                                self.secao_resultado(tr!("Playlists"), 4, a.playlists.len(), el, v, cx),
+                                self.secao_resultado(tr!("Playlists"), 4, a.playlists.len(), el, ds),
                                 atraso,
                                 p,
                             ));
@@ -367,14 +364,14 @@ impl Casca {
                         _ => {}
                     }
                 }
-                corpo = corpo.child(Self::entrar(self.cartao_soulseek(q, nada, v, cx), 5, p));
+                corpo = corpo.child(Self::entrar(self.cartao_soulseek(q, nada, ds), 5, p));
             }
             1 => {
                 if a.faixas.is_empty() {
                     corpo = corpo.child(vazio(tr!("Nenhuma faixa.").into()));
                 } else {
                     let linhas = a.faixas.len().min(150).div_ceil(if util > 1100.0 { 3 } else { 2 });
-                    corpo = corpo.child(Self::entrar(self.faixas_grade(&a.faixas, util, linhas, v, cx), 1, p));
+                    corpo = corpo.child(Self::entrar(self.faixas_grade(&a.faixas, util, linhas, ds), 1, p));
                 }
             }
             2 => {
@@ -390,7 +387,7 @@ impl Casca {
                     .collect::<Vec<_>>()
                     .chunks(cols)
                 {
-                    grade = grade.child(self.linha_albuns(linha, w, v, cx));
+                    grade = grade.child(self.linha_albuns(linha, w, ds));
                 }
                 corpo = corpo.child(Self::entrar(grade, 1, p));
             }
@@ -401,7 +398,7 @@ impl Casca {
                 let mut grade = div().flex().flex_col().gap(px(24.0));
                 let l: Vec<String> = a.artistas.iter().take(cols * 10).cloned().collect();
                 for (r, linha) in l.chunks(cols).enumerate() {
-                    grade = grade.child(self.linha_artistas_de(linha, r * cols, cols, w, v, cx));
+                    grade = grade.child(self.linha_artistas_de(linha, r * cols, cols, w, ds));
                 }
                 corpo = corpo.child(Self::entrar(grade, 1, p));
             }
@@ -411,21 +408,21 @@ impl Casca {
                 }
                 let mut grade = div().flex().flex_col().gap(px(28.0));
                 for linha in a.playlists.chunks(cols) {
-                    grade = grade.child(self.linha_playlists(linha, w, v, cx));
+                    grade = grade.child(self.linha_playlists(linha, w, ds));
                 }
                 corpo = corpo.child(Self::entrar(grade, 1, p));
             }
-            ABA_CATALOGO => corpo = corpo.child(self.aba_catalogo(q, p, util, v, cx)),
-            ABA_PLUGINS => corpo = corpo.child(self.aba_plugins(q, p, v, cx)),
+            ABA_CATALOGO => corpo = corpo.child(self.aba_catalogo(q, p, util, ds)),
+            ABA_PLUGINS => corpo = corpo.child(self.aba_plugins(q, p, ds)),
             _ => {
-                corpo = corpo.child(Self::entrar(self.cartao_soulseek(q, true, v, cx), 1, p));
+                corpo = corpo.child(Self::entrar(self.cartao_soulseek(q, true, ds), 1, p));
             }
         }
         corpo
     }
 
     /// As abas de resultado: texto com um traço embaixo da aberta (diferentes das pílulas do Início).
-    fn abas_resultado(&mut self, aba: usize, contagem: &[Option<usize>], v: &V, cx: &mut Context<Self>) -> Div {
+    fn abas_resultado(&mut self, aba: usize, contagem: &[Option<usize>], ds: &mut Desenho) -> Div {
         let abas = ABAS
             .iter()
             .enumerate()
@@ -445,11 +442,12 @@ impl Casca {
                     .map(|n| n.max(usize::from(n == 0 && i != aba))),
             })
             .collect();
-        self.abas_sublinhadas("bus_aba", abas, aba, |i| Acao::Busca(AcaoBusca::Aba(i)), v, cx)
+        self.abas_sublinhadas("bus_aba", abas, aba, |i| Acao::Busca(AcaoBusca::Aba(i)), ds)
     }
 
     /// Retorno R9, item 6: as 3 últimas buscas numa linha discreta; "Ver tudo" abre o histórico inteiro.
-    fn buscas_recentes(&mut self, v: &V, cx: &mut Context<Self>) -> Div {
+    fn buscas_recentes(&mut self, ds: &mut Desenho) -> Div {
+        let v = ds.v;
         let todas = self.buscar.recentes_todas;
         let n = self.buscar.recentes.len();
         let mostrar: Vec<String> = self
@@ -484,8 +482,7 @@ impl Casca {
                 "x",
                 tr!("Tirar do histórico"),
                 false,
-                v,
-                cx,
+                ds,
                 Acao::Busca(AcaoBusca::Esquecer(q.clone())),
             );
             let alvo = q.clone();
@@ -507,11 +504,11 @@ impl Casca {
                     .child(ico("history", 13.0, v.tenue()))
                     .child(div().max_w(px(260.0)).truncate().child(q))
                     .child(esquecer)
-                    .on_hover(cx.listener(move |me, e: &bool, _, cx| {
+                    .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
                         me.alvo(&hk, "snappy", if *e { 1.0 } else { 0.0 });
                         cx.notify();
                     }))
-                    .on_click(cx.listener(move |me, _, w, cx| {
+                    .on_click(ds.cx.listener(move |me, _, w, cx| {
                         me.executar(&Acao::Busca(AcaoBusca::Recente(alvo.clone())), w, cx)
                     })),
             );
@@ -524,14 +521,14 @@ impl Casca {
                     "bus_hist_limpar",
                     tr!("Limpar histórico"),
                     AcaoBusca::LimparHistorico,
-                    cx,
+                    ds.cx,
                 ))
                 .child(link(
                     self,
                     "bus_hist_menos",
                     tr!("Mostrar menos"),
                     AcaoBusca::HistoricoInteiro(false),
-                    cx,
+                    ds.cx,
                 ));
         } else if n > 3 {
             fim = fim.child(link(
@@ -539,7 +536,7 @@ impl Casca {
                 "bus_hist_tudo",
                 tr!("Ver todo o histórico"),
                 AcaoBusca::HistoricoInteiro(true),
-                cx,
+                ds.cx,
             ));
         }
         div()
@@ -555,15 +552,8 @@ impl Casca {
     }
 
     /// Uma seção da aba Tudo, com "Ver tudo" que abre a aba dela.
-    fn secao_resultado(
-        &mut self,
-        titulo: &str,
-        aba: usize,
-        n: usize,
-        conteudo: Div,
-        v: &V,
-        cx: &mut Context<Self>,
-    ) -> Div {
+    fn secao_resultado(&mut self, titulo: &str, aba: usize, n: usize, conteudo: Div, ds: &mut Desenho) -> Div {
+        let v = ds.v;
         let hk = format!("h_bus_ver{aba}");
         let h = self.v(&hk, 0.0);
         div()
@@ -590,12 +580,14 @@ impl Casca {
                             .font_weight(peso(600.0))
                             .text_color(hsla(cor::misturar(v.p.text_muted, v.acento, 0.3 + 0.7 * h)))
                             .child(tr!("Ver tudo"))
-                            .on_hover(cx.listener(move |me, e: &bool, _, cx| {
+                            .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
                                 me.alvo(&hk, "snappy", if *e { 1.0 } else { 0.0 });
                                 cx.notify();
                             }))
                             .on_click(
-                                cx.listener(move |me, _, w, cx| me.executar(&Acao::Busca(AcaoBusca::Aba(aba)), w, cx)),
+                                ds.cx.listener(move |me, _, w, cx| {
+                                    me.executar(&Acao::Busca(AcaoBusca::Aba(aba)), w, cx)
+                                }),
                             ),
                     ),
             )
@@ -603,7 +595,8 @@ impl Casca {
     }
 
     /// O convite para buscar o mesmo texto no Soulseek (a aba Soulseek e o fim da aba Tudo).
-    fn cartao_soulseek(&mut self, q: &str, grande: bool, v: &V, cx: &mut Context<Self>) -> Div {
+    fn cartao_soulseek(&mut self, q: &str, grande: bool, ds: &mut Desenho) -> Div {
+        let v = ds.v;
         // com um plugin de baixar, dá para pedir sem escolher: ele tenta primeiro e o Soulseek fica de reserva
         let pedir = self.motor.traz_por_plugin().then(|| {
             [
@@ -612,7 +605,7 @@ impl Casca {
             ]
             .map(|(id, rotulo, faixa)| {
                 let acao = Acao::Catalogo(crate::telas::catalogo::AcaoCatalogo::Trazer(q.to_owned(), faixa));
-                self.botao_dialogo(id, rotulo, crate::render::dialogos::Estilo::Secundario, v, cx, acao)
+                self.botao_dialogo(id, rotulo, crate::render::dialogos::Estilo::Secundario, ds, acao)
             })
         });
         let conectado = self.slsk.conectado();
@@ -627,8 +620,7 @@ impl Casca {
             "bus_slsk",
             tr!("Buscar no Soulseek"),
             crate::render::dialogos::Estilo::Primario,
-            v,
-            cx,
+            ds,
             Acao::Busca(AcaoBusca::Soulseek),
         );
         div()

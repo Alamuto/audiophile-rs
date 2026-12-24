@@ -14,11 +14,11 @@ impl Casca {
         &mut self,
         nome: &str,
         faixas: &[usize],
-        v: &V,
-        cx: &mut Context<Self>,
+        ds: &mut Desenho,
     ) -> Option<Stateful<Div>> {
+        let v = ds.v;
         let c = self.colecao.clone()?;
-        let pop = self.populares_de(nome, cx);
+        let pop = self.populares_de(nome, ds.cx);
         let carregando = pop.is_none();
         let pop = pop.unwrap_or_default();
         let itens = populares::juntar(&pop, faixas, &c, populares::MOSTRAR);
@@ -53,8 +53,7 @@ impl Casca {
                     Some("x"),
                     tr!("Cancelar"),
                     false,
-                    v,
-                    cx,
+                    ds,
                     Acao::Pagina(AcaoPagina::CancelarPopulares),
                 );
                 div()
@@ -101,8 +100,7 @@ impl Casca {
                         a0 = formatar_num(faltam.len() as u64)
                     ),
                     false,
-                    v,
-                    cx,
+                    ds,
                     Acao::Pagina(AcaoPagina::BaixarFaltando(faltam.clone())),
                 )
                 .into_any_element(),
@@ -142,12 +140,12 @@ impl Casca {
                 ItemPopular::Tem { fi, escutas } => {
                     let inicio = n_tem;
                     n_tem += 1;
-                    self.linha_popular_tem(pos, *fi, *escutas, ids.clone(), inicio, v, cx)
+                    self.linha_popular_tem(pos, *fi, *escutas, ids.clone(), inicio, ds)
                 }
                 ItemPopular::Falta(p) => {
                     let q = populares::consulta(nome, p);
                     let pedida = self.paginas.populares.pedidas.contains(&q);
-                    self.linha_popular_falta(pos, p, q, pedida, v, cx)
+                    self.linha_popular_falta(pos, p, q, pedida, ds)
                 }
             };
             lista = lista.child(linha);
@@ -188,9 +186,9 @@ impl Casca {
         escutas: u64,
         ids: Rc<Vec<i64>>,
         inicio: usize,
-        v: &V,
-        cx: &mut Context<Self>,
+        ds: &mut Desenho,
     ) -> Stateful<Div> {
+        let v = ds.v;
         let Some(c) = self.colecao.clone() else {
             return div().id(("pop", pos));
         };
@@ -198,7 +196,7 @@ impl Casca {
         let chave = format!("h_pop{pos}");
         let h = self.v(&chave, 0.0);
         let esta = self.atual.as_ref().is_some_and(|a| a.id == f.id);
-        let capa = self.capa_grade_el(f.capa.as_deref(), 40.0, t().raio.small, v, cx);
+        let capa = self.capa_grade_el(f.capa.as_deref(), 40.0, t().raio.small, ds);
         // suas reproduções; a popular que você nunca tocou fica sem número (o lugar na lista já diz)
         let direita = if f.tocada_vezes > 0 {
             crate::telas::colecao::desenho::plural(f.tocada_vezes as usize, tr!("vez"), tr!("vezes"))
@@ -254,18 +252,18 @@ impl Casca {
                     .text_color(v.tenue())
                     .child(direita),
             )
-            .on_hover(cx.listener(move |me, e: &bool, _, cx| {
+            .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
                 me.alvo(&chave, "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();
             }))
             .on_mouse_down(
                 MouseButton::Right,
-                cx.listener(move |me, e: &MouseDownEvent, _, cx| {
+                ds.cx.listener(move |me, e: &MouseDownEvent, _, cx| {
                     me.menu_da_faixa(fi, Vec::new(), f32::from(e.position.x), f32::from(e.position.y));
                     cx.notify();
                 }),
             )
-            .on_click(cx.listener(move |me, _, w, cx| {
+            .on_click(ds.cx.listener(move |me, _, w, cx| {
                 me.executar(
                     &Acao::TocarIds {
                         ids: ids.to_vec(),
@@ -284,13 +282,13 @@ impl Casca {
         p: &core_store::populares::Popular,
         consulta: String,
         pedida: bool,
-        v: &V,
-        cx: &mut Context<Self>,
+        ds: &mut Desenho,
     ) -> Stateful<Div> {
+        let v = ds.v;
         let chave = format!("h_pop{pos}");
         let h = self.v(&chave, 0.0);
         let hb = self.v(&format!("h_popb{pos}"), 0.0);
-        let capa = self.capa_grade_el(None, 40.0, t().raio.small, v, cx);
+        let capa = self.capa_grade_el(None, 40.0, t().raio.small, ds);
         let titulo = p.titulo.clone();
         let selo = tipo(div(), t().tipo.micro)
             .px(px(6.0))
@@ -326,11 +324,11 @@ impl Casca {
                 .child(ico("download", 14.0, v.texto()))
                 .child(tipo(div(), t().tipo.callout).child(rotulo))
                 .botao_a11y(trf!("Baixar “{titulo}”", titulo = titulo.clone()))
-                .on_hover(cx.listener(move |me, e: &bool, _, cx| {
+                .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
                     me.alvo(&format!("h_popb{pos}"), "snappy", if *e { 1.0 } else { 0.0 });
                     cx.notify();
                 }))
-                .on_click(cx.listener(move |me, _, w, cx| {
+                .on_click(ds.cx.listener(move |me, _, w, cx| {
                     cx.stop_propagation();
                     me.executar(
                         &Acao::Pagina(AcaoPagina::BaixarPopular {
@@ -391,7 +389,7 @@ impl Casca {
                     ),
             )
             .child(botao)
-            .on_hover(cx.listener(move |me, e: &bool, _, cx| {
+            .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
                 me.alvo(&chave, "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();
             }))

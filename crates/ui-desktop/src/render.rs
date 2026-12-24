@@ -68,6 +68,14 @@ pub struct V {
     pub sobre_ui: Cor,
 }
 
+/// O que toda função de desenho precisa: as cores do quadro e o contexto da janela.
+///
+/// Vai num parâmetro só, o `ds`. As cores se copiam (`let v = ds.v;`) e o resto pede `ds.cx`.
+pub(crate) struct Desenho<'a, 'b> {
+    pub v: &'a V,
+    pub cx: &'a mut Context<'b, Casca>,
+}
+
 impl V {
     pub(crate) fn h(c: Cor) -> Hsla {
         hsla(c)
@@ -188,8 +196,9 @@ impl Casca {
     }
 
     /// Os componentes do `gpui-component` (campo de texto, dica) seguem as nossas cores.
-    pub(crate) fn tema_dos_componentes(&self, v: &V, cx: &mut Context<Self>) {
-        let th = Theme::global_mut(cx);
+    pub(crate) fn tema_dos_componentes(&self, ds: &mut Desenho) {
+        let v = ds.v;
+        let th = Theme::global_mut(ds.cx);
         let c = &mut th.colors;
         c.background = v.sup();
         c.foreground = v.texto();
@@ -227,10 +236,10 @@ impl Casca {
         tamanho: f32,
         ativo: bool,
         dica: &'static str,
-        v: &V,
-        cx: &mut Context<Self>,
+        ds: &mut Desenho,
         acao: Acao,
     ) -> Stateful<Div> {
+        let v = ds.v;
         let h = self.v(&format!("h_{id}"), 0.0);
         let pr = self.v(&format!("p_{id}"), 1.0);
         let cor_ico = if ativo { v.ac() } else { v.fraco() };
@@ -260,25 +269,25 @@ impl Casca {
             .tooltip(move |w, cx| Tooltip::new(dica).build(w, cx))
             .botao_a11y(dica)
             .when(ativo, |d| d.aria_toggled(Toggled::True))
-            .on_hover(cx.listener(move |me, e: &bool, _, cx| {
+            .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
                 me.alvo(&format!("h_{id}"), "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();
             }))
             .on_mouse_down(
                 MouseButton::Left,
-                cx.listener(move |me, _, _, cx| {
+                ds.cx.listener(move |me, _, _, cx| {
                     me.alvo(&format!("p_{id}"), "snappy", 0.92);
                     cx.notify();
                 }),
             )
             .on_mouse_up(
                 MouseButton::Left,
-                cx.listener(move |me, _, _, cx| {
+                ds.cx.listener(move |me, _, _, cx| {
                     me.alvo(&format!("p_{id}"), "snappy", 1.0);
                     cx.notify();
                 }),
             )
-            .on_click(cx.listener(move |me, e, w, cx| {
+            .on_click(ds.cx.listener(move |me, e, w, cx| {
                 me.anotar_clique(e);
                 me.executar(&acao, w, cx);
             }))
@@ -312,9 +321,9 @@ impl Casca {
         s: String,
         cor: Hsla,
         acao: Option<Acao>,
-        v: &V,
-        cx: &mut Context<Self>,
+        ds: &mut Desenho,
     ) -> Div {
+        let v = ds.v;
         let caixa = tipo(div(), t().tipo.callout).flex_1().min_w_0().flex().text_color(cor);
         let Some(acao) = acao else {
             return caixa.child(div().min_w_0().truncate().child(s));
@@ -338,7 +347,7 @@ impl Casca {
                 .focus_visible(move |st| st.border_color(anel).text_color(realce))
                 .botao_a11y(s.clone())
                 .child(s)
-                .on_click(cx.listener(move |me, e: &gpui_kit::ClickEvent, w, cx| {
+                .on_click(ds.cx.listener(move |me, e: &gpui_kit::ClickEvent, w, cx| {
                     cx.stop_propagation();
                     // pelo mouse o foco volta à janela (os atalhos seguem valendo); pelo teclado fica
                     if !e.is_keyboard() {
@@ -360,10 +369,10 @@ impl Casca {
         nome_icone: Option<&'static str>,
         rotulo: impl Into<SharedString>,
         primario: bool,
-        v: &V,
-        cx: &mut Context<Self>,
+        ds: &mut Desenho,
         acao: Acao,
     ) -> Stateful<Div> {
+        let v = ds.v;
         let h = self.v(&format!("h_{id}"), 0.0);
         let pr = self.v(&format!("p_{id}"), 1.0);
         let (fundo, frente) = if primario {
@@ -400,7 +409,7 @@ impl Casca {
             d = d.border_1().border_color(v.borda());
         }
         if self.guia_destaca(id) {
-            let anel = self.guia_anel(v, cx);
+            let anel = self.guia_anel(ds);
             d = d.relative().shadow(anel).child(self.guia_medir());
         }
         if let Some(n) = nome_icone {
@@ -409,20 +418,20 @@ impl Casca {
         let rotulo: SharedString = rotulo.into();
         d.botao_a11y(rotulo.clone())
             .child(div().min_w_0().truncate().child(rotulo))
-            .on_hover(cx.listener(move |me, e: &bool, _, cx| {
+            .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
                 me.alvo(&format!("h_{id}"), "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();
             }))
             .on_mouse_down(
                 MouseButton::Left,
-                cx.listener(move |me, _, _, cx| {
+                ds.cx.listener(move |me, _, _, cx| {
                     me.alvo(&format!("p_{id}"), "snappy", 0.96);
                     cx.notify();
                 }),
             )
             .on_mouse_up(
                 MouseButton::Left,
-                cx.listener(move |me, _, _, cx| {
+                ds.cx.listener(move |me, _, _, cx| {
                     me.alvo(&format!("p_{id}"), "snappy", 1.0);
                     if me.guia_destaca(id) {
                         me.guia_apagar_destaque();
@@ -430,7 +439,7 @@ impl Casca {
                     cx.notify();
                 }),
             )
-            .on_click(cx.listener(move |me, e, w, cx| {
+            .on_click(ds.cx.listener(move |me, e, w, cx| {
                 me.anotar_clique(e);
                 me.executar(&acao, w, cx);
             }))
@@ -537,37 +546,37 @@ impl Casca {
         d.opacity(e).mt(px(10.0 * (1.0 - e)))
     }
 
-    pub(crate) fn pagina(&mut self, tl: Tela, p: f32, v: &V, largura: f32, altura: f32, cx: &mut Context<Self>) -> Div {
+    pub(crate) fn pagina(&mut self, tl: Tela, p: f32, ds: &mut Desenho, largura: f32, altura: f32) -> Div {
         self.pagina_baixa = altura < 520.0;
         match tl {
-            Tela::Inicio => self.tela_inicio(p, v, largura, cx),
-            Tela::Buscar => self.tela_buscar(p, v, largura, cx),
-            Tela::Descobrir => self.tela_descobrir(p, v, largura, altura, cx),
+            Tela::Inicio => self.tela_inicio(p, ds, largura),
+            Tela::Buscar => self.tela_buscar(p, ds, largura),
+            Tela::Descobrir => self.tela_descobrir(p, ds, largura, altura),
             // nada carregado: o "Tocando agora" vira a página de início
-            Tela::Tocando if self.atual.is_none() => self.tela_inicio(p, v, largura, cx),
-            Tela::Tocando => self.tela_tocando(p, v, largura, altura, cx),
-            Tela::Config => self.tela_config(p, v, cx),
+            Tela::Tocando if self.atual.is_none() => self.tela_inicio(p, ds, largura),
+            Tela::Tocando => self.tela_tocando(p, ds, largura, altura),
+            Tela::Config => self.tela_config(p, ds),
             Tela::Playlists => {
-                let pg = self.tela_playlists(p, v, largura, cx);
-                self.com_fichas(tl, pg, v, cx)
+                let pg = self.tela_playlists(p, ds, largura);
+                self.com_fichas(tl, pg, ds)
             }
-            Tela::Soulseek => self.tela_soulseek(p, v, largura, cx),
-            Tela::Comunidade => self.tela_comunidade(p, v, largura, cx),
-            Tela::Esteira => self.tela_esteira(p, v, largura, cx),
-            Tela::Aparelhos => self.tela_aparelhos(p, v, largura, cx),
-            Tela::Estatisticas => self.tela_estatisticas(p, v, largura, cx),
-            Tela::Feedback => self.tela_feedback(p, v, largura, cx),
-            Tela::Spotify => self.tela_spotify(p, v, cx),
-            Tela::Verificador => self.tela_verificador(p, v, altura, cx),
-            Tela::Plugins => self.tela_plugins(p, v, cx),
-            Tela::Repetidas => self.tela_repetidas(p, v, cx),
-            Tela::Verificacoes => self.tela_verificacoes(p, v, cx),
-            Tela::Notificacoes => self.tela_notificacoes(p, v, cx),
-            Tela::Guia => self.tela_guia(p, v, cx),
+            Tela::Soulseek => self.tela_soulseek(p, ds, largura),
+            Tela::Comunidade => self.tela_comunidade(p, ds, largura),
+            Tela::Esteira => self.tela_esteira(p, ds, largura),
+            Tela::Aparelhos => self.tela_aparelhos(p, ds, largura),
+            Tela::Estatisticas => self.tela_estatisticas(p, ds, largura),
+            Tela::Feedback => self.tela_feedback(p, ds, largura),
+            Tela::Spotify => self.tela_spotify(p, ds),
+            Tela::Verificador => self.tela_verificador(p, ds, altura),
+            Tela::Plugins => self.tela_plugins(p, ds),
+            Tela::Repetidas => self.tela_repetidas(p, ds),
+            Tela::Verificacoes => self.tela_verificacoes(p, ds),
+            Tela::Notificacoes => self.tela_notificacoes(p, ds),
+            Tela::Guia => self.tela_guia(p, ds),
             Tela::Albuns | Tela::Artistas | Tela::Generos | Tela::Faixas | Tela::Pastas => {
-                let pg = self.tela_colecao(tl, p, v, largura, altura, cx);
+                let pg = self.tela_colecao(tl, p, ds, largura, altura);
                 if self.detalhe.is_none() && tl != Tela::Pastas {
-                    self.com_fichas(tl, pg, v, cx)
+                    self.com_fichas(tl, pg, ds)
                 } else {
                     pg
                 }
@@ -579,7 +588,8 @@ impl Casca {
 
     // ------------------------------------------------------------------ paleta
 
-    pub(crate) fn aviso_vista(&mut self, v: &V, cx: &mut Context<Self>) -> Option<AnyElement> {
+    pub(crate) fn aviso_vista(&mut self, ds: &mut Desenho) -> Option<AnyElement> {
+        let v = ds.v;
         // um erro se relata dali mesmo, com o texto já no formulário
         let relatar = self
             .aviso
@@ -598,11 +608,11 @@ impl Casca {
                     .font_weight(peso(600.0))
                     .text_color(hsla(cor::misturar(v.acento, v.p.text, 0.35 * h)))
                     .child(tr!("Relatar isso"))
-                    .on_hover(cx.listener(|me, e: &bool, _, cx| {
+                    .on_hover(ds.cx.listener(|me, e: &bool, _, cx| {
                         me.alvo("h_aviso_relatar", "snappy", if *e { 1.0 } else { 0.0 });
                         cx.notify();
                     }))
-                    .on_click(cx.listener(move |me, _, w, cx| {
+                    .on_click(ds.cx.listener(move |me, _, w, cx| {
                         let a = crate::telas::feedback::AcaoFeedback::Relatar(e.clone());
                         me.executar(&Acao::Feedback(a), w, cx);
                     }))
@@ -618,11 +628,11 @@ impl Casca {
                 .text_color(hsla(cor::misturar(v.acento, v.p.text, 0.35 * h)))
                 .child(tr!("Desfazer"))
                 .botao_a11y(tr!("Desfazer"))
-                .on_hover(cx.listener(|me, e: &bool, _, cx| {
+                .on_hover(ds.cx.listener(|me, e: &bool, _, cx| {
                     me.alvo("h_aviso_desfazer", "snappy", if *e { 1.0 } else { 0.0 });
                     cx.notify();
                 }))
-                .on_click(cx.listener(move |me, _, w, cx| {
+                .on_click(ds.cx.listener(move |me, _, w, cx| {
                     if let Some(a) = me.aviso.as_mut() {
                         a.desfazer = None;
                         a.mola.ir(0.0);
@@ -650,11 +660,11 @@ impl Casca {
             .child(ico("x", 14.0, v.tenue()))
             .tooltip(|w, cx| Tooltip::new(tr!("Fechar")).build(w, cx))
             .botao_a11y(tr!("Fechar"))
-            .on_hover(cx.listener(|me, e: &bool, _, cx| {
+            .on_hover(ds.cx.listener(|me, e: &bool, _, cx| {
                 me.alvo("h_aviso_x", "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();
             }))
-            .on_click(cx.listener(|me, _, _, cx| {
+            .on_click(ds.cx.listener(|me, _, _, cx| {
                 if let Some(a) = me.aviso.as_mut() {
                     a.mola.ir(0.0);
                 }
@@ -856,7 +866,7 @@ impl Render for Casca {
         self.quadro_foco(window, cx);
         self.quadro_teclado(digitando_agora(self, window, cx), window, cx);
         let v = self.v_quadro();
-        self.tema_dos_componentes(&v, cx);
+        self.tema_dos_componentes(&mut Desenho { v: &v, cx });
         CORES_FOCO.with(|c| c.set((v.ac(), hsla(v.p.bg))));
 
         let vp = window.viewport_size();
@@ -924,7 +934,7 @@ impl Render for Casca {
         if let Some(ant) = self.tela_anterior {
             let saida = (1.0 - p * 1.6).clamp(0.0, 1.0);
             if saida > 0.0 {
-                let pag = self.pagina(ant, 1.0, &v, area_l, area_a, cx);
+                let pag = self.pagina(ant, 1.0, &mut Desenho { v: &v, cx }, area_l, area_a);
                 conteudo = conteudo.child(
                     div()
                         .absolute()
@@ -943,7 +953,7 @@ impl Render for Casca {
         let pag = if coberta {
             div()
         } else {
-            self.pagina(self.tela, p, &v, area_l, area_a, cx)
+            self.pagina(self.tela, p, &mut Desenho { v: &v, cx }, area_l, area_a)
         };
         let rolavel = false;
         let mut camada = div()
@@ -962,12 +972,13 @@ impl Render for Casca {
         // a barra do TitleBar não encolhe abaixo do conteúdo (flex_shrink_0): com muitas abas ela empurrava
         // minimizar/maximizar/fechar para fora da janela. Numa camada absoluta o conteúdo não impõe largura
         // mínima: as abas encolhem e o que sobrar é cortado, e os botões da janela ficam sempre.
-        let conteudo_titulo = div()
-            .flex_1()
-            .h_full()
-            .min_w_0()
-            .relative()
-            .child(self.barra_topo(&v, window, cx).absolute().top_0().left_0().size_full());
+        let conteudo_titulo = div().flex_1().h_full().min_w_0().relative().child(
+            self.barra_topo(&mut Desenho { v: &v, cx }, window)
+                .absolute()
+                .top_0()
+                .left_0()
+                .size_full(),
+        );
         // com a barra do Windows (opção), a faixa de cima fica só com o nome e a busca, sem
         // arrastar a janela nem botões de janela
         let barra_titulo = if self.barra_sistema {
@@ -985,18 +996,18 @@ impl Render for Casca {
                 .into_any_element()
         };
 
-        let lateral = com_lateral.then(|| self.lateral_biblioteca(&v, cx));
-        let barra = self.barra(&v, largura, cx);
-        let paleta = self.paleta_vista(&v, cx);
-        let aviso = self.aviso_vista(&v, cx);
+        let lateral = com_lateral.then(|| self.lateral_biblioteca(&mut Desenho { v: &v, cx }));
+        let barra = self.barra(&mut Desenho { v: &v, cx }, largura);
+        let paleta = self.paleta_vista(&mut Desenho { v: &v, cx });
+        let aviso = self.aviso_vista(&mut Desenho { v: &v, cx });
         if aviso.is_none() {
             self.aviso_altura.set(0.0);
         }
-        let capa_cheia = self.capa_cheia_vista(&v, largura, altura, cx);
+        let capa_cheia = self.capa_cheia_vista(&mut Desenho { v: &v, cx }, largura, altura);
         let voo = self.voo_vista(&v);
-        let menu_ctx = self.menu_ctx_vista(&v, largura, altura, cx);
+        let menu_ctx = self.menu_ctx_vista(&mut Desenho { v: &v, cx }, largura, altura);
         let antes = self.dialogos.guarda.geracao_vista();
-        let dialogo = self.dialogo_vista(&v, largura, altura, cx);
+        let dialogo = self.dialogo_vista(&mut Desenho { v: &v, cx }, largura, altura);
         if dialogo.is_some() && self.dialogos.guarda.geracao_vista() != antes {
             // o foco pode ter ficado num campo que saiu da tela (o do passo anterior, o da página de antes): sem
             // isto o Esc e o Enter não chegam ao diálogo. Depois do desenho, quando os campos dele já existem.
@@ -1009,9 +1020,9 @@ impl Render for Casca {
                 });
             });
         }
-        let suspenso = self.suspenso_vista(&v, largura, altura, cx);
-        let soltar = self.painel_soltar(&v, cx);
-        let boas_vindas = self.boas_vindas_vista(&v, largura, cx);
+        let suspenso = self.suspenso_vista(&mut Desenho { v: &v, cx }, largura, altura);
+        let soltar = self.painel_soltar(&mut Desenho { v: &v, cx });
+        let boas_vindas = self.boas_vindas_vista(&mut Desenho { v: &v, cx }, largura);
 
         let mut raiz = div()
             .size_full()
@@ -1444,7 +1455,7 @@ impl Render for Casca {
                 .size_0(),
             );
         }
-        if let Some(c) = self.cartao_letra(&v, cx) {
+        if let Some(c) = self.cartao_letra(&mut Desenho { v: &v, cx }) {
             raiz = raiz.child(c);
         }
         let esquerda = if com_lateral && lay.lateral != crate::layout::Lado::Direita {
@@ -1452,10 +1463,15 @@ impl Render for Casca {
         } else {
             0.0
         };
-        if let Some(c) = self.guia_acomp_vista(&v, (largura, altura), esquerda, lay.barra_em_cima, cx) {
+        if let Some(c) = self.guia_acomp_vista(
+            &mut Desenho { v: &v, cx },
+            (largura, altura),
+            esquerda,
+            lay.barra_em_cima,
+        ) {
             raiz = raiz.child(c);
         }
-        if let Some(c) = self.guia_dica_vista(&v, lay.barra_em_cima, cx) {
+        if let Some(c) = self.guia_dica_vista(&mut Desenho { v: &v, cx }, lay.barra_em_cima) {
             raiz = raiz.child(c);
         }
         if let Some(c) = voo {

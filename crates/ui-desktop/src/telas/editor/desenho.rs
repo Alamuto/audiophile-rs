@@ -16,7 +16,8 @@ fn a(x: AcaoEditor) -> Acao {
 }
 
 impl Casca {
-    pub(crate) fn dialogo_editar(&mut self, v: &V, altura: f32, cx: &mut Context<Self>) -> Div {
+    pub(crate) fn dialogo_editar(&mut self, ds: &mut Desenho, altura: f32) -> Div {
+        let v = ds.v;
         let Some(e) = self.editor.as_ref() else { return div() };
         let (n, lendo) = (e.caminhos.len(), e.lendo);
         let feitos = e.feitos.as_ref().map(|f| f.load(Ordering::Relaxed));
@@ -27,7 +28,7 @@ impl Casca {
             .iter()
             .filter_map(|(c, ent)| {
                 let antes = e.antes.get(c)?.as_ref()?;
-                (!lendo && ent.read(cx).value().as_ref() != antes.as_str()).then(|| (*c, antes.clone()))
+                (!lendo && ent.read(ds.cx).value().as_ref() != antes.as_str()).then(|| (*c, antes.clone()))
             })
             .collect();
         let nome = e.caminhos[0]
@@ -95,13 +96,16 @@ impl Casca {
                     .justify_center()
                     .child(ico("image-plus", 28.0, gpui_kit::white())),
             )
-            .on_hover(cx.listener(|me, e: &bool, _, cx| {
+            .on_hover(ds.cx.listener(|me, e: &bool, _, cx| {
                 me.alvo("h_ed_capa", "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();
             }))
-            .on_click(cx.listener(|me, _, w, cx| me.executar(&a(AcaoEditor::CapaEscolher), w, cx)))
+            .on_click(
+                ds.cx
+                    .listener(|me, _, w, cx| me.executar(&a(AcaoEditor::CapaEscolher), w, cx)),
+            )
             .drag_over::<gpui_kit::ExternalPaths>(move |d, _, _, _| d.border_color(hsla(acento)))
-            .on_drop(cx.listener(|me, p: &gpui_kit::ExternalPaths, w, cx| {
+            .on_drop(ds.cx.listener(|me, p: &gpui_kit::ExternalPaths, w, cx| {
                 if let Some(x) = p.paths().first() {
                     me.executar(&a(AcaoEditor::CapaDe(x.clone())), w, cx);
                 }
@@ -114,8 +118,7 @@ impl Casca {
                     "download",
                     tr!("Salvar a capa num arquivo"),
                     false,
-                    v,
-                    cx,
+                    ds,
                     a(AcaoEditor::CapaSalvar),
                 ))
                 .child(self.mini_botao(
@@ -123,8 +126,7 @@ impl Casca {
                     "trash-2",
                     tr!("Tirar a capa"),
                     false,
-                    v,
-                    cx,
+                    ds,
                     a(AcaoEditor::CapaTirar),
                 ));
         }
@@ -172,7 +174,10 @@ impl Casca {
                             .botao_a11y(tr!("Voltar ao que estava"))
                             .child(ico("rotate-ccw", 12.0, v.ac()))
                             .child(div().min_w_0().truncate().child(trf!("Antes: {a0}", a0 = era)))
-                            .on_click(cx.listener(move |me, _, w, cx| me.executar(&a(AcaoEditor::Voltar(c)), w, cx))),
+                            .on_click(
+                                ds.cx
+                                    .listener(move |me, _, w, cx| me.executar(&a(AcaoEditor::Voltar(c)), w, cx)),
+                            ),
                     )
                 });
             let curto = matches!(c, Campo::Data | Campo::Genero | Campo::Faixa | Campo::Disco);
@@ -197,8 +202,7 @@ impl Casca {
             "dlg_medir",
             tr!("Medir o volume"),
             Estilo::Secundario,
-            v,
-            cx,
+            ds,
             a(AcaoEditor::MedirVolume),
         );
         let sugerir = tem_plugins.then(|| {
@@ -206,8 +210,7 @@ impl Casca {
                 "dlg_sugerir",
                 tr!("Procurar dados"),
                 Estilo::Secundario,
-                v,
-                cx,
+                ds,
                 a(AcaoEditor::Sugestoes),
             )
         });
@@ -215,21 +218,19 @@ impl Casca {
             "dlg_cancelar",
             tr!("Cancelar"),
             Estilo::Secundario,
-            v,
-            cx,
+            ds,
             Acao::Lista(AcaoLista::Fechar),
         );
         let salvar = self.botao_dialogo(
             "dlg_ok",
             tr!("Salvar"),
             Estilo::Primario,
-            v,
-            cx,
+            ds,
             Acao::Lista(AcaoLista::Confirmar),
         );
         let andamento = feitos.map(|f| {
             if !self.aparencia.reduzido {
-                self.agendar_tique(std::time::Duration::from_millis(80), cx);
+                self.agendar_tique(std::time::Duration::from_millis(80), ds.cx);
             }
             let k = (f as f32 / n as f32).clamp(0.03, 1.0);
             div()

@@ -100,7 +100,8 @@ impl Casca {
     }
 
     /// A linha do bloco "Letras" nas Configurações → Serviços.
-    pub(crate) fn linha_letras_massa(&mut self, v: &V, cx: &mut Context<Self>) -> Linha {
+    pub(crate) fn linha_letras_massa(&mut self, ds: &mut Desenho) -> Linha {
+        let v = ds.v;
         let lrclib = self.motor.config().servicos.baixar_letras;
         let plugins = !self.motor.plugins().ativos(engine::plugins::Tipo::Letras).is_empty();
         let fontes = match (plugins, lrclib) {
@@ -129,8 +130,7 @@ impl Casca {
                         tr!("Cancelar")
                     },
                     false,
-                    v,
-                    cx,
+                    ds,
                     Acao::Letras(AcaoLetras::Cancelar),
                 );
                 div()
@@ -176,8 +176,7 @@ impl Casca {
                     Some("text-search"),
                     tr!("Todas sem sincronizada"),
                     true,
-                    v,
-                    cx,
+                    ds,
                     Acao::Letras(AcaoLetras::Procurar(false)),
                 );
                 let faltam = self.botao(
@@ -185,8 +184,7 @@ impl Casca {
                     None,
                     tr!("Só as que faltam"),
                     false,
-                    v,
-                    cx,
+                    ds,
                     Acao::Letras(AcaoLetras::Procurar(true)),
                 );
                 let (todas, faltam) = if pode {
@@ -224,8 +222,7 @@ impl Casca {
             fontes,
             None,
             None,
-            v,
-            cx,
+            ds,
         );
         Linha {
             titulo: cab.titulo,

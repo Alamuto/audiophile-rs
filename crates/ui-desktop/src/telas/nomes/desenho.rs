@@ -1,6 +1,6 @@
 //! O diálogo de pastas e nomes (Configurações › Coleção) e a linha das capas guardadas (Avançado).
 
-use gpui_kit::{Context, Div, SharedString, div, px};
+use gpui_kit::{Div, SharedString, div, px};
 
 use crate::app::{Acao, Casca};
 use crate::render::dialogos::Estilo;
@@ -19,10 +19,10 @@ impl Casca {
         id: String,
         rotulo: &'static str,
         ligada: bool,
-        v: &V,
-        cx: &mut Context<Self>,
+        ds: &mut Desenho,
         acao: AcaoNomes,
     ) -> gpui_kit::Stateful<Div> {
+        let v = ds.v;
         let fundo = v.ac_a(0.12);
         tipo(div(), t().tipo.caption)
             .id(SharedString::from(id))
@@ -35,7 +35,7 @@ impl Casca {
             .cursor_pointer()
             .hover(move |s| s.bg(fundo))
             .child(i18n::traduzir(rotulo).to_string())
-            .on_click(cx.listener(move |me, _, w, cx| me.executar(&a(acao.clone()), w, cx)))
+            .on_click(ds.cx.listener(move |me, _, w, cx| me.executar(&a(acao.clone()), w, cx)))
     }
 
     fn linha_exemplo(p: &Previa, v: &V) -> Div {
@@ -59,26 +59,21 @@ impl Casca {
         l.child(div().flex_1().min_w_0().truncate().child(p.nome.clone()))
     }
 
-    pub(crate) fn dialogo_nomes(&mut self, v: &V, cx: &mut Context<Self>) -> Div {
+    pub(crate) fn dialogo_nomes(&mut self, ds: &mut Desenho) -> Div {
+        let v = ds.v;
         let Some(campo) = self.nomes_ui.campo.as_ref().map(|c| c.0.clone()) else {
             return div();
         };
-        let modelo = self.modelo_digitado(cx);
+        let modelo = self.modelo_digitado(ds.cx);
         let ruim = problema(&modelo);
         let mut modelos = div().flex().flex_wrap().gap(px(8.0));
         for (i, (nome, m)) in MODELOS.into_iter().enumerate() {
-            modelos = modelos.child(self.ficha_nome(
-                format!("nm_modelo_{i}"),
-                nome,
-                m == modelo,
-                v,
-                cx,
-                AcaoNomes::Modelo(m),
-            ));
+            modelos =
+                modelos.child(self.ficha_nome(format!("nm_modelo_{i}"), nome, m == modelo, ds, AcaoNomes::Modelo(m)));
         }
         let mut partes = div().mt(px(10.0)).flex().flex_wrap().gap(px(6.0));
         for (i, (nome, p)) in PARTES.into_iter().enumerate() {
-            partes = partes.child(self.ficha_nome(format!("nm_parte_{i}"), nome, false, v, cx, AcaoNomes::Parte(p)));
+            partes = partes.child(self.ficha_nome(format!("nm_parte_{i}"), nome, false, ds, AcaoNomes::Parte(p)));
         }
         let exemplos = self
             .colecao
@@ -119,16 +114,14 @@ impl Casca {
             "dlg_cancelar",
             tr!("Cancelar"),
             Estilo::Secundario,
-            v,
-            cx,
+            ds,
             Acao::Lista(AcaoLista::Fechar),
         );
         let ok = self.botao_dialogo(
             "dlg_ok",
             tr!("Usar"),
             Estilo::Primario,
-            v,
-            cx,
+            ds,
             Acao::Lista(AcaoLista::Confirmar),
         );
         div()
@@ -163,7 +156,7 @@ impl Casca {
     }
 
     /// Configurações › Coleção.
-    pub(crate) fn linha_nomes(&mut self, v: &V, cx: &mut Context<Self>) -> Linha {
+    pub(crate) fn linha_nomes(&mut self, ds: &mut Desenho) -> Linha {
         let atual = self.motor.config().esteira.padrao_nomes.clone();
         let sub = MODELOS.iter().find(|(_, m)| *m == atual).map_or_else(
             || atual.clone(),
@@ -180,8 +173,7 @@ impl Casca {
             Some("pencil"),
             tr!("Mudar"),
             false,
-            v,
-            cx,
+            ds,
             a(AcaoNomes::Abrir),
         );
         self.linha_cfg(
@@ -191,14 +183,14 @@ impl Casca {
             &sub,
             Some(mudar.into_any_element()),
             None,
-            v,
-            cx,
+            ds,
         )
     }
 
     /// Configurações › Avançado.
-    pub(crate) fn linha_capas_guardadas(&mut self, v: &V, cx: &mut Context<Self>) -> Linha {
-        self.medir_capas(cx);
+    pub(crate) fn linha_capas_guardadas(&mut self, ds: &mut Desenho) -> Linha {
+        let v = ds.v;
+        self.medir_capas(ds.cx);
         let b = crate::telas::slsk::bytes;
         let (sub, sobra) = match self.nomes_ui.capas {
             None => (tr!("Medindo…").to_owned(), 0),
@@ -221,8 +213,7 @@ impl Casca {
                     Some("trash-2"),
                     tr!("Limpar"),
                     false,
-                    v,
-                    cx,
+                    ds,
                     a(AcaoNomes::LimparCapas),
                 )
                 .into_any_element(),
@@ -230,15 +221,6 @@ impl Casca {
         } else {
             None
         };
-        self.linha_cfg(
-            "cfg_capas_l",
-            "image",
-            tr!("Capas guardadas"),
-            &sub,
-            controle,
-            None,
-            v,
-            cx,
-        )
+        self.linha_cfg("cfg_capas_l", "image", tr!("Capas guardadas"), &sub, controle, None, ds)
     }
 }

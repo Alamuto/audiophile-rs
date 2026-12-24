@@ -127,9 +127,9 @@ impl Casca {
         nota: u32,
         tamanho: f32,
         vazias: f32,
-        v: &V,
-        cx: &mut Context<Self>,
+        ds: &mut Desenho,
     ) -> Stateful<Div> {
+        let v = ds.v;
         if !self.motor.config().avaliacao.mostrar_estrelas {
             return div().id(id);
         }
@@ -168,7 +168,7 @@ impl Casca {
                     .aria_label(trf!("Nota {k} de 5", k = k))
                     .opacity(if cheia || sobre.is_some() { 1.0 } else { vazias })
                     .child(ico(if cheia { "star-fill" } else { "star" }, tamanho * escala, cor))
-                    .on_hover(cx.listener(move |me, e: &bool, _, cx| {
+                    .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
                         if *e {
                             me.listas.hover_estrela = Some((id2.clone(), k));
                         } else if me
@@ -181,7 +181,7 @@ impl Casca {
                         }
                         cx.notify();
                     }))
-                    .on_click(cx.listener(move |me, _, w, cx| {
+                    .on_click(ds.cx.listener(move |me, _, w, cx| {
                         cx.stop_propagation();
                         let n = if k == nota { 0 } else { k };
                         let chave = format!("est_{id3}");
@@ -216,9 +216,9 @@ impl Casca {
         caminhos: Vec<String>,
         amada: bool,
         tamanho: f32,
-        v: &V,
-        cx: &mut Context<Self>,
+        ds: &mut Desenho,
     ) -> Stateful<Div> {
+        let v = ds.v;
         if !self.motor.config().avaliacao.mostrar_amei {
             return div().id(id);
         }
@@ -242,11 +242,11 @@ impl Casca {
             .child(ico(if amada { "heart-fill" } else { "heart" }, tamanho * pulso, cor))
             .tooltip(move |w, cx| Tooltip::new(if amada { tr!("Tirar do “amei”") } else { tr!("Amei") }).build(w, cx))
             .botao_a11y(if amada { tr!("Tirar do “amei”") } else { tr!("Amei") })
-            .on_hover(cx.listener(move |me, e: &bool, _, cx| {
+            .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
                 me.alvo(&format!("h_{id}"), "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();
             }))
-            .on_click(cx.listener(move |me, _, w, cx| {
+            .on_click(ds.cx.listener(move |me, _, w, cx| {
                 cx.stop_propagation();
                 me.executar(
                     &l(AcaoLista::Amar {
@@ -261,23 +261,24 @@ impl Casca {
 
     // ------------------------------------------------------------------ tela
 
-    pub(crate) fn tela_playlists(&mut self, p: f32, v: &V, largura: f32, cx: &mut Context<Self>) -> Div {
+    pub(crate) fn tela_playlists(&mut self, p: f32, ds: &mut Desenho, largura: f32) -> Div {
+        let v = ds.v;
         if self.colecao.is_none() {
             return self.esqueleto(Tela::Faixas, p, v, largura);
         }
         if self.listas.playlists.is_empty() && self.listas.pastas.is_empty() {
-            return self.sem_playlists(p, v, cx);
+            return self.sem_playlists(p, ds);
         }
         let sel = self.listas.selecionada().cloned();
         if largura - LARGURA_ARVORE - 57.0 < DETALHE_MIN {
             return match sel.filter(|_| !self.listas.arvore_na_frente) {
-                Some(pl) => div().size_full().child(self.detalhe_playlist(pl, true, p, v, cx)),
-                None => Self::entrar(self.arvore_vista(p, v, cx).w_full(), 0, p).h_full(),
+                Some(pl) => div().size_full().child(self.detalhe_playlist(pl, true, p, ds)),
+                None => Self::entrar(self.arvore_vista(p, ds).w_full(), 0, p).h_full(),
             };
         }
-        let arvore = self.arvore_vista(p, v, cx);
+        let arvore = self.arvore_vista(p, ds);
         let detalhe = match sel {
-            Some(pl) => self.detalhe_playlist(pl, false, p, v, cx).into_any_element(),
+            Some(pl) => self.detalhe_playlist(pl, false, p, ds).into_any_element(),
             None => self.nada_selecionado(v).into_any_element(),
         };
         div()
@@ -295,14 +296,14 @@ impl Casca {
             .child(div().flex_1().min_w_0().h_full().child(detalhe))
     }
 
-    fn sem_playlists(&mut self, p: f32, v: &V, cx: &mut Context<Self>) -> Div {
+    fn sem_playlists(&mut self, p: f32, ds: &mut Desenho) -> Div {
+        let v = ds.v;
         let criar = self.botao(
             "pl_vazio_criar",
             Some("list-plus"),
             tr!("Criar playlist"),
             true,
-            v,
-            cx,
+            ds,
             l(AcaoLista::NovaPlaylist {
                 pasta: None,
                 caminhos: Vec::new(),
@@ -313,8 +314,7 @@ impl Casca {
             Some("sparkles"),
             tr!("Lista inteligente"),
             false,
-            v,
-            cx,
+            ds,
             l(AcaoLista::NovaInteligente {
                 pasta: None,
                 modelo: None,
@@ -325,8 +325,7 @@ impl Casca {
             Some("download"),
             tr!("Importar"),
             false,
-            v,
-            cx,
+            ds,
             l(AcaoLista::Importar),
         );
         let spotify = self.botao(
@@ -334,8 +333,7 @@ impl Casca {
             Some("heart"),
             tr!("Trazer do Spotify"),
             false,
-            v,
-            cx,
+            ds,
             Acao::Spotify(AcaoSpotify::Abrir),
         );
         let youtube = self.botao(
@@ -343,8 +341,7 @@ impl Casca {
             Some("link"),
             tr!("Trazer do YouTube"),
             false,
-            v,
-            cx,
+            ds,
             Acao::Spotify(AcaoSpotify::AbrirYouTube(None)),
         );
         div()
@@ -569,7 +566,8 @@ impl Casca {
         ]
     }
 
-    fn arvore_vista(&mut self, p: f32, v: &V, cx: &mut Context<Self>) -> Div {
+    fn arvore_vista(&mut self, p: f32, ds: &mut Desenho) -> Div {
+        let v = ds.v;
         let h_mais = self.v("h_pl_mais", 0.0);
         let mais = div()
             .id("pl_mais")
@@ -583,11 +581,11 @@ impl Casca {
             .child(ico("list-plus", 16.0, v.ac()))
             .tooltip(|w, cx| Tooltip::new(tr!("Criar ou importar")).build(w, cx))
             .botao_a11y(tr!("Criar ou importar"))
-            .on_hover(cx.listener(|me, e: &bool, _, cx| {
+            .on_hover(ds.cx.listener(|me, e: &bool, _, cx| {
                 me.alvo("h_pl_mais", "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();
             }))
-            .on_click(cx.listener(|me, e: &gpui_kit::ClickEvent, _, cx| {
+            .on_click(ds.cx.listener(|me, e: &gpui_kit::ClickEvent, _, cx| {
                 cx.stop_propagation();
                 let itens = me.itens_mais();
                 me.abrir_suspenso(
@@ -607,7 +605,7 @@ impl Casca {
             .pb(px(14.0))
             .rounded(px(t().raio.medium))
             .drag_over::<ArrastoBib>(move |s, _, _, _| s.bg(realce))
-            .on_drop(cx.listener(|me, a: &ArrastoBib, w, cx| {
+            .on_drop(ds.cx.listener(|me, a: &ArrastoBib, w, cx| {
                 if let Some(id) = a.playlist {
                     me.executar(&l(AcaoLista::MoverPara { id, pasta: None }), w, cx);
                 }
@@ -634,7 +632,7 @@ impl Casca {
             .flex_col()
             .gap(px(2.0));
         for (i, (nivel, no)) in self.listas.arvore().into_iter().enumerate() {
-            let linha = self.linha_arvore(nivel, no, v, cx);
+            let linha = self.linha_arvore(nivel, no, ds);
             lista = lista.child(Self::entrar(linha, i + 1, p));
         }
         div()
@@ -647,7 +645,8 @@ impl Casca {
             .child(lista)
     }
 
-    fn linha_arvore(&mut self, nivel: usize, no: NoArvore, v: &V, cx: &mut Context<Self>) -> Div {
+    fn linha_arvore(&mut self, nivel: usize, no: NoArvore, ds: &mut Desenho) -> Div {
+        let v = ds.v;
         let (chave, nome_ico, nome, conta, sel, aberta, id) = match no {
             NoArvore::Pasta(id) => {
                 let Some(pa) = self.listas.pasta(id) else { return div() };
@@ -731,7 +730,7 @@ impl Casca {
             // playlist: miniatura com as capas, nome e "N faixas" embaixo
             Some(n) => {
                 let capas = self.listas.capas.get(&id).cloned().unwrap_or_default();
-                let mini = self.mosaico_capas(capas, nome_ico == "sparkles", MINI_ARVORE, v, cx);
+                let mini = self.mosaico_capas(capas, nome_ico == "sparkles", MINI_ARVORE, ds);
                 let sub = if nome_ico == "sparkles" {
                     trf!("Inteligente · {a0}", a0 = plural(n, tr!("faixa"), tr!("faixas")))
                 } else {
@@ -762,11 +761,11 @@ impl Casca {
         }
         let ch = chave.clone();
         d = d
-            .on_hover(cx.listener(move |me, e: &bool, _, cx| {
+            .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
                 me.alvo(&ch, "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();
             }))
-            .on_click(cx.listener(move |me, _, w, cx| {
+            .on_click(ds.cx.listener(move |me, _, w, cx| {
                 let a = match no {
                     NoArvore::Pasta(id) => AcaoLista::AlternarPasta(id),
                     NoArvore::Playlist(id) => AcaoLista::Selecionar(id),
@@ -775,7 +774,7 @@ impl Casca {
             }))
             .on_mouse_down(
                 MouseButton::Right,
-                cx.listener(move |me, e: &MouseDownEvent, w, cx| {
+                ds.cx.listener(move |me, e: &MouseDownEvent, w, cx| {
                     let itens = match no {
                         NoArvore::Pasta(id) => me.itens_da_pasta(id),
                         NoArvore::Playlist(id) => {
@@ -803,7 +802,7 @@ impl Casca {
             NoArvore::Pasta(pasta) => {
                 d = d
                     .drag_over::<ArrastoBib>(move |s, _, _, _| s.bg(realce))
-                    .on_drop(cx.listener(move |me, a: &ArrastoBib, w, cx| {
+                    .on_drop(ds.cx.listener(move |me, a: &ArrastoBib, w, cx| {
                         if let Some(id) = a.playlist {
                             me.executar(&l(AcaoLista::MoverPara { id, pasta: Some(pasta) }), w, cx);
                         }
@@ -814,14 +813,7 @@ impl Casca {
     }
 
     /// Até quatro capas diferentes da playlist num mosaico 2×2 (uma só: inteira; nenhuma: o ícone).
-    fn mosaico(
-        &mut self,
-        itens: &[ItemLista],
-        inteligente: bool,
-        lado: f32,
-        v: &V,
-        cx: &mut Context<Self>,
-    ) -> AnyElement {
+    fn mosaico(&mut self, itens: &[ItemLista], inteligente: bool, lado: f32, ds: &mut Desenho) -> AnyElement {
         let mut capas: Vec<String> = Vec::new();
         if let Some(c) = self.colecao.clone() {
             for it in itens {
@@ -835,7 +827,7 @@ impl Casca {
                 }
             }
         }
-        self.mosaico_capas(capas, inteligente, lado, v, cx)
+        self.mosaico_capas(capas, inteligente, lado, ds)
     }
 
     /// O mosaico a partir das capas já escolhidas (miniaturas da lista e cabeça da playlist).
@@ -844,9 +836,9 @@ impl Casca {
         capas: Vec<String>,
         inteligente: bool,
         lado: f32,
-        v: &V,
-        cx: &mut Context<Self>,
+        ds: &mut Desenho,
     ) -> AnyElement {
+        let v = ds.v;
         let r = t().raio.card.min(lado * 0.14);
         let sombra_n = if lado > 64.0 { 3 } else { 1 };
         if capas.len() < 4 {
@@ -854,7 +846,7 @@ impl Casca {
                 return div()
                     .rounded(px(r))
                     .shadow(sombra(sombra_n, self.escuro()))
-                    .child(self.capa_grade_el(Some(&h), lado, r, v, cx))
+                    .child(self.capa_grade_el(Some(&h), lado, r, ds))
                     .into_any_element();
             }
             return div()
@@ -888,7 +880,7 @@ impl Casca {
             .flex()
             .flex_wrap();
         for h in capas {
-            grade = grade.child(self.capa_grade_el(Some(&h), meio, 0.0, v, cx));
+            grade = grade.child(self.capa_grade_el(Some(&h), meio, 0.0, ds));
         }
         grade.into_any_element()
     }
@@ -899,9 +891,9 @@ impl Casca {
         pl: core_store::Playlist,
         estreita: bool,
         p: f32,
-        v: &V,
-        cx: &mut Context<Self>,
+        ds: &mut Desenho,
     ) -> Stateful<Div> {
+        let v = ds.v;
         let itens = self.listas.itens.clone();
         let regras = Regras::de_json(&pl.regras);
         let inteligente = regras.is_some();
@@ -924,7 +916,7 @@ impl Casca {
         };
         self.alvo("pl_capa_lado", "smooth", alvo_lado);
         let lado = self.v("pl_capa_lado", alvo_lado);
-        let capa = self.mosaico(&itens, inteligente, lado, v, cx);
+        let capa = self.mosaico(&itens, inteligente, lado, ds);
         let mut sub = div().flex().items_center().flex_wrap().gap(px(6.0)).child(
             tipo(div(), t().tipo.body).text_color(v.fraco()).child(format!(
                 "{} · {}",
@@ -958,11 +950,11 @@ impl Casca {
                         Tooltip::new(tr!("Arquivos que saíram da coleção (movidos ou apagados)")).build(w, cx)
                     })
                     .botao_a11y(tr!("Arquivos que saíram da coleção (movidos ou apagados)"))
-                    .on_hover(cx.listener(|me, e: &bool, _, cx| {
+                    .on_hover(ds.cx.listener(|me, e: &bool, _, cx| {
                         me.alvo("h_faltando", "snappy", if *e { 1.0 } else { 0.0 });
                         cx.notify();
                     }))
-                    .on_click(cx.listener(|me, _, w, cx| {
+                    .on_click(ds.cx.listener(|me, _, w, cx| {
                         if let Some(id) = me.listas.sel {
                             me.executar(&l(AcaoLista::ProcurarSubstitutas(id, None)), w, cx);
                         }
@@ -970,12 +962,12 @@ impl Casca {
             );
         }
         if !inteligente {
-            let selos = self.selos_substitutas(v, cx);
+            let selos = self.selos_substitutas(ds);
             sub = sub.children(selos);
         }
         let faltam = self.listas.faltam.clone();
         if !faltam.is_empty() {
-            let selo = self.selo_que_faltam(faltam.len(), v, cx);
+            let selo = self.selo_que_faltam(faltam.len(), ds);
             sub = sub.child(selo);
         }
         let mut info = div()
@@ -1030,8 +1022,7 @@ impl Casca {
             Some("play"),
             tr!("Tocar"),
             true,
-            v,
-            cx,
+            ds,
             l(AcaoLista::Tocar {
                 aleatorio: false,
                 inicio: 0,
@@ -1042,8 +1033,7 @@ impl Casca {
             Some("shuffle"),
             tr!("Aleatório"),
             false,
-            v,
-            cx,
+            ds,
             l(AcaoLista::Tocar {
                 aleatorio: true,
                 inicio: 0,
@@ -1073,8 +1063,7 @@ impl Casca {
                     18.0,
                     false,
                     tr!("Ver as playlists"),
-                    v,
-                    cx,
+                    ds,
                     l(AcaoLista::VerArvore),
                 ))
             })
@@ -1086,8 +1075,7 @@ impl Casca {
                 Some("sliders-horizontal"),
                 tr!("Editar regras"),
                 false,
-                v,
-                cx,
+                ds,
                 l(AcaoLista::EditarRegras(id)),
             ));
             if regras.as_ref().is_some_and(|r| r.ordem == Ordem::Aleatoria) {
@@ -1097,8 +1085,7 @@ impl Casca {
                     16.0,
                     false,
                     tr!("Sortear outra ordem"),
-                    v,
-                    cx,
+                    ds,
                     l(AcaoLista::Sortear),
                 ));
             }
@@ -1120,11 +1107,11 @@ impl Casca {
             .child(ico("upload", 16.0, v.texto()))
             .child(tr!("Exportar"))
             .child(ico("chevron-down", 14.0, v.tenue()))
-            .on_hover(cx.listener(|me, e: &bool, _, cx| {
+            .on_hover(ds.cx.listener(|me, e: &bool, _, cx| {
                 me.alvo("h_pl_exportar", "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();
             }))
-            .on_click(cx.listener(move |me, e: &gpui_kit::ClickEvent, _, cx| {
+            .on_click(ds.cx.listener(move |me, e: &gpui_kit::ClickEvent, _, cx| {
                 cx.stop_propagation();
                 let itens = Formato::TODOS
                     .into_iter()
@@ -1153,11 +1140,11 @@ impl Casca {
                 .child(ico("ellipsis", 18.0, v.fraco()))
                 .tooltip(|w, cx| Tooltip::new(tr!("Mais")).build(w, cx))
                 .botao_a11y(tr!("Mais"))
-                .on_hover(cx.listener(|me, e: &bool, _, cx| {
+                .on_hover(ds.cx.listener(|me, e: &bool, _, cx| {
                     me.alvo("h_pl_tres", "snappy", if *e { 1.0 } else { 0.0 });
                     cx.notify();
                 }))
-                .on_click(cx.listener(move |me, e: &gpui_kit::ClickEvent, _, cx| {
+                .on_click(ds.cx.listener(move |me, e: &gpui_kit::ClickEvent, _, cx| {
                     cx.stop_propagation();
                     let itens = me.itens_da_playlist(id);
                     me.abrir_suspenso(
@@ -1177,7 +1164,7 @@ impl Casca {
             .child(capa)
             .child(info.child(botoes));
 
-        let filtros = if inteligente { self.fichas_filtro(v, cx) } else { None };
+        let filtros = if inteligente { self.fichas_filtro(ds) } else { None };
         let cab = div()
             .h(px(32.0))
             .px(px(12.0))
@@ -1202,7 +1189,7 @@ impl Casca {
             .child(div().w(px(if inteligente { 0.0 } else { 28.0 })));
 
         let corpo = if itens.is_empty() && faltam.is_empty() {
-            self.playlist_vazia(inteligente, id, v, cx).into_any_element()
+            self.playlist_vazia(inteligente, id, ds).into_any_element()
         } else {
             let vv = *v;
             let itens2 = itens.clone();
@@ -1211,12 +1198,12 @@ impl Casca {
             uniform_list(
                 "tabela_playlist",
                 itens.len() + faltam.len(),
-                cx.processor(move |me, r: std::ops::Range<usize>, _w, cx| {
+                ds.cx.processor(move |me, r: std::ops::Range<usize>, _w, cx| {
                     r.map(|i| {
                         if i >= itens2.len() {
-                            return me.linha_que_falta(i, &faltam[i - itens2.len()], &vv, cx);
+                            return me.linha_que_falta(i, &faltam[i - itens2.len()], &mut Desenho { v: &vv, cx });
                         }
-                        me.linha_playlist(i, &itens2[i], inteligente, &vv, cx)
+                        me.linha_playlist(i, &itens2[i], inteligente, &mut Desenho { v: &vv, cx })
                             .border_1()
                             .border_color(if cur == Some(i) {
                                 acc
@@ -1254,7 +1241,8 @@ impl Casca {
             )
     }
 
-    fn playlist_vazia(&mut self, inteligente: bool, id: i64, v: &V, cx: &mut Context<Self>) -> Div {
+    fn playlist_vazia(&mut self, inteligente: bool, id: i64, ds: &mut Desenho) -> Div {
+        let v = ds.v;
         let (icone, titulo, texto, botao) = if inteligente {
             (
                 "sparkles",
@@ -1265,8 +1253,7 @@ impl Casca {
                     Some("sliders-horizontal"),
                     tr!("Editar regras"),
                     true,
-                    v,
-                    cx,
+                    ds,
                     l(AcaoLista::EditarRegras(id)),
                 ),
             )
@@ -1280,8 +1267,7 @@ impl Casca {
                     Some("list-music"),
                     tr!("Ir para Faixas"),
                     true,
-                    v,
-                    cx,
+                    ds,
                     Acao::Ir(Tela::Faixas),
                 ),
             )
@@ -1313,14 +1299,8 @@ impl Casca {
             .child(div().mt(px(4.0)).child(botao))
     }
 
-    fn linha_playlist(
-        &mut self,
-        pos: usize,
-        it: &ItemLista,
-        inteligente: bool,
-        v: &V,
-        cx: &mut Context<Self>,
-    ) -> Stateful<Div> {
+    fn linha_playlist(&mut self, pos: usize, it: &ItemLista, inteligente: bool, ds: &mut Desenho) -> Stateful<Div> {
+        let v = ds.v;
         let c = self.colecao.clone();
         let chave = format!("hpl{pos}");
         let h = self.v(&chave, 0.0);
@@ -1414,7 +1394,7 @@ impl Casca {
                 .child(formatar_num(pos as u64 + 1))
                 .into_any_element()
         };
-        let capa = self.capa_grade_el(capa_h.as_deref(), 36.0, t().raio.small, v, cx);
+        let capa = self.capa_grade_el(capa_h.as_deref(), 36.0, t().raio.small, ds);
         let estrelas: AnyElement = if presente {
             let caminhos = Rc::new(vec![it.caminho.clone()]);
             self.estrelas_el(
@@ -1423,8 +1403,7 @@ impl Casca {
                 nota,
                 13.0,
                 0.35 * revelar(h),
-                v,
-                cx,
+                ds,
             )
             .w(px(98.0))
             .into_any_element()
@@ -1447,7 +1426,7 @@ impl Casca {
                 .child(ico("x", 14.0, v.fraco()))
                 .tooltip(|w, cx| Tooltip::new(tr!("Tirar da playlist")).build(w, cx))
                 .botao_a11y(tr!("Tirar da playlist"))
-                .on_click(cx.listener(move |me, _, w, cx| {
+                .on_click(ds.cx.listener(move |me, _, w, cx| {
                     cx.stop_propagation();
                     me.executar(&l(AcaoLista::RemoverPosicoes(vec![pos])), w, cx);
                 }))
@@ -1487,7 +1466,7 @@ impl Casca {
                     .justify_center()
                     .botao_a11y(tr!("Tocar"))
                     .child(num)
-                    .on_click(cx.listener(move |me, _, w, cx| {
+                    .on_click(ds.cx.listener(move |me, _, w, cx| {
                         cx.stop_propagation();
                         if presente {
                             me.executar(
@@ -1543,14 +1522,13 @@ impl Casca {
                                 crate::acesso_ui::tom(t().tom_aviso)
                             },
                             ir_artista,
-                            v,
-                            cx,
+                            ds,
                         )
                         .text_size(px(t().tipo.caption.tamanho)),
                     ),
             )
             .child(
-                self.celula_link(("pl_alb", pos), album, v.fraco(), ir_album, v, cx)
+                self.celula_link(("pl_alb", pos), album, v.fraco(), ir_album, ds)
                     .opacity(if presente { 1.0 } else { 0.6 }),
             )
             .child(estrelas)
@@ -1568,11 +1546,11 @@ impl Casca {
                     }),
             )
             .child(remover)
-            .on_hover(cx.listener(move |me, e: &bool, _, cx| {
+            .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
                 me.alvo(&format!("hpl{pos}"), "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();
             }))
-            .on_click(cx.listener(move |me, e: &ClickEvent, w, cx| {
+            .on_click(ds.cx.listener(move |me, e: &ClickEvent, w, cx| {
                 // dois cliques tocam a partir daqui (como na tabela de faixas)
                 if e.click_count() >= 2 && presente {
                     me.executar(
@@ -1587,7 +1565,7 @@ impl Casca {
             }))
             .on_mouse_down(
                 MouseButton::Right,
-                cx.listener({
+                ds.cx.listener({
                     let fi = it.fi;
                     let caminho = it.caminho.clone();
                     move |me, e: &MouseDownEvent, _, cx| {
@@ -1643,7 +1621,7 @@ impl Casca {
             linha = linha
                 .on_drag(arrasto, |d, _, _, cx| cx.new(|_| d.clone()))
                 .drag_over::<ArrastoLista>(move |s, _, _, _| s.border_t_2().border_color(borda))
-                .on_drop(cx.listener(move |me, d: &ArrastoLista, w, cx| {
+                .on_drop(ds.cx.listener(move |me, d: &ArrastoLista, w, cx| {
                     me.executar(&l(AcaoLista::Mover { de: d.de, para: pos }), w, cx);
                 }));
         }
@@ -1657,7 +1635,8 @@ impl Casca {
     /// Ficha que abre um seletor (campo, operador, ordem, medida).
     /// R7.9: as fichas de filtro da lista inteligente aberta (Todas, os artistas e gêneros que mais
     /// aparecem) e, com um filtro ligado, o botão que vira o filtro numa playlist dinâmica nova.
-    fn fichas_filtro(&mut self, v: &V, cx: &mut Context<Self>) -> Option<Div> {
+    fn fichas_filtro(&mut self, ds: &mut Desenho) -> Option<Div> {
+        let v = ds.v;
         if self.listas.facetas.is_empty() {
             return None;
         }
@@ -1695,11 +1674,11 @@ impl Casca {
             }
             linha = linha.child(
                 d.child(div().max_w(px(180.0)).truncate().child(rotulo))
-                    .on_hover(cx.listener(move |me, e: &bool, _, cx| {
+                    .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
                         me.alvo(&chave, "snappy", if *e { 1.0 } else { 0.0 });
                         cx.notify();
                     }))
-                    .on_click(cx.listener(move |me, _, w, cx| {
+                    .on_click(ds.cx.listener(move |me, _, w, cx| {
                         // clicar na ficha ligada desliga
                         let novo = if me.listas.filtro == f { None } else { f.clone() };
                         me.executar(&l(AcaoLista::Filtrar(novo)), w, cx);
@@ -1713,8 +1692,7 @@ impl Casca {
                     Some("list-plus"),
                     tr!("Nova lista inteligente"),
                     false,
-                    v,
-                    cx,
+                    ds,
                     l(AcaoLista::Dinamica),
                 )
                 .tooltip(|w, cx| {
@@ -1731,10 +1709,10 @@ impl Casca {
         id: SharedString,
         texto: String,
         largura: f32,
-        v: &V,
-        cx: &mut Context<Self>,
+        ds: &mut Desenho,
         itens: impl Fn(&Casca) -> Vec<ItemSuspenso> + 'static,
     ) -> Stateful<Div> {
+        let v = ds.v;
         let chave = format!("h_{id}");
         let h = self.v(&chave, 0.0);
         tipo(div(), t().tipo.callout)
@@ -1753,11 +1731,11 @@ impl Casca {
             .cursor_pointer()
             .child(div().flex_1().min_w_0().truncate().child(texto))
             .child(ico("chevron-down", 14.0, v.tenue()))
-            .on_hover(cx.listener(move |me, e: &bool, _, cx| {
+            .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
                 me.alvo(&chave, "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();
             }))
-            .on_click(cx.listener(move |me, e: &gpui_kit::ClickEvent, _, cx| {
+            .on_click(ds.cx.listener(move |me, e: &gpui_kit::ClickEvent, _, cx| {
                 cx.stop_propagation();
                 let v = itens(me);
                 me.abrir_suspenso(
@@ -1770,9 +1748,10 @@ impl Casca {
             }))
     }
 
-    pub(crate) fn dialogo_nome(&mut self, titulo: &str, botao: &str, v: &V, cx: &mut Context<Self>) -> Div {
+    pub(crate) fn dialogo_nome(&mut self, titulo: &str, botao: &str, ds: &mut Desenho) -> Div {
+        let v = ds.v;
         let campo = self.campo(&self.playlists.nome.clone(), None, v);
-        let rodape = self.rodape(botao, Estilo::Primario, false, v, cx);
+        let rodape = self.rodape(botao, Estilo::Primario, false, ds);
         let mut d = div()
             .flex()
             .flex_col()
@@ -1789,17 +1768,10 @@ impl Casca {
         nome: &str,
         achadas: usize,
         faltando: &[String],
-        v: &V,
-        cx: &mut Context<Self>,
+        ds: &mut Desenho,
     ) -> Div {
-        let ok = self.botao_dialogo(
-            "dlg_ok",
-            tr!("Entendi"),
-            Estilo::Primario,
-            v,
-            cx,
-            l(AcaoLista::Confirmar),
-        );
+        let v = ds.v;
+        let ok = self.botao_dialogo("dlg_ok", tr!("Entendi"), Estilo::Primario, ds, l(AcaoLista::Confirmar));
         let mut lista = div()
             .id("faltando_lista")
             .max_h(px(260.0))
@@ -1842,7 +1814,8 @@ impl Casca {
 
     /// Selos do cabeçalho da playlist: procurando substitutas, as que pedem escolha e as trocas que dá para
     /// desfazer (o clique abre "Desfazer todas" e "Manter").
-    fn selos_substitutas(&mut self, v: &V, cx: &mut Context<Self>) -> Vec<AnyElement> {
+    fn selos_substitutas(&mut self, ds: &mut Desenho) -> Vec<AnyElement> {
+        let v = ds.v;
         let mut out = Vec::new();
         let sel = self.listas.sel;
         let selo = |id: &'static str, icone: &'static str, texto: String, cor: crate::cor::Cor, h: f32| {
@@ -1885,11 +1858,14 @@ impl Casca {
                 selo("pl_escolher", "list-checks", texto.clone(), t().tom_aviso, h)
                     .cursor_pointer()
                     .botao_a11y(texto)
-                    .on_hover(cx.listener(|me, e: &bool, _, cx| {
+                    .on_hover(ds.cx.listener(|me, e: &bool, _, cx| {
                         me.alvo("h_escolher", "snappy", if *e { 1.0 } else { 0.0 });
                         cx.notify();
                     }))
-                    .on_click(cx.listener(|me, _, w, cx| me.executar(&l(AcaoLista::AbrirEscolhas), w, cx)))
+                    .on_click(
+                        ds.cx
+                            .listener(|me, _, w, cx| me.executar(&l(AcaoLista::AbrirEscolhas), w, cx)),
+                    )
                     .into_any_element(),
             );
         }
@@ -1909,11 +1885,11 @@ impl Casca {
                         Tooltip::new(tr!("Faixas que sumiram e voltaram por outra cópia da mesma música")).build(w, cx)
                     })
                     .botao_a11y(texto)
-                    .on_hover(cx.listener(|me, e: &bool, _, cx| {
+                    .on_hover(ds.cx.listener(|me, e: &bool, _, cx| {
                         me.alvo("h_trocas", "snappy", if *e { 1.0 } else { 0.0 });
                         cx.notify();
                     }))
-                    .on_click(cx.listener(move |me, e: &ClickEvent, _, cx| {
+                    .on_click(ds.cx.listener(move |me, e: &ClickEvent, _, cx| {
                         let p = e.position();
                         let itens = vec![
                             ItemSuspenso::novo(
@@ -1934,7 +1910,8 @@ impl Casca {
 
     /// As faixas que sumiram e têm mais de uma cópia possível na coleção: a pessoa escolhe qual entra no
     /// lugar, ou deixa como está. Nenhum arquivo é copiado nem alterado.
-    pub(crate) fn dialogo_substitutas(&mut self, v: &V, altura: f32, cx: &mut Context<Self>) -> Div {
+    pub(crate) fn dialogo_substitutas(&mut self, ds: &mut Desenho, altura: f32) -> Div {
+        let v = ds.v;
         use core_store::substitutas::Par;
         let Some(Dialogo::Substitutas(itens)) = self.dialogos.dialogo.as_ref() else {
             return div();
@@ -2037,11 +2014,11 @@ impl Casca {
                                         .child(detalhe),
                                 )
                             })
-                            .on_hover(cx.listener(move |me, e: &bool, _, cx| {
+                            .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
                                 me.alvo(&h_chave, "snappy", if *e { 1.0 } else { 0.0 });
                                 cx.notify();
                             }))
-                            .on_click(cx.listener(move |me, _, w, cx| {
+                            .on_click(ds.cx.listener(move |me, _, w, cx| {
                                 me.executar(&l(AcaoLista::EscolherSubstituta(i, j)), w, cx)
                             })),
                     );
@@ -2052,16 +2029,14 @@ impl Casca {
             "dlg_cancelar",
             tr!("Cancelar"),
             Estilo::Secundario,
-            v,
-            cx,
+            ds,
             l(AcaoLista::Fechar),
         );
         let ok = self.botao_dialogo(
             "dlg_ok",
             &trf!("Trocar {n}", n = escolhidas),
             Estilo::Primario,
-            v,
-            cx,
+            ds,
             l(AcaoLista::Confirmar),
         );
         div()
@@ -2086,7 +2061,8 @@ impl Casca {
 
     /// "Álbuns que faltam de X": a discografia de estúdio (MusicBrainz) sem o que a coleção tem; cada
     /// linha pede o álbum à esteira.
-    pub(crate) fn dialogo_faltam(&mut self, v: &V, cx: &mut Context<Self>) -> Div {
+    pub(crate) fn dialogo_faltam(&mut self, ds: &mut Desenho) -> Div {
+        let v = ds.v;
         let Some(Dialogo::Faltam {
             artista,
             lista,
@@ -2096,14 +2072,7 @@ impl Casca {
             return div();
         };
         let (artista, lista, pedidos) = (artista.clone(), lista.clone(), pedidos.clone());
-        let fechar = self.botao_dialogo(
-            "dlg_ok",
-            tr!("Fechar"),
-            Estilo::Secundario,
-            v,
-            cx,
-            l(AcaoLista::Confirmar),
-        );
+        let fechar = self.botao_dialogo("dlg_ok", tr!("Fechar"), Estilo::Secundario, ds, l(AcaoLista::Confirmar));
         let pronta = self.motor.esteira_ligada() && self.slsk.conectado();
         let (texto, corpo): (String, AnyElement) = match lista {
             None => (
@@ -2184,12 +2153,12 @@ impl Casca {
                             )
                             .child(div().flex_1().min_w_0().truncate().child(a.titulo.clone()))
                             .child(botao)
-                            .on_hover(cx.listener(move |me, e: &bool, _, cx| {
+                            .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
                                 me.alvo(&format!("h_faltam{i}"), "snappy", if *e { 1.0 } else { 0.0 });
                                 cx.notify();
                             }))
                             .when(!pedido, |d| {
-                                d.on_click(cx.listener(move |me, _, w, cx| {
+                                d.on_click(ds.cx.listener(move |me, _, w, cx| {
                                     me.executar(&l(AcaoLista::PedirQueFalta(i)), w, cx);
                                 }))
                             }),
@@ -2226,11 +2195,12 @@ impl Casca {
             .child(div().mt(px(20.0)).flex().justify_end().child(fechar))
     }
 
-    pub(crate) fn dialogo_regras(&mut self, v: &V, altura: f32, cx: &mut Context<Self>) -> Div {
+    pub(crate) fn dialogo_regras(&mut self, ds: &mut Desenho, altura: f32) -> Div {
+        let v = ds.v;
         let Some(Dialogo::Regras(ed)) = self.dialogos.dialogo.as_ref() else {
             return div();
         };
-        let regras = Self::regras_do_editor(ed, cx);
+        let regras = Self::regras_do_editor(ed, ds.cx);
         let editando = ed.id.is_some();
         let valores = ed.valores.clone();
         let limite_ent = ed.limite.clone();
@@ -2282,7 +2252,7 @@ impl Casca {
                         .font_weight(peso(if sel { 600.0 } else { 500.0 }))
                         .cursor_pointer()
                         .child(rot)
-                        .on_click(cx.listener(move |me, _, w, cx| {
+                        .on_click(ds.cx.listener(move |me, _, w, cx| {
                             me.executar(&l(AcaoLista::Regra(EdicaoRegra::Todas(val))), w, cx)
                         })),
                 );
@@ -2297,8 +2267,7 @@ impl Casca {
                 SharedString::from(format!("rg_campo{i}")),
                 r.campo.nome().to_owned(),
                 190.0,
-                v,
-                cx,
+                ds,
                 move |_| {
                     Campo::TODOS
                         .into_iter()
@@ -2313,8 +2282,7 @@ impl Casca {
                 SharedString::from(format!("rg_op{i}")),
                 r.op.nome().to_owned(),
                 170.0,
-                v,
-                cx,
+                ds,
                 move |_| {
                     campo_atual
                         .operadores()
@@ -2346,7 +2314,7 @@ impl Casca {
                             .font_weight(peso(600.0))
                             .cursor_pointer()
                             .child(rot)
-                            .on_click(cx.listener(move |me, _, w, cx| {
+                            .on_click(ds.cx.listener(move |me, _, w, cx| {
                                 me.executar(
                                     &l(AcaoLista::Regra(EdicaoRegra::Valor(
                                         i,
@@ -2372,34 +2340,35 @@ impl Casca {
                 _ => None,
             };
             let h = self.v(&format!("h_rgx{i}"), 0.0);
-            let remover = div()
-                .id(("rg_x", i))
-                .size(px(32.0))
-                .flex_none()
-                .rounded_full()
-                .flex()
-                .items_center()
-                .justify_center()
-                .bg(hsla(com_alfa(t().tom_erro, 0.12 * h)))
-                .cursor_pointer()
-                .child(ico(
-                    "x",
-                    15.0,
-                    if h > 0.5 {
-                        crate::acesso_ui::tom(t().tom_erro)
-                    } else {
-                        v.tenue()
-                    },
-                ))
-                .tooltip(|w, cx| Tooltip::new(tr!("Tirar esta regra")).build(w, cx))
-                .botao_a11y(tr!("Tirar esta regra"))
-                .on_hover(cx.listener(move |me, e: &bool, _, cx| {
-                    me.alvo(&format!("h_rgx{i}"), "snappy", if *e { 1.0 } else { 0.0 });
-                    cx.notify();
-                }))
-                .on_click(
-                    cx.listener(move |me, _, w, cx| me.executar(&l(AcaoLista::Regra(EdicaoRegra::Remover(i))), w, cx)),
-                );
+            let remover =
+                div()
+                    .id(("rg_x", i))
+                    .size(px(32.0))
+                    .flex_none()
+                    .rounded_full()
+                    .flex()
+                    .items_center()
+                    .justify_center()
+                    .bg(hsla(com_alfa(t().tom_erro, 0.12 * h)))
+                    .cursor_pointer()
+                    .child(ico(
+                        "x",
+                        15.0,
+                        if h > 0.5 {
+                            crate::acesso_ui::tom(t().tom_erro)
+                        } else {
+                            v.tenue()
+                        },
+                    ))
+                    .tooltip(|w, cx| Tooltip::new(tr!("Tirar esta regra")).build(w, cx))
+                    .botao_a11y(tr!("Tirar esta regra"))
+                    .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
+                        me.alvo(&format!("h_rgx{i}"), "snappy", if *e { 1.0 } else { 0.0 });
+                        cx.notify();
+                    }))
+                    .on_click(ds.cx.listener(move |me, _, w, cx| {
+                        me.executar(&l(AcaoLista::Regra(EdicaoRegra::Remover(i))), w, cx)
+                    }));
             let mut linha = div()
                 .flex()
                 .items_center()
@@ -2432,11 +2401,14 @@ impl Casca {
             .cursor_pointer()
             .child(ico("funnel", 15.0, v.ac()))
             .child(tr!("Adicionar regra"))
-            .on_hover(cx.listener(|me, e: &bool, _, cx| {
+            .on_hover(ds.cx.listener(|me, e: &bool, _, cx| {
                 me.alvo("h_rg_add", "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();
             }))
-            .on_click(cx.listener(|me, _, w, cx| me.executar(&l(AcaoLista::Regra(EdicaoRegra::Adicionar)), w, cx)));
+            .on_click(
+                ds.cx
+                    .listener(|me, _, w, cx| me.executar(&l(AcaoLista::Regra(EdicaoRegra::Adicionar)), w, cx)),
+            );
 
         // limite e ordem
         let limitado = regras.limite.is_some();
@@ -2461,15 +2433,14 @@ impl Casca {
             .justify_center()
             .cursor_pointer()
             .when(limitado, |d| d.child(ico("check", 13.0, V::h(v.sobre_ui))))
-            .on_click(cx.listener(move |me, _, w, cx| {
+            .on_click(ds.cx.listener(move |me, _, w, cx| {
                 me.executar(&l(AcaoLista::Regra(EdicaoRegra::Limitar(!limitado))), w, cx)
             }));
         let ficha_medida = self.ficha(
             SharedString::from("rg_medida"),
             nome_medida(medida).to_owned(),
             120.0,
-            v,
-            cx,
+            ds,
             move |_| {
                 [Medida::Faixas, Medida::Minutos, Medida::Megabytes]
                     .into_iter()
@@ -2489,8 +2460,7 @@ impl Casca {
             SharedString::from("rg_ordem"),
             ordem.nome().to_owned(),
             200.0,
-            v,
-            cx,
+            ds,
             move |_| {
                 Ordem::TODAS
                     .into_iter()
@@ -2508,8 +2478,7 @@ impl Casca {
             16.0,
             false,
             if desc { tr!("Decrescente") } else { tr!("Crescente") },
-            v,
-            cx,
+            ds,
             l(AcaoLista::Regra(EdicaoRegra::Decrescente(!desc))),
         );
         let rotulo = |s: &'static str| tipo(div(), t().tipo.callout).text_color(v.fraco()).child(s);
@@ -2554,11 +2523,11 @@ impl Casca {
                     .cursor_pointer()
                     .child(ico("sparkles", 12.0, v.ac()))
                     .child(nome)
-                    .on_hover(cx.listener(move |me, e: &bool, _, cx| {
+                    .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
                         me.alvo(&chave, "snappy", if *e { 1.0 } else { 0.0 });
                         cx.notify();
                     }))
-                    .on_click(cx.listener(move |me, _, w, cx| {
+                    .on_click(ds.cx.listener(move |me, _, w, cx| {
                         me.executar(&l(AcaoLista::Regra(EdicaoRegra::Modelo(i))), w, cx)
                     })),
             );
@@ -2590,8 +2559,7 @@ impl Casca {
             if editando { tr!("Salvar") } else { tr!("Criar") },
             Estilo::Primario,
             true,
-            v,
-            cx,
+            ds,
         );
         let mut corpo = div()
             .id("rg_corpo")

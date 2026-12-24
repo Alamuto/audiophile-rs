@@ -48,7 +48,7 @@ fn gb(b: u64) -> String {
 
 impl Casca {
     /// As linhas da caixa "Saídas extras".
-    pub(crate) fn linhas_saidas(&mut self, v: &V, cx: &mut Context<Self>) -> Vec<Linha> {
+    pub(crate) fn linhas_saidas(&mut self, ds: &mut Desenho) -> Vec<Linha> {
         let cfg = self.motor.config();
         let cfg = &cfg.esteira;
         let sits = self
@@ -58,7 +58,7 @@ impl Casca {
             .unwrap_or_else(|| self.motor.saidas_situacao());
         let mut linhas = Vec::new();
         for (i, (saida, sit)) in cfg.saidas_extras.iter().zip(sits).take(MAX).enumerate() {
-            self.linhas_de_uma_saida(i, saida, &sit, &mut linhas, v, cx);
+            self.linhas_de_uma_saida(i, saida, &sit, &mut linhas, ds);
         }
         if cfg.saidas_extras.len() < MAX {
             linhas.push(self.linha_cfg(
@@ -68,8 +68,7 @@ impl Casca {
                 tr!("Uma pasta a mais, em outro formato (ex.: tudo também em MP3, que toca em qualquer lugar)"),
                 None,
                 Some(ee(AcaoEsteira::AdicionarSaida)),
-                v,
-                cx,
+                ds,
             ));
         }
         linhas
@@ -81,9 +80,9 @@ impl Casca {
         saida: &engine::config::SaidaExtraCfg,
         sit: &Situacao,
         linhas: &mut Vec<Linha>,
-        v: &V,
-        cx: &mut Context<Self>,
+        ds: &mut Desenho,
     ) {
+        let v = ds.v;
         let formatos = ["mp3", "opus", "m4a", "flac"];
         let i_f = formatos.iter().position(|x| *x == saida.formato).unwrap_or(0);
         let seg = self
@@ -93,8 +92,7 @@ impl Casca {
                 i_f,
                 56.0,
                 formatos.iter().map(|x| ee(AcaoEsteira::FormatoSaida(i, x))).collect(),
-                v,
-                cx,
+                ds,
             )
             .into_any_element();
         let trocar = self.botao_icone(
@@ -103,8 +101,7 @@ impl Casca {
             14.0,
             false,
             tr!("Trocar a pasta"),
-            v,
-            cx,
+            ds,
             ee(AcaoEsteira::PastaSaida(i)),
         );
         let tirar = self.botao_icone(
@@ -113,8 +110,7 @@ impl Casca {
             14.0,
             false,
             tr!("Tirar esta saída (os arquivos ficam)"),
-            v,
-            cx,
+            ds,
             ee(AcaoEsteira::RemoverSaida(i)),
         );
         let controles = div()
@@ -132,18 +128,16 @@ impl Casca {
             &saida.pasta.display().to_string(),
             Some(controles),
             None,
-            v,
-            cx,
+            ds,
         ));
-        linhas.push(self.linha_situacao_saida(i, sit, v, cx));
+        linhas.push(self.linha_situacao_saida(i, sit, ds));
 
         let seg_q = self.seg_qualidade(
             ids!("q_saida", i),
             &saida.formato,
             &saida.qualidade,
             move |q| ee(AcaoEsteira::QualidadeSaida(i, q)),
-            v,
-            cx,
+            ds,
         );
         let capas = [0u32, 600, 1000];
         let i_c = capas.iter().position(|c| *c == saida.capa_max).unwrap_or(0);
@@ -154,8 +148,7 @@ impl Casca {
                 i_c,
                 64.0,
                 capas.iter().map(|c| ee(AcaoEsteira::CapaSaida(i, *c))).collect(),
-                v,
-                cx,
+                ds,
             )
             .into_any_element();
         let dois = div()
@@ -173,8 +166,7 @@ impl Casca {
             tr!("Capa original guarda a imagem inteira, bom para arquivar"),
             Some(dois),
             None,
-            v,
-            cx,
+            ds,
         ));
         let id = ids!("liga_saida", i);
         let sw = self.chave_liga(id, saida.ligada, true, v).into_any_element();
@@ -185,8 +177,7 @@ impl Casca {
             tr!("Cada pedido que a esteira termina também vai para esta pasta"),
             Some(sw),
             Some(ee(AcaoEsteira::LigarSaida(i))),
-            v,
-            cx,
+            ds,
         ));
         let id = ids!("emdia_saida", i);
         let sw = self.chave_liga(id, saida.manter_em_dia, true, v).into_any_element();
@@ -199,23 +190,22 @@ impl Casca {
             ),
             Some(sw),
             Some(s(AcaoSaida::EmDia(i))),
-            v,
-            cx,
+            ds,
         ));
     }
 
     /// "1.240 de 1.300 · faltam 60", com a última conversão, o erro e os botões do momento.
-    fn linha_situacao_saida(&mut self, i: usize, sit: &Situacao, v: &V, cx: &mut Context<Self>) -> Linha {
+    fn linha_situacao_saida(&mut self, i: usize, sit: &Situacao, ds: &mut Desenho) -> Linha {
+        let v = ds.v;
         let k = sit.chave.clone();
         let mut botoes = div().flex().flex_wrap().items_center().gap(px(6.0));
-        let cancelar = |me: &mut Self, cx: &mut Context<Self>| {
+        let cancelar = |me: &mut Self, ds: &mut Desenho| {
             me.botao(
                 ids!("saida_cancelar", i),
                 Some("x"),
                 tr!("Cancelar"),
                 false,
-                v,
-                cx,
+                ds,
                 s(AcaoSaida::Cancelar(sit.chave.clone())),
             )
         };
@@ -265,17 +255,16 @@ impl Casca {
                     Some("pause"),
                     tr!("Pausar"),
                     false,
-                    v,
-                    cx,
+                    ds,
                     s(AcaoSaida::Pausar(k)),
                 );
-                botoes = botoes.child(pausar).child(cancelar(self, cx));
+                botoes = botoes.child(pausar).child(cancelar(self, ds));
             }
         } else if sit.na_fila {
             icone = "audio-lines";
             titulo = tr!("Na fila").to_owned();
             sub = tr!("Começa quando a outra saída terminar").to_owned();
-            botoes = botoes.child(cancelar(self, cx));
+            botoes = botoes.child(cancelar(self, ds));
         } else {
             let c = sit.contagem.clone().unwrap_or_default();
             let contando = self.saidas_ui.contando.as_deref() == Some(&k);
@@ -327,11 +316,10 @@ impl Casca {
                     Some("play"),
                     tr!("Retomar"),
                     true,
-                    v,
-                    cx,
+                    ds,
                     s(AcaoSaida::Retomar(k)),
                 );
-                botoes = botoes.child(retomar).child(cancelar(self, cx));
+                botoes = botoes.child(retomar).child(cancelar(self, ds));
             } else {
                 if c.refazer > 0 {
                     let refazer = self.botao(
@@ -339,8 +327,7 @@ impl Casca {
                         Some("rotate-ccw"),
                         trf!("Refazer {n}…", n = formatar_num(c.refazer as u64)),
                         false,
-                        v,
-                        cx,
+                        ds,
                         s(AcaoSaida::Previa(k.clone(), Tipo::Refazer)),
                     );
                     botoes = botoes.child(refazer);
@@ -351,8 +338,7 @@ impl Casca {
                         Some("sparkles"),
                         tr!("Converter o que falta…"),
                         c.faltam > 0,
-                        v,
-                        cx,
+                        ds,
                         s(AcaoSaida::Previa(k, Tipo::Faltam)),
                     );
                     botoes = botoes.child(converter);
@@ -366,13 +352,13 @@ impl Casca {
             &sub,
             Some(botoes.into_any_element()),
             None,
-            v,
-            cx,
+            ds,
         )
     }
 
     /// A prévia: quantas, quanto espaço, e a lista para conferir. É a única pergunta do trabalho.
-    pub(crate) fn dialogo_saida(&mut self, v: &V, altura: f32, cx: &mut Context<Self>) -> Div {
+    pub(crate) fn dialogo_saida(&mut self, ds: &mut Desenho, altura: f32) -> Div {
+        let v = ds.v;
         let Some(p) = &self.saidas_ui.previa else { return div() };
         let refazer = p.tipo == Tipo::Refazer;
         let (mut titulo, mut resumo, mut notas) = (String::new(), String::new(), Vec::<(bool, String)>::new());
@@ -469,8 +455,7 @@ impl Casca {
                 Some("check"),
                 trf!("Já tenho as {n}", n = duvidas),
                 false,
-                v,
-                cx,
+                ds,
                 s(AcaoSaida::EscolherDuvidas(false)),
             );
             let conv = self.botao(
@@ -478,8 +463,7 @@ impl Casca {
                 Some("sparkles"),
                 trf!("Converter as {n}", n = duvidas),
                 false,
-                v,
-                cx,
+                ds,
                 s(AcaoSaida::EscolherDuvidas(true)),
             );
             div().mt(px(10.0)).flex().flex_wrap().gap(px(8.0)).child(ja).child(conv)
@@ -499,13 +483,13 @@ impl Casca {
                     uniform_list(
                         "saida_lista",
                         total,
-                        cx.processor(move |me, r: std::ops::Range<usize>, _w, cx| {
+                        ds.cx.processor(move |me, r: std::ops::Range<usize>, _w, cx| {
                             r.filter_map(|i| {
                                 let Some(Ok(pl)) = me.saidas_ui.previa.as_ref()?.plano.as_ref() else {
                                     return None;
                                 };
                                 let it = if refazer { &pl.refazer } else { &pl.itens }.get(i)?.clone();
-                                Some(me.item_saida(i, &it, refazer, &vv, cx))
+                                Some(me.item_saida(i, &it, refazer, &mut Desenho { v: &vv, cx }))
                             })
                             .collect()
                         }),
@@ -522,8 +506,7 @@ impl Casca {
                 tr!("Cancelar")
             },
             Estilo::Secundario,
-            v,
-            cx,
+            ds,
             Acao::Lista(AcaoLista::Fechar),
         );
         let ok = (n > 0).then(|| {
@@ -535,8 +518,7 @@ impl Casca {
                     trf!("Converter {n}", n = formatar_num(n as u64))
                 },
                 Estilo::Primario,
-                v,
-                cx,
+                ds,
                 Acao::Lista(AcaoLista::Confirmar),
             )
         });
@@ -571,7 +553,8 @@ impl Casca {
             )
     }
 
-    fn item_saida(&mut self, i: usize, it: &Item, refazer: bool, v: &V, cx: &mut Context<Self>) -> Stateful<Div> {
+    fn item_saida(&mut self, i: usize, it: &Item, refazer: bool, ds: &mut Desenho) -> Stateful<Div> {
+        let v = ds.v;
         let titulo = if it.artista.is_empty() {
             it.titulo.clone()
         } else {
@@ -643,11 +626,11 @@ impl Casca {
                         if marcada { v.ac() } else { v.tenue() },
                     ))
                     .child(rotulo)
-                    .on_hover(cx.listener(move |me, e: &bool, _, cx| {
+                    .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
                         me.alvo(&chave, "snappy", if *e { 1.0 } else { 0.0 });
                         cx.notify();
                     }))
-                    .on_click(cx.listener(move |me, _, w, cx| {
+                    .on_click(ds.cx.listener(move |me, _, w, cx| {
                         me.executar(&s(AcaoSaida::Escolher(i, converter)), w, cx);
                     })),
             );

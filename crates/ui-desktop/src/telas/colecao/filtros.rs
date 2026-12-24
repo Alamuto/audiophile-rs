@@ -161,7 +161,8 @@ impl Casca {
     }
 
     /// As pílulas dos filtros, com "Limpar filtros" quando há algum ligado.
-    pub(crate) fn pilulas_facetas(&mut self, v: &V, cx: &mut Context<Self>) -> Div {
+    pub(crate) fn pilulas_facetas(&mut self, ds: &mut Desenho) -> Div {
+        let v = ds.v;
         let f = self.colecao_ui.facetas.clone();
         let campos: [(Campo, &'static str, &'static str, Option<String>); 5] = [
             (Campo::Artista, "faixas_f_artista", tr!("Artista"), f.artista.clone()),
@@ -212,11 +213,11 @@ impl Casca {
                     .text_color(cor_txt)
                     .child(div().min_w_0().truncate().child(rotulo))
                     .child(ico("chevron-down", 13.0, if ativa { cor_txt } else { v.fraco() }))
-                    .on_hover(cx.listener(move |me, e: &bool, _, cx| {
+                    .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
                         me.alvo(&hk, "snappy", if *e { 1.0 } else { 0.0 });
                         cx.notify();
                     }))
-                    .on_click(cx.listener(move |me, e: &ClickEvent, _, cx| {
+                    .on_click(ds.cx.listener(move |me, e: &ClickEvent, _, cx| {
                         let p = e.position();
                         let itens = me.opcoes_de(campo);
                         me.abrir_suspenso(itens, f32::from(p.x), f32::from(p.y) + 12.0, 300.0);
@@ -241,11 +242,11 @@ impl Casca {
                     .text_color(v.ac())
                     .child(ico("x", 13.0, v.ac()))
                     .child(tr!("Limpar filtros"))
-                    .on_hover(cx.listener(|me, e: &bool, _, cx| {
+                    .on_hover(ds.cx.listener(|me, e: &bool, _, cx| {
                         me.alvo("h_faixas_f_limpar", "snappy", if *e { 1.0 } else { 0.0 });
                         cx.notify();
                     }))
-                    .on_click(cx.listener(|me, _, w, cx| {
+                    .on_click(ds.cx.listener(|me, _, w, cx| {
                         me.executar(&Acao::Facetas(AcaoFacetas::Definir(Facetas::default())), w, cx);
                     })),
             );

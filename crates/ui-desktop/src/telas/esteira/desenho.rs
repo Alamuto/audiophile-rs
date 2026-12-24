@@ -57,12 +57,13 @@ fn qualidade(c: &Candidato) -> String {
 }
 
 impl Casca {
-    pub(crate) fn tela_esteira(&mut self, p: f32, v: &V, largura: f32, cx: &mut Context<Self>) -> Div {
-        self.esteira_ao_mostrar(cx);
+    pub(crate) fn tela_esteira(&mut self, p: f32, ds: &mut Desenho, largura: f32) -> Div {
+        let v = ds.v;
+        self.esteira_ao_mostrar(ds.cx);
         let c = self.motor.config();
         let c = &c.esteira;
         let ligada = self.motor.esteira_ligada();
-        let topo = self.topo_esteira(ligada, c.colecao.as_os_str().is_empty(), p, v, cx);
+        let topo = self.topo_esteira(ligada, c.colecao.as_os_str().is_empty(), p, ds);
         if c.colecao.as_os_str().is_empty() || !ligada {
             let sem_colecao = c.colecao.as_os_str().is_empty();
             let botao = if sem_colecao {
@@ -71,8 +72,7 @@ impl Casca {
                     Some("folder-open"),
                     tr!("Escolher a pasta da coleção"),
                     true,
-                    v,
-                    cx,
+                    ds,
                     e(AcaoEsteira::EscolherColecao),
                 )
             } else {
@@ -81,8 +81,7 @@ impl Casca {
                     Some("zap"),
                     tr!("Ligar a esteira"),
                     true,
-                    v,
-                    cx,
+                    ds,
                     e(AcaoEsteira::Ligar(true)),
                 )
             };
@@ -102,7 +101,7 @@ impl Casca {
                     tr!("Os pedidos ficam guardados. Ligada, ela retoma o que parou e segue sozinha."),
                 )
             };
-            let ajuda = self.link_ajuda("est_ajuda", crate::telas::guia::Topico::Esteira, v, cx);
+            let ajuda = self.link_ajuda("est_ajuda", crate::telas::guia::Topico::Esteira, ds);
             let pe = div()
                 .flex()
                 .flex_col()
@@ -116,12 +115,12 @@ impl Casca {
                 p,
             ));
         }
-        let filtros = self.filtros_esteira(v, cx);
-        let aviso = self.aviso_curadoria(v, cx);
+        let filtros = self.filtros_esteira(ds);
+        let aviso = self.aviso_curadoria(ds);
         let compacto = largura < 900.0;
-        let lista = self.lista_esteira(compacto, v, cx);
+        let lista = self.lista_esteira(compacto, ds);
         let k = self.v("est_detalhe", 1.0).clamp(0.0, 1.0);
-        let detalhe = self.detalhe_esteira(v, cx);
+        let detalhe = self.detalhe_esteira(ds);
         div()
             .size_full()
             .flex()
@@ -151,7 +150,8 @@ impl Casca {
             )
     }
 
-    fn topo_esteira(&mut self, ligada: bool, sem_colecao: bool, p: f32, v: &V, cx: &mut Context<Self>) -> Div {
+    fn topo_esteira(&mut self, ligada: bool, sem_colecao: bool, p: f32, ds: &mut Desenho) -> Div {
+        let v = ds.v;
         let es = &self.esteira;
         let andando = es.contagem(Filtro::Andando);
         let esperando = es.contagem(Filtro::Esperando);
@@ -188,8 +188,7 @@ impl Casca {
                 Some("clipboard-paste"),
                 tr!("Colar link"),
                 false,
-                v,
-                cx,
+                ds,
                 e(AcaoEsteira::ColarLink),
             )
         });
@@ -212,8 +211,7 @@ impl Casca {
                 Some("square"),
                 tr!("Desligar"),
                 false,
-                v,
-                cx,
+                ds,
                 e(AcaoEsteira::Ligar(false)),
             )
         } else if sem_colecao {
@@ -222,8 +220,7 @@ impl Casca {
                 Some("folder-open"),
                 tr!("Escolher coleção"),
                 true,
-                v,
-                cx,
+                ds,
                 e(AcaoEsteira::EscolherColecao),
             )
         } else {
@@ -232,8 +229,7 @@ impl Casca {
                 Some("zap"),
                 tr!("Ligar"),
                 true,
-                v,
-                cx,
+                ds,
                 e(AcaoEsteira::Ligar(true)),
             )
         };
@@ -261,7 +257,7 @@ impl Casca {
     }
 
     /// A remoção propagada reteve muita coisa de uma vez: pede confirmação.
-    fn aviso_curadoria(&mut self, v: &V, cx: &mut Context<Self>) -> Option<Div> {
+    fn aviso_curadoria(&mut self, ds: &mut Desenho) -> Option<Div> {
         let r = self.motor.curadoria_ultima()?.remocao?;
         if r.retidos == 0 {
             return None;
@@ -271,8 +267,7 @@ impl Casca {
             Some("trash-2"),
             tr!("Tirar do celular"),
             false,
-            v,
-            cx,
+            ds,
             e(AcaoEsteira::Curar(true)),
         );
         Some(
@@ -296,7 +291,8 @@ impl Casca {
         )
     }
 
-    fn filtros_esteira(&mut self, v: &V, cx: &mut Context<Self>) -> Div {
+    fn filtros_esteira(&mut self, ds: &mut Desenho) -> Div {
+        let v = ds.v;
         let mut d = div().pt(px(14.0)).flex().items_center().gap(px(8.0));
         for (i, f) in Filtro::TODOS.into_iter().enumerate() {
             let sel = self.esteira.filtro == f;
@@ -342,12 +338,13 @@ impl Casca {
                                 .child(n.to_string()),
                         )
                     })
-                    .on_hover(cx.listener(move |me, e: &bool, _, cx| {
+                    .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
                         me.alvo(&chave, "snappy", if *e { 1.0 } else { 0.0 });
                         cx.notify();
                     }))
                     .on_click(
-                        cx.listener(move |me, _, w, cx| me.executar(&Acao::Esteira(AcaoEsteira::Filtro(f)), w, cx)),
+                        ds.cx
+                            .listener(move |me, _, w, cx| me.executar(&Acao::Esteira(AcaoEsteira::Filtro(f)), w, cx)),
                     ),
             );
         }
@@ -357,7 +354,7 @@ impl Casca {
                 ("est_cancelar_todos", "x", tr!("Cancelar todos"), false),
             ] {
                 let acao = Acao::Esteira(AcaoEsteira::PerguntarTodos(rever));
-                d = d.child(self.botao(id, Some(icone), nome, false, v, cx, acao));
+                d = d.child(self.botao(id, Some(icone), nome, false, ds, acao));
             }
         }
         if let Some(err) = &self.esteira.erro {
@@ -396,7 +393,8 @@ impl Casca {
         (total > 0).then(|| ((feito as f32 / total as f32).clamp(0.0, 1.0), vel))
     }
 
-    fn lista_esteira(&mut self, compacto: bool, v: &V, cx: &mut Context<Self>) -> Stateful<Div> {
+    fn lista_esteira(&mut self, compacto: bool, ds: &mut Desenho) -> Stateful<Div> {
+        let v = ds.v;
         let k = self.v("est_lista", 1.0).clamp(0.0, 1.0);
         let visiveis: Vec<Pedido> = self.esteira.visiveis().into_iter().cloned().collect();
         let sel = self.esteira.sel.clone();
@@ -548,11 +546,11 @@ impl Casca {
                                 .child(div().h_full().w(relative(f)).rounded_full().bg(v.ac())),
                         )
                     })
-                    .on_hover(cx.listener(move |me, e: &bool, _, cx| {
+                    .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
                         me.alvo(&chave, "snappy", if *e { 1.0 } else { 0.0 });
                         cx.notify();
                     }))
-                    .on_click(cx.listener(move |me, _, w, cx| {
+                    .on_click(ds.cx.listener(move |me, _, w, cx| {
                         me.executar(&Acao::Esteira(AcaoEsteira::Selecionar(id.clone())), w, cx)
                     })),
             );
@@ -585,7 +583,8 @@ impl Casca {
             .border_color(hsla(com_alfa(v.p.outline, 0.6)))
     }
 
-    fn detalhe_esteira(&mut self, v: &V, cx: &mut Context<Self>) -> Stateful<Div> {
+    fn detalhe_esteira(&mut self, ds: &mut Desenho) -> Stateful<Div> {
+        let v = ds.v;
         let base = div().id("est_detalhe").size_full().overflow_y_scroll().pr(px(8.0));
         let Some(p) = self.esteira.selecionado().cloned() else {
             return base.child(Self::vazio_slsk(
@@ -597,9 +596,9 @@ impl Casca {
                 v,
             ));
         };
-        let mut d = base.child(self.cabeca_pedido(&p, v, cx));
+        let mut d = base.child(self.cabeca_pedido(&p, ds));
         if espera_soulseek(&p) {
-            d = d.child(self.espera_soulseek_pedido(&p, v, cx));
+            d = d.child(self.espera_soulseek_pedido(&p, ds));
         }
         if !p.erro.is_empty() {
             d = d.child(
@@ -622,21 +621,21 @@ impl Casca {
         }
         let cands = candidatos(&p);
         if !cands.is_empty() {
-            d = d.child(self.candidatos_pedido(&p, &cands, v, cx));
+            d = d.child(self.candidatos_pedido(&p, &cands, ds));
         }
         if let Some(l) = Self::laudo_pedido(&p, v) {
             d = d.child(l);
         }
         let revs = revisoes(&p);
         if !revs.is_empty() {
-            d = d.child(self.revisao_pedido(&p, &revs, v, cx));
+            d = d.child(self.revisao_pedido(&p, &revs, ds));
         }
         d.child(self.linha_pedido(v))
     }
 
     /// Não deu pelos plugins (ou não há plugin) e não há conta do Soulseek: diz isso com todas as letras e leva à
     /// tela da conta. O pedido continua sozinho quando a conta for ligada.
-    fn espera_soulseek_pedido(&mut self, p: &Pedido, v: &V, cx: &mut Context<Self>) -> Div {
+    fn espera_soulseek_pedido(&mut self, p: &Pedido, ds: &mut Desenho) -> Div {
         let plugins = p.laudo.pointer("/espera_soulseek/plugins").and_then(Value::as_bool) == Some(true);
         let texto = if plugins {
             tr!(
@@ -681,13 +680,13 @@ impl Casca {
                 Some("radio"),
                 tr!("Configurar o Soulseek"),
                 true,
-                v,
-                cx,
+                ds,
                 e(AcaoEsteira::ConfigurarSoulseek),
             )))
     }
 
-    fn cabeca_pedido(&mut self, p: &Pedido, v: &V, cx: &mut Context<Self>) -> Div {
+    fn cabeca_pedido(&mut self, p: &Pedido, ds: &mut Desenho) -> Div {
+        let v = ds.v;
         let cor_p = cor_estado(p.estado, v);
         let titulo = if p.titulo.is_empty() {
             p.consulta.clone().unwrap_or_else(|| p.id.clone())
@@ -712,8 +711,7 @@ impl Casca {
                 Some("shield-check"),
                 tr!("Aceitar mesmo assim"),
                 true,
-                v,
-                cx,
+                ds,
                 e(AcaoEsteira::AceitarQuarentena(id.clone())),
             ));
         }
@@ -727,8 +725,7 @@ impl Casca {
                 Some("rotate-ccw"),
                 tr!("Tentar de novo"),
                 !matches!(est, Estado::Quarentena | Estado::Escolhendo),
-                v,
-                cx,
+                ds,
                 e(AcaoEsteira::TentarDeNovo(id.clone())),
             ));
         }
@@ -740,8 +737,7 @@ impl Casca {
                 Some("radio"),
                 tr!("Usar o Soulseek"),
                 false,
-                v,
-                cx,
+                ds,
                 e(AcaoEsteira::TrocarFonte(id.clone())),
             ));
         } else if matches!(est, Estado::NaFila | Estado::Baixando | Estado::Erro) && tem_alternativa {
@@ -751,8 +747,7 @@ impl Casca {
                 Some("repeat"),
                 tr!("Trocar fonte"),
                 false,
-                v,
-                cx,
+                ds,
                 e(AcaoEsteira::TrocarFonte(id.clone())),
             ));
         }
@@ -763,8 +758,7 @@ impl Casca {
                 Some("star-plus"),
                 tr!("Para a wishlist"),
                 false,
-                v,
-                cx,
+                ds,
                 e(AcaoEsteira::ParaWishlist(id.clone())),
             ));
         }
@@ -775,8 +769,7 @@ impl Casca {
                 Some("folder-open"),
                 tr!("Abrir pasta"),
                 false,
-                v,
-                cx,
+                ds,
                 e(AcaoEsteira::AbrirPasta(pasta)),
             ));
         }
@@ -787,8 +780,7 @@ impl Casca {
                 Some("x"),
                 tr!("Cancelar"),
                 false,
-                v,
-                cx,
+                ds,
                 e(AcaoEsteira::Cancelar(id)),
             ));
         }
@@ -903,7 +895,8 @@ impl Casca {
         )
     }
 
-    fn candidatos_pedido(&mut self, p: &Pedido, cands: &[Candidato], v: &V, cx: &mut Context<Self>) -> Div {
+    fn candidatos_pedido(&mut self, p: &Pedido, cands: &[Candidato], ds: &mut Desenho) -> Div {
+        let v = ds.v;
         let escolhido = p.candidato.get("id").and_then(Value::as_str).map(str::to_owned);
         let pode_escolher = matches!(p.estado, Estado::Escolhendo | Estado::SemResultado | Estado::Erro);
         let titulo = if pode_escolher {
@@ -1037,11 +1030,11 @@ impl Casca {
                                     .child(ico("download", 14.0, v.ac()))
                                     .child(tr!("Baixar")),
                             )
-                            .on_click(cx.listener(move |me, _, w, cx| {
+                            .on_click(ds.cx.listener(move |me, _, w, cx| {
                                 me.executar(&Acao::Esteira(AcaoEsteira::Escolher(id_p.clone(), id_c.clone())), w, cx)
                             }))
                     })
-                    .on_hover(cx.listener(move |me, e: &bool, _, cx| {
+                    .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
                         me.alvo(&chave, "snappy", if *e { 1.0 } else { 0.0 });
                         cx.notify();
                     })),
@@ -1187,13 +1180,8 @@ impl Casca {
         )
     }
 
-    fn revisao_pedido(
-        &mut self,
-        p: &Pedido,
-        revs: &[core_pipeline::metadados::Pendente],
-        v: &V,
-        cx: &mut Context<Self>,
-    ) -> Div {
+    fn revisao_pedido(&mut self, p: &Pedido, revs: &[core_pipeline::metadados::Pendente], ds: &mut Desenho) -> Div {
+        let v = ds.v;
         let mut lista = div().flex().flex_col().gap(px(6.0));
         for (i, r) in revs.iter().enumerate() {
             let marcada = self.esteira.marcadas.contains(&i);
@@ -1259,11 +1247,11 @@ impl Casca {
                                 )
                                 .child(linhas),
                         )
-                        .on_hover(cx.listener(move |me, e: &bool, _, cx| {
+                        .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
                             me.alvo(&chave, "snappy", if *e { 1.0 } else { 0.0 });
                             cx.notify();
                         }))
-                        .on_click(cx.listener(move |me, _, w, cx| {
+                        .on_click(ds.cx.listener(move |me, _, w, cx| {
                             me.executar(&Acao::Esteira(AcaoEsteira::MarcarRevisao(i)), w, cx)
                         })),
                 );
@@ -1274,8 +1262,7 @@ impl Casca {
             Some("check"),
             trf!("Gravar marcadas ({n})", n = n),
             true,
-            v,
-            cx,
+            ds,
             e(AcaoEsteira::Revisar(p.id.clone(), true)),
         );
         let gravar = if n == 0 {
@@ -1288,8 +1275,7 @@ impl Casca {
             Some("x"),
             tr!("Descartar todas"),
             false,
-            v,
-            cx,
+            ds,
             e(AcaoEsteira::Revisar(p.id.clone(), false)),
         );
         div()

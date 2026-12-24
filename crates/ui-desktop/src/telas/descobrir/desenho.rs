@@ -5,7 +5,8 @@ use crate::telas::barra::visual;
 
 impl Casca {
     /// A aba Descobrir (R7.2; o feed de prévias chega na R7.5).
-    pub(crate) fn tela_descobrir(&mut self, p: f32, v: &V, largura: f32, altura: f32, cx: &mut Context<Self>) -> Div {
+    pub(crate) fn tela_descobrir(&mut self, p: f32, ds: &mut Desenho, largura: f32, altura: f32) -> Div {
+        let v = ds.v;
         use crate::telas::descobrir::{AcaoDescobrir as D, PREVIA};
         let generos = self.descobrir.generos.clone();
         let atual_g = self.descobrir.genero.clone();
@@ -38,12 +39,13 @@ impl Casca {
                         d.child(ico("sparkles", 14.0, if ativa { V::h(v.sobre) } else { v.fraco() }))
                     })
                     .child(nome)
-                    .on_hover(cx.listener(move |me, e: &bool, _, cx| {
+                    .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
                         me.alvo(&hk, "snappy", if *e { 1.0 } else { 0.0 });
                         cx.notify();
                     }))
                     .on_click(
-                        cx.listener(move |me, _, w, cx| me.executar(&Acao::Descobrir(D::Genero(g.clone())), w, cx)),
+                        ds.cx
+                            .listener(move |me, _, w, cx| me.executar(&Acao::Descobrir(D::Genero(g.clone())), w, cx)),
                     ),
             );
         }
@@ -101,7 +103,7 @@ impl Casca {
         let tocando = self.inst.estado == core_audio::player::Estado::Tocando && tocando_esta;
         if tocando {
             // a barrinha da prévia anda a cada quadro
-            cx.notify();
+            ds.cx.notify();
         }
         let cor_onda = v.ac();
         let resto = hsla(com_alfa(v.p.text, 0.22));
@@ -145,7 +147,7 @@ impl Casca {
 
         let caminho = f.caminho.clone();
         let (_, amada) = self.avaliacao_de(&caminho);
-        let amei = self.coracao_el("desc_amei", vec![caminho.clone()], amada, 22.0, v, cx);
+        let amei = self.coracao_el("desc_amei", vec![caminho.clone()], amada, 22.0, ds);
         let salva = self.salva_descobrir();
         let acao_redonda = |me: &mut Self,
                             id: &'static str,
@@ -217,7 +219,7 @@ impl Casca {
                 if salva { tr!("Salva") } else { tr!("Salvar") },
                 salva,
                 Acao::Descobrir(D::Salvar),
-                cx,
+                ds.cx,
             ))
             .child(acao_redonda(
                 self,
@@ -226,7 +228,7 @@ impl Casca {
                 tr!("Tocar inteira"),
                 false,
                 Acao::Descobrir(D::TocarInteira),
-                cx,
+                ds.cx,
             ))
             .child(acao_redonda(
                 self,
@@ -235,7 +237,7 @@ impl Casca {
                 tr!("Álbum"),
                 false,
                 Acao::Descobrir(D::AbrirAlbum),
-                cx,
+                ds.cx,
             ));
         let navegar = div()
             .flex()
@@ -248,7 +250,7 @@ impl Casca {
                 tr!("Anterior"),
                 false,
                 Acao::Descobrir(D::Anterior),
-                cx,
+                ds.cx,
             ))
             .child(acao_redonda(
                 self,
@@ -257,7 +259,7 @@ impl Casca {
                 tr!("Próxima"),
                 false,
                 Acao::Descobrir(D::Proxima),
-                cx,
+                ds.cx,
             ));
 
         let seguinte = self.descobrir.feed.get(self.descobrir.i + 1).map(|&j| {
@@ -308,7 +310,10 @@ impl Casca {
                     ),
                 )
             })
-            .on_click(cx.listener(|me, _, w, cx| me.executar(&Acao::Descobrir(D::Alternar), w, cx)));
+            .on_click(
+                ds.cx
+                    .listener(|me, _, w, cx| me.executar(&Acao::Descobrir(D::Alternar), w, cx)),
+            );
         let generos_txt = f.generos.join(" · ");
         let linha_info = [
             a.titulo.clone(),
@@ -363,7 +368,7 @@ impl Casca {
             .child(navegar.flex_none())
             .child(cartao)
             .child(acoes.flex_none())
-            .on_scroll(cx.listener(|me, ev: &gpui_kit::ScrollEvent, w, cx| {
+            .on_scroll(ds.cx.listener(|me, ev: &gpui_kit::ScrollEvent, w, cx| {
                 // a roda sobre o palco troca a faixa (não rola a página)
                 cx.stop_propagation();
                 let d = f32::from(ev.delta.pixel_delta(px(20.0)).y);

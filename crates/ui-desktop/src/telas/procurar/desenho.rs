@@ -34,12 +34,13 @@ fn explica(t: Tipo) -> &'static str {
 }
 
 impl Casca {
-    pub(crate) fn tela_plugins(&mut self, p: f32, v: &V, cx: &mut Context<Self>) -> Div {
+    pub(crate) fn tela_plugins(&mut self, p: f32, ds: &mut Desenho) -> Div {
+        let v = ds.v;
         let aba = self.procurar.aba;
         let abas: Vec<(&'static str, String)> = ABAS.iter().map(|x| ("", nome_da_aba(*x).to_owned())).collect();
         let atual = ABAS.iter().position(|x| *x == aba).unwrap_or(0);
         let acoes = ABAS.iter().map(|x| a(AcaoProcurar::Aba(*x))).collect();
-        let seg = self.segmentos_prontos("proc_aba", &abas, atual, 110.0, acoes, v, cx);
+        let seg = self.segmentos_prontos("proc_aba", &abas, atual, 110.0, acoes, ds);
         let topo = div()
             .flex()
             .flex_wrap()
@@ -57,13 +58,13 @@ impl Casca {
             .pb(px(48.0))
             .child(Self::entrar(topo, 0, p));
         if self.motor.plugins().ativos(aba).is_empty() {
-            return corpo.child(Self::entrar(self.sem_plugin(v, cx), 1, p));
+            return corpo.child(Self::entrar(self.sem_plugin(ds), 1, p));
         }
         let trabalhando = self.procurar.trabalhando.is_some();
         let barra = match aba {
             Tipo::Baixar | Tipo::Links => {
                 let campo = self.procurar.campo.clone();
-                let b = self.botao_procurar(trabalhando, v, cx);
+                let b = self.botao_procurar(trabalhando, ds);
                 div()
                     .flex()
                     .items_center()
@@ -71,30 +72,30 @@ impl Casca {
                     .child(self.campo(&campo, None, v).flex_1().min_w_0())
                     .child(b)
             }
-            Tipo::Letras | Tipo::Dados => self.barra_da_faixa(aba, trabalhando, v, cx),
+            Tipo::Letras | Tipo::Dados => self.barra_da_faixa(aba, trabalhando, ds),
         };
-        let resto = self.resposta_dos_plugins(v, cx);
+        let resto = self.resposta_dos_plugins(ds);
         corpo.child(Self::entrar(barra, 1, p)).child(Self::entrar(resto, 2, p))
     }
 
     /// A aba Plugins da Busca, com o que está escrito nela.
-    pub(crate) fn aba_plugins(&mut self, q: &str, p: f32, v: &V, cx: &mut Context<Self>) -> Div {
+    pub(crate) fn aba_plugins(&mut self, q: &str, p: f32, ds: &mut Desenho) -> Div {
         let sabem = self.motor.plugins().ativos(Tipo::Baixar);
         if !sabem.iter().any(|x| x.ficha.busca.is_some()) {
-            return Self::entrar(self.sem_plugin(v, cx), 1, p);
+            return Self::entrar(self.sem_plugin(ds), 1, p);
         }
-        self.procurar_na_busca(q, cx);
-        Self::entrar(self.resposta_dos_plugins(v, cx), 1, p)
+        self.procurar_na_busca(q, ds.cx);
+        Self::entrar(self.resposta_dos_plugins(ds), 1, p)
     }
 
-    fn sem_plugin(&mut self, v: &V, cx: &mut Context<Self>) -> Div {
+    fn sem_plugin(&mut self, ds: &mut Desenho) -> Div {
+        let v = ds.v;
         let b = self.botao(
             "proc_instalar",
             Some("plug"),
             tr!("Abrir os plugins"),
             true,
-            v,
-            cx,
+            ds,
             Acao::Procurar(AcaoProcurar::Instalar),
         );
         Self::vazio_slsk(
@@ -107,17 +108,18 @@ impl Casca {
         )
     }
 
-    fn botao_procurar(&mut self, trabalhando: bool, v: &V, cx: &mut Context<Self>) -> Stateful<Div> {
+    fn botao_procurar(&mut self, trabalhando: bool, ds: &mut Desenho) -> Stateful<Div> {
         let (id, icone, nome, acao) = if trabalhando {
             ("proc_parar", "x", tr!("Parar"), AcaoProcurar::Parar)
         } else {
             ("proc_ir", "search", tr!("Procurar"), AcaoProcurar::Ir)
         };
-        self.botao(id, Some(icone), nome, !trabalhando, v, cx, a(acao))
+        self.botao(id, Some(icone), nome, !trabalhando, ds, a(acao))
     }
 
     /// A faixa em que os plugins de letra e de dados trabalham.
-    fn barra_da_faixa(&mut self, aba: Tipo, trabalhando: bool, v: &V, cx: &mut Context<Self>) -> Div {
+    fn barra_da_faixa(&mut self, aba: Tipo, trabalhando: bool, ds: &mut Desenho) -> Div {
+        let v = ds.v;
         let linha = div().flex().items_center().gap(px(12.0));
         let Some(Alvo {
             caminho,
@@ -137,12 +139,11 @@ impl Casca {
                 Some("tags"),
                 tr!("Procurar dados"),
                 true,
-                v,
-                cx,
+                ds,
                 Acao::Editor(AcaoEditor::AbrirComSugestao(caminho)),
             )
         } else {
-            self.botao_procurar(trabalhando, v, cx)
+            self.botao_procurar(trabalhando, ds)
         };
         linha
             .child(quadrado("music", false, v))
@@ -150,7 +151,8 @@ impl Casca {
             .child(b)
     }
 
-    fn resposta_dos_plugins(&mut self, v: &V, cx: &mut Context<Self>) -> Div {
+    fn resposta_dos_plugins(&mut self, ds: &mut Desenho) -> Div {
+        let v = ds.v;
         if self.procurar.trabalhando.is_some() {
             let (t, s) = (tr!("Perguntando aos plugins"), tr!("Pode levar alguns segundos."));
             return Self::vazio_slsk("loader-circle", t, s, true, None, v);
@@ -190,12 +192,11 @@ impl Casca {
                         if pedido { "check" } else { "download" },
                         if pedido { tr!("Pedido") } else { tr!("Trazer") },
                         pedido,
-                        v,
-                        cx,
+                        ds,
                         a(AcaoProcurar::Trazer(x.link.clone())),
                     );
                     let linha = self
-                        .linha_de_fora(("proc_mus", i), v, cx)
+                        .linha_de_fora(("proc_mus", i), ds)
                         .child(quadrado("music", false, v))
                         .child(Self::textos_catalogo(&x.titulo, &sub.join(" · "), v))
                         .when(!x.qualidade.is_empty(), |d| d.child(etiqueta(&x.qualidade, v.acento)))
@@ -213,7 +214,7 @@ impl Casca {
                     grade = grade.child(Self::cartao_de_letra(tr!("Letra atual"), &t, None, v));
                 }
                 for (i, (nome, texto)) in l.iter().take(8).enumerate() {
-                    let usar = self.botao_usar_letra(i, v, cx);
+                    let usar = self.botao_usar_letra(i, ds);
                     grade = grade.child(Self::cartao_de_letra(nome, texto, Some(usar), v));
                 }
                 d = d.child(grade);
@@ -225,7 +226,7 @@ impl Casca {
                 for (i, (nome, link)) in x.links.iter().enumerate() {
                     let pedido = self.procurar.pedidos.contains(link);
                     let mut linha = self
-                        .linha_de_fora(("proc_link", i), v, cx)
+                        .linha_de_fora(("proc_link", i), ds)
                         .child(quadrado("link", true, v))
                         .child(Self::textos_catalogo(nome, link, v));
                     for (id, icone, dica, acao) in [
@@ -248,7 +249,7 @@ impl Casca {
                             a(AcaoProcurar::Trazer(link.clone())),
                         ),
                     ] {
-                        linha = linha.child(self.mini_botao((id, i), icone, dica, false, v, cx, acao));
+                        linha = linha.child(self.mini_botao((id, i), icone, dica, false, ds, acao));
                     }
                     d = d.child(linha);
                 }
@@ -257,7 +258,7 @@ impl Casca {
         d
     }
 
-    fn botao_usar_letra(&mut self, i: usize, v: &V, cx: &mut Context<Self>) -> Stateful<Div> {
+    fn botao_usar_letra(&mut self, i: usize, ds: &mut Desenho) -> Stateful<Div> {
         const IDS: [&str; 8] = [
             "proc_usar0",
             "proc_usar1",
@@ -273,8 +274,7 @@ impl Casca {
             Some("check"),
             tr!("Usar e gravar no arquivo"),
             false,
-            v,
-            cx,
+            ds,
             a(AcaoProcurar::UsarLetra(i)),
         )
     }

@@ -38,11 +38,12 @@ fn q_saude(me: &Casca, id: &str) -> Option<(bool, String)> {
 }
 
 impl Casca {
-    pub(crate) fn blocos_plugins(&mut self, v: &V, cx: &mut Context<Self>) -> Vec<Bloco> {
+    pub(crate) fn blocos_plugins(&mut self, ds: &mut Desenho) -> Vec<Bloco> {
+        let v = ds.v;
         let q = self.plugins_quadro();
         let mut instalados: Vec<Linha> = Vec::new();
         for (i, p) in q.plugins.iter().enumerate() {
-            instalados.push(self.linha_plugin(i, p, &q, v, cx));
+            instalados.push(self.linha_plugin(i, p, &q, ds));
         }
         if q.plugins.iter().filter(|p| pode_conferir(p)).count() > 1 {
             let controle = if self.plugins.conferindo.is_empty() {
@@ -51,8 +52,7 @@ impl Casca {
                     Some("activity"),
                     tr!("Conferir todos"),
                     false,
-                    v,
-                    cx,
+                    ds,
                     a(AcaoPlugins::ConferirTodos),
                 )
                 .into_any_element()
@@ -66,8 +66,7 @@ impl Casca {
                 tr!("Pergunta a cada um se o serviço dele funciona agora"),
                 Some(controle),
                 None,
-                v,
-                cx,
+                ds,
             ));
         }
         let nenhum = instalados.is_empty();
@@ -89,7 +88,7 @@ impl Casca {
         };
         let instalar = Bloco {
             titulo: tr!("Instalar"),
-            linhas: vec![self.linha_instalar_plugin(nenhum, v, cx)],
+            linhas: vec![self.linha_instalar_plugin(nenhum, ds)],
         };
         // sem nenhum, instalar é a única coisa a fazer: vem primeiro
         let topo = if nenhum {
@@ -101,21 +100,22 @@ impl Casca {
             .chain([
                 Bloco {
                     titulo: tr!("Pedidos"),
-                    linhas: self.linhas_pedidos_plugin(&q, v, cx),
+                    linhas: self.linhas_pedidos_plugin(&q, ds),
                 },
                 Bloco {
                     titulo: tr!("Navegador"),
-                    linhas: vec![self.linha_navegador(&q, v, cx)],
+                    linhas: vec![self.linha_navegador(&q, ds)],
                 },
                 Bloco {
                     titulo: tr!("Regras"),
-                    linhas: self.linhas_regras(&q, v, cx),
+                    linhas: self.linhas_regras(&q, ds),
                 },
             ])
             .collect()
     }
 
-    fn linha_plugin(&mut self, i: usize, p: &Plugin, q: &Quadro, v: &V, cx: &mut Context<Self>) -> Linha {
+    fn linha_plugin(&mut self, i: usize, p: &Plugin, q: &Quadro, ds: &mut Desenho) -> Linha {
+        let v = ds.v;
         let f = &p.ficha;
         let recusado = p.decisao.efeito == Efeito::Recusar;
         let ligado = !recusado && !q.estado.desligados.contains(&f.id);
@@ -139,7 +139,7 @@ impl Casca {
             .when(!recusado, |d| {
                 d.cursor_pointer()
                     .botao_a11y(f.nome.clone())
-                    .on_click(cx.listener(move |me, _, w, cx| {
+                    .on_click(ds.cx.listener(move |me, _, w, cx| {
                         me.executar(&a(AcaoPlugins::Ligar(id.clone(), !ligado)), w, cx);
                     }))
             });
@@ -148,8 +148,7 @@ impl Casca {
             "trash-2",
             tr!("Remover"),
             false,
-            v,
-            cx,
+            ds,
             a(AcaoPlugins::Remover(f.id.clone())),
         );
         let conferir = pode_conferir(p).then(|| {
@@ -161,8 +160,7 @@ impl Casca {
                     "activity",
                     tr!("Conferir o serviço agora"),
                     false,
-                    v,
-                    cx,
+                    ds,
                     a(AcaoPlugins::Conferir(f.id.clone())),
                 )
                 .into_any_element()
@@ -174,8 +172,7 @@ impl Casca {
                 "external-link",
                 tr!("Abrir o site do plugin"),
                 false,
-                v,
-                cx,
+                ds,
                 a(AcaoPlugins::Site(u)),
             )
         });
@@ -207,7 +204,7 @@ impl Casca {
                     .child(div().text_color(v.tenue()).child(nome.clone()))
                     .child(mostra.to_owned())
                     .child(ico("chevron-down", 12.0, v.tenue()))
-                    .on_click(cx.listener(move |me, _, w, cx| me.executar(&acao, w, cx))),
+                    .on_click(ds.cx.listener(move |me, _, w, cx| me.executar(&acao, w, cx))),
             );
         }
         let nome = div()
@@ -297,7 +294,8 @@ impl Casca {
         }
     }
 
-    fn linha_instalar_plugin(&mut self, principal: bool, v: &V, cx: &mut Context<Self>) -> Linha {
+    fn linha_instalar_plugin(&mut self, principal: bool, ds: &mut Desenho) -> Linha {
+        let v = ds.v;
         let controle = if self.plugins.trabalhando {
             Self::girando(18.0, v).into_any_element()
         } else {
@@ -306,8 +304,7 @@ impl Casca {
                 Some("folder-open"),
                 tr!("Escolher arquivo"),
                 principal,
-                v,
-                cx,
+                ds,
                 a(AcaoPlugins::Escolher),
             )
             .into_any_element()
@@ -319,8 +316,7 @@ impl Casca {
             tr!("Serve .fext ou .zip. O app mostra o que ele faz antes de instalar"),
             Some(controle),
             None,
-            v,
-            cx,
+            ds,
         );
         let acento = v.acento;
         l.el = div()
@@ -334,14 +330,15 @@ impl Casca {
             .drag_over::<gpui_kit::ExternalPaths>(move |d, _, _, _| {
                 d.border_color(hsla(acento)).bg(hsla(com_alfa(acento, 0.08)))
             })
-            .on_drop(cx.listener(|me, p: &gpui_kit::ExternalPaths, w, cx| {
+            .on_drop(ds.cx.listener(|me, p: &gpui_kit::ExternalPaths, w, cx| {
                 me.executar(&a(AcaoPlugins::AbrirVarios(p.paths().to_vec())), w, cx);
             }))
             .into_any_element();
         l
     }
 
-    fn linha_navegador(&mut self, q: &Quadro, v: &V, cx: &mut Context<Self>) -> Linha {
+    fn linha_navegador(&mut self, q: &Quadro, ds: &mut Desenho) -> Linha {
+        let v = ds.v;
         let (icone, sub) = match &q.navegador {
             Situacao::Nenhum => (
                 "globe",
@@ -376,8 +373,7 @@ impl Casca {
                 Some("folder-open"),
                 tr!("Escolher arquivo…"),
                 false,
-                v,
-                cx,
+                ds,
                 a(AcaoPlugins::NavegadorEscolher),
             );
             let tirar = (q.navegador != Situacao::Nenhum).then(|| {
@@ -386,8 +382,7 @@ impl Casca {
                     "trash-2",
                     tr!("Remover"),
                     false,
-                    v,
-                    cx,
+                    ds,
                     a(AcaoPlugins::NavegadorRemover),
                 )
             });
@@ -396,7 +391,7 @@ impl Casca {
                 _ => None,
             };
             let programa =
-                gerada.map(|p| self.seletor("navegador_programa", p, a(AcaoPlugins::NavegadorProgramas), v, cx));
+                gerada.map(|p| self.seletor("navegador_programa", p, a(AcaoPlugins::NavegadorProgramas), ds));
             // a ficha que veio no pacote também: os campos para plugins .fext são da pessoa
             let ficha = matches!(q.navegador, Situacao::Pronto(_)).then(|| {
                 self.mini_botao(
@@ -404,8 +399,7 @@ impl Casca {
                     "pencil",
                     tr!("Editar a ficha"),
                     false,
-                    v,
-                    cx,
+                    ds,
                     a(AcaoPlugins::NavegadorFicha),
                 )
             });
@@ -426,13 +420,13 @@ impl Casca {
             &sub,
             Some(controle),
             None,
-            v,
-            cx,
+            ds,
         )
     }
 
     /// Quem baixa primeiro, e quantos de cada vez.
-    fn linhas_pedidos_plugin(&mut self, q: &Quadro, v: &V, cx: &mut Context<Self>) -> Vec<Linha> {
+    fn linhas_pedidos_plugin(&mut self, q: &Quadro, ds: &mut Desenho) -> Vec<Linha> {
+        let v = ds.v;
         let sim = q.estado.primeiro;
         let chave = self.chave_liga("plugin_primeiro", sim, true, v);
         let mut linhas = vec![self.linha_cfg(
@@ -442,8 +436,7 @@ impl Casca {
             tr!("Todo pedido tenta os plugins de baixar. O Soulseek entra quando eles não têm ou falham"),
             Some(chave.into_any_element()),
             Some(a(AcaoPlugins::Primeiro(!sim))),
-            v,
-            cx,
+            ds,
         )];
         if sim {
             const QUANTOS: [usize; 4] = [1, 2, 3, 4];
@@ -454,8 +447,7 @@ impl Casca {
                 atual,
                 56.0,
                 QUANTOS.iter().map(|n| a(AcaoPlugins::Juntos(*n))).collect(),
-                v,
-                cx,
+                ds,
             );
             const LIMITES: [u64; 4] = [0, 1024, 5 * 1024, 20 * 1024];
             let atual = LIMITES.iter().position(|n| *n == q.estado.limite_kbps).unwrap_or(0);
@@ -465,8 +457,7 @@ impl Casca {
                 atual,
                 72.0,
                 LIMITES.iter().map(|n| a(AcaoPlugins::Limite(*n))).collect(),
-                v,
-                cx,
+                ds,
             );
             linhas.push(self.linha_cfg(
                 "plugin_limite_l",
@@ -475,8 +466,7 @@ impl Casca {
                 tr!("Vale para os plugins que aceitam um limite"),
                 Some(limite.into_any_element()),
                 None,
-                v,
-                cx,
+                ds,
             ));
             linhas.push(self.linha_cfg(
                 "plugin_juntos_l",
@@ -485,21 +475,20 @@ impl Casca {
                 tr!("Quantos pedidos os plugins baixam juntos"),
                 Some(seg.into_any_element()),
                 None,
-                v,
-                cx,
+                ds,
             ));
         }
         linhas
     }
 
-    fn linhas_regras(&mut self, q: &Quadro, v: &V, cx: &mut Context<Self>) -> Vec<Linha> {
+    fn linhas_regras(&mut self, q: &Quadro, ds: &mut Desenho) -> Vec<Linha> {
+        let v = ds.v;
         let abrir = self.botao(
             "plugin_regras",
             Some("file-pen"),
             tr!("Editar"),
             false,
-            v,
-            cx,
+            ds,
             a(AcaoPlugins::Regras),
         );
         let (icone, sub) = match &q.erro_regras {
@@ -519,8 +508,7 @@ impl Casca {
             sub,
             Some(abrir.into_any_element()),
             None,
-            v,
-            cx,
+            ds,
         )];
         if let Some(e) = &q.erro_regras {
             linhas.push(Linha {
@@ -542,8 +530,7 @@ impl Casca {
             Some("file-pen"),
             tr!("Editar"),
             false,
-            v,
-            cx,
+            ds,
             a(AcaoPlugins::Bloqueio),
         );
         let (icone, sub) = match &q.erro_bloqueio {
@@ -566,8 +553,7 @@ impl Casca {
             &sub,
             Some(abrir.into_any_element()),
             None,
-            v,
-            cx,
+            ds,
         ));
         for r in &q.regras {
             let tom = match r.efeito {
@@ -614,7 +600,8 @@ impl Casca {
     }
 
     /// Os dois campos para plugins feitos para o Flacora (`.fext`), que procuram o navegador numa pasta própria.
-    pub(crate) fn dialogo_ficha_navegador(&mut self, v: &V, cx: &mut Context<Self>) -> Div {
+    pub(crate) fn dialogo_ficha_navegador(&mut self, ds: &mut Desenho) -> Div {
+        let v = ds.v;
         let Situacao::Pronto(n) = self.plugins_quadro().navegador.clone() else {
             return div();
         };
@@ -625,7 +612,7 @@ impl Casca {
                 .map(|e| e.read(cx).value().trim().to_owned())
                 .unwrap_or_default()
         };
-        let (env, layout) = (valor(self, 0, cx), valor(self, 1, cx));
+        let (env, layout) = (valor(self, 0, ds.cx), valor(self, 1, ds.cx));
         // a conferência ao vivo: a mesma que vale ao salvar
         let previa = match (
             engine::plugins::navegador::conferir_home_env(&env),
@@ -665,24 +652,21 @@ impl Casca {
             "dlg_arquivo",
             tr!("Abrir o arquivo"),
             Estilo::Secundario,
-            v,
-            cx,
+            ds,
             a(AcaoPlugins::NavegadorFichaArquivo),
         );
         let cancelar = self.botao_dialogo(
             "dlg_cancelar",
             tr!("Cancelar"),
             Estilo::Secundario,
-            v,
-            cx,
+            ds,
             Acao::Lista(crate::telas::playlists::AcaoLista::Fechar),
         );
         let salvar = self.botao_dialogo(
             "dlg_ok",
             tr!("Salvar"),
             Estilo::Primario,
-            v,
-            cx,
+            ds,
             Acao::Lista(crate::telas::playlists::AcaoLista::Confirmar),
         );
         // o erro ao vivo já diz o que falta; o de salvar (bloqueio, disco) só quando os campos estão certos

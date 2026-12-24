@@ -345,7 +345,8 @@ impl Casca {
         v
     }
 
-    pub(crate) fn lateral_biblioteca(&mut self, v: &V, cx: &mut Context<Self>) -> Div {
+    pub(crate) fn lateral_biblioteca(&mut self, ds: &mut Desenho) -> Div {
+        let v = ds.v;
         let linhas = Rc::new(self.linhas_biblioteca());
         let n = linhas.n;
         let vv = *v;
@@ -380,25 +381,25 @@ impl Casca {
                     .child(tr!("Sua biblioteca")),
             )
             .tooltip(|w, cx| Tooltip::new(tr!("Ir para o Início")).build(w, cx))
-            .on_hover(cx.listener(|me, e: &bool, _, cx| {
+            .on_hover(ds.cx.listener(|me, e: &bool, _, cx| {
                 me.alvo("h_lat_titulo", "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();
             }))
             .on_mouse_down(
                 MouseButton::Left,
-                cx.listener(|me, _, _, cx| {
+                ds.cx.listener(|me, _, _, cx| {
                     me.alvo("p_lat_titulo", "snappy", 0.98);
                     cx.notify();
                 }),
             )
             .on_mouse_up(
                 MouseButton::Left,
-                cx.listener(|me, _, _, cx| {
+                ds.cx.listener(|me, _, _, cx| {
                     me.alvo("p_lat_titulo", "snappy", 1.0);
                     cx.notify();
                 }),
             )
-            .on_click(cx.listener(|me, e: &ClickEvent, w, cx| {
+            .on_click(ds.cx.listener(|me, e: &ClickEvent, w, cx| {
                 me.executar(&Acao::Ir(Tela::Inicio), w, cx);
                 // com o mouse, o teclado volta para os atalhos do app
                 if !e.is_keyboard() {
@@ -406,7 +407,7 @@ impl Casca {
                 }
                 cx.notify();
             }))
-            .on_key_down(cx.listener(|me, ev: &KeyDownEvent, w, cx| {
+            .on_key_down(ds.cx.listener(|me, ev: &KeyDownEvent, w, cx| {
                 if matches!(ev.keystroke.key.as_str(), "enter" | "space") {
                     cx.stop_propagation();
                     me.executar(&Acao::Ir(Tela::Inicio), w, cx);
@@ -426,8 +427,7 @@ impl Casca {
                 16.0,
                 false,
                 tr!("Nova playlist"),
-                v,
-                cx,
+                ds,
                 Acao::Lista(AcaoLista::NovaPlaylist {
                     pasta: None,
                     caminhos: Vec::new(),
@@ -439,8 +439,7 @@ impl Casca {
                 16.0,
                 self.tela.e_biblioteca(),
                 tr!("Abrir a Biblioteca em tela cheia"),
-                v,
-                cx,
+                ds,
                 Acao::Ir(Tela::Albuns),
             ));
         let h_rol = self.rolagem("lateral");
@@ -471,9 +470,9 @@ impl Casca {
                     uniform_list(
                         "lateral_bib",
                         n,
-                        cx.processor(move |me, r: std::ops::Range<usize>, _w, cx| {
+                        ds.cx.processor(move |me, r: std::ops::Range<usize>, _w, cx| {
                             r.filter_map(|i| Some((i, l2.linha(i)?)))
-                                .map(|(i, l)| me.linha_lateral(i, &l, &vv, cx).into_any_element())
+                                .map(|(i, l)| me.linha_lateral(i, &l, &mut Desenho { v: &vv, cx }).into_any_element())
                                 .collect()
                         }),
                     )
@@ -483,7 +482,8 @@ impl Casca {
             )
     }
 
-    fn linha_lateral(&mut self, i: usize, l: &Linha, v: &V, cx: &mut Context<Self>) -> Stateful<Div> {
+    fn linha_lateral(&mut self, i: usize, l: &Linha, ds: &mut Desenho) -> Stateful<Div> {
+        let v = ds.v;
         let h = self.v(&format!("h_lat{i}"), 0.0);
         let base = div()
             .id(("lat", i))
@@ -494,7 +494,7 @@ impl Casca {
             .gap(px(10.0))
             .px(px(8.0))
             .rounded(px(t().raio.medium))
-            .on_hover(cx.listener(move |me, e: &bool, _, cx| {
+            .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
                 me.alvo(&format!("h_lat{i}"), "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();
             }));
@@ -550,7 +550,7 @@ impl Casca {
                         },
                         sel,
                     ))
-                    .on_click(cx.listener(|me, _, w, cx| {
+                    .on_click(ds.cx.listener(|me, _, w, cx| {
                         me.executar(&Acao::AbrirAmei, w, cx);
                         cx.notify();
                     }))
@@ -583,7 +583,7 @@ impl Casca {
                             .font_features(tnum())
                             .children(total.map(|n| n.to_string())),
                     )
-                    .on_click(cx.listener(move |me, _, w, cx| {
+                    .on_click(ds.cx.listener(move |me, _, w, cx| {
                         me.executar(&Acao::Secao(k), w, cx);
                         cx.notify();
                     }))
@@ -591,7 +591,7 @@ impl Casca {
                     .when(k == "fixados" || k == "playlists", |d| {
                         let realce = v.ac_a(0.18);
                         d.drag_over::<ArrastoBib>(move |s, _, _, _| s.bg(realce))
-                            .on_drop(cx.listener(move |me, a: &ArrastoBib, w, cx| {
+                            .on_drop(ds.cx.listener(move |me, a: &ArrastoBib, w, cx| {
                                 if k == "fixados" {
                                     if let Some(c) = a.fixar.clone() {
                                         me.executar(&Acao::FixarEm { chave: c, antes: None }, w, cx);
@@ -618,7 +618,7 @@ impl Casca {
                             .child(tr!("Arraste para cá para fixar")),
                     )
                     .drag_over::<ArrastoBib>(move |s, _, _, _| s.bg(realce))
-                    .on_drop(cx.listener(move |me, a: &ArrastoBib, w, cx| {
+                    .on_drop(ds.cx.listener(move |me, a: &ArrastoBib, w, cx| {
                         if let Some(c) = a.fixar.clone() {
                             me.executar(&Acao::FixarEm { chave: c, antes: None }, w, cx);
                         }
@@ -654,7 +654,7 @@ impl Casca {
                     .bg(v.ac_a(0.07 * h))
                     .child(ico(if aberta { "folder-open" } else { "folder" }, 16.0, v.fraco()))
                     .child(tipo(div(), t().tipo.callout).flex_1().truncate().child(nome))
-                    .on_click(cx.listener(move |me, _, w, cx| {
+                    .on_click(ds.cx.listener(move |me, _, w, cx| {
                         me.executar(&Acao::Lista(AcaoLista::AlternarPasta(id)), w, cx);
                         cx.notify();
                     }))
@@ -662,7 +662,7 @@ impl Casca {
                         let realce = v.ac_a(0.18);
                         move |s, _, _, _| s.bg(realce)
                     })
-                    .on_drop(cx.listener(move |me, a: &ArrastoBib, w, cx| {
+                    .on_drop(ds.cx.listener(move |me, a: &ArrastoBib, w, cx| {
                         if let Some(pl) = a.playlist {
                             me.executar(
                                 &Acao::Lista(AcaoLista::MoverPara {
@@ -703,7 +703,7 @@ impl Casca {
                 } else {
                     crate::telas::colecao::desenho::plural(n, tr!("faixa"), tr!("faixas"))
                 };
-                self.linha_navegavel(base, l.clone(), i, sel, h, cx)
+                self.linha_navegavel(base, l.clone(), i, sel, h, ds.cx)
                     .pl(px(8.0 + 14.0 * *nivel as f32))
                     .child(capa_el)
                     .child(texto(
@@ -727,7 +727,7 @@ impl Casca {
                 };
                 let sel = marcada(l.lugar(self));
                 let capa = self.capa(a.capa.as_deref(), 36.0, t().raio.small, v);
-                self.linha_navegavel(base, l.clone(), i, sel, h, cx)
+                self.linha_navegavel(base, l.clone(), i, sel, h, ds.cx)
                     .child(capa)
                     .child(texto(a.titulo.clone(), trf!("Álbum · {a0}", a0 = a.artista), sel))
                     .child(pino(*fixado))
@@ -739,7 +739,7 @@ impl Casca {
                 let nome = a.nome.clone();
                 let sel = marcada(l.lugar(self));
                 let foto = self.avatar_de(&nome, 36.0);
-                self.linha_navegavel(base, l.clone(), i, sel, h, cx)
+                self.linha_navegavel(base, l.clone(), i, sel, h, ds.cx)
                     .child(foto)
                     .child(texto(nome, tr!("Artista").into(), sel))
                     .child(pino(*fixado))
@@ -750,7 +750,7 @@ impl Casca {
                 };
                 let sel = marcada(l.lugar(self));
                 let n = g.faixas.len();
-                self.linha_navegavel(base, l.clone(), i, sel, h, cx)
+                self.linha_navegavel(base, l.clone(), i, sel, h, ds.cx)
                     .child(capa_genero(&g.nome, 36.0, v))
                     .child(texto(
                         g.nome.clone(),
@@ -866,7 +866,8 @@ impl Casca {
     }
 
     /// A Biblioteca em tela cheia: as fichas no topo trocam entre as telas dela.
-    pub(crate) fn com_fichas(&mut self, atual: Tela, pagina: Div, v: &V, cx: &mut Context<Self>) -> Div {
+    pub(crate) fn com_fichas(&mut self, atual: Tela, pagina: Div, ds: &mut Desenho) -> Div {
+        let v = ds.v;
         // sem espaço, as fichas quebram linha em vez de passar da borda do painel
         let mut fichas = div().flex().flex_wrap().items_center().gap(px(8.0));
         if self.pagina_baixa {
@@ -909,11 +910,11 @@ impl Casca {
                     .text_color(if ativa { V::h(v.sobre) } else { v.texto() })
                     .child(ico(tl.icone(), 14.0, if ativa { V::h(v.sobre) } else { v.fraco() }))
                     .child(tl.nome())
-                    .on_hover(cx.listener(move |me, e: &bool, _, cx| {
+                    .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
                         me.alvo(&chave, "snappy", if *e { 1.0 } else { 0.0 });
                         cx.notify();
                     }))
-                    .on_click(cx.listener(move |me, _, w, cx| {
+                    .on_click(ds.cx.listener(move |me, _, w, cx| {
                         me.executar(&Acao::Ir(tl), w, cx);
                         cx.notify();
                     })),

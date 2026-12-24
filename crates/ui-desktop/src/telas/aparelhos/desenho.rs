@@ -73,20 +73,20 @@ fn validade(vence: i64) -> String {
 }
 
 impl Casca {
-    pub(crate) fn tela_aparelhos(&mut self, p: f32, v: &V, largura: f32, cx: &mut Context<Self>) -> Div {
+    pub(crate) fn tela_aparelhos(&mut self, p: f32, ds: &mut Desenho, largura: f32) -> Div {
+        let v = ds.v;
         if !self.aparelhos.demo {
-            self.aparelhos_ao_mostrar(cx);
+            self.aparelhos_ao_mostrar(ds.cx);
         }
         let ligado = self.aparelhos.demo || self.motor.remoto().is_some();
-        let topo = self.topo_aparelhos(ligado, p, v, cx);
+        let topo = self.topo_aparelhos(ligado, p, ds);
         if !ligado {
             let botao = self.botao(
                 "ap_ligar_v",
                 Some("wifi"),
                 tr!("Ligar a conexão"),
                 true,
-                v,
-                cx,
+                ds,
                 a(AcaoAparelhos::LigarCanal(true)),
             );
             return div().size_full().flex().flex_col().child(topo).child(Self::entrar(
@@ -107,8 +107,8 @@ impl Casca {
             ));
         }
         let lado_a_lado = largura >= 900.0;
-        let qr = self.cartao_qr(v, cx);
-        let lista = self.lista_aparelhos(v, cx);
+        let qr = self.cartao_qr(ds);
+        let lista = self.lista_aparelhos(ds);
         let corpo = if lado_a_lado {
             div()
                 .flex()
@@ -136,7 +136,8 @@ impl Casca {
         )
     }
 
-    fn topo_aparelhos(&mut self, ligado: bool, p: f32, v: &V, cx: &mut Context<Self>) -> Div {
+    fn topo_aparelhos(&mut self, ligado: bool, p: f32, ds: &mut Desenho) -> Div {
+        let v = ds.v;
         let ap = &self.aparelhos;
         let pendentes = ap.lista.iter().filter(|x| x.estado == EstadoAparelho::Pendente).count();
         let permitidos = ap
@@ -188,8 +189,7 @@ impl Casca {
                 Some("wifi-off"),
                 tr!("Desligar"),
                 false,
-                v,
-                cx,
+                ds,
                 a(AcaoAparelhos::LigarCanal(false)),
             )
         } else {
@@ -198,8 +198,7 @@ impl Casca {
                 Some("wifi"),
                 tr!("Ligar"),
                 true,
-                v,
-                cx,
+                ds,
                 a(AcaoAparelhos::LigarCanal(true)),
             )
         };
@@ -264,15 +263,15 @@ impl Casca {
         caixa
     }
 
-    fn cartao_qr(&mut self, v: &V, cx: &mut Context<Self>) -> Div {
+    fn cartao_qr(&mut self, ds: &mut Desenho) -> Div {
+        let v = ds.v;
         let convite = self.aparelhos.convite.clone();
         let novo = self.botao(
             "ap_novo_codigo",
             Some("refresh-cw"),
             tr!("Novo código"),
             false,
-            v,
-            cx,
+            ds,
             a(AcaoAparelhos::NovoCodigo),
         );
         let copiar = self.botao(
@@ -280,11 +279,10 @@ impl Casca {
             Some("copy"),
             tr!("Copiar link"),
             false,
-            v,
-            cx,
+            ds,
             a(AcaoAparelhos::CopiarLink),
         );
-        let ajuda = self.link_ajuda("ap_ajuda", crate::telas::guia::Topico::Fora, v, cx);
+        let ajuda = self.link_ajuda("ap_ajuda", crate::telas::guia::Topico::Fora, ds);
         let aceita = self.motor.config().rede.aceitar_pareamento;
         let mut c = Self::cartao_ap(v).flex().flex_col().items_center().gap(px(12.0)).child(
             div()
@@ -343,7 +341,7 @@ impl Casca {
             )
             .child(div().flex().flex_wrap().gap(px(8.0)).child(novo).child(copiar))
             .child(ajuda);
-        self.guia_alvo("ap_qr", c, v, cx)
+        self.guia_alvo("ap_qr", c, ds)
     }
 
     /// Botão de linha (id dinâmico): secundário, primário ou perigo.
@@ -354,10 +352,10 @@ impl Casca {
         icone: &'static str,
         rotulo: &str,
         estilo: Estilo,
-        v: &V,
-        cx: &mut Context<Self>,
+        ds: &mut Desenho,
         acao: Acao,
     ) -> Stateful<Div> {
+        let v = ds.v;
         let chave = format!("h_{id}");
         let h = self.v(&chave, 0.0);
         let (fundo, frente, borda) = match estilo {
@@ -389,23 +387,16 @@ impl Casca {
             .cursor_pointer()
             .child(ico(icone, 14.0, frente))
             .child(rotulo.to_owned())
-            .on_hover(cx.listener(move |me, e: &bool, _, cx| {
+            .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
                 me.alvo(&chave, "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();
             }))
-            .on_click(cx.listener(move |me, _, w, cx| me.executar(&acao, w, cx)))
+            .on_click(ds.cx.listener(move |me, _, w, cx| me.executar(&acao, w, cx)))
     }
 
     /// Ficha liga/desliga com id dinâmico (permissões, artistas, playlists).
-    fn ficha_ap(
-        &mut self,
-        id: String,
-        rotulo: &str,
-        ligada: bool,
-        v: &V,
-        cx: &mut Context<Self>,
-        acao: Acao,
-    ) -> Stateful<Div> {
+    fn ficha_ap(&mut self, id: String, rotulo: &str, ligada: bool, ds: &mut Desenho, acao: Acao) -> Stateful<Div> {
+        let v = ds.v;
         let h_chave = format!("h_{id}");
         let k_chave = format!("k_{id}");
         let h = self.v(&h_chave, 0.0);
@@ -430,14 +421,15 @@ impl Casca {
             .font_weight(peso(if ligada { 600.0 } else { 500.0 }))
             .child(ico(if ligada { "check" } else { "circle" }, 12.0, frente))
             .child(rotulo.to_owned())
-            .on_hover(cx.listener(move |me, e: &bool, _, cx| {
+            .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
                 me.alvo(&h_chave, "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();
             }))
-            .on_click(cx.listener(move |me, _, w, cx| me.executar(&acao, w, cx)))
+            .on_click(ds.cx.listener(move |me, _, w, cx| me.executar(&acao, w, cx)))
     }
 
-    fn lista_aparelhos(&mut self, v: &V, cx: &mut Context<Self>) -> Div {
+    fn lista_aparelhos(&mut self, ds: &mut Desenho) -> Div {
+        let v = ds.v;
         let lista = self.aparelhos.lista.clone();
         let mut d = div().flex().flex_col().gap(px(12.0));
         if lista.is_empty() {
@@ -456,7 +448,7 @@ impl Casca {
             .enumerate()
             .filter(|(_, x)| x.estado != EstadoAparelho::Revogado)
         {
-            d = d.child(self.cartao_aparelho(i, ap, v, cx));
+            d = d.child(self.cartao_aparelho(i, ap, ds));
         }
         if !revogados.is_empty() {
             let ver = self.aparelhos.ver_revogados;
@@ -479,11 +471,14 @@ impl Casca {
                         tr!("aparelho revogado"),
                         tr!("aparelhos revogados"),
                     ))
-                    .on_hover(cx.listener(|me, e: &bool, _, cx| {
+                    .on_hover(ds.cx.listener(|me, e: &bool, _, cx| {
                         me.alvo("h_ap_revogados", "snappy", if *e { 1.0 } else { 0.0 });
                         cx.notify();
                     }))
-                    .on_click(cx.listener(|me, _, w, cx| me.executar(&a(AcaoAparelhos::VerRevogados), w, cx))),
+                    .on_click(
+                        ds.cx
+                            .listener(|me, _, w, cx| me.executar(&a(AcaoAparelhos::VerRevogados), w, cx)),
+                    ),
             );
             if ver {
                 if revogados.len() > 1 {
@@ -492,8 +487,7 @@ impl Casca {
                         "trash-2",
                         tr!("Esquecer todos"),
                         Estilo::Perigo,
-                        v,
-                        cx,
+                        ds,
                         a(AcaoAparelhos::EsquecerRevogados),
                     );
                     d = d.child(div().flex().child(todos));
@@ -503,14 +497,15 @@ impl Casca {
                     .enumerate()
                     .filter(|(_, x)| x.estado == EstadoAparelho::Revogado)
                 {
-                    d = d.child(self.cartao_aparelho(i, ap, v, cx).opacity(0.7));
+                    d = d.child(self.cartao_aparelho(i, ap, ds).opacity(0.7));
                 }
             }
         }
         d
     }
 
-    fn cartao_aparelho(&mut self, i: usize, ap: &Aparelho, v: &V, cx: &mut Context<Self>) -> Div {
+    fn cartao_aparelho(&mut self, i: usize, ap: &Aparelho, ds: &mut Desenho) -> Div {
+        let v = ds.v;
         let conectado = self.aparelhos.conectados.get(&ap.id).copied();
         let (linha, cor_ponto) = match ap.estado {
             EstadoAparelho::Pendente => (
@@ -533,8 +528,7 @@ impl Casca {
                         "x",
                         tr!("Recusar"),
                         Estilo::Secundario,
-                        v,
-                        cx,
+                        ds,
                         a(AcaoAparelhos::Recusar(ap.id.clone())),
                     ))
                     .child(self.botao_ap(
@@ -542,8 +536,7 @@ impl Casca {
                         "circle-check",
                         tr!("Permitir"),
                         Estilo::Primario,
-                        v,
-                        cx,
+                        ds,
                         a(AcaoAparelhos::Permitir(ap.id.clone())),
                     ));
             }
@@ -553,8 +546,7 @@ impl Casca {
                     "unplug",
                     tr!("Revogar"),
                     Estilo::Perigo,
-                    v,
-                    cx,
+                    ds,
                     a(AcaoAparelhos::Revogar(ap.id.clone())),
                 ));
             }
@@ -565,8 +557,7 @@ impl Casca {
                         "circle-check",
                         tr!("Permitir de novo"),
                         Estilo::Secundario,
-                        v,
-                        cx,
+                        ds,
                         a(AcaoAparelhos::Permitir(ap.id.clone())),
                     ))
                     .child(self.botao_ap(
@@ -574,8 +565,7 @@ impl Casca {
                         "trash-2",
                         tr!("Esquecer"),
                         Estilo::Perigo,
-                        v,
-                        cx,
+                        ds,
                         a(AcaoAparelhos::Esquecer(ap.id.clone())),
                     ));
             }
@@ -656,8 +646,7 @@ impl Casca {
                 format!("ap_perm{i}_{j}"),
                 i18n::tr(nome),
                 tem,
-                v,
-                cx,
+                ds,
                 a(AcaoAparelhos::Permissao(ap.id.clone(), *perm, !tem)),
             ));
         }
@@ -670,8 +659,7 @@ impl Casca {
             "pencil",
             tr!("Mudar"),
             Estilo::Secundario,
-            v,
-            cx,
+            ds,
             a(AcaoAparelhos::Escolher(ap.id.clone())),
         );
         let and = self.aparelhos.andamento.get(&ap.id).cloned().unwrap_or_default();
@@ -830,12 +818,13 @@ impl Casca {
 
     // ------------------------------------------------------------------ diálogo da escolha
 
-    pub(crate) fn dialogo_escolha(&mut self, v: &V, altura: f32, cx: &mut Context<Self>) -> Div {
+    pub(crate) fn dialogo_escolha(&mut self, ds: &mut Desenho, altura: f32) -> Div {
+        let v = ds.v;
         let Some(Dialogo::Escolha(ed)) = self.dialogos.dialogo.as_ref() else {
             return div();
         };
         if ed.saida.is_some() {
-            return self.escolha_saida(v, altura, cx);
+            return self.escolha_saida(ds, altura);
         }
         let (nome, s, base, conferindo) = (ed.nome.clone(), ed.s.clone(), ed.base.clone(), ed.conferindo);
         let (artistas, playlists) = self.aparelhos.opcoes.clone();
@@ -868,11 +857,11 @@ impl Casca {
                     ))),
             )
             .child(sw)
-            .on_hover(cx.listener(|me, e: &bool, _, cx| {
+            .on_hover(ds.cx.listener(|me, e: &bool, _, cx| {
                 me.alvo("h_esc_tudo", "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();
             }))
-            .on_click(cx.listener(move |me, _, w, cx| me.executar(&a(AcaoAparelhos::EscTudo(!s.tudo)), w, cx)));
+            .on_click(ds.cx.listener(move |me, _, w, cx| me.executar(&a(AcaoAparelhos::EscTudo(!s.tudo)), w, cx)));
         let s = match self.dialogos.dialogo.as_ref() {
             Some(Dialogo::Escolha(ed)) => ed.s.clone(),
             _ => return div(),
@@ -902,8 +891,7 @@ impl Casca {
                     format!("esc_art{i}"),
                     x,
                     tem,
-                    v,
-                    cx,
+                    ds,
                     a(AcaoAparelhos::EscArtista(x.clone())),
                 ));
             }
@@ -930,8 +918,7 @@ impl Casca {
                     format!("esc_alb{i}"),
                     x.rsplit('/').next().unwrap_or(x),
                     s.albuns.contains(x),
-                    v,
-                    cx,
+                    ds,
                     a(AcaoAparelhos::EscAlbum(x.clone())),
                 ));
             }
@@ -946,8 +933,7 @@ impl Casca {
                     format!("esc_mus{i}"),
                     &engine::escolha::titulo_do_arquivo(nome).1,
                     s.musicas.contains(x),
-                    v,
-                    cx,
+                    ds,
                     a(AcaoAparelhos::EscMusica(x.clone())),
                 ));
             }
@@ -978,8 +964,7 @@ impl Casca {
                         format!("{pre}{i}"),
                         x,
                         tem,
-                        v,
-                        cx,
+                        ds,
                         a(if so_musicas {
                             AcaoAparelhos::EscPlaylistMusicas(x.clone())
                         } else {
@@ -998,16 +983,14 @@ impl Casca {
                 "esc_curtidas".into(),
                 tr!("Todas as “Amei”"),
                 s.curtidas,
-                v,
-                cx,
+                ds,
                 a(AcaoAparelhos::EscCurtidas),
             ))
             .child(self.ficha_ap(
                 "esc_pedidos".into(),
                 tr!("O que foi pedido pelo celular"),
                 s.pedidos,
-                v,
-                cx,
+                ds,
                 a(AcaoAparelhos::EscPedidos),
             ));
         corpo = corpo.child(titulo(tr!("TAMBÉM"))).child(outras);
@@ -1033,8 +1016,7 @@ impl Casca {
             op.iter().position(|&n| n == s.mais_musicas).unwrap_or(0),
             64.0,
             op.iter().map(|&n| a(AcaoAparelhos::EscMaisMusicas(n))).collect(),
-            v,
-            cx,
+            ds,
         );
         let op = quantas(&MAIS, s.mais_tocadas);
         let n = nomes(&op);
@@ -1044,8 +1026,7 @@ impl Casca {
             op.iter().position(|&n| n == s.mais_tocadas).unwrap_or(0),
             64.0,
             op.iter().map(|&n| a(AcaoAparelhos::EscMais(n))).collect(),
-            v,
-            cx,
+            ds,
         );
         let mut op: Vec<u64> = LIMITES_GB.iter().map(|g| g * 1024).collect();
         if !op.contains(&s.limite_mb) {
@@ -1062,8 +1043,7 @@ impl Casca {
             op.iter().position(|&m| m == s.limite_mb).unwrap_or(0),
             if op.len() > LIMITES_GB.len() { 66.0 } else { 72.0 },
             op.iter().map(|&m| a(AcaoAparelhos::EscLimite(m))).collect(),
-            v,
-            cx,
+            ds,
         );
         let i_limp = LIMPEZAS.iter().position(|&m| m == s.limpeza_meses).unwrap_or(0);
         let limpeza = self.segmentos(
@@ -1077,8 +1057,7 @@ impl Casca {
             i_limp,
             96.0,
             LIMPEZAS.iter().map(|&m| a(AcaoAparelhos::EscLimpeza(m))).collect(),
-            v,
-            cx,
+            ds,
         );
         corpo = corpo
             .child(titulo(tr!("MÚSICAS MAIS OUVIDAS")))
@@ -1102,8 +1081,7 @@ impl Casca {
             "dlg_cancelar",
             tr!("Cancelar"),
             Estilo::Secundario,
-            v,
-            cx,
+            ds,
             Acao::Lista(AcaoLista::Fechar),
         );
         let salvar = self.botao_dialogo(
@@ -1114,8 +1092,7 @@ impl Casca {
                 tr!("Salvar")
             },
             Estilo::Primario,
-            v,
-            cx,
+            ds,
             a(AcaoAparelhos::EscSalvar),
         );
         div()
@@ -1166,7 +1143,8 @@ impl Casca {
     }
 
     /// O passo antes de gravar quando a escolha tira músicas do aparelho: quantas, quanto espaço e quais.
-    fn escolha_saida(&mut self, v: &V, altura: f32, cx: &mut Context<Self>) -> Div {
+    fn escolha_saida(&mut self, ds: &mut Desenho, altura: f32) -> Div {
+        let v = ds.v;
         let Some(Dialogo::Escolha(ed)) = self.dialogos.dialogo.as_ref() else {
             return div();
         };
@@ -1176,16 +1154,14 @@ impl Casca {
             "dlg_cancelar",
             tr!("Voltar"),
             Estilo::Secundario,
-            v,
-            cx,
+            ds,
             a(AcaoAparelhos::EscVoltar),
         );
         let tirar = self.botao_dialogo(
             "dlg_tirar",
             &trf!("Tirar {a0} e salvar", a0 = quantas),
             Estilo::Perigo,
-            v,
-            cx,
+            ds,
             a(AcaoAparelhos::EscConfirmar),
         );
         let mut lista = div()

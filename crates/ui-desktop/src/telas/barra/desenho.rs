@@ -41,9 +41,9 @@ impl Casca {
         cresce: f32,
         hb: f32,
         grossura: f32,
-        v: &V,
-        cx: &mut Context<Self>,
+        ds: &mut Desenho,
     ) {
+        let v = ds.v;
         let ativo = ativo && !self.ilhas_cobertas();
         let novo = {
             let e = self.barra.prog_estado.borrow();
@@ -68,13 +68,14 @@ impl Casca {
         }
         *self.barra.prog_estado.borrow_mut() = novo;
         if let Some(p) = self.barra.prog.clone() {
-            cx.defer(move |cx| {
+            ds.cx.defer(move |cx| {
                 let _ = p.update(cx, |_, cx| cx.notify());
             });
         }
     }
 
-    pub(crate) fn barra(&mut self, v: &V, largura: f32, cx: &mut Context<Self>) -> Div {
+    pub(crate) fn barra(&mut self, ds: &mut Desenho, largura: f32) -> Div {
+        let v = ds.v;
         use crate::telas::barra::AcaoBarra;
         let tocando = self.inst.estado == Estado::Tocando;
         let dur = self.duracao();
@@ -83,7 +84,7 @@ impl Casca {
             .arrastando_busca
             .map_or(self.inst.posicao, |f| f as f64 * dur.unwrap_or(0.0));
         let frac = dur.map_or(0.0, |d| (pos / d).clamp(0.0, 1.0)) as f32;
-        self.tique_da_barra(tocando, cx);
+        self.tique_da_barra(tocando, ds.cx);
         let (onda_ligada, grossas) = {
             let i = &self.motor.config().interface;
             (i.barra_onda, i.barras_grossas)
@@ -144,7 +145,7 @@ impl Casca {
                     art,
                     v.fraco(),
                     primeiro_artista.map(Acao::AbrirArtistaDoNome),
-                    cx,
+                    ds.cx,
                 )
                 .flex_shrink_0()
                 .max_w(relative(0.6)),
@@ -156,7 +157,7 @@ impl Casca {
                         album,
                         v.fraco(),
                         id_atual.map(Acao::AbrirAlbumDaFaixa),
-                        cx,
+                        ds.cx,
                     )
                     .flex_1(),
                 )
@@ -179,7 +180,7 @@ impl Casca {
                             titulo,
                             v.texto(),
                             id_atual.map(|_| Acao::Ir(Tela::Tocando)),
-                            cx,
+                            ds.cx,
                         )),
                 )
                 .child(tipo(div(), t().tipo.callout).child(linha2)),
@@ -229,15 +230,15 @@ impl Casca {
                         .child(self.capa(capa_hash.as_deref(), 52.0, t().raio.small, v))
                         .tooltip(|w, cx| Tooltip::new(tr!("Abrir Tocando agora")).build(w, cx))
                         .botao_a11y(tr!("Abrir Tocando agora"))
-                        .on_click(cx.listener(|me, _, _, cx| {
+                        .on_click(ds.cx.listener(|me, _, _, cx| {
                             me.ir(Tela::Tocando);
                             cx.notify();
                         })),
                     id_atual.map(crate::telas::esteira::AlvoEsteira::Faixa),
-                    cx,
+                    ds.cx,
                 ))
                 .child(textos)
-                .when_some(self.visualizador(v, cx), |d, e| d.child(e)),
+                .when_some(self.visualizador(ds), |d, e| d.child(e)),
         );
 
         // ---------------------------------------------------------------- esquerda: controles e onda
@@ -279,25 +280,25 @@ impl Casca {
             } else {
                 tr!("Tocar (Espaço)")
             })
-            .on_hover(cx.listener(|me, e: &bool, _, cx| {
+            .on_hover(ds.cx.listener(|me, e: &bool, _, cx| {
                 me.alvo("h_play", "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();
             }))
             .on_mouse_down(
                 MouseButton::Left,
-                cx.listener(|me, _, _, cx| {
+                ds.cx.listener(|me, _, _, cx| {
                     me.alvo("p_play", "snappy", 0.9);
                     cx.notify();
                 }),
             )
             .on_mouse_up(
                 MouseButton::Left,
-                cx.listener(|me, _, _, cx| {
+                ds.cx.listener(|me, _, _, cx| {
                     me.alvo("p_play", "snappy", 1.0);
                     cx.notify();
                 }),
             )
-            .on_click(cx.listener(|me, _, w, cx| me.executar(&Acao::TocarPausar, w, cx)));
+            .on_click(ds.cx.listener(|me, _, w, cx| me.executar(&Acao::TocarPausar, w, cx)));
         let repetir_icone = if self.inst.repetir == Repetir::Uma {
             "repeat-1"
         } else {
@@ -311,8 +312,7 @@ impl Casca {
             16.0,
             aleatorio,
             tr!("Aleatório (Ctrl S)"),
-            v,
-            cx,
+            ds,
             Acao::AlternarAleatorio,
         );
         let b_ant = self.botao_icone(
@@ -321,8 +321,7 @@ impl Casca {
             18.0,
             false,
             tr!("Anterior (Ctrl ←)"),
-            v,
-            cx,
+            ds,
             Acao::Anterior,
         );
         let b_prox = self.botao_icone(
@@ -331,8 +330,7 @@ impl Casca {
             18.0,
             false,
             tr!("Próxima (Ctrl →)"),
-            v,
-            cx,
+            ds,
             Acao::Proxima,
         );
         let b_rep = self.botao_icone(
@@ -341,8 +339,7 @@ impl Casca {
             16.0,
             repetir_ativo,
             tr!("Repetir (Ctrl R)"),
-            v,
-            cx,
+            ds,
             Acao::CiclarRepetir,
         );
         let b_parar = self
@@ -350,7 +347,7 @@ impl Casca {
             .config()
             .interface
             .botao_parar
-            .then(|| self.botao_icone("parar", "square", 15.0, false, tr!("Parar"), v, cx, Acao::Parar));
+            .then(|| self.botao_icone("parar", "square", 15.0, false, tr!("Parar"), ds, Acao::Parar));
         // R7.13: a ordem e a presença dos controles vêm do layout
         let lay = crate::layout::atual();
         let mut pecas_ctl: Vec<(&str, AnyElement)> = vec![
@@ -393,7 +390,7 @@ impl Casca {
         let com_onda = !com_picos && onda_ligada && amp > 0.05;
         // R8.9: sem a senoide, a parte tocada, o botão e o relógio são da ilha `Progresso`
         let ilha = !com_onda && self.barra.prog.is_some();
-        self.publicar_prog(ilha, frac, tempo(pos), picos.clone(), cresce, hb, grossura, v, cx);
+        self.publicar_prog(ilha, frac, tempo(pos), picos.clone(), cresce, hb, grossura, ds);
         let frac_casca = if ilha { 0.0 } else { frac };
         let hb_casca = if ilha { 0.0 } else { hb };
         let fase = if self.aparencia.reduzido {
@@ -419,7 +416,7 @@ impl Casca {
             .aria_max_numeric_value(dur.unwrap_or(0.0))
             .focavel()
             .arrasta_com_o_dedo(gpui_kit::acesso::ArrastoDoDedo::Horizontal)
-            .on_key_down(cx.listener(|me, ev: &KeyDownEvent, w, cx| {
+            .on_key_down(ds.cx.listener(|me, ev: &KeyDownEvent, w, cx| {
                 if let (Some(d), Some(dur)) = (crate::acesso_ui::passo_da_tecla(ev), me.duracao()) {
                     cx.stop_propagation();
                     let s = (me.inst.posicao + f64::from(d) * 5.0).clamp(0.0, dur);
@@ -499,13 +496,13 @@ impl Casca {
                         .shadow(sombra(2, true)),
                 )
             })
-            .on_hover(cx.listener(|me, e: &bool, _, cx| {
+            .on_hover(ds.cx.listener(|me, e: &bool, _, cx| {
                 me.alvo("h_busca", "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();
             }))
             .on_mouse_down(
                 MouseButton::Left,
-                cx.listener(|me, ev: &MouseDownEvent, _, cx| {
+                ds.cx.listener(|me, ev: &MouseDownEvent, _, cx| {
                     if me.duracao().is_some() {
                         me.barra.arrastando_busca = Some(fracao(&me.barra.busca_bounds.get(), ev.position.x));
                         cx.notify();
@@ -610,14 +607,14 @@ impl Casca {
                 .child(texto)
                 .botao_a11y(dica.clone())
                 .tooltip(move |w, cx| Tooltip::new(dica.clone()).build(w, cx))
-                .on_click(cx.listener(|me, _, _, cx| {
+                .on_click(ds.cx.listener(|me, _, _, cx| {
                     me.ir(Tela::Tocando);
                     cx.notify();
                 }))
         });
         let amei = atual.as_ref().map(|a| a.caminho.clone()).map(|c| {
             let (_, amada) = self.avaliacao_de(&c);
-            self.coracao_el("barra_amei", vec![c], amada, 16.0, v, cx)
+            self.coracao_el("barra_amei", vec![c], amada, 16.0, ds)
         });
         let b_playlist = self.botao_icone(
             "barra_playlist",
@@ -625,8 +622,7 @@ impl Casca {
             16.0,
             false,
             tr!("Adicionar à playlist"),
-            v,
-            cx,
+            ds,
             Acao::Barra(AcaoBarra::Playlist),
         );
         let radio = self.barra.radio.as_ref().map(|r| r.nome.clone());
@@ -641,8 +637,7 @@ impl Casca {
                 } else {
                     tr!("Começar rádio desta faixa")
                 },
-                v,
-                cx,
+                ds,
                 Acao::Barra(AcaoBarra::Radio),
             )
         });
@@ -653,8 +648,7 @@ impl Casca {
                 16.0,
                 self.barra.letra_flutuante,
                 tr!("Letra (Ctrl L)"),
-                v,
-                cx,
+                ds,
                 Acao::Barra(AcaoBarra::Letra),
             )
         });
@@ -666,8 +660,7 @@ impl Casca {
             16.0,
             no_tocando && painel == crate::telas::tocando::Painel::Fila,
             tr!("Fila (Ctrl Q)"),
-            v,
-            cx,
+            ds,
             Acao::Painel(crate::telas::tocando::Painel::Fila),
         );
         let b_disp = self.botao_icone(
@@ -676,8 +669,7 @@ impl Casca {
             16.0,
             self.tela == Tela::Aparelhos,
             tr!("Dispositivos"),
-            v,
-            cx,
+            ds,
             Acao::Ir(Tela::Aparelhos),
         );
         let vol = if self.inst.mudo { 0.0 } else { self.inst.volume };
@@ -694,16 +686,7 @@ impl Casca {
         let celv = self.barra.volume_bounds.clone();
         let base_vol = if grossas { 7.0 } else { 4.0 };
         let alt_vol = alvo(18.0);
-        let b_mudo = self.botao_icone(
-            "mudo",
-            icone_vol,
-            16.0,
-            false,
-            tr!("Sem som"),
-            v,
-            cx,
-            Acao::AlternarMudo,
-        );
+        let b_mudo = self.botao_icone("mudo", icone_vol, 16.0, false, tr!("Sem som"), ds, Acao::AlternarMudo);
         let volume = (!apertada).then(|| {
             div()
                 .id("volume")
@@ -717,7 +700,7 @@ impl Casca {
                 .aria_min_numeric_value(0.0)
                 .aria_max_numeric_value(100.0)
                 .focavel()
-                .on_key_down(cx.listener(|me, ev: &KeyDownEvent, _, cx| {
+                .on_key_down(ds.cx.listener(|me, ev: &KeyDownEvent, _, cx| {
                     if let Some(d) = crate::acesso_ui::passo_da_tecla(ev) {
                         cx.stop_propagation();
                         me.definir_volume(me.inst.volume + d * 0.05);
@@ -754,13 +737,13 @@ impl Casca {
                         .rounded_full()
                         .bg(hsla(v.p.text)),
                 )
-                .on_hover(cx.listener(|me, e: &bool, _, cx| {
+                .on_hover(ds.cx.listener(|me, e: &bool, _, cx| {
                     me.alvo("h_vol", "snappy", if *e { 1.0 } else { 0.0 });
                     cx.notify();
                 }))
                 .on_mouse_down(
                     MouseButton::Left,
-                    cx.listener(|me, ev: &MouseDownEvent, _, cx| {
+                    ds.cx.listener(|me, ev: &MouseDownEvent, _, cx| {
                         me.barra.arrastando_volume = true;
                         let f = fracao(&me.barra.volume_bounds.get(), ev.position.x);
                         me.definir_volume(f);
@@ -768,7 +751,7 @@ impl Casca {
                     }),
                 )
                 .arrasta_com_o_dedo(gpui_kit::acesso::ArrastoDoDedo::Horizontal)
-                .on_scroll(cx.listener(|me, ev: &gpui_kit::ScrollEvent, w, cx| {
+                .on_scroll(ds.cx.listener(|me, ev: &gpui_kit::ScrollEvent, w, cx| {
                     // passar o dedo por cima rolando a tela não é girar a roda
                     if w.last_input_was_touch() {
                         return;
@@ -785,8 +768,7 @@ impl Casca {
             16.0,
             false,
             tr!("Mais"),
-            v,
-            cx,
+            ds,
             Acao::Barra(AcaoBarra::Mais),
         );
         let b_expandir = self.botao_icone(
@@ -799,8 +781,7 @@ impl Casca {
             } else {
                 tr!("Tocando agora")
             },
-            v,
-            cx,
+            ds,
             if no_tocando {
                 Acao::Voltar
             } else {
@@ -880,7 +861,8 @@ impl Casca {
     }
 
     /// A letra flutuante (R7.3): um cartão sobre a barra, à direita, com a linha que toca e as vizinhas.
-    pub(crate) fn cartao_letra(&mut self, v: &V, cx: &mut Context<Self>) -> Option<Stateful<Div>> {
+    pub(crate) fn cartao_letra(&mut self, ds: &mut Desenho) -> Option<Stateful<Div>> {
+        let v = ds.v;
         self.alvo(
             "letra_flut",
             "snappy",
@@ -966,7 +948,7 @@ impl Casca {
                                 .botao_a11y(tr!("Fechar"))
                                 .cursor_pointer()
                                 .child(ico("x", 14.0, v.fraco()))
-                                .on_click(cx.listener(|me, _, w, cx| {
+                                .on_click(ds.cx.listener(|me, _, w, cx| {
                                     me.executar(&Acao::Barra(crate::telas::barra::AcaoBarra::Letra), w, cx)
                                 })),
                         ),

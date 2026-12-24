@@ -56,8 +56,9 @@ impl Casca {
     }
 
     /// O painel de soltar, à direita, enquanto há faixas na mão.
-    pub(crate) fn painel_soltar(&mut self, v: &V, cx: &mut Context<Self>) -> Option<AnyElement> {
-        if !cx.has_active_drag() {
+    pub(crate) fn painel_soltar(&mut self, ds: &mut Desenho) -> Option<AnyElement> {
+        let v = ds.v;
+        if !ds.cx.has_active_drag() {
             self.arrasto_faixas.set(false);
         }
         let ativo = self.arrasto_faixas.get();
@@ -68,7 +69,7 @@ impl Casca {
         }
         if ativo {
             // a mola anda mesmo sem o mouse mexer
-            self.agendar_tique(std::time::Duration::from_millis(16), cx);
+            self.agendar_tique(std::time::Duration::from_millis(16), ds.cx);
         }
         let playlists: Vec<(i64, String, usize)> = self
             .listas
@@ -107,7 +108,7 @@ impl Casca {
                             .text_color(v.tenue())
                             .child(n.to_string()),
                     )
-                    .on_drop(cx.listener(move |me, d: &ArrastoFaixas, w, cx| {
+                    .on_drop(ds.cx.listener(move |me, d: &ArrastoFaixas, w, cx| {
                         me.arrasto_faixas.set(false);
                         me.executar(
                             &crate::telas::playlists::desenho::l(AcaoLista::AdicionarA {
@@ -136,7 +137,7 @@ impl Casca {
             .drag_over::<ArrastoFaixas>(move |s, _, _, _| s.bg(realce).border_color(borda))
             .child(ico("list-plus", 16.0, v.fraco()))
             .child(tr!("Nova playlist"))
-            .on_drop(cx.listener(|me, d: &ArrastoFaixas, w, cx| {
+            .on_drop(ds.cx.listener(|me, d: &ArrastoFaixas, w, cx| {
                 me.arrasto_faixas.set(false);
                 me.executar(
                     &crate::telas::playlists::desenho::l(AcaoLista::NovaPlaylist {

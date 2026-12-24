@@ -50,7 +50,8 @@ fn marcas_khz(nyquist: f32) -> Vec<f32> {
 }
 
 impl Casca {
-    pub(crate) fn tela_verificador(&mut self, p: f32, v: &V, altura: f32, cx: &mut Context<Self>) -> Div {
+    pub(crate) fn tela_verificador(&mut self, p: f32, ds: &mut Desenho, altura: f32) -> Div {
+        let v = ds.v;
         let modo = self.verificador.modo;
         let modos = self.segmentos(
             "verif_modo",
@@ -64,8 +65,7 @@ impl Casca {
                 a(AcaoVerificador::Modo(Modo::Colecao)),
                 a(AcaoVerificador::Modo(Modo::Arquivos)),
             ],
-            v,
-            cx,
+            ds,
         );
         let topo = div()
             .flex()
@@ -87,15 +87,15 @@ impl Casca {
             .pb(px(48.0))
             .child(Self::entrar(topo, 0, p));
         if modo == Modo::Colecao {
-            corpo = corpo.child(Self::entrar(self.verificador_colecao(v, cx), 1, p));
+            corpo = corpo.child(Self::entrar(self.verificador_colecao(ds), 1, p));
         } else {
-            corpo = corpo.child(Self::entrar(self.verificador_arquivos(v, cx), 1, p));
+            corpo = corpo.child(Self::entrar(self.verificador_arquivos(ds), 1, p));
         }
         if !self.verificador.lista().is_empty() {
             corpo = corpo
-                .child(Self::entrar(self.verificador_lista(altura, v, cx), 2, p))
+                .child(Self::entrar(self.verificador_lista(altura, ds), 2, p))
                 // com uma pasta, a lista fica em cima: abrir outro arquivo não esconde o lugar dela
-                .children(self.verificador_aberto(v, cx).map(|d| Self::entrar(d, 3, p)));
+                .children(self.verificador_aberto(ds).map(|d| Self::entrar(d, 3, p)));
         }
         let acento = v.acento;
         div().size_full().child(
@@ -106,22 +106,22 @@ impl Casca {
                 .track_scroll(&self.verificador.rolagem)
                 .child(corpo)
                 .drag_over::<gpui_kit::ExternalPaths>(move |d, _, _, _| d.bg(hsla(com_alfa(acento, 0.05))))
-                .on_drop(cx.listener(|me, p: &gpui_kit::ExternalPaths, w, cx| {
+                .on_drop(ds.cx.listener(|me, p: &gpui_kit::ExternalPaths, w, cx| {
                     me.executar(&a(AcaoVerificador::Abrir(p.paths().to_vec())), w, cx);
                 })),
         )
     }
 
     /// Os botões dos arquivos soltos (ou a área para soltar).
-    fn verificador_arquivos(&mut self, v: &V, cx: &mut Context<Self>) -> Div {
+    fn verificador_arquivos(&mut self, ds: &mut Desenho) -> Div {
+        let v = ds.v;
         let vazio = self.verificador.itens.is_empty();
         let escolher = self.botao(
             "verif_escolher",
             Some("folder-open"),
             tr!("Escolher arquivos"),
             vazio,
-            v,
-            cx,
+            ds,
             a(AcaoVerificador::Escolher),
         );
         let pasta = self.botao(
@@ -129,8 +129,7 @@ impl Casca {
             Some("folder-search"),
             tr!("Escolher pasta"),
             false,
-            v,
-            cx,
+            ds,
             a(AcaoVerificador::EscolherPasta),
         );
         let mut botoes = div()
@@ -149,8 +148,7 @@ impl Casca {
             Some("x"),
             tr!("Limpar"),
             false,
-            v,
-            cx,
+            ds,
             a(AcaoVerificador::Limpar),
         );
         botoes = botoes.child(limpar);
@@ -206,7 +204,8 @@ impl Casca {
         }
     }
 
-    fn verificador_colecao(&mut self, v: &V, cx: &mut Context<Self>) -> Div {
+    fn verificador_colecao(&mut self, ds: &mut Desenho) -> Div {
+        let v = ds.v;
         let r = self.verificador.resumo.unwrap_or_default();
         let (titulo, sub) = self.verificador_situacao();
         // as novas, sozinhas, não tomam o botão de conferir tudo
@@ -224,7 +223,7 @@ impl Casca {
             None
         };
         let botao =
-            botao.map(|(i, rotulo, forte, acao)| self.botao("verif_colecao", Some(i), rotulo, forte, v, cx, a(acao)));
+            botao.map(|(i, rotulo, forte, acao)| self.botao("verif_colecao", Some(i), rotulo, forte, ds, a(acao)));
         let barra = (r.total > 0 && r.conferidas < r.total).then(|| {
             div().h(px(4.0)).w_full().rounded_full().bg(v.ac_a(0.14)).child(
                 div()
@@ -243,8 +242,7 @@ impl Casca {
             tr!("O que entrar na coleção daqui em diante é conferido quando o PC está folgado"),
             Some(sw),
             Some(a(AcaoVerificador::Novas)),
-            v,
-            cx,
+            ds,
         );
         Self::cartao_verificador(v)
             .child(
@@ -304,7 +302,8 @@ impl Casca {
 
     // ------------------------------------------------------------------ o arquivo aberto
 
-    fn verificador_aberto(&mut self, v: &V, cx: &mut Context<Self>) -> Option<Div> {
+    fn verificador_aberto(&mut self, ds: &mut Desenho) -> Option<Div> {
+        let v = ds.v;
         let item = self.verificador.lista().get(self.verificador.aberto()?)?.clone();
         let pasta = item
             .caminho
@@ -316,8 +315,7 @@ impl Casca {
             "folder-search",
             tr!("Mostrar na pasta"),
             false,
-            v,
-            cx,
+            ds,
             Acao::MostrarNaPasta(item.caminho.to_string_lossy().into_owned()),
         );
         let mut selos = div().flex().flex_wrap().items_center().gap(px(8.0));
@@ -369,19 +367,19 @@ impl Casca {
             )
             .child(mostrar);
         let corte = item.resultado.as_ref().and_then(|r| r.espectro.as_ref()?.corte_hz);
-        let acoes = self.verificador_acoes(&item, v, cx);
+        let acoes = self.verificador_acoes(&item, ds);
         Some(
             Self::cartao_verificador(v)
                 .child(titulo)
                 .child(selos)
-                .child(self.verificador_espectro(corte, v, cx))
+                .child(self.verificador_espectro(corte, ds))
                 .child(tipo(div(), t().tipo.callout).text_color(v.fraco()).child(explica))
                 .child(acoes),
         )
     }
 
     /// O que dá para fazer com o arquivo aberto. Pedir outra versão só faz sentido para quem não passou.
-    fn verificador_acoes(&mut self, item: &Item, v: &V, cx: &mut Context<Self>) -> Div {
+    fn verificador_acoes(&mut self, item: &Item, ds: &mut Desenho) -> Div {
         let p = item.caminho.clone();
         let mut linha = div().flex().flex_wrap().gap(px(8.0));
         let (icone, rotulo) = match self.trecho.de(&p) {
@@ -396,8 +394,7 @@ impl Casca {
             Some(icone),
             rotulo,
             false,
-            v,
-            cx,
+            ds,
             a(AcaoVerificador::Ouvir(p.clone())),
         );
         linha = linha.child(ouvir);
@@ -411,8 +408,7 @@ impl Casca {
                 Some("check"),
                 tr!("Pedido: ver na Esteira"),
                 false,
-                v,
-                cx,
+                ds,
                 Acao::Ir(Tela::Esteira),
             ))
         } else {
@@ -421,8 +417,7 @@ impl Casca {
                 Some("sparkles"),
                 tr!("Pedir versão melhor"),
                 falso && !r.bom,
-                v,
-                cx,
+                ds,
                 a(AcaoVerificador::Melhorar(vec![p.clone()])),
             ))
         };
@@ -431,8 +426,7 @@ impl Casca {
             Some("search"),
             tr!("Buscar à mão"),
             false,
-            v,
-            cx,
+            ds,
             a(AcaoVerificador::Buscar(p.clone())),
         );
         let (icone, rotulo) = if r.bom {
@@ -445,8 +439,7 @@ impl Casca {
             Some(icone),
             rotulo,
             false,
-            v,
-            cx,
+            ds,
             a(AcaoVerificador::Bom(vec![p], !r.bom)),
         );
         linha.child(buscar).child(bom)
@@ -487,7 +480,8 @@ impl Casca {
         (b > 16 && u > 0 && u <= 16).then(|| trf!("Diz ter {b} bits, mas só usa {u}", b = b, u = u))
     }
 
-    fn verificador_espectro(&mut self, corte: Option<u32>, v: &V, cx: &mut Context<Self>) -> Div {
+    fn verificador_espectro(&mut self, corte: Option<u32>, ds: &mut Desenho) -> Div {
+        let v = ds.v;
         let imagem = self.verificador_imagem();
         let k = self.v("verif_img", 1.0).clamp(0.0, 1.0);
         let dados = self.verificador.desenho.as_ref().map(|d| d.dados.clone());
@@ -516,7 +510,7 @@ impl Casca {
                 let pulso = if self.aparencia.reduzido {
                     0.5
                 } else {
-                    self.agendar_tique(TIQUE, cx);
+                    self.agendar_tique(TIQUE, ds.cx);
                     pulso_lento()
                 };
                 div().child(
@@ -612,7 +606,8 @@ impl Casca {
 
     // ------------------------------------------------------------------ a lista
 
-    fn verificador_lista(&mut self, altura: f32, v: &V, cx: &mut Context<Self>) -> Div {
+    fn verificador_lista(&mut self, altura: f32, ds: &mut Desenho) -> Div {
+        let v = ds.v;
         let soltos = self.verificador.modo == Modo::Arquivos;
         let (feitos, total) = (self.verificador.feitos(), self.verificador.itens.len());
         let andando = soltos && feitos < total;
@@ -644,11 +639,11 @@ impl Casca {
             let linhas = uniform_list(
                 "verif_lista",
                 visiveis.len(),
-                cx.processor(move |me, r: std::ops::Range<usize>, _w, cx| {
+                ds.cx.processor(move |me, r: std::ops::Range<usize>, _w, cx| {
                     r.filter_map(|n| {
                         let i = visiveis[n];
                         let item = me.verificador.lista().get(i)?.clone();
-                        Some(me.verificador_linha(i, &item, &vv, cx))
+                        Some(me.verificador_linha(i, &item, &mut Desenho { v: &vv, cx }))
                     })
                     .collect()
                 }),
@@ -657,8 +652,8 @@ impl Casca {
             .size_full();
             lista = lista.child(div().h(px(alto)).child(linhas));
         }
-        let filtros = self.verificador_filtros(v, cx);
-        let massa = self.verificador_massa(v, cx);
+        let filtros = self.verificador_filtros(ds);
+        let massa = self.verificador_massa(ds);
         let parar = (andando && total > 1).then(|| {
             let (icone, rotulo, acao) = if self.verificador.parado {
                 ("play", tr!("Continuar"), AcaoVerificador::Continuar)
@@ -674,7 +669,7 @@ impl Casca {
                     a0 = feitos,
                     a1 = total
                 )))
-                .child(self.botao("verif_parar", Some(icone), rotulo, false, v, cx, a(acao)))
+                .child(self.botao("verif_parar", Some(icone), rotulo, false, ds, a(acao)))
         });
         let barra = (andando && total > 1).then(|| {
             div().h(px(4.0)).w_full().rounded_full().bg(v.ac_a(0.14)).child(
@@ -697,7 +692,8 @@ impl Casca {
     }
 
     /// Um botão redondo por filtro, com a conta; os que não têm nada não aparecem.
-    fn verificador_filtros(&mut self, v: &V, cx: &mut Context<Self>) -> Div {
+    fn verificador_filtros(&mut self, ds: &mut Desenho) -> Div {
+        let v = ds.v;
         let atual = self.verificador.filtro();
         let mut linha = div().flex().flex_wrap().items_center().gap(px(8.0));
         let todos = [
@@ -737,18 +733,21 @@ impl Casca {
                     .text_color(if marcada { v.ac() } else { v.fraco() })
                     .cursor_pointer()
                     .child(format!("{rotulo} · {}", i18n::milhar(n as u64)))
-                    .on_hover(cx.listener(move |me, e: &bool, _, cx| {
+                    .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
                         me.alvo(&chave, "snappy", if *e { 1.0 } else { 0.0 });
                         cx.notify();
                     }))
-                    .on_click(cx.listener(move |me, _, w, cx| me.executar(&a(AcaoVerificador::Filtrar(f)), w, cx))),
+                    .on_click(
+                        ds.cx
+                            .listener(move |me, _, w, cx| me.executar(&a(AcaoVerificador::Filtrar(f)), w, cx)),
+                    ),
             );
         }
         linha
     }
 
     /// Em massa: o destaque é só para FLAC falso; suspeito não é certeza, e o destaque dele é olhar o espectro.
-    fn verificador_massa(&mut self, v: &V, cx: &mut Context<Self>) -> Div {
+    fn verificador_massa(&mut self, ds: &mut Desenho) -> Div {
         let mut linha = div().flex().flex_wrap().items_center().gap(px(8.0));
         let falsos = self.verificador.falsos_a_pedir();
         let marcados = self.verificador.marcados_a_pedir();
@@ -761,8 +760,7 @@ impl Casca {
                     Some("sparkles"),
                     trf!("Pedir versão melhor dos marcados ({n})", n = n),
                     true,
-                    v,
-                    cx,
+                    ds,
                     a(AcaoVerificador::Melhorar(marcados.clone())),
                 ))
                 .child(self.botao(
@@ -770,8 +768,7 @@ impl Casca {
                     Some("check"),
                     tr!("Estão bons, não avisar de novo"),
                     false,
-                    v,
-                    cx,
+                    ds,
                     a(AcaoVerificador::Bom(marcados, true)),
                 ));
         } else {
@@ -781,8 +778,7 @@ impl Casca {
                     Some("sparkles"),
                     trf!("Pedir versão melhor dos FLAC falsos ({n})", n = falsos.len()),
                     true,
-                    v,
-                    cx,
+                    ds,
                     a(AcaoVerificador::Melhorar(falsos.clone())),
                 ));
             }
@@ -792,8 +788,7 @@ impl Casca {
                     Some("audio-waveform"),
                     tr!("Ver o espectro dos suspeitos"),
                     falsos.is_empty(),
-                    v,
-                    cx,
+                    ds,
                     a(AcaoVerificador::VerSuspeitos),
                 ));
             }
@@ -816,8 +811,7 @@ impl Casca {
                     Some("list-checks"),
                     rotulo,
                     false,
-                    v,
-                    cx,
+                    ds,
                     a(AcaoVerificador::MarcarTodos),
                 ))
                 .child(self.botao(
@@ -825,15 +819,15 @@ impl Casca {
                     Some("copy"),
                     tr!("Copiar a lista"),
                     false,
-                    v,
-                    cx,
+                    ds,
                     a(AcaoVerificador::Copiar),
                 ));
         }
         linha
     }
 
-    fn verificador_linha(&mut self, i: usize, item: &Item, v: &V, cx: &mut Context<Self>) -> Stateful<Div> {
+    fn verificador_linha(&mut self, i: usize, item: &Item, ds: &mut Desenho) -> Stateful<Div> {
+        let v = ds.v;
         let sel = self.verificador.aberto() == Some(i);
         let soltos = self.verificador.modo == Modo::Arquivos;
         let marcado = self.verificador.marcados.contains(&item.caminho);
@@ -882,8 +876,7 @@ impl Casca {
                 "x",
                 tr!("Tirar da lista"),
                 false,
-                v,
-                cx,
+                ds,
                 a(AcaoVerificador::Tirar(i)),
             )
             .on_mouse_down(MouseButton::Left, |_, _, cx| cx.stop_propagation())
@@ -894,8 +887,7 @@ impl Casca {
                 if marcado { "circle-check" } else { "circle" },
                 if marcado { tr!("Desmarcar") } else { tr!("Marcar") },
                 marcado,
-                v,
-                cx,
+                ds,
                 a(AcaoVerificador::Marcar(item.caminho.clone())),
             )
             .on_mouse_down(MouseButton::Left, |_, _, cx| cx.stop_propagation());
@@ -942,11 +934,14 @@ impl Casca {
                     .child(texto),
             )
             .children(tirar)
-            .on_hover(cx.listener(move |me, e: &bool, _, cx| {
+            .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
                 me.alvo(&hk, "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();
             }))
-            .on_click(cx.listener(move |me, _, w, cx| me.executar(&a(AcaoVerificador::Ver(i)), w, cx)))
+            .on_click(
+                ds.cx
+                    .listener(move |me, _, w, cx| me.executar(&a(AcaoVerificador::Ver(i)), w, cx)),
+            )
     }
 }
 

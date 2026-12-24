@@ -28,7 +28,8 @@ fn nome_tipo(t: Tipo) -> (&'static str, &'static str) {
 }
 
 impl Casca {
-    pub(crate) fn tela_feedback(&mut self, p: f32, v: &V, largura: f32, cx: &mut Context<Self>) -> Div {
+    pub(crate) fn tela_feedback(&mut self, p: f32, ds: &mut Desenho, largura: f32) -> Div {
+        let v = ds.v;
         let topo = Self::cabecalho(
             tr!("Feedback"),
             tr!(
@@ -38,9 +39,9 @@ impl Casca {
             ),
             v,
         );
-        let form = self.formulario_feedback((largura - 74.0).min(LARGURA) - 42.0, v, cx);
-        let envios = self.envios_feedback(v, cx);
-        let ajustes = self.ajustes_feedback(v, cx);
+        let form = self.formulario_feedback((largura - 74.0).min(LARGURA) - 42.0, ds);
+        let envios = self.envios_feedback(ds);
+        let ajustes = self.ajustes_feedback(ds);
         div().size_full().child(
             div()
                 .id("feedback_rola")
@@ -74,7 +75,8 @@ impl Casca {
             .flex_col()
     }
 
-    fn formulario_feedback(&mut self, largura: f32, v: &V, cx: &mut Context<Self>) -> Div {
+    fn formulario_feedback(&mut self, largura: f32, ds: &mut Desenho) -> Div {
+        let v = ds.v;
         let tipo_atual = self.feedback.tipo;
         let tipos = [Tipo::Problema, Tipo::Ideia, Tipo::Opiniao];
         let opcoes = [
@@ -87,16 +89,16 @@ impl Casca {
         // lado a lado quando os três cabem; senão um por linha (a última opção ficava escondida numa rolagem)
         let cabem = Self::largura_segmento(&opcoes, 212.0) * 3.0 + 8.0 <= largura;
         let abas = if cabem {
-            self.segmentos("fb_tipo", &opcoes, i, 212.0, acoes, v, cx)
+            self.segmentos("fb_tipo", &opcoes, i, 212.0, acoes, ds)
         } else {
-            Self::opcoes_em_coluna("fb_tipo", &opcoes, i, acoes, v, cx)
+            Self::opcoes_em_coluna("fb_tipo", &opcoes, i, acoes, ds)
         };
 
         let mut corpo = Self::cartao_feedback_caixa(v)
             .gap(px(18.0))
             .child(div().flex().child(abas));
         if tipo_atual == Tipo::Opiniao {
-            let notas = self.notas_feedback(v, cx);
+            let notas = self.notas_feedback(ds);
             corpo = corpo.child(Self::rotulado(tr!("De 1 a 5, quanto você gosta do app?"), notas));
         }
         let campos = self.feedback.campos.clone();
@@ -139,14 +141,13 @@ impl Casca {
                     nome,
                     ativa,
                     AcaoFeedback::Gravidade(grau),
-                    v,
-                    cx,
+                    ds,
                 ));
             }
             corpo = corpo.child(Self::rotulado(tr!("Quanto atrapalha?"), linha));
         }
         // a chave única vale para todos os tipos de relato e para as quedas
-        let dados = self.linha_dados("fb_dados", v, cx);
+        let dados = self.linha_dados("fb_dados", ds);
         let mut caixas = div().flex().flex_col().mx(px(-10.0)).child(dados);
         if tipo_atual == Tipo::Problema && self.motor.config().feedback.dados_anonimos {
             let m = self.feedback.com_musicas;
@@ -159,8 +160,7 @@ impl Casca {
                     tr!("Só neste relato, quando o problema é com uma faixa ou um álbum específico"),
                     Some(sw),
                     Some(f(AcaoFeedback::Musicas)),
-                    v,
-                    cx,
+                    ds,
                 )
                 .el,
             );
@@ -178,8 +178,7 @@ impl Casca {
                 tr!("Continuar")
             },
             true,
-            v,
-            cx,
+            ds,
             f(AcaoFeedback::Rever),
         );
         corpo.child(
@@ -217,9 +216,9 @@ impl Casca {
         nome: &str,
         ativa: bool,
         acao: AcaoFeedback,
-        v: &V,
-        cx: &mut Context<Self>,
+        ds: &mut Desenho,
     ) -> Stateful<Div> {
+        let v = ds.v;
         let hk = format!("h_{chave}");
         let h = self.v(&hk, 0.0);
         tipo(div(), t().tipo.callout)
@@ -238,14 +237,15 @@ impl Casca {
             })
             .text_color(if ativa { V::h(v.sobre) } else { v.texto() })
             .child(nome.to_owned())
-            .on_hover(cx.listener(move |me, e: &bool, _, cx| {
+            .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
                 me.alvo(&hk, "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();
             }))
-            .on_click(cx.listener(move |me, _, w, cx| me.executar(&f(acao.clone()), w, cx)))
+            .on_click(ds.cx.listener(move |me, _, w, cx| me.executar(&f(acao.clone()), w, cx)))
     }
 
-    fn notas_feedback(&mut self, v: &V, cx: &mut Context<Self>) -> Div {
+    fn notas_feedback(&mut self, ds: &mut Desenho) -> Div {
+        let v = ds.v;
         let nota = self.feedback.nota.unwrap_or(0);
         let mut linha = div().flex().gap(px(6.0));
         for n in 1..=5u8 {
@@ -266,24 +266,28 @@ impl Casca {
                         20.0,
                         if n <= nota { v.ac() } else { v.tenue() },
                     ))
-                    .on_hover(cx.listener(move |me, e: &bool, _, cx| {
+                    .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
                         me.alvo(&hk, "snappy", if *e { 1.0 } else { 0.0 });
                         cx.notify();
                     }))
-                    .on_click(cx.listener(move |me, _, w, cx| me.executar(&f(AcaoFeedback::Nota(n)), w, cx))),
+                    .on_click(
+                        ds.cx
+                            .listener(move |me, _, w, cx| me.executar(&f(AcaoFeedback::Nota(n)), w, cx)),
+                    ),
             );
         }
         linha
     }
 
-    fn envios_feedback(&mut self, v: &V, cx: &mut Context<Self>) -> Option<Div> {
+    fn envios_feedback(&mut self, ds: &mut Desenho) -> Option<Div> {
+        let v = ds.v;
         let envios = self.feedback.estado.envios.clone();
         if envios.is_empty() {
             return None;
         }
         let mut lista = Self::cartao_feedback_caixa(v).p(px(8.0));
         for (i, e) in envios.into_iter().enumerate() {
-            lista = lista.child(self.envio_feedback(i, e, v, cx));
+            lista = lista.child(self.envio_feedback(i, e, ds));
         }
         Some(
             div()
@@ -295,7 +299,8 @@ impl Casca {
         )
     }
 
-    fn envio_feedback(&mut self, i: usize, e: Envio, v: &V, cx: &mut Context<Self>) -> Stateful<Div> {
+    fn envio_feedback(&mut self, i: usize, e: Envio, ds: &mut Desenho) -> Stateful<Div> {
+        let v = ds.v;
         let hk = format!("h_fb_envio{i}");
         let h = self.v(&hk, 0.0);
         let (icone, nome) = nome_tipo(e.tipo);
@@ -367,26 +372,29 @@ impl Casca {
                     .child(ico("x", 14.0, v.fraco()))
                     .botao_a11y(tr!("Tirar da lista"))
                     .tooltip(|w, cx| Tooltip::new(tr!("Tirar da lista")).build(w, cx))
-                    .on_click(cx.listener(move |me, _, w, cx| {
+                    .on_click(ds.cx.listener(move |me, _, w, cx| {
                         cx.stop_propagation();
                         me.executar(&f(AcaoFeedback::Esquecer(id_tirar.clone())), w, cx);
                     })),
             )
-            .on_hover(cx.listener(move |me, e: &bool, _, cx| {
+            .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
                 me.alvo(&hk, "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();
             }))
-            .on_click(cx.listener(move |me, _, w, cx| me.executar(&f(AcaoFeedback::Ver(id_ver.clone())), w, cx)))
+            .on_click(
+                ds.cx
+                    .listener(move |me, _, w, cx| me.executar(&f(AcaoFeedback::Ver(id_ver.clone())), w, cx)),
+            )
     }
 
-    fn ajustes_feedback(&mut self, v: &V, cx: &mut Context<Self>) -> Div {
+    fn ajustes_feedback(&mut self, ds: &mut Desenho) -> Div {
+        let v = ds.v;
         let trocar = self.botao(
             "fb_codigo",
             Some("refresh-cw"),
             tr!("Trocar"),
             false,
-            v,
-            cx,
+            ds,
             f(AcaoFeedback::NovoCodigo),
         );
         let inst = self.feedback.estado.instalacao.clone();
@@ -398,15 +406,15 @@ impl Casca {
                 tr!("Aleatório. Serve para eu saber que dois relatos vieram do mesmo lugar, sem saber de quem"),
                 Some(trocar.into_any_element()),
                 None,
-                v,
-                cx,
+                ds,
             )
             .el;
         Self::cartao_feedback_caixa(v).p(px(8.0)).child(codigo)
     }
 
     /// A chave única dos dados anônimos (na aba, no aviso de queda e nas boas-vindas): fica como a pessoa deixar.
-    pub(crate) fn linha_dados(&mut self, id: &'static str, v: &V, cx: &mut Context<Self>) -> AnyElement {
+    pub(crate) fn linha_dados(&mut self, id: &'static str, ds: &mut Desenho) -> AnyElement {
+        let v = ds.v;
         let liga = self.motor.config().feedback.dados_anonimos;
         let sw = self.chave_liga(id, liga, true, v).into_any_element();
         self.linha_cfg(
@@ -416,15 +424,15 @@ impl Casca {
             tr!("Seus últimos passos no app, nos relatos e quando ele cair. Fica ligado até você desligar."),
             Some(sw),
             Some(f(AcaoFeedback::Dados)),
-            v,
-            cx,
+            ds,
         )
         .el
     }
 
     // ------------------------------------------------------------------ diálogos
 
-    pub(crate) fn dialogo_relato(&mut self, v: &V, altura: f32, cx: &mut Context<Self>) -> Div {
+    pub(crate) fn dialogo_relato(&mut self, ds: &mut Desenho, altura: f32) -> Div {
+        let v = ds.v;
         let Some(p) = &self.feedback.pronto else { return div() };
         let (enviado, texto) = (p.enviado, p.texto.clone());
         let ligado = self.feedback.ligado;
@@ -462,8 +470,7 @@ impl Casca {
             "dlg_cancelar",
             if enviado { tr!("Fechar") } else { tr!("Voltar") },
             Estilo::Secundario,
-            v,
-            cx,
+            ds,
             Acao::Lista(AcaoLista::Fechar),
         );
         let salvar = self.botao_dialogo(
@@ -474,8 +481,7 @@ impl Casca {
             } else {
                 Estilo::Primario
             },
-            v,
-            cx,
+            ds,
             f(AcaoFeedback::Salvar),
         );
         let enviar = (ligado && !enviado).then(|| {
@@ -483,8 +489,7 @@ impl Casca {
                 "fb_enviar",
                 tr!("Enviar"),
                 Estilo::Primario,
-                v,
-                cx,
+                ds,
                 f(AcaoFeedback::Enviar),
             )
         });
@@ -516,22 +521,21 @@ impl Casca {
             )
     }
 
-    pub(crate) fn dialogo_queda(&mut self, v: &V, cx: &mut Context<Self>) -> Div {
+    pub(crate) fn dialogo_queda(&mut self, ds: &mut Desenho) -> Div {
+        let v = ds.v;
         let ligado = self.feedback.ligado;
         let agora_nao = self.botao_dialogo(
             "dlg_cancelar",
             tr!("Agora não"),
             Estilo::Secundario,
-            v,
-            cx,
+            ds,
             Acao::Lista(AcaoLista::Fechar),
         );
         let ver = self.botao_dialogo(
             "fb_queda_ver",
             tr!("Ver o relatório"),
             if ligado { Estilo::Secundario } else { Estilo::Primario },
-            v,
-            cx,
+            ds,
             f(AcaoFeedback::Queda { ver: true }),
         );
         let mandar = ligado.then(|| {
@@ -539,12 +543,11 @@ impl Casca {
                 "fb_queda_mandar",
                 tr!("Mandar"),
                 Estilo::Primario,
-                v,
-                cx,
+                ds,
                 f(AcaoFeedback::Queda { ver: false }),
             )
         });
-        let sempre = ligado.then(|| self.linha_dados("fb_dados_queda", v, cx));
+        let sempre = ligado.then(|| self.linha_dados("fb_dados_queda", ds));
         div()
             .flex()
             .flex_col()
@@ -573,14 +576,14 @@ impl Casca {
     }
 
     /// O cartão do Início, uma vez só, depois de uma semana.
-    pub(crate) fn cartao_opiniao(&mut self, v: &V, cx: &mut Context<Self>) -> Div {
+    pub(crate) fn cartao_opiniao(&mut self, ds: &mut Desenho) -> Div {
+        let v = ds.v;
         let nao = self.botao(
             "fb_cartao_nao",
             None,
             tr!("Agora não"),
             false,
-            v,
-            cx,
+            ds,
             f(AcaoFeedback::Cartao(false)),
         );
         let sim = self.botao(
@@ -588,8 +591,7 @@ impl Casca {
             Some("message-square-heart"),
             tr!("Dar opinião"),
             true,
-            v,
-            cx,
+            ds,
             f(AcaoFeedback::Cartao(true)),
         );
         div()

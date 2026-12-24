@@ -62,7 +62,8 @@ impl Casca {
         cx.notify();
     }
 
-    pub(crate) fn boas_vindas_vista(&mut self, v: &V, largura: f32, cx: &mut Context<Self>) -> Option<AnyElement> {
+    pub(crate) fn boas_vindas_vista(&mut self, ds: &mut Desenho, largura: f32) -> Option<AnyElement> {
+        let v = ds.v;
         let passo = self.guia.boas_vindas?;
         if !self.guia.boas_vindas_fechando {
             self.alvo("bv", "smooth", 1.0);
@@ -77,14 +78,14 @@ impl Casca {
         // redesenha (questionário R9, item 5: antes eram 30 quadros/s, 5–9% de CPU, enquanto ficava aberta)
         let t_ = segundos_desde_inicio().min(RESPIRA_S);
         if !self.aparencia.reduzido && t_ < RESPIRA_S {
-            self.agendar_tique(Duration::from_millis(33), cx);
+            self.agendar_tique(Duration::from_millis(33), ds.cx);
         }
         let ent = self.v("bv_entra", 1.0).clamp(0.0, 1.0);
         let dir = self.direcao;
         let conteudo = match passo {
-            0 => self.bv_ola(v, cx),
-            1 => self.bv_pastas(v, cx),
-            _ => self.bv_relatorio(v, cx),
+            0 => self.bv_ola(ds),
+            1 => self.bv_pastas(ds),
+            _ => self.bv_relatorio(ds),
         };
         // pontos dos passos: o atual se alonga
         let mut pontos = div().flex().items_center().gap(px(6.0));
@@ -224,13 +225,7 @@ impl Casca {
             .child(tipo(div(), t().tipo.body).text_color(v.fraco()).child(texto.to_owned()))
     }
 
-    fn bv_rodape(
-        &mut self,
-        voltar: Option<usize>,
-        principal: (&'static str, Acao),
-        v: &V,
-        cx: &mut Context<Self>,
-    ) -> Div {
+    fn bv_rodape(&mut self, voltar: Option<usize>, principal: (&'static str, Acao), ds: &mut Desenho) -> Div {
         let (rotulo, acao) = principal;
         let mut d = div().flex().items_center().gap(px(10.0)).mt(px(6.0));
         match voltar {
@@ -240,19 +235,19 @@ impl Casca {
                     Some("arrow-left"),
                     tr!("Voltar"),
                     false,
-                    v,
-                    cx,
+                    ds,
                     Acao::BoasVindas(Some(p)),
                 ))
             }
-            None => d = d.child(self.botao("bv_pular", None, tr!("Pular"), false, v, cx, Acao::BoasVindas(None))),
+            None => d = d.child(self.botao("bv_pular", None, tr!("Pular"), false, ds, Acao::BoasVindas(None))),
         }
         d.child(div().flex_1())
-            .child(self.botao("bv_seguir", Some("arrow-right"), rotulo, true, v, cx, acao))
+            .child(self.botao("bv_seguir", Some("arrow-right"), rotulo, true, ds, acao))
     }
 
-    fn bv_ola(&mut self, v: &V, cx: &mut Context<Self>) -> Div {
-        let pe = self.bv_rodape(None, (tr!("Começar"), Acao::BoasVindas(Some(1))), v, cx);
+    fn bv_ola(&mut self, ds: &mut Desenho) -> Div {
+        let v = ds.v;
+        let pe = self.bv_rodape(None, (tr!("Começar"), Acao::BoasVindas(Some(1))), ds);
         // R7.12: o idioma logo na primeira tela (o do sistema já vem escolhido)
         // R8.10: com 25 idiomas, o mesmo menu das configurações (segmentos não cabem)
         let atual = self.motor.config();
@@ -261,8 +256,7 @@ impl Casca {
             "bv_idioma_sel",
             crate::telas::config::nome_idioma(atual),
             Acao::Config(crate::telas::config::AcaoConfig::MenuIdioma),
-            v,
-            cx,
+            ds,
         ));
         div()
             .flex()
@@ -288,7 +282,8 @@ impl Casca {
             .child(pe)
     }
 
-    fn bv_pastas(&mut self, v: &V, cx: &mut Context<Self>) -> Div {
+    fn bv_pastas(&mut self, ds: &mut Desenho) -> Div {
+        let v = ds.v;
         // uma pasta só (1.1.1): a da coleção; quem já tinha pastas separadas continua vendo as dele
         let cfg = self.motor.config();
         let pastas = if cfg.biblioteca.colecao.as_os_str().is_empty() {
@@ -319,12 +314,13 @@ impl Casca {
                             .text_color(v.fraco())
                             .child(tr!("Nenhuma pasta ainda. Clique para escolher")),
                     )
-                    .on_hover(cx.listener(|me, e: &bool, _, cx| {
+                    .on_hover(ds.cx.listener(|me, e: &bool, _, cx| {
                         me.alvo("h_bv_vazia", "snappy", if *e { 1.0 } else { 0.0 });
                         cx.notify();
                     }))
                     .on_click(
-                        cx.listener(|me, _, w, cx| me.executar(&Acao::Config(AcaoConfig::EscolherColecao), w, cx)),
+                        ds.cx
+                            .listener(|me, _, w, cx| me.executar(&Acao::Config(AcaoConfig::EscolherColecao), w, cx)),
                     ),
             );
         } else {
@@ -360,8 +356,7 @@ impl Casca {
                 Some("folder-open"),
                 tr!("Trocar a pasta"),
                 false,
-                v,
-                cx,
+                ds,
                 Acao::Config(AcaoConfig::EscolherColecao),
             )));
         }
@@ -370,7 +365,7 @@ impl Casca {
         } else {
             tr!("Continuar")
         };
-        let pe = self.bv_rodape(Some(0), (seguir, Acao::BoasVindas(Some(2))), v, cx);
+        let pe = self.bv_rodape(Some(0), (seguir, Acao::BoasVindas(Some(2))), ds);
         div()
             .flex()
             .flex_col()
@@ -387,16 +382,16 @@ impl Casca {
             .child(pe)
     }
 
-    fn bv_relatorio(&mut self, v: &V, cx: &mut Context<Self>) -> Div {
-        let liga = self.linha_dados("bv_dados", v, cx);
+    fn bv_relatorio(&mut self, ds: &mut Desenho) -> Div {
+        let v = ds.v;
+        let liga = self.linha_dados("bv_dados", ds);
         let pe = self.bv_rodape(
             Some(1),
             (
                 tr!("Começar a ouvir"),
                 Acao::Guia(crate::telas::guia::AcaoGuia::Comecar),
             ),
-            v,
-            cx,
+            ds,
         );
         div()
             .flex()

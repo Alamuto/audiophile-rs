@@ -106,7 +106,7 @@ impl Casca {
             })
     }
 
-    pub(crate) fn tela_soulseek(&mut self, p: f32, v: &V, largura: f32, cx: &mut Context<Self>) -> Div {
+    pub(crate) fn tela_soulseek(&mut self, p: f32, ds: &mut Desenho, largura: f32) -> Div {
         let cfg = self.motor.config();
         let cfg = &cfg.soulseek;
         let sem_conta = cfg.usuario.trim().is_empty() || !self.motor.soulseek_tem_senha();
@@ -116,8 +116,7 @@ impl Casca {
             None,
             tr!("A rede de troca de música, dentro do player."),
             p,
-            v,
-            cx,
+            ds,
         );
         if sem_conta && !demo {
             return div()
@@ -125,15 +124,15 @@ impl Casca {
                 .flex()
                 .flex_col()
                 .child(topo)
-                .child(Self::entrar(self.convite_slsk(v, cx), 2, p));
+                .child(Self::entrar(self.convite_slsk(ds), 2, p));
         }
-        let abas = self.abas_slsk(v, cx);
+        let abas = self.abas_slsk(ds);
         let k = self.v("slsk_entrada", 1.0).clamp(0.0, 1.0);
         let corpo = match self.slsk.aba {
-            Aba::Buscar => self.aba_buscar(v, largura, cx),
-            Aba::Downloads => self.aba_transferencias(false, v, cx),
-            Aba::Envios => self.aba_transferencias(true, v, cx),
-            Aba::Usuarios => self.aba_usuarios(v, largura, cx),
+            Aba::Buscar => self.aba_buscar(ds, largura),
+            Aba::Downloads => self.aba_transferencias(false, ds),
+            Aba::Envios => self.aba_transferencias(true, ds),
+            Aba::Usuarios => self.aba_usuarios(ds, largura),
         };
         div()
             .size_full()
@@ -161,9 +160,9 @@ impl Casca {
         sub_conectado: Option<String>,
         sub_desconectado: &str,
         p: f32,
-        v: &V,
-        cx: &mut Context<Self>,
+        ds: &mut Desenho,
     ) -> Div {
+        let v = ds.v;
         let (mut texto, tom) = texto_conexao(&self.slsk.estado, self.slsk.conta_ativa);
         if let (engine::soulseek::Estado::Substituido, Some(p)) = (&self.slsk.estado, self.slsk.outro_programa) {
             texto = trf!("Conta em outro lugar: feche o {programa}", programa = p);
@@ -264,11 +263,11 @@ impl Casca {
                         })
                         .build(w, cx)
                     })
-                    .on_hover(cx.listener(|me, e: &bool, _, cx| {
+                    .on_hover(ds.cx.listener(|me, e: &bool, _, cx| {
                         me.alvo("h_slsk_pilula", "snappy", if *e { 1.0 } else { 0.0 });
                         cx.notify();
                     }))
-                    .on_click(cx.listener(|me, _, w, cx| {
+                    .on_click(ds.cx.listener(|me, _, w, cx| {
                         me.executar(
                             &s(AcaoSlsk::Cfg(crate::telas::slsk::cfg::AcaoCfg::AlternarAusente)),
                             w,
@@ -287,8 +286,7 @@ impl Casca {
                 Some("log-out"),
                 if andando { tr!("Parar") } else { tr!("Desconectar") },
                 false,
-                v,
-                cx,
+                ds,
                 s(AcaoSlsk::Desconectar),
             )
         } else {
@@ -297,8 +295,7 @@ impl Casca {
                 Some("plug"),
                 tr!("Conectar"),
                 true,
-                v,
-                cx,
+                ds,
                 s(AcaoSlsk::Conectar),
             )
         };
@@ -318,14 +315,14 @@ impl Casca {
     }
 
     /// Sem conta: o convite para entrar, com o que esperar.
-    fn convite_slsk(&mut self, v: &V, cx: &mut Context<Self>) -> Div {
+    fn convite_slsk(&mut self, ds: &mut Desenho) -> Div {
+        let v = ds.v;
         let criar = self.botao(
             "slsk_criar",
             Some("user-plus"),
             tr!("Criar conta"),
             true,
-            v,
-            cx,
+            ds,
             s(AcaoSlsk::CriarConta),
         );
         let entrar = self.botao(
@@ -333,11 +330,10 @@ impl Casca {
             Some("plug"),
             tr!("Já tenho conta"),
             false,
-            v,
-            cx,
+            ds,
             s(AcaoSlsk::Entrar),
         );
-        let ajuda = self.link_ajuda("slsk_ajuda", crate::telas::guia::Topico::Soulseek, v, cx);
+        let ajuda = self.link_ajuda("slsk_ajuda", crate::telas::guia::Topico::Soulseek, ds);
         let item = |icone: &str, titulo: &str, texto: &str, v: &V| {
             div()
                 .flex()
@@ -423,7 +419,8 @@ impl Casca {
         )
     }
 
-    fn abas_slsk(&mut self, v: &V, cx: &mut Context<Self>) -> Div {
+    fn abas_slsk(&mut self, ds: &mut Desenho) -> Div {
+        let v = ds.v;
         const W: f32 = 148.0;
         let i_sel = Aba::TODAS.iter().position(|a| *a == self.slsk.aba).unwrap_or(0) as f32;
         self.alvo("slsk_aba", "smooth", i_sel);
@@ -494,11 +491,14 @@ impl Casca {
                                 .child(formatar_num(n as u64)),
                         )
                     })
-                    .on_hover(cx.listener(move |me, e: &bool, _, cx| {
+                    .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
                         me.alvo(&format!("h_slsk_aba{i}"), "snappy", if *e { 1.0 } else { 0.0 });
                         cx.notify();
                     }))
-                    .on_click(cx.listener(move |me, _, w, cx| me.executar(&s(AcaoSlsk::Aba(a)), w, cx))),
+                    .on_click(
+                        ds.cx
+                            .listener(move |me, _, w, cx| me.executar(&s(AcaoSlsk::Aba(a)), w, cx)),
+                    ),
             );
         }
         fila
@@ -514,10 +514,10 @@ impl Casca {
         icone: &'static str,
         dica: &'static str,
         destaque: bool,
-        v: &V,
-        cx: &mut Context<Self>,
+        ds: &mut Desenho,
         acao: Acao,
     ) -> Stateful<Div> {
+        let v = ds.v;
         let chave = format!("h_{}{}", id.0, id.1);
         let h = self.v(&chave, 0.0);
         let cor_i = if destaque || h > 0.01 {
@@ -542,12 +542,12 @@ impl Casca {
             .child(ico(icone, 15.0, cor_i))
             .tooltip(move |w, cx| Tooltip::new(dica).build(w, cx))
             .botao_a11y(dica)
-            .on_hover(cx.listener(move |me, e: &bool, _, cx| {
+            .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
                 me.alvo(&chave, "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();
             }))
             .on_mouse_down(MouseButton::Left, |_, _, cx| cx.stop_propagation())
-            .on_click(cx.listener(move |me, _, w, cx| {
+            .on_click(ds.cx.listener(move |me, _, w, cx| {
                 cx.stop_propagation();
                 me.executar(&acao, w, cx);
             }))
@@ -561,10 +561,10 @@ impl Casca {
         icone: &'static str,
         rotulo: &str,
         ligada: bool,
-        v: &V,
-        cx: &mut Context<Self>,
+        ds: &mut Desenho,
         acao: Acao,
     ) -> Stateful<Div> {
+        let v = ds.v;
         let h = self.v(&format!("h_{id}"), 0.0);
         let k_chave = format!("k_{id}");
         self.alvo(&k_chave, "snappy", if ligada { 1.0 } else { 0.0 });
@@ -588,11 +588,11 @@ impl Casca {
             .font_weight(peso(if ligada { 600.0 } else { 500.0 }))
             .child(ico(if ligada { "check" } else { icone }, 14.0, frente))
             .child(rotulo.to_owned())
-            .on_hover(cx.listener(move |me, e: &bool, _, cx| {
+            .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
                 me.alvo(&format!("h_{id}"), "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();
             }))
-            .on_click(cx.listener(move |me, _, w, cx| me.executar(&acao, w, cx)))
+            .on_click(ds.cx.listener(move |me, _, w, cx| me.executar(&acao, w, cx)))
     }
 
     pub(crate) fn campo_slsk(
@@ -658,7 +658,8 @@ impl Casca {
 
     // ------------------------------------------------------------------ buscar
 
-    fn aba_buscar(&mut self, v: &V, largura: f32, cx: &mut Context<Self>) -> Div {
+    fn aba_buscar(&mut self, ds: &mut Desenho, largura: f32) -> Div {
+        let v = ds.v;
         let modos = [
             (ModoBusca::Rede, "globe", tr!("Rede")),
             (ModoBusca::Amigos, "users", tr!("Amigos")),
@@ -667,14 +668,13 @@ impl Casca {
         let i_modo = modos.iter().position(|m| m.0 == self.slsk.modo_busca).unwrap_or(0);
         let opcoes: Vec<(&'static str, &'static str)> = modos.iter().map(|m| (m.1, m.2)).collect();
         let acoes = modos.iter().map(|m| s(AcaoSlsk::ModoBusca(m.0))).collect();
-        let seg = self.segmentos("slsk_modo", &opcoes, i_modo, 104.0, acoes, v, cx);
+        let seg = self.segmentos("slsk_modo", &opcoes, i_modo, 104.0, acoes, ds);
         let buscar = self.botao(
             "slsk_buscar",
             Some("search"),
             tr!("Buscar"),
             true,
-            v,
-            cx,
+            ds,
             s(AcaoSlsk::Buscar),
         );
         let buscar = if self.slsk.conectado() {
@@ -683,7 +683,7 @@ impl Casca {
             Self::desligado("slsk_buscar_off", buscar, tr!("Conecte ao Soulseek para buscar")).into_any_element()
         };
         let campo = Self::campo_slsk(&self.slsk.campo_busca, "search", v);
-        let campo = self.guia_alvo("slsk_campo", campo, v, cx);
+        let campo = self.guia_alvo("slsk_campo", campo, ds);
         let mut barra = div()
             .flex()
             .items_center()
@@ -715,19 +715,18 @@ impl Casca {
             "star",
             &rotulo,
             self.slsk.ver_desejos,
-            v,
-            cx,
+            ds,
             s(AcaoSlsk::VerDesejos),
         );
         barra = barra.child(seg).child(buscar).child(wish.h(px(40.0)));
 
         let corpo = if self.slsk.ver_desejos {
-            self.painel_desejos(v, cx).into_any_element()
+            self.painel_desejos(ds).into_any_element()
         } else if self.slsk.buscas.is_empty() {
-            self.busca_vazia(v, cx).into_any_element()
+            self.busca_vazia(ds).into_any_element()
         } else {
-            let chips = self.chips_buscas(v, cx);
-            let res = self.resultados(v, largura, cx);
+            let chips = self.chips_buscas(ds);
+            let res = self.resultados(ds, largura);
             div()
                 .flex_1()
                 .min_h_0()
@@ -747,7 +746,8 @@ impl Casca {
             .child(corpo)
     }
 
-    fn busca_vazia(&mut self, v: &V, cx: &mut Context<Self>) -> Div {
+    fn busca_vazia(&mut self, ds: &mut Desenho) -> Div {
+        let v = ds.v;
         let historico: Vec<String> = self
             .motor
             .config()
@@ -774,7 +774,7 @@ impl Casca {
                     .child(tipo(div(), t().tipo.caption).text_color(v.fraco()).child(txt))
             }),
         );
-        let ajuda = self.link_ajuda("slsk_busca_ajuda", crate::telas::guia::Topico::Resultados, v, cx);
+        let ajuda = self.link_ajuda("slsk_busca_ajuda", crate::telas::guia::Topico::Resultados, ds);
         let mut d = div().flex_1().flex().flex_col().items_center().child(Self::vazio_slsk(
             "search",
             tr!("O que você quer ouvir?"),
@@ -814,11 +814,11 @@ impl Casca {
                         .text_color(v.texto())
                         .child(ico("history", 13.0, v.tenue()))
                         .child(h)
-                        .on_hover(cx.listener(move |me, e: &bool, _, cx| {
+                        .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
                             me.alvo(&chave, "snappy", if *e { 1.0 } else { 0.0 });
                             cx.notify();
                         }))
-                        .on_click(cx.listener(move |me, _, w, cx| {
+                        .on_click(ds.cx.listener(move |me, _, w, cx| {
                             me.executar(&s(AcaoSlsk::BuscarTermo(termo.clone())), w, cx)
                         })),
                 );
@@ -837,7 +837,8 @@ impl Casca {
     }
 
     /// A wishlist: o que buscar sozinho, de tempos em tempos (o servidor dá o intervalo).
-    fn painel_desejos(&mut self, v: &V, cx: &mut Context<Self>) -> Div {
+    fn painel_desejos(&mut self, ds: &mut Desenho) -> Div {
+        let v = ds.v;
         let desejos = self.motor.config();
         let desejos = &desejos.soulseek.busca.desejos;
         let intervalo = self.slsk.intervalo_desejos;
@@ -846,8 +847,7 @@ impl Casca {
             Some("star-plus"),
             tr!("Guardar"),
             true,
-            v,
-            cx,
+            ds,
             s(AcaoSlsk::AdicionarDesejo),
         );
         let topo = div()
@@ -920,8 +920,7 @@ impl Casca {
                 "search",
                 tr!("Buscar agora"),
                 true,
-                v,
-                cx,
+                ds,
                 s(AcaoSlsk::BuscarDesejo(d.termo.clone())),
             );
             let tirar = self.mini_botao(
@@ -929,8 +928,7 @@ impl Casca {
                 "x",
                 tr!("Tirar da wishlist"),
                 false,
-                v,
-                cx,
+                ds,
                 s(AcaoSlsk::RemoverDesejo(d.termo.clone())),
             );
             let entra = (p * 1.4 - i as f32 * 0.08).clamp(0.0, 1.0);
@@ -982,7 +980,7 @@ impl Casca {
                     )
                     .child(buscar)
                     .child(tirar)
-                    .on_hover(cx.listener(move |me, e: &bool, _, cx| {
+                    .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
                         me.alvo(&chave, "snappy", if *e { 1.0 } else { 0.0 });
                         cx.notify();
                     })),
@@ -992,7 +990,8 @@ impl Casca {
         corpo
     }
 
-    fn chips_buscas(&mut self, v: &V, cx: &mut Context<Self>) -> Div {
+    fn chips_buscas(&mut self, ds: &mut Desenho) -> Div {
+        let v = ds.v;
         let mut fila = div().flex().flex_wrap().gap(px(8.0));
         let n = self.slsk.buscas.len();
         for i in 0..n {
@@ -1028,8 +1027,7 @@ impl Casca {
                 "x",
                 tr!("Fechar esta busca"),
                 false,
-                v,
-                cx,
+                ds,
                 s(AcaoSlsk::FecharBusca(i)),
             );
             let estrela = sel.then(|| {
@@ -1042,8 +1040,7 @@ impl Casca {
                         tr!("Guardar na wishlist: buscada sozinha de tempos em tempos")
                     },
                     guardada,
-                    v,
-                    cx,
+                    ds,
                     s(AcaoSlsk::GuardarBusca(i)),
                 )
             });
@@ -1086,18 +1083,22 @@ impl Casca {
                     )
                     .when_some(estrela, |d, e| d.child(e.size(px(26.0))))
                     .child(fechar.size(px(26.0)))
-                    .on_hover(cx.listener(move |me, e: &bool, _, cx| {
+                    .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
                         me.alvo(&chave, "snappy", if *e { 1.0 } else { 0.0 });
                         cx.notify();
                     }))
-                    .on_click(cx.listener(move |me, _, w, cx| me.executar(&s(AcaoSlsk::SelBusca(i)), w, cx))),
+                    .on_click(
+                        ds.cx
+                            .listener(move |me, _, w, cx| me.executar(&s(AcaoSlsk::SelBusca(i)), w, cx)),
+                    ),
             );
         }
         fila
     }
 
-    fn resultados(&mut self, v: &V, largura: f32, cx: &mut Context<Self>) -> Div {
-        let filtro = self.slsk.filtro.read(cx).value().to_string();
+    fn resultados(&mut self, ds: &mut Desenho, largura: f32) -> Div {
+        let v = ds.v;
+        let filtro = self.slsk.filtro.read(ds.cx).value().to_string();
         let sel = self.slsk.busca_sel.min(self.slsk.buscas.len().saturating_sub(1));
         let (linhas, total, usuarios, rapidos, falhou, idade) = {
             let sem_privados = !self.motor.config().soulseek.busca.mostrar_privados;
@@ -1143,8 +1144,7 @@ impl Casca {
             "audio-waveform",
             tr!("Sem perda"),
             rapidos.sem_perda,
-            v,
-            cx,
+            ds,
             s(AcaoSlsk::AlternarSemPerda),
         );
         let f2 = self.ficha_slsk(
@@ -1152,8 +1152,7 @@ impl Casca {
             "users",
             tr!("Sem fila"),
             rapidos.vaga_livre,
-            v,
-            cx,
+            ds,
             s(AcaoSlsk::AlternarVagaLivre),
         );
         let f_q = self.ficha_slsk(
@@ -1161,8 +1160,7 @@ impl Casca {
             "arrow-down-wide-narrow",
             tr!("Melhor qualidade primeiro"),
             rapidos.por_qualidade,
-            v,
-            cx,
+            ds,
             s(AcaoSlsk::AlternarQualidade),
         );
         let repetir = self.mini_botao(
@@ -1170,8 +1168,7 @@ impl Casca {
             "refresh-cw",
             tr!("Buscar de novo"),
             false,
-            v,
-            cx,
+            ds,
             s(AcaoSlsk::RepetirBusca(sel)),
         );
         let n_av = self.slsk.buscas[sel].filtros.ativos();
@@ -1185,8 +1182,7 @@ impl Casca {
             "sliders-horizontal",
             &rot_av,
             self.slsk.ver_filtros || n_av > 0,
-            v,
-            cx,
+            ds,
             s(AcaoSlsk::VerFiltros),
         );
         // sem espaço, as fichas de filtro quebram linha em vez de passar da borda
@@ -1220,7 +1216,7 @@ impl Casca {
             if self.slsk.ver_filtros { 1.0 } else { 0.0 },
         );
         let k_av = self.v("slsk_painel_filtros", 0.0).clamp(0.0, 1.0);
-        let painel = (k_av > 0.01).then(|| self.painel_filtros(sel, k_av, v, cx));
+        let painel = (k_av > 0.01).then(|| self.painel_filtros(sel, k_av, ds));
         let corpo = if total == 0 {
             let (icone, titulo, texto, gira) = if let Some(m) = falhou {
                 ("circle-alert", tr!("A busca não saiu").to_owned(), m, false)
@@ -1271,8 +1267,7 @@ impl Casca {
                     Some("refresh-cw"),
                     tr!("Buscar de novo"),
                     false,
-                    v,
-                    cx,
+                    ds,
                     s(AcaoSlsk::RepetirBusca(sel)),
                 );
                 let rede = self.botao(
@@ -1280,8 +1275,7 @@ impl Casca {
                     Some("globe"),
                     tr!("Conferir a rede"),
                     false,
-                    v,
-                    cx,
+                    ds,
                     s(AcaoSlsk::VerRede),
                 );
                 div().flex().gap(px(10.0)).child(repetir).child(rede).into_any_element()
@@ -1299,7 +1293,7 @@ impl Casca {
             .into_any_element()
         } else {
             let cab = Self::cab_resultados(v);
-            let lista = self.lista_resultados(linhas, largura, v, cx);
+            let lista = self.lista_resultados(linhas, largura, ds);
             div()
                 .flex_1()
                 .min_h_0()
@@ -1321,7 +1315,8 @@ impl Casca {
     }
 
     /// Filtros avançados da busca aberta, na sintaxe do Nicotine+. Valem enquanto se digita.
-    fn painel_filtros(&mut self, sel: usize, k: f32, v: &V, cx: &mut Context<Self>) -> Div {
+    fn painel_filtros(&mut self, sel: usize, k: f32, ds: &mut Desenho) -> Div {
+        let v = ds.v;
         let f = self.slsk.buscas[sel].filtros.clone();
         let c = self.motor.config();
         let c = &c.soulseek.busca;
@@ -1362,8 +1357,7 @@ impl Casca {
             Some("x"),
             tr!("Limpar"),
             false,
-            v,
-            cx,
+            ds,
             s(AcaoSlsk::LimparFiltros),
         );
         let sempre = self.ficha_slsk(
@@ -1371,8 +1365,7 @@ impl Casca {
             "pin",
             tr!("Usar em toda busca"),
             padrao,
-            v,
-            cx,
+            ds,
             s(AcaoSlsk::FiltrosPadrao),
         );
         let ajuda = tr!(
@@ -1438,13 +1431,8 @@ impl Casca {
             .child(div().w(px(66.0)))
     }
 
-    fn lista_resultados(
-        &mut self,
-        linhas: Rc<Vec<LinhaRes>>,
-        _largura: f32,
-        v: &V,
-        cx: &mut Context<Self>,
-    ) -> AnyElement {
+    fn lista_resultados(&mut self, linhas: Rc<Vec<LinhaRes>>, _largura: f32, ds: &mut Desenho) -> AnyElement {
+        let v = ds.v;
         let vv = *v;
         // o que já está nos downloads (usuário, caminho) → estado
         let baixando: Rc<HashMap<(String, String), EstadoTransf>> = Rc::new(
@@ -1457,9 +1445,12 @@ impl Casca {
         uniform_list(
             "slsk_resultados",
             linhas.len(),
-            cx.processor(move |me, r: std::ops::Range<usize>, _w, cx| {
-                r.map(|i| me.linha_resultado(i, &linhas[i], &baixando, &vv, cx).into_any_element())
-                    .collect()
+            ds.cx.processor(move |me, r: std::ops::Range<usize>, _w, cx| {
+                r.map(|i| {
+                    me.linha_resultado(i, &linhas[i], &baixando, &mut Desenho { v: &vv, cx })
+                        .into_any_element()
+                })
+                .collect()
             }),
         )
         .track_scroll(&self.rolagem("slsk_resultados"))
@@ -1472,9 +1463,9 @@ impl Casca {
         i: usize,
         linha: &LinhaRes,
         baixando: &HashMap<(String, String), EstadoTransf>,
-        v: &V,
-        cx: &mut Context<Self>,
+        ds: &mut Desenho,
     ) -> Stateful<Div> {
+        let v = ds.v;
         let sel = self.slsk.busca_sel;
         let Some(b) = self.slsk.buscas.get(sel) else {
             return div().id(("slsk_res", i));
@@ -1490,7 +1481,7 @@ impl Casca {
             .items_center()
             .gap(px(14.0))
             .rounded(px(t().raio.medium))
-            .on_hover(cx.listener(move |me, e: &bool, _, cx| {
+            .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
                 me.alvo(&chave, "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();
             }));
@@ -1508,7 +1499,7 @@ impl Casca {
         };
         let base = base.on_mouse_down(
             MouseButton::Right,
-            cx.listener(move |me, e: &MouseDownEvent, _, cx| {
+            ds.cx.listener(move |me, e: &MouseDownEvent, _, cx| {
                 let mut itens = Vec::new();
                 if let Some((ri, nome)) = &menu_arquivo {
                     itens.push(ItemSuspenso::novo(
@@ -1552,8 +1543,7 @@ impl Casca {
                     "download",
                     tr!("Baixar a pasta inteira"),
                     true,
-                    v,
-                    cx,
+                    ds,
                     s(AcaoSlsk::BaixarPastaResultado(u2, p2)),
                 );
                 let navegar = self.mini_botao(
@@ -1561,8 +1551,7 @@ impl Casca {
                     "folder-search",
                     tr!("Ver os arquivos deste usuário"),
                     false,
-                    v,
-                    cx,
+                    ds,
                     s(AcaoSlsk::Navegar(u3)),
                 );
                 let usuario_el = self.celula_usuario(usuario, vaga, vel, fila, v);
@@ -1619,7 +1608,7 @@ impl Casca {
                             .child(navegar)
                             .child(baixar),
                     )
-                    .on_click(cx.listener(move |me, _, w, cx| {
+                    .on_click(ds.cx.listener(move |me, _, w, cx| {
                         me.executar(&s(AcaoSlsk::Recolher(u1.clone(), p1.clone())), w, cx)
                     }))
             }
@@ -1641,8 +1630,7 @@ impl Casca {
                             "download",
                             tr!("Baixar"),
                             false,
-                            v,
-                            cx,
+                            ds,
                             s(AcaoSlsk::BaixarResultado(ri)),
                         )
                         .into_any_element(),
@@ -1784,8 +1772,9 @@ impl Casca {
 
     // ------------------------------------------------------------------ transferências
 
-    fn aba_transferencias(&mut self, envios: bool, v: &V, cx: &mut Context<Self>) -> Div {
-        let filtro = crate::telas::playlists::dobrar_busca(&self.slsk.filtro.read(cx).value());
+    fn aba_transferencias(&mut self, envios: bool, ds: &mut Desenho) -> Div {
+        let v = ds.v;
+        let filtro = crate::telas::playlists::dobrar_busca(&self.slsk.filtro.read(ds.cx).value());
         let mapa = if envios {
             &self.slsk.envios
         } else {
@@ -1859,8 +1848,7 @@ impl Casca {
                         Some("play"),
                         tr!("Retomar"),
                         false,
-                        v,
-                        cx,
+                        ds,
                         s(AcaoSlsk::RetomarTodos),
                     )
                     .into_any_element(),
@@ -1873,8 +1861,7 @@ impl Casca {
                         Some("pause"),
                         tr!("Pausar tudo"),
                         false,
-                        v,
-                        cx,
+                        ds,
                         s(AcaoSlsk::PausarTodos),
                     )
                     .into_any_element(),
@@ -1888,8 +1875,7 @@ impl Casca {
                         "copy",
                         tr!("Copiar a lista do que falhou"),
                         false,
-                        v,
-                        cx,
+                        ds,
                         Acao::Downloads(crate::telas::downloads::AcaoDownloads::CopiarFalhas),
                     )
                     .into_any_element(),
@@ -1901,8 +1887,7 @@ impl Casca {
                     "timer",
                     tr!("Plano da fila: hora e o que fazer no fim"),
                     false,
-                    v,
-                    cx,
+                    ds,
                     Acao::Downloads(crate::telas::downloads::AcaoDownloads::Plano),
                 )
                 .into_any_element(),
@@ -1913,8 +1898,7 @@ impl Casca {
                     Some("folder-open"),
                     tr!("Abrir pasta"),
                     false,
-                    v,
-                    cx,
+                    ds,
                     s(AcaoSlsk::AbrirPastaDownloads),
                 )
                 .into_any_element(),
@@ -1925,8 +1909,7 @@ impl Casca {
             Some("trash-2"),
             tr!("Limpar terminados"),
             false,
-            v,
-            cx,
+            ds,
             s(if envios {
                 AcaoSlsk::LimparEnvios
             } else {
@@ -1968,7 +1951,7 @@ impl Casca {
                     .child(resumo),
             )
             .children(acoes);
-        let avisos = (!envios).then(|| self.avisos_downloads(v, cx)).flatten();
+        let avisos = (!envios).then(|| self.avisos_downloads(ds)).flatten();
         let corpo = if total == 0 {
             if envios {
                 Self::vazio_slsk(
@@ -1987,8 +1970,7 @@ impl Casca {
                         Some("search"),
                         tr!("Buscar música"),
                         true,
-                        v,
-                        cx,
+                        ds,
                         s(AcaoSlsk::Aba(Aba::Buscar)),
                     )
                     .into_any_element();
@@ -2018,9 +2000,12 @@ impl Casca {
             uniform_list(
                 if envios { "slsk_envios" } else { "slsk_downloads" },
                 ids.len(),
-                cx.processor(move |me, r: std::ops::Range<usize>, _w, cx| {
-                    r.map(|i| me.linha_transf(envios, ids[i], i, &vv, cx).into_any_element())
-                        .collect()
+                ds.cx.processor(move |me, r: std::ops::Range<usize>, _w, cx| {
+                    r.map(|i| {
+                        me.linha_transf(envios, ids[i], i, &mut Desenho { v: &vv, cx })
+                            .into_any_element()
+                    })
+                    .collect()
                 }),
             )
             .track_scroll(&self.rolagem(if envios { "slsk_envios" } else { "slsk_downloads" }))
@@ -2037,7 +2022,8 @@ impl Casca {
             .child(div().flex_1().min_h_0().child(corpo))
     }
 
-    fn linha_transf(&mut self, envio: bool, id: IdTransf, i: usize, v: &V, cx: &mut Context<Self>) -> Stateful<Div> {
+    fn linha_transf(&mut self, envio: bool, id: IdTransf, i: usize, ds: &mut Desenho) -> Stateful<Div> {
+        let v = ds.v;
         let mapa = if envio { &self.slsk.envios } else { &self.slsk.downloads };
         let Some(t) = mapa.get(&id).cloned() else {
             return div().id(("slsk_tr", i));
@@ -2088,8 +2074,7 @@ impl Casca {
                     "rotate-ccw",
                     tr!("Tentar de novo"),
                     false,
-                    v,
-                    cx,
+                    ds,
                     s(AcaoSlsk::RepetirEnvio(id)),
                 ));
             }
@@ -2099,8 +2084,7 @@ impl Casca {
                     "x",
                     tr!("Cancelar o envio"),
                     false,
-                    v,
-                    cx,
+                    ds,
                     s(AcaoSlsk::CancelarEnvio(id)),
                 ));
             } else {
@@ -2109,8 +2093,7 @@ impl Casca {
                     "trash-2",
                     tr!("Tirar da lista"),
                     false,
-                    v,
-                    cx,
+                    ds,
                     s(AcaoSlsk::RemoverEnvio(id)),
                 ));
             }
@@ -2122,8 +2105,7 @@ impl Casca {
                         "play",
                         tr!("Retomar"),
                         true,
-                        v,
-                        cx,
+                        ds,
                         s(AcaoSlsk::RetomarDownload(id)),
                     ));
                 }
@@ -2133,8 +2115,7 @@ impl Casca {
                         "folder-open",
                         tr!("Mostrar na pasta"),
                         false,
-                        v,
-                        cx,
+                        ds,
                         s(AcaoSlsk::MostrarDownload(id)),
                     ));
                 }
@@ -2144,8 +2125,7 @@ impl Casca {
                         "pause",
                         tr!("Pausar"),
                         false,
-                        v,
-                        cx,
+                        ds,
                         s(AcaoSlsk::PausarDownload(id)),
                     ));
                 }
@@ -2155,8 +2135,7 @@ impl Casca {
                 "x",
                 tr!("Tirar da lista"),
                 false,
-                v,
-                cx,
+                ds,
                 s(AcaoSlsk::RemoverDownload(id)),
             ));
         }
@@ -2301,7 +2280,7 @@ impl Casca {
                     }),
             )
             .child(acoes.opacity(0.55 + 0.45 * h.max(if t.estado.terminada() { 0.0 } else { 0.6 })))
-            .on_hover(cx.listener(move |me, e: &bool, _, cx| {
+            .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
                 me.alvo(&chave_h, "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();
             }))
@@ -2309,14 +2288,14 @@ impl Casca {
 
     // ------------------------------------------------------------------ usuários
 
-    fn aba_usuarios(&mut self, v: &V, largura: f32, cx: &mut Context<Self>) -> Div {
+    fn aba_usuarios(&mut self, ds: &mut Desenho, largura: f32) -> Div {
+        let v = ds.v;
         let abrir = self.botao(
             "slsk_abrir_usuario",
             Some("folder-search"),
             tr!("Abrir"),
             false,
-            v,
-            cx,
+            ds,
             s(AcaoSlsk::AbrirUsuario),
         );
         let abrir = if self.slsk.conectado() {
@@ -2343,8 +2322,7 @@ impl Casca {
                 "x",
                 tr!("Fechar"),
                 false,
-                v,
-                cx,
+                ds,
                 s(AcaoSlsk::FecharUsuario(i)),
             );
             chips = chips.child(
@@ -2374,11 +2352,14 @@ impl Casca {
                         d.child(div().size(px(7.0)).rounded_full().bg(cor_status(st, v)))
                     })
                     .child(fechar.size(px(26.0)))
-                    .on_hover(cx.listener(move |me, e: &bool, _, cx| {
+                    .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
                         me.alvo(&chave, "snappy", if *e { 1.0 } else { 0.0 });
                         cx.notify();
                     }))
-                    .on_click(cx.listener(move |me, _, w, cx| me.executar(&s(AcaoSlsk::SelUsuario(i)), w, cx))),
+                    .on_click(
+                        ds.cx
+                            .listener(move |me, _, w, cx| me.executar(&s(AcaoSlsk::SelUsuario(i)), w, cx)),
+                    ),
             );
         }
         let barra = div()
@@ -2404,7 +2385,7 @@ impl Casca {
             )
             .into_any_element()
         } else {
-            self.usuario_aberto(v, largura, cx).into_any_element()
+            self.usuario_aberto(ds, largura).into_any_element()
         };
         div()
             .size_full()
@@ -2415,10 +2396,10 @@ impl Casca {
             .child(div().flex_1().min_h_0().child(corpo))
     }
 
-    fn usuario_aberto(&mut self, v: &V, largura: f32, cx: &mut Context<Self>) -> Div {
+    fn usuario_aberto(&mut self, ds: &mut Desenho, largura: f32) -> Div {
         let sel = self.slsk.usuario_sel.min(self.slsk.usuarios.len() - 1);
-        let perfil = self.faixa_perfil(sel, v, cx);
-        let navegar = self.navegar_usuario(sel, v, largura, cx);
+        let perfil = self.faixa_perfil(sel, ds);
+        let navegar = self.navegar_usuario(sel, ds, largura);
         div()
             .size_full()
             .flex()
@@ -2429,7 +2410,8 @@ impl Casca {
     }
 
     /// O perfil numa faixa: foto, nome e status, os números, a descrição e as ações.
-    fn faixa_perfil(&mut self, sel: usize, v: &V, cx: &mut Context<Self>) -> Div {
+    fn faixa_perfil(&mut self, sel: usize, ds: &mut Desenho) -> Div {
+        let v = ds.v;
         let u = &self.slsk.usuarios[sel];
         let nome = u.nome.clone();
         let (status_txt, status_cor) = match u.status {
@@ -2539,8 +2521,7 @@ impl Casca {
             Some("search"),
             tr!("Buscar nos arquivos"),
             false,
-            v,
-            cx,
+            ds,
             s(AcaoSlsk::BuscarNoUsuario(nome.clone())),
         );
         let recarregar = self.mini_botao(
@@ -2548,8 +2529,7 @@ impl Casca {
             "refresh-cw",
             tr!("Pedir lista e perfil de novo"),
             false,
-            v,
-            cx,
+            ds,
             s(AcaoSlsk::RecarregarUsuario(sel)),
         );
         let cfg = self.motor.config();
@@ -2562,8 +2542,7 @@ impl Casca {
             "message-circle",
             tr!("Conversar em particular"),
             false,
-            v,
-            cx,
+            ds,
             Acao::Social(crate::telas::social::AcaoSocial::ConversarCom(nome.clone())),
         );
         let amizade = (!amigo).then(|| {
@@ -2572,8 +2551,7 @@ impl Casca {
                 "user-plus",
                 tr!("Adicionar aos amigos"),
                 false,
-                v,
-                cx,
+                ds,
                 Acao::Social(crate::telas::social::AcaoSocial::AdicionarAmigoNome(nome.clone())),
             )
         });
@@ -2587,8 +2565,7 @@ impl Casca {
                 tr!("Ignorar: mensagens e buscas dele somem")
             },
             ignorado,
-            v,
-            cx,
+            ds,
             s(AcaoSlsk::Cfg(AcaoCfg::Bloquear(nome.clone(), false, !ignorado))),
         );
         let banir = self.mini_botao(
@@ -2600,8 +2577,7 @@ impl Casca {
                 tr!("Banir: não baixa mais de você")
             },
             banido,
-            v,
-            cx,
+            ds,
             s(AcaoSlsk::Cfg(AcaoCfg::Bloquear(nome.clone(), true, !banido))),
         );
         let bloqueio = (ignorado || banido).then(|| {
@@ -2682,7 +2658,8 @@ impl Casca {
             .child(div().w_full().pl(px(84.0)).child(desc))
     }
 
-    fn navegar_usuario(&mut self, sel: usize, v: &V, _largura: f32, cx: &mut Context<Self>) -> Div {
+    fn navegar_usuario(&mut self, sel: usize, ds: &mut Desenho, _largura: f32) -> Div {
+        let v = ds.v;
         let u = &self.slsk.usuarios[sel];
         let lista = match &u.lista {
             None => {
@@ -2702,8 +2679,7 @@ impl Casca {
                         Some("refresh-cw"),
                         tr!("Tentar de novo"),
                         false,
-                        v,
-                        cx,
+                        ds,
                         s(AcaoSlsk::RecarregarUsuario(sel)),
                     )
                     .into_any_element();
@@ -2728,7 +2704,7 @@ impl Casca {
                 v,
             );
         }
-        let filtro = self.slsk.filtro.read(cx).value().to_string();
+        let filtro = self.slsk.filtro.read(ds.cx).value().to_string();
         let visiveis = Rc::new(lista.filtradas(&filtro));
         let pasta_sel = u.pasta;
         let resumo = format!(
@@ -2746,9 +2722,9 @@ impl Casca {
             uniform_list(
                 "slsk_pastas",
                 visiveis.len(),
-                cx.processor(move |me, r: std::ops::Range<usize>, _w, cx| {
+                ds.cx.processor(move |me, r: std::ops::Range<usize>, _w, cx| {
                     r.map(|i| {
-                        me.linha_pasta_usuario(&l2, vis2[i], i, pasta_sel == Some(vis2[i]), &vv, cx)
+                        me.linha_pasta_usuario(&l2, vis2[i], i, pasta_sel == Some(vis2[i]), &mut Desenho { v: &vv, cx })
                             .into_any_element()
                     })
                     .collect()
@@ -2782,7 +2758,7 @@ impl Casca {
                 None,
                 v,
             ),
-            Some((pi, (pasta, trancada))) => self.arquivos_da_pasta(&lista, pi, pasta, *trancada, v, cx),
+            Some((pi, (pasta, trancada))) => self.arquivos_da_pasta(&lista, pi, pasta, *trancada, ds),
         };
         div()
             .size_full()
@@ -2798,9 +2774,9 @@ impl Casca {
         pi: usize,
         i: usize,
         sel: bool,
-        v: &V,
-        cx: &mut Context<Self>,
+        ds: &mut Desenho,
     ) -> Stateful<Div> {
+        let v = ds.v;
         let (pasta, trancada) = &lista.pastas[pi];
         let nivel = pasta.caminho.matches('\\').count();
         let nome = ultimo(&pasta.caminho).to_owned();
@@ -2857,11 +2833,14 @@ impl Casca {
                         .child(formatar_num(n as u64)),
                 )
             })
-            .on_hover(cx.listener(move |me, e: &bool, _, cx| {
+            .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
                 me.alvo(&chave, "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();
             }))
-            .on_click(cx.listener(move |me, _, w, cx| me.executar(&s(AcaoSlsk::SelPasta(pi)), w, cx)))
+            .on_click(
+                ds.cx
+                    .listener(move |me, _, w, cx| me.executar(&s(AcaoSlsk::SelPasta(pi)), w, cx)),
+            )
     }
 
     fn arquivos_da_pasta(
@@ -2870,9 +2849,9 @@ impl Casca {
         pi: usize,
         pasta: &engine::soulseek::cliente::Pasta,
         trancada: bool,
-        v: &V,
-        cx: &mut Context<Self>,
+        ds: &mut Desenho,
     ) -> Div {
+        let v = ds.v;
         let n = pasta.arquivos.len();
         let tam: u64 = pasta.arquivos.iter().map(|a| a.tamanho).sum();
         let baixar = self.botao(
@@ -2880,8 +2859,7 @@ impl Casca {
             Some("download"),
             tr!("Baixar a pasta"),
             true,
-            v,
-            cx,
+            ds,
             s(AcaoSlsk::BaixarPastaUsuario(pi)),
         );
         let baixar = if n == 0 {
@@ -2969,9 +2947,9 @@ impl Casca {
             uniform_list(
                 "slsk_arquivos",
                 n,
-                cx.processor(move |me, r: std::ops::Range<usize>, _w, cx| {
+                ds.cx.processor(move |me, r: std::ops::Range<usize>, _w, cx| {
                     r.map(|i| {
-                        me.linha_arquivo_usuario(&l2, pi, i, &baixando, &vv, cx)
+                        me.linha_arquivo_usuario(&l2, pi, i, &baixando, &mut Desenho { v: &vv, cx })
                             .into_any_element()
                     })
                     .collect()
@@ -3000,9 +2978,9 @@ impl Casca {
         pi: usize,
         ai: usize,
         baixando: &HashMap<String, EstadoTransf>,
-        v: &V,
-        cx: &mut Context<Self>,
+        ds: &mut Desenho,
     ) -> Stateful<Div> {
+        let v = ds.v;
         let (pasta, _) = &lista.pastas[pi];
         let a = &pasta.arquivos[ai];
         let chave = format!("h_slsk_au{ai}");
@@ -3018,8 +2996,7 @@ impl Casca {
                     "download",
                     tr!("Baixar"),
                     false,
-                    v,
-                    cx,
+                    ds,
                     s(AcaoSlsk::BaixarArquivo(pi, ai)),
                 )
                 .into_any_element(),
@@ -3071,7 +3048,7 @@ impl Casca {
                     .child(bytes(a.tamanho)),
             )
             .child(div().w(px(32.0)).flex_none().flex().justify_end().child(acao))
-            .on_hover(cx.listener(move |me, e: &bool, _, cx| {
+            .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
                 me.alvo(&chave, "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();
             }))
@@ -3079,7 +3056,8 @@ impl Casca {
 
     // ------------------------------------------------------------------ diálogo
 
-    pub(crate) fn dialogo_soulseek(&mut self, v: &V, cx: &mut Context<Self>) -> Div {
+    pub(crate) fn dialogo_soulseek(&mut self, ds: &mut Desenho) -> Div {
+        let v = ds.v;
         let criando = self.slsk.criando;
         let c0 = self.campo_servico(0, v);
         let c1 = self.campo_servico(1, v);
@@ -3087,16 +3065,14 @@ impl Casca {
             "dlg_cancelar",
             tr!("Cancelar"),
             Estilo::Secundario,
-            v,
-            cx,
+            ds,
             Acao::Lista(AcaoLista::Fechar),
         );
         let ok = self.botao_dialogo(
             "dlg_ok",
             if criando { tr!("Criar conta") } else { tr!("Entrar") },
             Estilo::Primario,
-            v,
-            cx,
+            ds,
             Acao::Lista(AcaoLista::Confirmar),
         );
         let trocar = self.botao_dialogo(
@@ -3107,8 +3083,7 @@ impl Casca {
                 tr!("Não tenho conta")
             },
             Estilo::Secundario,
-            v,
-            cx,
+            ds,
             s(AcaoSlsk::ModoConta(!criando)),
         );
         div()
@@ -3153,7 +3128,8 @@ impl Casca {
     }
 
     /// Por que a busca volta vazia: cada peça da rede, se está boa, e o que fazer quando não está.
-    pub(crate) fn dialogo_rede_slsk(&mut self, v: &V, cx: &mut Context<Self>) -> Div {
+    pub(crate) fn dialogo_rede_slsk(&mut self, ds: &mut Desenho) -> Div {
+        let v = ds.v;
         use crate::telas::slsk::TesteBusca;
         let conectado = self.slsk.conectado();
         let (texto, tom_conta) = texto_conexao(&self.slsk.estado, self.slsk.conta_ativa);
@@ -3272,8 +3248,7 @@ impl Casca {
             "dlg_porta",
             tr!("Testar a porta"),
             Estilo::Secundario,
-            v,
-            cx,
+            ds,
             s(AcaoSlsk::TestarPorta),
         );
         let testar = (conectado && !matches!(self.slsk.teste, TesteBusca::Andando(_))).then(|| {
@@ -3281,8 +3256,7 @@ impl Casca {
                 "dlg_testar_busca",
                 tr!("Testar a busca"),
                 Estilo::Secundario,
-                v,
-                cx,
+                ds,
                 s(AcaoSlsk::TestarBusca),
             )
         });
@@ -3290,8 +3264,7 @@ impl Casca {
             "dlg_ok",
             tr!("Fechar"),
             Estilo::Primario,
-            v,
-            cx,
+            ds,
             Acao::Lista(AcaoLista::Confirmar),
         );
         div()
@@ -3342,22 +3315,14 @@ impl Casca {
         sub: &str,
         ligado: bool,
         acao: AcaoSlsk,
-        v: &V,
-        cx: &mut Context<Self>,
+        ds: &mut Desenho,
     ) -> Linha {
+        let v = ds.v;
         let sw = self.chave_liga(id, ligado, true, v).into_any_element();
-        self.linha_cfg(id, icone, titulo, sub, Some(sw), Some(s(acao)), v, cx)
+        self.linha_cfg(id, icone, titulo, sub, Some(sw), Some(s(acao)), ds)
     }
 
-    fn seg_limite(
-        &mut self,
-        id: &'static str,
-        kib: u32,
-        sem: bool,
-        envio: bool,
-        v: &V,
-        cx: &mut Context<Self>,
-    ) -> AnyElement {
+    fn seg_limite(&mut self, id: &'static str, kib: u32, sem: bool, envio: bool, ds: &mut Desenho) -> AnyElement {
         let atual = if sem {
             0
         } else {
@@ -3378,11 +3343,11 @@ impl Casca {
                 })
             })
             .collect();
-        self.segmentos(id, &opcoes, atual, 82.0, acoes, v, cx)
-            .into_any_element()
+        self.segmentos(id, &opcoes, atual, 82.0, acoes, ds).into_any_element()
     }
 
-    pub(crate) fn blocos_soulseek(&mut self, v: &V, cx: &mut Context<Self>) -> Vec<Bloco> {
+    pub(crate) fn blocos_soulseek(&mut self, ds: &mut Desenho) -> Vec<Bloco> {
+        let v = ds.v;
         let c = self.motor.config();
         let c = &c.soulseek;
         let t_ = &c.transferencias;
@@ -3402,8 +3367,7 @@ impl Casca {
                 Some("user-plus"),
                 tr!("Criar conta"),
                 true,
-                v,
-                cx,
+                ds,
                 s(AcaoSlsk::CriarConta),
             ));
         }
@@ -3416,8 +3380,7 @@ impl Casca {
                 tr!("Já tenho conta")
             },
             false,
-            v,
-            cx,
+            ds,
             s(AcaoSlsk::Entrar),
         ));
         if tem_conta {
@@ -3426,8 +3389,7 @@ impl Casca {
                 Some("log-out"),
                 tr!("Sair"),
                 false,
-                v,
-                cx,
+                ds,
                 s(AcaoSlsk::Sair),
             ));
         }
@@ -3438,8 +3400,7 @@ impl Casca {
             &sub_conta,
             Some(ctl.into_any_element()),
             None,
-            v,
-            cx,
+            ds,
         );
         let ao_abrir = self.op_slsk(
             "cfg_slsk_ao_abrir",
@@ -3448,8 +3409,7 @@ impl Casca {
             tr!("Entra no Soulseek sozinho quando o Audiophile abre"),
             c.conectar_ao_iniciar,
             AcaoSlsk::AlternarConectarAoIniciar,
-            v,
-            cx,
+            ds,
         );
 
         // rede
@@ -3468,8 +3428,7 @@ impl Casca {
             Some("globe"),
             tr!("Testar"),
             false,
-            v,
-            cx,
+            ds,
             s(AcaoSlsk::TestarPorta),
         );
         let linha_porta = self.linha_cfg(
@@ -3483,8 +3442,7 @@ impl Casca {
             ),
             Some(testar.into_any_element()),
             None,
-            v,
-            cx,
+            ds,
         );
         let mapear = self.op_slsk(
             "cfg_slsk_mapear",
@@ -3493,8 +3451,7 @@ impl Casca {
             tr!("NAT-PMP ou UPnP; sem porta aberta, só se fala com quem tem a dele aberta"),
             c.mapear_porta,
             AcaoSlsk::AlternarMapearPorta,
-            v,
-            cx,
+            ds,
         );
 
         // compartilhamento
@@ -3511,8 +3468,7 @@ impl Casca {
                 "x",
                 tr!("Parar de compartilhar"),
                 false,
-                v,
-                cx,
+                ds,
                 s(AcaoSlsk::RemoverCompartilhada(nivel, i)),
             );
             let niveis: [(&'static str, &'static str); 3] = [
@@ -3540,7 +3496,7 @@ impl Casca {
             .get(k)
             .copied()
             .unwrap_or("cfg_slsk_nivel_x");
-            let seg = self.segmentos(id_seg, &niveis, nivel as usize, 96.0, acoes, v, cx);
+            let seg = self.segmentos(id_seg, &niveis, nivel as usize, 96.0, acoes, ds);
             let quem = [
                 tr!("todos veem"),
                 tr!("só amigos veem"),
@@ -3598,8 +3554,7 @@ impl Casca {
             Some("folder-plus"),
             tr!("Adicionar"),
             false,
-            v,
-            cx,
+            ds,
             s(AcaoSlsk::AdicionarCompartilhada),
         );
         let sub_add = if t_.compartilhadas.is_empty() && t_.so_amigos.is_empty() && t_.de_confianca.is_empty() {
@@ -3614,8 +3569,7 @@ impl Casca {
             sub_add,
             Some(adicionar.into_any_element()),
             None,
-            v,
-            cx,
+            ds,
         ));
         let (esc, np, na) = self.slsk.compartilhado;
         let sub_scan = if esc {
@@ -3634,8 +3588,7 @@ impl Casca {
             Some("refresh-cw"),
             tr!("Ler de novo"),
             false,
-            v,
-            cx,
+            ds,
             s(AcaoSlsk::Reescanear),
         );
         comp.push(self.linha_cfg(
@@ -3645,8 +3598,7 @@ impl Casca {
             &sub_scan,
             Some(ler.into_any_element()),
             None,
-            v,
-            cx,
+            ds,
         ));
         comp.push(self.op_slsk(
             "cfg_slsk_responder",
@@ -3655,8 +3607,7 @@ impl Casca {
             tr!("Outros encontram seus arquivos quando buscam"),
             c.busca.responder,
             AcaoSlsk::AlternarResponder,
-            v,
-            cx,
+            ds,
         ));
         comp.push(self.op_slsk(
             "cfg_slsk_revelar",
@@ -3665,8 +3616,7 @@ impl Casca {
             tr!("Quem não é amigo vê que existem, mas não consegue baixar"),
             t_.revelar_amigos,
             AcaoSlsk::AlternarRevelar,
-            v,
-            cx,
+            ds,
         ));
 
         // downloads
@@ -3678,8 +3628,7 @@ impl Casca {
                 Some("folder-search"),
                 tr!("Trocar"),
                 false,
-                v,
-                cx,
+                ds,
                 s(AcaoSlsk::PastaDownloads),
             ))
             .child(self.mini_botao(
@@ -3687,8 +3636,7 @@ impl Casca {
                 "folder-open",
                 tr!("Abrir a pasta"),
                 false,
-                v,
-                cx,
+                ds,
                 s(AcaoSlsk::AbrirPastaDownloads),
             ));
         let pasta_dl = self.linha_cfg(
@@ -3698,8 +3646,7 @@ impl Casca {
             &destino.display().to_string(),
             Some(ctl_d.into_any_element()),
             None,
-            v,
-            cx,
+            ds,
         );
         let subpasta = self.op_slsk(
             "cfg_slsk_subpasta",
@@ -3708,8 +3655,7 @@ impl Casca {
             tr!("Separa o que veio de cada pessoa"),
             t_.subpasta_por_usuario,
             AcaoSlsk::AlternarSubpasta,
-            v,
-            cx,
+            ds,
         );
         let limpar_dl = self.op_slsk(
             "cfg_slsk_limpar_dl",
@@ -3718,16 +3664,14 @@ impl Casca {
             tr!("Os arquivos ficam na pasta; só a lista fica mais curta"),
             t_.limpar_downloads,
             AcaoSlsk::AlternarLimparDownloads,
-            v,
-            cx,
+            ds,
         );
         let lim_dl = self.seg_limite(
             "slsk_lim_dl",
             t_.download_kib,
             t_.limite_download == engine::soulseek::cliente::config::Limite::Sem,
             false,
-            v,
-            cx,
+            ds,
         );
         let limite_dl = self.linha_cfg(
             "cfg_slsk_lim_dl",
@@ -3736,8 +3680,7 @@ impl Casca {
             tr!("Limite total"),
             Some(lim_dl),
             None,
-            v,
-            cx,
+            ds,
         );
 
         // envios
@@ -3751,7 +3694,7 @@ impl Casca {
         let nomes_vagas: [(&'static str, &'static str); 5] = [("", "1"), ("", "2"), ("", "3"), ("", "5"), ("", "10")];
         let acoes_vagas = VAGAS.iter().map(|n| s(AcaoSlsk::Vagas(*n))).collect();
         let seg_vagas = self
-            .segmentos("slsk_vagas", &nomes_vagas, i_vagas, 44.0, acoes_vagas, v, cx)
+            .segmentos("slsk_vagas", &nomes_vagas, i_vagas, 44.0, acoes_vagas, ds)
             .into_any_element();
         let vagas = self.linha_cfg(
             "cfg_slsk_vagas",
@@ -3760,16 +3703,14 @@ impl Casca {
             tr!("Um por pessoa; o resto espera na fila"),
             Some(seg_vagas),
             None,
-            v,
-            cx,
+            ds,
         );
         let lim_up = self.seg_limite(
             "slsk_lim_up",
             t_.envio_kib,
             t_.limite_envio == engine::soulseek::cliente::config::Limite::Sem,
             true,
-            v,
-            cx,
+            ds,
         );
         let limite_up = self.linha_cfg(
             "cfg_slsk_lim_up",
@@ -3778,8 +3719,7 @@ impl Casca {
             tr!("Limite total"),
             Some(lim_up),
             None,
-            v,
-            cx,
+            ds,
         );
         let amigos = self.op_slsk(
             "cfg_slsk_amigos",
@@ -3788,8 +3728,7 @@ impl Casca {
             tr!("Pedidos de amigos são atendidos antes"),
             t_.amigos_primeiro,
             AcaoSlsk::AlternarAmigosPrimeiro,
-            v,
-            cx,
+            ds,
         );
         let limpar_up = self.op_slsk(
             "cfg_slsk_limpar_up",
@@ -3798,10 +3737,9 @@ impl Casca {
             tr!("Concluídos saem sozinhos"),
             t_.limpar_envios,
             AcaoSlsk::AlternarLimparEnvios,
-            v,
-            cx,
+            ds,
         );
-        let x = self.extras_slsk(c, v, cx);
+        let x = self.extras_slsk(c, ds);
         let mut conta_l = vec![conta, ao_abrir];
         conta_l.extend(x.conta);
         comp.extend(x.compartilhamento);
@@ -3831,7 +3769,7 @@ impl Casca {
                 linhas: up,
             },
         ];
-        blocos.extend(self.blocos_slsk_extra(c, v, cx));
+        blocos.extend(self.blocos_slsk_extra(c, ds));
         blocos
     }
 }

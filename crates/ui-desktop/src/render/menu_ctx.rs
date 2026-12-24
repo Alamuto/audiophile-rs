@@ -5,13 +5,8 @@ use gpui_kit::{IntoElement, ParentElement};
 use std::rc::Rc;
 
 impl Casca {
-    pub(crate) fn menu_ctx_vista(
-        &mut self,
-        v: &V,
-        largura: f32,
-        altura: f32,
-        cx: &mut Context<Self>,
-    ) -> Option<AnyElement> {
+    pub(crate) fn menu_ctx_vista(&mut self, ds: &mut Desenho, largura: f32, altura: f32) -> Option<AnyElement> {
+        let v = ds.v;
         use crate::telas::playlists::AcaoLista;
         let k = self.v("menu_ctx", 0.0).clamp(0.0, 1.0);
         let m = self.menu.clone()?;
@@ -416,11 +411,11 @@ impl Casca {
                 } else {
                     tr!("Mais opções")
                 })
-                .on_hover(cx.listener(|me, e: &bool, _, cx| {
+                .on_hover(ds.cx.listener(|me, e: &bool, _, cx| {
                     me.alvo("hm_voltar", "snappy", if *e { 1.0 } else { 0.0 });
                     cx.notify();
                 }))
-                .on_click(cx.listener(move |me, _, w, cx| {
+                .on_click(ds.cx.listener(move |me, _, w, cx| {
                     me.executar(&voltar, w, cx);
                 }))
                 .into_any_element()
@@ -462,10 +457,9 @@ impl Casca {
                 nota,
                 16.0,
                 1.0,
-                v,
-                cx,
+                ds,
             );
-            let coracao = self.coracao_el("menu_amei", caminhos.clone(), amada, 16.0, v, cx);
+            let coracao = self.coracao_el("menu_amei", caminhos.clone(), amada, 16.0, ds);
             caixa = caixa.child(
                 div()
                     .h(px(alvo(40.0)))
@@ -484,7 +478,7 @@ impl Casca {
         // R7.10: a nova playlist se digita aqui dentro (Enter ou "Criar")
         if pagina && self.listas.nova_no_menu {
             let h = self.v("hm_criar", 0.0);
-            let vazio = self.playlists.nome.read(cx).value().trim().is_empty();
+            let vazio = self.playlists.nome.read(ds.cx).value().trim().is_empty();
             caixa = caixa.child(
                 div()
                     .mx(px(4.0))
@@ -519,12 +513,13 @@ impl Casca {
                             })
                             .cursor_pointer()
                             .child(tr!("Criar"))
-                            .on_hover(cx.listener(|me, e: &bool, _, cx| {
+                            .on_hover(ds.cx.listener(|me, e: &bool, _, cx| {
                                 me.alvo("hm_criar", "snappy", if *e { 1.0 } else { 0.0 });
                                 cx.notify();
                             }))
                             .on_click(
-                                cx.listener(|me, _, w, cx| me.executar(&Acao::Lista(AcaoLista::CriarNoMenu), w, cx)),
+                                ds.cx
+                                    .listener(|me, _, w, cx| me.executar(&Acao::Lista(AcaoLista::CriarNoMenu), w, cx)),
                             ),
                     ),
             );
@@ -587,11 +582,11 @@ impl Casca {
                     .child(ico(icone, 15.0, if h > 0.5 { v.ac() } else { v.fraco() }))
                     .child(div().flex_1().min_w_0().truncate().child(rotulo))
                     .when(seta, |d| d.child(ico("chevron-right", 14.0, v.tenue())))
-                    .on_hover(cx.listener(move |me, e: &bool, _, cx| {
+                    .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
                         me.alvo(&chave, "snappy", if *e { 1.0 } else { 0.0 });
                         cx.notify();
                     }))
-                    .on_click(cx.listener(move |me, _, w, cx| {
+                    .on_click(ds.cx.listener(move |me, _, w, cx| {
                         me.executar(&acao, w, cx);
                         if fecha {
                             me.executar(&Acao::FecharMenu, w, cx);
@@ -609,11 +604,11 @@ impl Casca {
                 .size_full()
                 .on_mouse_down(
                     MouseButton::Left,
-                    cx.listener(|me, _, w, cx| me.executar(&Acao::FecharMenu, w, cx)),
+                    ds.cx.listener(|me, _, w, cx| me.executar(&Acao::FecharMenu, w, cx)),
                 )
                 .on_mouse_down(
                     MouseButton::Right,
-                    cx.listener(|me, _, w, cx| me.executar(&Acao::FecharMenu, w, cx)),
+                    ds.cx.listener(|me, _, w, cx| me.executar(&Acao::FecharMenu, w, cx)),
                 )
                 .child(caixa)
                 .into_any_element(),

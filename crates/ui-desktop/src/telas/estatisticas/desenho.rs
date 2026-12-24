@@ -12,8 +12,9 @@ use crate::telas::estatisticas::{AcaoEstatisticas, Destino, Linha};
 const COLUNA: f32 = 120.0;
 
 impl Casca {
-    pub(crate) fn tela_estatisticas(&mut self, p: f32, v: &V, largura: f32, cx: &mut Context<Self>) -> Div {
-        self.estatisticas_reler(cx);
+    pub(crate) fn tela_estatisticas(&mut self, p: f32, ds: &mut Desenho, largura: f32) -> Div {
+        let v = ds.v;
+        self.estatisticas_reler(ds.cx);
         let util = (largura - 72.0).max(320.0);
         let opcoes = [
             ("", tr!("4 semanas")),
@@ -29,7 +30,7 @@ impl Casca {
             .iter()
             .map(|x| Acao::Estatisticas(AcaoEstatisticas::Periodo(*x)))
             .collect();
-        let periodos = self.segmentos("est_periodo", &opcoes, atual, 124.0, acoes, v, cx);
+        let periodos = self.segmentos("est_periodo", &opcoes, atual, 124.0, acoes, ds);
         let topo = div()
             .flex()
             .flex_wrap()
@@ -78,9 +79,9 @@ impl Casca {
 
                 // três colunas na janela grande; na mínima, artistas e álbuns lado a lado e as faixas embaixo
                 let colunas = if util >= 960.0 { 3 } else { 2 };
-                let ar = self.estatisticas_ranking("ar", tr!("Seus artistas"), &x.artistas, v, cx);
-                let al = self.estatisticas_ranking("al", tr!("Seus álbuns"), &x.albuns, v, cx);
-                let fx = self.estatisticas_ranking("fx", tr!("Suas faixas"), &x.faixas, v, cx);
+                let ar = self.estatisticas_ranking("ar", tr!("Seus artistas"), &x.artistas, ds);
+                let al = self.estatisticas_ranking("al", tr!("Seus álbuns"), &x.albuns, ds);
+                let fx = self.estatisticas_ranking("fx", tr!("Suas faixas"), &x.faixas, ds);
                 let dupla = div()
                     .flex()
                     .gap(px(VAO))
@@ -200,9 +201,9 @@ impl Casca {
         grupo: &'static str,
         titulo: &'static str,
         linhas: &[Linha],
-        v: &V,
-        cx: &mut Context<Self>,
+        ds: &mut Desenho,
     ) -> Option<Div> {
+        let v = ds.v;
         if linhas.is_empty() {
             return None;
         }
@@ -227,7 +228,7 @@ impl Casca {
                 self.pedir_artista(&l.nome);
                 self.avatar_de(&l.nome, 44.0)
             } else {
-                self.capa_grade_el(l.capa.as_deref(), 44.0, t().raio.small, v, cx)
+                self.capa_grade_el(l.capa.as_deref(), 44.0, t().raio.small, ds)
             };
             let vezes = plural(l.vezes as usize, tr!("vez"), tr!("vezes"));
             let minutos = format!("{} min", formatar_num(l.ms / 60_000));
@@ -297,11 +298,11 @@ impl Casca {
                     .cursor_pointer()
                     .bg(hsla(com_alfa(v.p.text, 0.05 * h)))
                     .botao_a11y(rotulo)
-                    .on_hover(cx.listener(move |me, e: &bool, _, cx| {
+                    .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
                         me.alvo(&hk, "snappy", if *e { 1.0 } else { 0.0 });
                         cx.notify();
                     }))
-                    .on_click(cx.listener(move |me, _, w, cx| {
+                    .on_click(ds.cx.listener(move |me, _, w, cx| {
                         let acao = match &destino {
                             Destino::Artista => Some(Acao::AbrirArtistaDoNome(nome.clone())),
                             // pela chave: a coleção pode ter mudado desde a conta

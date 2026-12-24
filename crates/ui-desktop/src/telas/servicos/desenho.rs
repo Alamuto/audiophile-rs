@@ -100,9 +100,9 @@ impl Casca {
         sub: String,
         o: Opcao,
         habilitado: bool,
-        v: &V,
-        cx: &mut Context<Self>,
+        ds: &mut Desenho,
     ) -> Stateful<Div> {
+        let v = ds.v;
         let ligado = o.ler(&self.motor.config());
         let chave = format!("h_{id}");
         let h = self.v(&chave, 0.0);
@@ -147,12 +147,12 @@ impl Casca {
                     }),
             )
             .child(sw)
-            .on_hover(cx.listener(move |me, e: &bool, _, cx| {
+            .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
                 me.alvo(&format!("h_{id}"), "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();
             }))
             .when(habilitado, |d| {
-                d.on_click(cx.listener(move |me, _, w, cx| {
+                d.on_click(ds.cx.listener(move |me, _, w, cx| {
                     me.executar(&s(AcaoServico::Alternar(o)), w, cx);
                     cx.notify();
                 }))
@@ -169,16 +169,16 @@ impl Casca {
         estado: String,
         tom: Tom,
         botao: (&'static str, &str, Estilo, Acao),
-        v: &V,
-        cx: &mut Context<Self>,
+        ds: &mut Desenho,
     ) -> Stateful<Div> {
+        let v = ds.v;
         let cor_tom = match tom {
             Tom::Ok => t().tom_ok,
             Tom::Erro => t().tom_erro,
             Tom::Neutro => v.p.text_muted,
         };
         let (bid, brot, best, bacao) = botao;
-        let b = self.botao_dialogo(bid, brot, best, v, cx, bacao);
+        let b = self.botao_dialogo(bid, brot, best, ds, bacao);
         div()
             .id(id)
             .min_h(px(60.0))
@@ -234,7 +234,7 @@ impl Casca {
 
     /// As linhas do painel de serviços: (contas, em segundo plano, Windows). O diálogo e a tela de
     /// configurações usam as mesmas.
-    pub(crate) fn linhas_servicos(&mut self, v: &V, cx: &mut Context<Self>) -> LinhasServicos {
+    pub(crate) fn linhas_servicos(&mut self, ds: &mut Desenho) -> LinhasServicos {
         let c = self.motor.config();
         let painel = self.motor.painel();
         let cred = self.motor.credenciais();
@@ -276,16 +276,7 @@ impl Casca {
                 s(AcaoServico::Conectar("lastfm")),
             )
         };
-        let lfm = self.linha_conta(
-            "conta_lfm",
-            "radio",
-            tr!("Last.fm"),
-            lfm_estado,
-            lfm_tom,
-            lfm_botao,
-            v,
-            cx,
-        );
+        let lfm = self.linha_conta("conta_lfm", "radio", tr!("Last.fm"), lfm_estado, lfm_tom, lfm_botao, ds);
 
         // ListenBrainz
         let lb_conectado = c.listenbrainz.ligado && !cred.listenbrainz.token.is_empty();
@@ -331,8 +322,7 @@ impl Casca {
             lb_estado,
             lb_tom,
             lb_botao,
-            v,
-            cx,
+            ds,
         );
 
         // Discord
@@ -369,8 +359,7 @@ impl Casca {
             dc_estado,
             dc_tom,
             dc_botao,
-            v,
-            cx,
+            ds,
         );
 
         let plural_n = |n: usize, um: &str, varios: &str| {
@@ -401,8 +390,7 @@ impl Casca {
             letras_sub,
             Opcao::Letras,
             true,
-            v,
-            cx,
+            ds,
         );
         let o_art = self.linha_opcao(
             "op_art",
@@ -411,8 +399,7 @@ impl Casca {
             artistas_sub,
             Opcao::Artistas,
             true,
-            v,
-            cx,
+            ds,
         );
         let o_pop = self.linha_opcao(
             "op_pop",
@@ -422,8 +409,7 @@ impl Casca {
                 .into(),
             Opcao::MaisTocadas,
             true,
-            v,
-            cx,
+            ds,
         );
         let o_mb = self.linha_opcao(
             "op_mb",
@@ -432,8 +418,7 @@ impl Casca {
             tr!("MusicBrainz · data, gravadora e tipo, pelo ID das tags (Picard)").into(),
             Opcao::MusicBrainz,
             true,
-            v,
-            cx,
+            ds,
         );
         let o_capas = self.linha_opcao(
             "op_capas",
@@ -442,8 +427,7 @@ impl Casca {
             tr!("Cover Art Archive · quando as músicas não trazem a capa certa").into(),
             Opcao::Capas,
             true,
-            v,
-            cx,
+            ds,
         );
 
         let icone = c.sistema.icone_na_bandeja;
@@ -472,8 +456,7 @@ impl Casca {
             tr!("Teclas de mídia, painel de volume e tela de bloqueio").into(),
             Opcao::Midia,
             true,
-            v,
-            cx,
+            ds,
         );
         let o_icone = self.linha_opcao(
             "op_icone",
@@ -482,8 +465,7 @@ impl Casca {
             tr!("Clique mostra ou esconde; botão direito, os controles").into(),
             Opcao::Icone,
             true,
-            v,
-            cx,
+            ds,
         );
         let o_min = self.linha_opcao(
             "op_min",
@@ -492,8 +474,7 @@ impl Casca {
             String::new(),
             Opcao::Minimizar,
             icone,
-            v,
-            cx,
+            ds,
         );
         let o_fechar = self.linha_opcao(
             "op_fechar",
@@ -502,8 +483,7 @@ impl Casca {
             tr!("A música continua; “Sair” no ícone encerra").into(),
             Opcao::Fechar,
             icone,
-            v,
-            cx,
+            ds,
         );
         let o_inv = self.linha_opcao(
             "op_inv",
@@ -512,8 +492,7 @@ impl Casca {
             tr!("Para barras de tarefas claras").into(),
             Opcao::Inverter,
             icone,
-            v,
-            cx,
+            ds,
         );
         let o_capa = self.linha_opcao(
             "op_capa_icone",
@@ -522,8 +501,7 @@ impl Casca {
             tr!("O ícone do Audiophile mostra a capa do que está tocando; numa playlist, o mosaico dela").into(),
             Opcao::CapaNoIcone,
             true,
-            v,
-            cx,
+            ds,
         );
         let o_at = self.linha_opcao(
             "op_at",
@@ -532,8 +510,7 @@ impl Casca {
             atalhos_sub,
             Opcao::Atalhos,
             true,
-            v,
-            cx,
+            ds,
         );
 
         (
@@ -543,8 +520,9 @@ impl Casca {
         )
     }
 
-    pub(crate) fn dialogo_servicos(&mut self, v: &V, altura: f32, cx: &mut Context<Self>) -> Div {
-        let (contas, fundo, windows) = self.linhas_servicos(v, cx);
+    pub(crate) fn dialogo_servicos(&mut self, ds: &mut Desenho, altura: f32) -> Div {
+        let v = ds.v;
+        let (contas, fundo, windows) = self.linhas_servicos(ds);
         let lista = div()
             .id("servicos_lista")
             .max_h(px((altura - 210.0).max(240.0)))
@@ -588,8 +566,7 @@ impl Casca {
             "dlg_ok",
             tr!("Pronto"),
             Estilo::Primario,
-            v,
-            cx,
+            ds,
             Acao::Lista(AcaoLista::Confirmar),
         );
         div()
@@ -605,12 +582,8 @@ impl Casca {
 
     /// Passos numerados de um diálogo de conta.
     #[allow(clippy::type_complexity)]
-    pub(crate) fn passos(
-        &mut self,
-        passos: &[(&str, Option<(&'static str, &str, String)>)],
-        v: &V,
-        cx: &mut Context<Self>,
-    ) -> Div {
+    pub(crate) fn passos(&mut self, passos: &[(&str, Option<(&'static str, &str, String)>)], ds: &mut Desenho) -> Div {
+        let v = ds.v;
         let mut d = div().mt(px(14.0)).flex().flex_col().gap(px(10.0));
         for (i, (texto, link)) in passos.iter().enumerate() {
             let mut linha = div()
@@ -638,7 +611,7 @@ impl Casca {
                     ),
                 );
             if let Some((id, rotulo, url)) = link {
-                let l = self.link_servico(id, rotulo, url.clone(), v, cx);
+                let l = self.link_servico(id, rotulo, url.clone(), ds);
                 linha = linha.child(l);
             }
             d = d.child(linha);
@@ -646,14 +619,8 @@ impl Casca {
         d
     }
 
-    fn link_servico(
-        &mut self,
-        id: &'static str,
-        rotulo: &str,
-        url: String,
-        v: &V,
-        cx: &mut Context<Self>,
-    ) -> Stateful<Div> {
+    fn link_servico(&mut self, id: &'static str, rotulo: &str, url: String, ds: &mut Desenho) -> Stateful<Div> {
+        let v = ds.v;
         let chave = format!("h_{id}");
         let h = self.v(&chave, 0.0);
         tipo(div(), t().tipo.caption)
@@ -671,11 +638,14 @@ impl Casca {
             .cursor_pointer()
             .child(rotulo.to_owned())
             .child(ico("arrow-up-right", 11.0, v.ac()))
-            .on_hover(cx.listener(move |me, e: &bool, _, cx| {
+            .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
                 me.alvo(&format!("h_{id}"), "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();
             }))
-            .on_click(cx.listener(move |me, _, w, cx| me.executar(&s(AcaoServico::AbrirUrl(url.clone())), w, cx)))
+            .on_click(
+                ds.cx
+                    .listener(move |me, _, w, cx| me.executar(&s(AcaoServico::AbrirUrl(url.clone())), w, cx)),
+            )
     }
 
     pub(crate) fn rotulo_campo(texto: &str, v: &V) -> Div {
@@ -686,23 +656,15 @@ impl Casca {
             .child(texto.to_owned())
     }
 
-    pub(crate) fn rodape_servico(&mut self, botao: &str, v: &V, cx: &mut Context<Self>) -> Div {
+    pub(crate) fn rodape_servico(&mut self, botao: &str, ds: &mut Desenho) -> Div {
         let voltar = self.botao_dialogo(
             "dlg_cancelar",
             tr!("Voltar"),
             Estilo::Secundario,
-            v,
-            cx,
+            ds,
             s(AcaoServico::VoltarAoPainel),
         );
-        let ok = self.botao_dialogo(
-            "dlg_ok",
-            botao,
-            Estilo::Primario,
-            v,
-            cx,
-            Acao::Lista(AcaoLista::Confirmar),
-        );
+        let ok = self.botao_dialogo("dlg_ok", botao, Estilo::Primario, ds, Acao::Lista(AcaoLista::Confirmar));
         div()
             .mt(px(22.0))
             .flex()
@@ -786,7 +748,8 @@ impl Casca {
         )))
     }
 
-    pub(crate) fn dialogo_lastfm(&mut self, v: &V, cx: &mut Context<Self>) -> Div {
+    pub(crate) fn dialogo_lastfm(&mut self, ds: &mut Desenho) -> Div {
+        let v = ds.v;
         let passos = self.passos(
             &[
                 (
@@ -803,12 +766,11 @@ impl Casca {
                     None,
                 ),
             ],
-            v,
-            cx,
+            ds,
         );
         let c0 = self.campo_servico(0, v);
         let c1 = self.campo_servico(1, v);
-        let rodape = self.rodape_servico(tr!("Continuar"), v, cx);
+        let rodape = self.rodape_servico(tr!("Continuar"), ds);
         div()
             .flex()
             .flex_col()
@@ -827,21 +789,20 @@ impl Casca {
             .child(rodape)
     }
 
-    pub(crate) fn dialogo_lastfm_espera(&mut self, v: &V, cx: &mut Context<Self>) -> Div {
+    pub(crate) fn dialogo_lastfm_espera(&mut self, ds: &mut Desenho) -> Div {
+        let v = ds.v;
         let reabrir = self.botao_dialogo(
             "dlg_reabrir",
             tr!("Abrir a página de novo"),
             Estilo::Secundario,
-            v,
-            cx,
+            ds,
             s(AcaoServico::ReabrirLastfm),
         );
         let voltar = self.botao_dialogo(
             "dlg_cancelar",
             tr!("Cancelar"),
             Estilo::Secundario,
-            v,
-            cx,
+            ds,
             s(AcaoServico::VoltarAoPainel),
         );
         let pulso = crate::render::pulso_lento();
@@ -870,7 +831,8 @@ impl Casca {
             .child(div().mt(px(22.0)).flex().flex_wrap().gap(px(10.0)).child(voltar).child(reabrir))
     }
 
-    pub(crate) fn dialogo_listenbrainz(&mut self, v: &V, cx: &mut Context<Self>) -> Div {
+    pub(crate) fn dialogo_listenbrainz(&mut self, ds: &mut Desenho) -> Div {
+        let v = ds.v;
         let passos = self.passos(
             &[
                 (
@@ -879,11 +841,10 @@ impl Casca {
                 ),
                 (tr!("Copie o “User token” e cole aqui."), None),
             ],
-            v,
-            cx,
+            ds,
         );
         let c0 = self.campo_servico(0, v);
-        let rodape = self.rodape_servico(tr!("Conectar"), v, cx);
+        let rodape = self.rodape_servico(tr!("Conectar"), ds);
         div()
             .flex()
             .flex_col()
@@ -900,7 +861,8 @@ impl Casca {
             .child(rodape)
     }
 
-    pub(crate) fn dialogo_discord(&mut self, v: &V, cx: &mut Context<Self>) -> Div {
+    pub(crate) fn dialogo_discord(&mut self, ds: &mut Desenho) -> Div {
+        let v = ds.v;
         let passos = self.passos(
             &[
                 (
@@ -909,11 +871,10 @@ impl Casca {
                 ),
                 (tr!("Copie o “Application ID” e cole aqui. O Discord precisa estar aberto neste computador."), None),
             ],
-            v,
-            cx,
+            ds,
         );
         let c0 = self.campo_servico(0, v);
-        let rodape = self.rodape_servico(tr!("Conectar"), v, cx);
+        let rodape = self.rodape_servico(tr!("Conectar"), ds);
         div()
             .flex()
             .flex_col()

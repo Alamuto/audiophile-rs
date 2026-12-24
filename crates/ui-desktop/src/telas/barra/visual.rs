@@ -54,7 +54,8 @@ impl Casca {
 
     /// O visualizador pequeno ao lado do título: um clique troca o estilo. A caixa é da casca; as barras
     /// são pintadas por cima pela ilha (`ilhas::Visualizador`).
-    pub(crate) fn visualizador(&mut self, v: &V, cx: &mut Context<Self>) -> Option<AnyElement> {
+    pub(crate) fn visualizador(&mut self, ds: &mut Desenho) -> Option<AnyElement> {
+        let v = ds.v;
         let cfg = self.motor.config();
         let tocando = self.inst.estado == core_audio::player::Estado::Tocando;
         // na pausa ele se recolhe (e devolve o espaço ao título); ao tocar, abre de novo
@@ -74,7 +75,7 @@ impl Casca {
                 fundo: v.p.surface,
                 fps: cfg.interface.visualizador_fps,
             },
-            cx,
+            ds.cx,
         );
         if aberto < 0.01 {
             return None;
@@ -118,11 +119,11 @@ impl Casca {
                 )
                 .botao_a11y(dica.clone())
                 .tooltip(move |w, cx| Tooltip::new(dica.clone()).build(w, cx))
-                .on_hover(cx.listener(|me, e: &bool, _, cx| {
+                .on_hover(ds.cx.listener(|me, e: &bool, _, cx| {
                     me.alvo("h_vis", "snappy", if *e { 1.0 } else { 0.0 });
                     cx.notify();
                 }))
-                .on_click(cx.listener(|me, _, _, cx| {
+                .on_click(ds.cx.listener(|me, _, _, cx| {
                     let atual = me.motor.config().interface.visualizador_estilo.clone();
                     let i = ESTILOS_VIS.iter().position(|(k, _)| *k == atual).unwrap_or(0);
                     let novo = ESTILOS_VIS[(i + 1) % ESTILOS_VIS.len()].0.to_string();

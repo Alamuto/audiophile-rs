@@ -1,7 +1,7 @@
 //! O diálogo "Trocar capa" / "Trocar foto" e o botão que aparece sobre a imagem na página do álbum e do artista.
 
 use engine::imagens::{Opcao, Origem};
-use gpui_kit::{AnyElement, ClickEvent, Context, Div, ExternalPaths, ObjectFit, SharedString, Stateful, div, img, px};
+use gpui_kit::{AnyElement, ClickEvent, Div, ExternalPaths, ObjectFit, SharedString, Stateful, div, img, px};
 
 use crate::app::{Acao, Casca};
 use crate::render::dialogos::Estilo;
@@ -22,9 +22,9 @@ impl Casca {
         id: &'static str,
         dica: &'static str,
         acao: AcaoImagens,
-        v: &V,
-        cx: &mut Context<Self>,
+        ds: &mut Desenho,
     ) -> Stateful<Div> {
+        let v = ds.v;
         d.relative().group(id).child(
             div()
                 .id(SharedString::from(format!("{id}_trocar")))
@@ -46,22 +46,15 @@ impl Casca {
                 .tooltip(move |w, cx| Tooltip::new(dica).build(w, cx))
                 .botao_a11y(dica)
                 .on_mouse_down(MouseButton::Left, |_, _, cx| cx.stop_propagation())
-                .on_click(cx.listener(move |me, _, w, cx| {
+                .on_click(ds.cx.listener(move |me, _, w, cx| {
                     cx.stop_propagation();
                     me.executar(&a(acao.clone()), w, cx);
                 })),
         )
     }
 
-    fn opcao_de_imagem(
-        &mut self,
-        i: usize,
-        o: &Opcao,
-        marcada: bool,
-        atual: bool,
-        v: &V,
-        cx: &mut Context<Self>,
-    ) -> Stateful<Div> {
+    fn opcao_de_imagem(&mut self, i: usize, o: &Opcao, marcada: bool, atual: bool, ds: &mut Desenho) -> Stateful<Div> {
+        let v = ds.v;
         let chave = format!("h_img{i}");
         let h = self.v(&chave, 0.0);
         let raio = t().raio.medium;
@@ -126,11 +119,11 @@ impl Casca {
                     .child(legenda.clone()),
             )
             .botao_a11y(legenda)
-            .on_hover(cx.listener(move |me, e: &bool, _, cx| {
+            .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
                 me.alvo(&chave, "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();
             }))
-            .on_click(cx.listener(move |me, e: &ClickEvent, w, cx| {
+            .on_click(ds.cx.listener(move |me, e: &ClickEvent, w, cx| {
                 me.executar(&a(AcaoImagens::Marcar(i)), w, cx);
                 if e.click_count() == 2 {
                     me.executar(&a(AcaoImagens::Usar), w, cx);
@@ -138,7 +131,8 @@ impl Casca {
             }))
     }
 
-    fn andamento_das_imagens(&mut self, busca: &Busca, vazia: bool, v: &V, cx: &mut Context<Self>) -> AnyElement {
+    fn andamento_das_imagens(&mut self, busca: &Busca, vazia: bool, ds: &mut Desenho) -> AnyElement {
+        let v = ds.v;
         let linha = tipo(div(), t().tipo.callout)
             .min_h(px(36.0))
             .flex()
@@ -170,8 +164,7 @@ impl Casca {
                         tr!("Procurar na internet")
                     },
                     false,
-                    v,
-                    cx,
+                    ds,
                     a(AcaoImagens::Procurar),
                 );
                 linha
@@ -185,7 +178,8 @@ impl Casca {
         }
     }
 
-    pub(crate) fn dialogo_imagens(&mut self, v: &V, altura: f32, cx: &mut Context<Self>) -> Stateful<Div> {
+    pub(crate) fn dialogo_imagens(&mut self, ds: &mut Desenho, altura: f32) -> Stateful<Div> {
+        let v = ds.v;
         let Some(e) = self.imagens.as_ref() else {
             return div().id("img_dialogo");
         };
@@ -207,16 +201,15 @@ impl Casca {
         };
         let mut grade = div().flex().flex_wrap().gap(px(14.0));
         for (i, o) in opcoes.iter().enumerate() {
-            grade = grade.child(self.opcao_de_imagem(i, o, marcada == Some(i), atual == Some(i), v, cx));
+            grade = grade.child(self.opcao_de_imagem(i, o, marcada == Some(i), atual == Some(i), ds));
         }
-        let andamento = self.andamento_das_imagens(&busca, opcoes.is_empty(), v, cx);
+        let andamento = self.andamento_das_imagens(&busca, opcoes.is_empty(), ds);
         let arquivo = self.botao(
             "img_arquivo",
             Some("folder-open"),
             tr!("Usar um arquivo…"),
             false,
-            v,
-            cx,
+            ds,
             a(AcaoImagens::Arquivo),
         );
         let automatica = escolhida.then(|| {
@@ -225,8 +218,7 @@ impl Casca {
                 Some("rotate-ccw"),
                 tr!("Voltar à automática"),
                 false,
-                v,
-                cx,
+                ds,
                 a(AcaoImagens::Automatica),
             )
         });
@@ -234,26 +226,18 @@ impl Casca {
             "dlg_cancelar",
             tr!("Cancelar"),
             Estilo::Secundario,
-            v,
-            cx,
+            ds,
             Acao::Lista(AcaoLista::Fechar),
         );
         let muda = marcada.is_some() && (marcada != atual || !escolhida);
         let usar = self
-            .botao_dialogo(
-                "dlg_ok",
-                tr!("Usar esta"),
-                Estilo::Primario,
-                v,
-                cx,
-                a(AcaoImagens::Usar),
-            )
+            .botao_dialogo("dlg_ok", tr!("Usar esta"), Estilo::Primario, ds, a(AcaoImagens::Usar))
             .opacity(if muda { 1.0 } else { 0.45 });
         div()
             .id("img_dialogo")
             .flex()
             .flex_col()
-            .on_drop(cx.listener(|me, p: &ExternalPaths, _, cx| {
+            .on_drop(ds.cx.listener(|me, p: &ExternalPaths, _, cx| {
                 if let Some(p) = p.paths().first() {
                     me.imagens_soltar(p);
                 }

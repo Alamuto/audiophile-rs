@@ -21,7 +21,8 @@ fn cor_do_tom(t_: Tom) -> Cor {
 }
 
 impl Casca {
-    pub(crate) fn tela_notificacoes(&mut self, p: f32, v: &V, cx: &mut Context<Self>) -> Div {
+    pub(crate) fn tela_notificacoes(&mut self, p: f32, ds: &mut Desenho) -> Div {
+        let v = ds.v;
         let vazia = self.notificacoes.no_filtro().next().is_none();
         let andando = self.esteira.contagem(Filtro::Andando);
         let mut botoes = div().flex().flex_wrap().gap(px(8.0));
@@ -31,8 +32,7 @@ impl Casca {
                 Some(Tela::Esteira.icone()),
                 trf!("Esteira · {n} andando", n = andando),
                 false,
-                v,
-                cx,
+                ds,
                 Acao::Ir(Tela::Esteira),
             ));
         }
@@ -42,8 +42,7 @@ impl Casca {
                 Some("trash-2"),
                 tr!("Limpar"),
                 false,
-                v,
-                cx,
+                ds,
                 n(AcaoNotif::Limpar),
             ));
         }
@@ -52,8 +51,7 @@ impl Casca {
             Some("settings"),
             tr!("Opções"),
             false,
-            v,
-            cx,
+            ds,
             n(AcaoNotif::Opcoes(crate::telas::config::Secao::Sistema)),
         ));
         let topo = div()
@@ -76,7 +74,7 @@ impl Casca {
             .gap(px(t().esp("x4")))
             .pb(px(t().esp("x12")))
             .child(Self::entrar(topo, 0, p));
-        if let Some(f) = self.filtros_notificacoes(v, cx) {
+        if let Some(f) = self.filtros_notificacoes(ds) {
             corpo = corpo.child(Self::entrar(f, 1, p));
         }
         if vazia {
@@ -110,7 +108,7 @@ impl Casca {
                     .child(dia),
             );
             for id in ids {
-                if let Some(l) = self.linha_notificacao(id, v, cx) {
+                if let Some(l) = self.linha_notificacao(id, ds) {
                     grupo = grupo.child(l);
                 }
             }
@@ -122,8 +120,7 @@ impl Casca {
                 Some("chevron-down"),
                 tr!("Mostrar mais"),
                 false,
-                v,
-                cx,
+                ds,
                 n(AcaoNotif::Mais),
             )));
         }
@@ -138,7 +135,7 @@ impl Casca {
     }
 
     /// Os tipos que há na lista; com um só, não há o que filtrar.
-    fn filtros_notificacoes(&mut self, v: &V, cx: &mut Context<Self>) -> Option<Div> {
+    fn filtros_notificacoes(&mut self, ds: &mut Desenho) -> Option<Div> {
         let ha = self.notificacoes.tipos();
         if ha.len() < 2 {
             return None;
@@ -149,8 +146,7 @@ impl Casca {
             "bell",
             tr!("Todas"),
             atual.is_none(),
-            v,
-            cx,
+            ds,
             n(AcaoNotif::Filtro(None)),
         ));
         for x in ha {
@@ -159,15 +155,15 @@ impl Casca {
                 x.icone(),
                 x.nome(),
                 atual == Some(x),
-                v,
-                cx,
+                ds,
                 n(AcaoNotif::Filtro(Some(x))),
             ));
         }
         Some(linha)
     }
 
-    fn linha_notificacao(&mut self, id: i64, v: &V, cx: &mut Context<Self>) -> Option<Stateful<Div>> {
+    fn linha_notificacao(&mut self, id: i64, ds: &mut Desenho) -> Option<Stateful<Div>> {
+        let v = ds.v;
         let x = self.notificacoes.pega(id)?;
         let (titulo, texto) = (nu::titulo(x), nu::texto(x));
         let tom = cor_do_tom(Tom::de(&x.tom));
@@ -184,8 +180,7 @@ impl Casca {
                 "x",
                 tr!("Dispensar"),
                 false,
-                v,
-                cx,
+                ds,
                 n(AcaoNotif::Dispensar(id)),
             )
             .size(px(alvo(30.0)));
@@ -276,14 +271,15 @@ impl Casca {
                         })),
                 )
                 .child(fechar)
-                .on_hover(cx.listener(move |me, e: &bool, _, cx| {
+                .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
                     me.alvo(&hk, "snappy", if *e { 1.0 } else { 0.0 });
                     cx.notify();
                 }))
                 .when(abre, |d| {
-                    d.cursor_pointer()
-                        .botao_a11y(dito.join(". "))
-                        .on_click(cx.listener(move |me, _, w, cx| me.executar(&n(AcaoNotif::Abrir(id)), w, cx)))
+                    d.cursor_pointer().botao_a11y(dito.join(". ")).on_click(
+                        ds.cx
+                            .listener(move |me, _, w, cx| me.executar(&n(AcaoNotif::Abrir(id)), w, cx)),
+                    )
                 }),
         )
     }

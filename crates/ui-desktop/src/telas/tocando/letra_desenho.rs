@@ -17,13 +17,8 @@ const PAUSA_MANUAL: Duration = Duration::from_secs(4);
 const ACENDER_MS: u64 = 140;
 
 impl Casca {
-    pub(crate) fn vista_letra(
-        &mut self,
-        letra: Option<LetraCarregada>,
-        v: &V,
-        altura: f32,
-        cx: &mut Context<Self>,
-    ) -> Div {
+    pub(crate) fn vista_letra(&mut self, letra: Option<LetraCarregada>, ds: &mut Desenho, altura: f32) -> Div {
+        let v = ds.v;
         let Some(carregada) = letra else {
             return self.sem_letra(v);
         };
@@ -53,7 +48,7 @@ impl Casca {
                 }
                 div().size_full().child(col)
             }
-            Letra::Sincronizada(linhas) => self.letra_sincronizada(l.clone(), linhas.len(), v, altura, cx),
+            Letra::Sincronizada(linhas) => self.letra_sincronizada(l.clone(), linhas.len(), ds, altura),
         }
     }
 
@@ -125,10 +120,10 @@ impl Casca {
         &mut self,
         l: Rc<(Letra, core_meta::letras::Origem)>,
         n: usize,
-        v: &V,
+        ds: &mut Desenho,
         altura: f32,
-        cx: &mut Context<Self>,
     ) -> Div {
+        let v = ds.v;
         let Letra::Sincronizada(linhas) = &l.0 else {
             return div();
         };
@@ -197,7 +192,7 @@ impl Casca {
             } else {
                 proxima.map_or(250, |t| (t - ms).clamp(16, 250))
             };
-            self.agendar_tique(Duration::from_millis(passo), cx);
+            self.agendar_tique(Duration::from_millis(passo), ds.cx);
         }
 
         let texto = hsla(v.p.text);
@@ -210,7 +205,7 @@ impl Casca {
             .flex()
             .flex_col()
             .child(div().h(px(espaco)).flex_none())
-            .on_scroll(cx.listener(|me, _: &ScrollEvent, _, cx| {
+            .on_scroll(ds.cx.listener(|me, _: &ScrollEvent, _, cx| {
                 me.letra.manual_ate = Some(Instant::now() + PAUSA_MANUAL);
                 cx.notify();
             }));
@@ -307,11 +302,14 @@ impl Casca {
                     .font_weight(peso(600.0))
                     .cursor_pointer()
                     .child(conteudo)
-                    .on_hover(cx.listener(move |me, e: &bool, _, cx| {
+                    .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
                         me.alvo(&format!("hl{i}"), "snappy", if *e { 1.0 } else { 0.0 });
                         cx.notify();
                     }))
-                    .on_click(cx.listener(move |me, _, w, cx| me.executar(&Acao::BuscarPara(inicio), w, cx))),
+                    .on_click(
+                        ds.cx
+                            .listener(move |me, _, w, cx| me.executar(&Acao::BuscarPara(inicio), w, cx)),
+                    ),
             );
         }
         col = col.child(div().h(px(espaco)).flex_none());
@@ -367,11 +365,11 @@ impl Casca {
                             .cursor_pointer()
                             .child(ico("locate-fixed", 14.0, V::h(v.sobre_ui)))
                             .child(tr!("Voltar à linha atual"))
-                            .on_hover(cx.listener(|me, e: &bool, _, cx| {
+                            .on_hover(ds.cx.listener(|me, e: &bool, _, cx| {
                                 me.alvo("h_seguir", "snappy", if *e { 1.0 } else { 0.0 });
                                 cx.notify();
                             }))
-                            .on_click(cx.listener(|me, _, w, cx| me.executar(&Acao::SeguirLetra, w, cx))),
+                            .on_click(ds.cx.listener(|me, _, w, cx| me.executar(&Acao::SeguirLetra, w, cx))),
                     ),
             );
         }

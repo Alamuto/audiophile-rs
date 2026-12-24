@@ -16,13 +16,8 @@ pub(crate) enum Estilo {
 const ITEM_SUSPENSO: f32 = 32.0;
 
 impl Casca {
-    pub(crate) fn suspenso_vista(
-        &mut self,
-        v: &V,
-        largura: f32,
-        altura: f32,
-        cx: &mut Context<Self>,
-    ) -> Option<AnyElement> {
+    pub(crate) fn suspenso_vista(&mut self, ds: &mut Desenho, largura: f32, altura: f32) -> Option<AnyElement> {
+        let v = ds.v;
         let k = self.v("suspenso", 0.0).clamp(0.0, 1.0);
         if self.dialogos.suspenso_fechando && k <= 0.01 {
             self.dialogos.suspenso = None;
@@ -129,11 +124,11 @@ impl Casca {
                     .child(ico(it.icone, 15.0, cor))
                     .child(div().flex_1().min_w_0().truncate().child(it.rotulo.clone()))
                     .when(it.marcado, |d| d.child(ico("check", 14.0, v.ac())))
-                    .on_hover(cx.listener(move |me, e: &bool, _, cx| {
+                    .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
                         me.alvo(&chave, "snappy", if *e { 1.0 } else { 0.0 });
                         cx.notify();
                     }))
-                    .on_click(cx.listener(move |me, _, w, cx| {
+                    .on_click(ds.cx.listener(move |me, _, w, cx| {
                         me.fechar_suspenso();
                         me.executar(&acao, w, cx);
                     })),
@@ -148,7 +143,7 @@ impl Casca {
                 .size_full()
                 .on_mouse_down(
                     MouseButton::Left,
-                    cx.listener(|me, e: &MouseDownEvent, _, cx| {
+                    ds.cx.listener(|me, e: &MouseDownEvent, _, cx| {
                         me.fechar_suspenso();
                         // num diálogo, o clique que fecha o menu não aciona também o que está embaixo
                         if me.dialogos.dialogo.is_some() && e.position.y >= me.altura_barra_titulo() {
@@ -159,7 +154,7 @@ impl Casca {
                 )
                 .on_mouse_down(
                     MouseButton::Right,
-                    cx.listener(|me, _, _, cx| {
+                    ds.cx.listener(|me, _, _, cx| {
                         me.fechar_suspenso();
                         cx.notify();
                     }),
@@ -174,10 +169,10 @@ impl Casca {
         id: &'static str,
         rotulo: &str,
         estilo: Estilo,
-        v: &V,
-        cx: &mut Context<Self>,
+        ds: &mut Desenho,
         acao: Acao,
     ) -> Stateful<Div> {
+        let v = ds.v;
         let h = self.v(&format!("h_{id}"), 0.0);
         let pr = self.v(&format!("p_{id}"), 1.0);
         let base = match estilo {
@@ -221,25 +216,25 @@ impl Casca {
                     .blur_radius(px(14.0 + 6.0 * h)),
             ]),
         };
-        d.on_hover(cx.listener(move |me, e: &bool, _, cx| {
+        d.on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
             me.alvo(&format!("h_{id}"), "snappy", if *e { 1.0 } else { 0.0 });
             cx.notify();
         }))
         .on_mouse_down(
             MouseButton::Left,
-            cx.listener(move |me, _, _, cx| {
+            ds.cx.listener(move |me, _, _, cx| {
                 me.alvo(&format!("p_{id}"), "snappy", 0.96);
                 cx.notify();
             }),
         )
         .on_mouse_up(
             MouseButton::Left,
-            cx.listener(move |me, _, _, cx| {
+            ds.cx.listener(move |me, _, _, cx| {
                 me.alvo(&format!("p_{id}"), "snappy", 1.0);
                 cx.notify();
             }),
         )
-        .on_click(cx.listener(move |me, _, w, cx| me.executar(&acao, w, cx)))
+        .on_click(ds.cx.listener(move |me, _, w, cx| me.executar(&acao, w, cx)))
     }
 
     pub(crate) fn campo(
@@ -293,35 +288,30 @@ impl Casca {
         }
     }
 
-    pub(crate) fn dialogo_vista(
-        &mut self,
-        v: &V,
-        largura: f32,
-        altura: f32,
-        cx: &mut Context<Self>,
-    ) -> Option<AnyElement> {
+    pub(crate) fn dialogo_vista(&mut self, ds: &mut Desenho, largura: f32, altura: f32) -> Option<AnyElement> {
+        let v = ds.v;
         let k = self.v("dialogo", 0.0).clamp(0.0, 1.0);
         if self.dialogos.dialogo_fechando && k <= 0.01 {
             self.dialogos.dialogo = None;
             self.dialogos.dialogo_fechando = false;
         }
         let (variante, _) = self.dialogos.dialogo.as_ref()?.regra();
-        self.dialogos.guarda.quadro(variante, cx.background_executor().now());
+        self.dialogos.guarda.quadro(variante, ds.cx.background_executor().now());
         let corpo: (f32, Div) = match self.dialogos.dialogo.as_ref()? {
             Dialogo::Nome { titulo, botao, .. } => {
                 let (titulo, botao) = (titulo.clone(), botao.clone());
-                (440.0, self.dialogo_nome(&titulo, &botao, v, cx))
+                (440.0, self.dialogo_nome(&titulo, &botao, ds))
             }
             Dialogo::Confirmar {
                 titulo, texto, botao, ..
             } => {
                 let (a, b, c) = (titulo.clone(), texto.clone(), botao.clone());
-                (440.0, self.dialogo_confirmar(&a, &b, &c, v, cx))
+                (440.0, self.dialogo_confirmar(&a, &b, &c, ds))
             }
-            Dialogo::PlanoDownloads => (560.0, self.dialogo_plano_downloads(v, cx)),
-            Dialogo::Nomes => (640.0, self.dialogo_nomes(v, cx)),
-            Dialogo::Editar => (720.0, self.dialogo_editar(v, altura, cx)),
-            Dialogo::Imagens => (660.0, div().child(self.dialogo_imagens(v, altura, cx))),
+            Dialogo::PlanoDownloads => (560.0, self.dialogo_plano_downloads(ds)),
+            Dialogo::Nomes => (640.0, self.dialogo_nomes(ds)),
+            Dialogo::Editar => (720.0, self.dialogo_editar(ds, altura)),
+            Dialogo::Imagens => (660.0, div().child(self.dialogo_imagens(ds, altura))),
             Dialogo::Fazer {
                 icone,
                 titulo,
@@ -330,7 +320,7 @@ impl Casca {
                 ..
             } => {
                 let (i, a, b, c) = (*icone, titulo.clone(), texto.clone(), botao.clone());
-                (460.0, self.dialogo_pergunta(i, i == "trash-2", &a, &b, &c, v, cx))
+                (460.0, self.dialogo_pergunta(i, i == "trash-2", &a, &b, &c, ds))
             }
             Dialogo::Faltando {
                 nome,
@@ -338,30 +328,30 @@ impl Casca {
                 faltando,
             } => {
                 let (n, a, f) = (nome.clone(), *achadas, faltando.clone());
-                (480.0, self.dialogo_faltando(&n, a, &f, v, cx))
+                (480.0, self.dialogo_faltando(&n, a, &f, ds))
             }
-            Dialogo::Faltam { .. } => (520.0, self.dialogo_faltam(v, cx)),
-            Dialogo::Regras(_) => (760.0, self.dialogo_regras(v, altura, cx)),
-            Dialogo::Servicos => (640.0, self.dialogo_servicos(v, altura, cx)),
-            Dialogo::ItemDeLista(l) => (480.0, self.dialogo_item_lista(*l, v, cx)),
-            Dialogo::Atalho(i) => (480.0, self.dialogo_atalho(*i, v, cx)),
-            Dialogo::Lastfm => (520.0, self.dialogo_lastfm(v, cx)),
-            Dialogo::LastfmEspera => (460.0, self.dialogo_lastfm_espera(v, cx)),
-            Dialogo::ListenBrainz => (520.0, self.dialogo_listenbrainz(v, cx)),
-            Dialogo::Discord => (520.0, self.dialogo_discord(v, cx)),
-            Dialogo::Soulseek => (500.0, self.dialogo_soulseek(v, cx)),
-            Dialogo::RedeSoulseek => (560.0, self.dialogo_rede_slsk(v, cx)),
-            Dialogo::Substitutas(_) => (640.0, self.dialogo_substitutas(v, altura, cx)),
-            Dialogo::Escolha(_) => (560.0, self.dialogo_escolha(v, altura, cx)),
-            Dialogo::Relato => (680.0, self.dialogo_relato(v, altura, cx)),
-            Dialogo::Queda => (520.0, self.dialogo_queda(v, cx)),
-            Dialogo::Ajuda(q) => (540.0, self.dialogo_ajuda(*q, v, altura, cx)),
-            Dialogo::Atalhos => (720.0, self.dialogo_atalhos(v, altura, cx)),
-            Dialogo::FichaNavegador => (560.0, self.dialogo_ficha_navegador(v, cx)),
-            Dialogo::Saida => (680.0, self.dialogo_saida(v, altura, cx)),
+            Dialogo::Faltam { .. } => (520.0, self.dialogo_faltam(ds)),
+            Dialogo::Regras(_) => (760.0, self.dialogo_regras(ds, altura)),
+            Dialogo::Servicos => (640.0, self.dialogo_servicos(ds, altura)),
+            Dialogo::ItemDeLista(l) => (480.0, self.dialogo_item_lista(*l, ds)),
+            Dialogo::Atalho(i) => (480.0, self.dialogo_atalho(*i, ds)),
+            Dialogo::Lastfm => (520.0, self.dialogo_lastfm(ds)),
+            Dialogo::LastfmEspera => (460.0, self.dialogo_lastfm_espera(ds)),
+            Dialogo::ListenBrainz => (520.0, self.dialogo_listenbrainz(ds)),
+            Dialogo::Discord => (520.0, self.dialogo_discord(ds)),
+            Dialogo::Soulseek => (500.0, self.dialogo_soulseek(ds)),
+            Dialogo::RedeSoulseek => (560.0, self.dialogo_rede_slsk(ds)),
+            Dialogo::Substitutas(_) => (640.0, self.dialogo_substitutas(ds, altura)),
+            Dialogo::Escolha(_) => (560.0, self.dialogo_escolha(ds, altura)),
+            Dialogo::Relato => (680.0, self.dialogo_relato(ds, altura)),
+            Dialogo::Queda => (520.0, self.dialogo_queda(ds)),
+            Dialogo::Ajuda(q) => (540.0, self.dialogo_ajuda(*q, ds, altura)),
+            Dialogo::Atalhos => (720.0, self.dialogo_atalhos(ds, altura)),
+            Dialogo::FichaNavegador => (560.0, self.dialogo_ficha_navegador(ds)),
+            Dialogo::Saida => (680.0, self.dialogo_saida(ds, altura)),
             Dialogo::PlaylistGrande { link, nome, n, youtube } => {
                 let (l, nome, n, y) = (link.clone(), nome.clone(), *n, *youtube);
-                (500.0, self.dialogo_playlist_grande(&l, &nome, n, y, v, cx))
+                (500.0, self.dialogo_playlist_grande(&l, &nome, n, y, ds))
             }
         };
         let (w, conteudo) = corpo;
@@ -393,7 +383,7 @@ impl Casca {
             .shadow(sombra(4, escuro))
             .occlude()
             // antes de qualquer peça do diálogo
-            .capture_any_mouse_down(cx.listener(Self::aperto_no_dialogo))
+            .capture_any_mouse_down(ds.cx.listener(Self::aperto_no_dialogo))
             .on_mouse_down(MouseButton::Left, |_, _, cx| cx.stop_propagation())
             // sem corpo rolável próprio, o diálogo inteiro rola dentro do cartão (nada passa da borda)
             .child(
@@ -472,17 +462,19 @@ impl Casca {
                         .right_0()
                         .bottom_0()
                         .occlude()
-                        .capture_any_mouse_down(cx.listener(Self::aperto_no_dialogo))
+                        .capture_any_mouse_down(ds.cx.listener(Self::aperto_no_dialogo))
                         .on_mouse_down(
                             MouseButton::Left,
-                            cx.listener(|me, e: &MouseDownEvent, _, _| me.dialogos.guarda.apertou_fora(e.position)),
+                            ds.cx
+                                .listener(|me, e: &MouseDownEvent, _, _| me.dialogos.guarda.apertou_fora(e.position)),
                         )
                         .on_mouse_move(
-                            cx.listener(|me, e: &MouseMoveEvent, _, _| me.dialogos.guarda.moveu_fora(e.position)),
+                            ds.cx
+                                .listener(|me, e: &MouseMoveEvent, _, _| me.dialogos.guarda.moveu_fora(e.position)),
                         )
                         .on_mouse_up(
                             MouseButton::Left,
-                            cx.listener(|me, e: &MouseUpEvent, w, cx| {
+                            ds.cx.listener(|me, e: &MouseUpEvent, w, cx| {
                                 let clicou = me.dialogos.guarda.soltou_fora(e.position);
                                 if clicou && me.dialogos.dialogo.as_ref().is_some_and(|d| d.regra().1) {
                                     me.fechar_dialogo(w, cx);
@@ -496,16 +488,16 @@ impl Casca {
         )
     }
 
-    pub(crate) fn rodape(&mut self, botao: &str, estilo: Estilo, dicas: bool, v: &V, cx: &mut Context<Self>) -> Div {
+    pub(crate) fn rodape(&mut self, botao: &str, estilo: Estilo, dicas: bool, ds: &mut Desenho) -> Div {
+        let v = ds.v;
         let cancelar = self.botao_dialogo(
             "dlg_cancelar",
             tr!("Cancelar"),
             Estilo::Secundario,
-            v,
-            cx,
+            ds,
             l(AcaoLista::Fechar),
         );
-        let ok = self.botao_dialogo("dlg_ok", botao, estilo, v, cx, l(AcaoLista::Confirmar));
+        let ok = self.botao_dialogo("dlg_ok", botao, estilo, ds, l(AcaoLista::Confirmar));
         // as dicas de teclado só cabem nos diálogos largos
         let dicas_el = if dicas {
             div()
@@ -543,8 +535,8 @@ impl Casca {
         })
     }
 
-    fn dialogo_confirmar(&mut self, titulo: &str, texto: &str, botao: &str, v: &V, cx: &mut Context<Self>) -> Div {
-        self.dialogo_pergunta("trash-2", true, titulo, texto, botao, v, cx)
+    fn dialogo_confirmar(&mut self, titulo: &str, texto: &str, botao: &str, ds: &mut Desenho) -> Div {
+        self.dialogo_pergunta("trash-2", true, titulo, texto, botao, ds)
     }
 
     #[allow(clippy::too_many_arguments)]
@@ -555,15 +547,15 @@ impl Casca {
         titulo: &str,
         texto: &str,
         botao: &str,
-        v: &V,
-        cx: &mut Context<Self>,
+        ds: &mut Desenho,
     ) -> Div {
+        let v = ds.v;
         let (estilo, tom) = if perigo {
             (Estilo::Perigo, t().tom_erro)
         } else {
             (Estilo::Primario, v.acento)
         };
-        let rodape = self.rodape(botao, estilo, false, v, cx);
+        let rodape = self.rodape(botao, estilo, false, ds);
         div()
             .flex()
             .flex_col()

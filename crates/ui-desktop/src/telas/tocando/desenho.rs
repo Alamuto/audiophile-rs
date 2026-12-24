@@ -43,15 +43,15 @@ impl Render for ArrastoFila {
 }
 
 impl Casca {
-    pub(crate) fn tela_tocando(&mut self, p: f32, v: &V, largura: f32, altura: f32, cx: &mut Context<Self>) -> Div {
+    pub(crate) fn tela_tocando(&mut self, p: f32, ds: &mut Desenho, largura: f32, altura: f32) -> Div {
+        let v = ds.v;
         let Some(a) = self.atual.clone() else {
             let b = self.botao(
                 "tocar_tudo_vazio",
                 Some("shuffle"),
                 tr!("Tocar tudo no aleatório"),
                 true,
-                v,
-                cx,
+                ds,
                 Acao::TocarTudo,
             );
             return div()
@@ -99,8 +99,7 @@ impl Casca {
             16.0,
             false,
             tr!("Capa cheia (F11)"),
-            v,
-            cx,
+            ds,
             Acao::AlternarCapaCheia,
         );
         let b_mini = self.botao_icone(
@@ -109,8 +108,7 @@ impl Casca {
             16.0,
             false,
             tr!("Miniplayer"),
-            v,
-            cx,
+            ds,
             Acao::AlternarMini,
         );
         // o campo vem delimitado (";Thundercat;"): o primeiro pedaço do split era vazio e o clique não
@@ -126,15 +124,16 @@ impl Casca {
             .cursor_pointer()
             .truncate()
             .child(artistas(&a.artistas))
-            .on_hover(cx.listener(|me, e: &bool, _, cx| {
+            .on_hover(ds.cx.listener(|me, e: &bool, _, cx| {
                 me.alvo("h_art_toc", "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();
             }))
             .on_click({
                 let n = artista_principal.clone();
-                cx.listener(move |me, _, w, cx| me.executar(&Acao::AbrirArtistaDoNome(n.clone()), w, cx))
+                ds.cx
+                    .listener(move |me, _, w, cx| me.executar(&Acao::AbrirArtistaDoNome(n.clone()), w, cx))
             });
-        let artista = Self::com_esteira(artista, Some(AlvoEsteira::Artista(artista_principal.clone())), cx);
+        let artista = Self::com_esteira(artista, Some(AlvoEsteira::Artista(artista_principal.clone())), ds.cx);
         let id_atual = a.id;
         let cfg_toc = self.motor.config().tocando.clone();
         let h_alb = self.v("h_alb_toc", 0.0);
@@ -161,12 +160,15 @@ impl Casca {
                 .collect::<Vec<_>>()
                 .join(" · "),
             )
-            .on_hover(cx.listener(|me, e: &bool, _, cx| {
+            .on_hover(ds.cx.listener(|me, e: &bool, _, cx| {
                 me.alvo("h_alb_toc", "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();
             }))
-            .on_click(cx.listener(move |me, _, w, cx| me.executar(&Acao::AbrirAlbumDaFaixa(id_atual), w, cx)));
-        let album = Self::com_esteira(album, Some(AlvoEsteira::AlbumDaFaixa(id_atual)), cx);
+            .on_click(
+                ds.cx
+                    .listener(move |me, _, w, cx| me.executar(&Acao::AbrirAlbumDaFaixa(id_atual), w, cx)),
+            );
+        let album = Self::com_esteira(album, Some(AlvoEsteira::AlbumDaFaixa(id_atual)), ds.cx);
 
         let (nota, amada) = self.avaliacao_de(&a.caminho);
         let avaliar = div()
@@ -180,10 +182,9 @@ impl Casca {
                 nota,
                 18.0,
                 0.55,
-                v,
-                cx,
+                ds,
             ))
-            .child(self.coracao_el("toc_amei", vec![a.caminho.clone()], amada, 18.0, v, cx));
+            .child(self.coracao_el("toc_amei", vec![a.caminho.clone()], amada, 18.0, ds));
         let esquerda = div()
             .w(px(esq_l))
             .flex_none()
@@ -216,9 +217,12 @@ impl Casca {
                     .shadow(sombra(4, true))
                     .cursor_pointer()
                     .child(self.capa(a.capa.as_deref(), lado, t().raio.large, v))
-                    .on_click(cx.listener(|me, _, w, cx| me.executar(&Acao::AlternarCapaCheia, w, cx))),
+                    .on_click(
+                        ds.cx
+                            .listener(|me, _, w, cx| me.executar(&Acao::AlternarCapaCheia, w, cx)),
+                    ),
                 Some(AlvoEsteira::Faixa(id_atual)),
-                cx,
+                ds.cx,
             ))
             .child(
                 div()
@@ -248,7 +252,7 @@ impl Casca {
                             .text_ellipsis()
                             .child(a.titulo.clone()),
                         Some(AlvoEsteira::Faixa(id_atual)),
-                        cx,
+                        ds.cx,
                     ))
                     .child(artista)
                     .child(album)
@@ -261,7 +265,7 @@ impl Casca {
         if lado == crate::layout::Lado::Oculta {
             return div().size_full().flex().justify_center().child(esquerda);
         }
-        let painel = self.painel_direito(v, util_a, cx);
+        let painel = self.painel_direito(ds, util_a);
         let painel = div()
             .flex_1()
             .min_w_0()
@@ -356,8 +360,9 @@ impl Casca {
 
     // ------------------------------------------------------------------ painel da direita
 
-    fn painel_direito(&mut self, v: &V, altura: f32, cx: &mut Context<Self>) -> Div {
-        let seg = self.segmentado_painel(v, cx);
+    fn painel_direito(&mut self, ds: &mut Desenho, altura: f32) -> Div {
+        let v = ds.v;
+        let seg = self.segmentado_painel(ds);
         let (extra, corpo): (Option<AnyElement>, AnyElement) = match self.tocando.painel {
             Painel::Letra => {
                 let letra = self.letra.atual.as_ref().map(|(_, l)| l.clone());
@@ -375,15 +380,15 @@ impl Casca {
                         .child(format!("{tipo_l} · {}", o.nome()))
                         .into_any_element()
                 });
-                (origem, self.vista_letra(letra, v, altura, cx).into_any_element())
+                (origem, self.vista_letra(letra, ds, altura).into_any_element())
             }
             Painel::Fila => {
                 let n = self.tocando.fila_itens.len();
                 let limpar = (n > 0).then(|| {
-                    self.botao("fila_limpar", Some("x"), tr!("Limpar"), false, v, cx, Acao::LimparFila)
+                    self.botao("fila_limpar", Some("x"), tr!("Limpar"), false, ds, Acao::LimparFila)
                         .into_any_element()
                 });
-                (limpar, self.vista_fila(v, cx).into_any_element())
+                (limpar, self.vista_fila(ds).into_any_element())
             }
         };
         div()
@@ -411,7 +416,8 @@ impl Casca {
             .child(div().flex_1().min_h_0().relative().child(corpo))
     }
 
-    fn segmentado_painel(&mut self, v: &V, cx: &mut Context<Self>) -> Div {
+    fn segmentado_painel(&mut self, ds: &mut Desenho) -> Div {
+        let v = ds.v;
         const W: f32 = 96.0;
         let i_atual = if self.tocando.painel == Painel::Letra { 0.0 } else { 1.0 };
         self.alvo("seg_painel", "smooth", i_atual);
@@ -466,7 +472,10 @@ impl Casca {
                     .font_weight(peso(if sel { 600.0 } else { 500.0 }))
                     .child(ico(icone, 14.0, if sel { v.ac() } else { v.tenue() }))
                     .child(nome)
-                    .on_click(cx.listener(move |me, _, w, cx| me.executar(&Acao::Painel(pn), w, cx))),
+                    .on_click(
+                        ds.cx
+                            .listener(move |me, _, w, cx| me.executar(&Acao::Painel(pn), w, cx)),
+                    ),
             );
         }
         seg
@@ -493,7 +502,8 @@ impl Casca {
 
     // ------------------------------------------------------------------ fila
 
-    fn vista_fila(&mut self, v: &V, cx: &mut Context<Self>) -> Div {
+    fn vista_fila(&mut self, ds: &mut Desenho) -> Div {
+        let v = ds.v;
         let n = self.tocando.fila_itens.len();
         if n == 0 {
             return div()
@@ -516,10 +526,12 @@ impl Casca {
         let lista = uniform_list(
             "fila",
             n_linhas,
-            cx.processor(move |me, r: std::ops::Range<usize>, _w, cx| {
+            ds.cx.processor(move |me, r: std::ops::Range<usize>, _w, cx| {
                 r.map(|k| match me.tocando.linhas_fila.get(k).copied() {
-                    Some(LinhaFila::Cabeca { bloco, inicio, n }) => me.cabeca_fila(k, bloco, inicio, n, &vv, cx),
-                    Some(LinhaFila::Item(i)) => me.linha_fila(i, &vv, cx),
+                    Some(LinhaFila::Cabeca { bloco, inicio, n }) => {
+                        me.cabeca_fila(k, bloco, inicio, n, &mut Desenho { v: &vv, cx })
+                    }
+                    Some(LinhaFila::Item(i)) => me.linha_fila(i, &mut Desenho { v: &vv, cx }),
                     None => div().id(("fila_nada", k)),
                 })
                 .collect()
@@ -532,15 +544,8 @@ impl Casca {
     }
 
     /// R7.8: o cabeçalho de um bloco: de onde veio, quantas faltam, e embaralhar/repetir/tirar o bloco.
-    fn cabeca_fila(
-        &mut self,
-        k: usize,
-        bloco: u32,
-        inicio: usize,
-        n: usize,
-        v: &V,
-        cx: &mut Context<Self>,
-    ) -> Stateful<Div> {
+    fn cabeca_fila(&mut self, k: usize, bloco: u32, inicio: usize, n: usize, ds: &mut Desenho) -> Stateful<Div> {
+        let v = ds.v;
         let (nome, icone) = self.bloco(bloco);
         let ja_veio = self.tocando.linhas_fila[..k]
             .iter()
@@ -627,7 +632,7 @@ impl Casca {
                         tr!("Embaralhar este bloco"),
                         false,
                         AcaoFila::Embaralhar(bloco),
-                        cx,
+                        ds.cx,
                     ))
                 })
                 .child(botao(
@@ -636,7 +641,7 @@ impl Casca {
                     tr!("Repetir só este bloco"),
                     repete,
                     AcaoFila::Repetir(bloco),
-                    cx,
+                    ds.cx,
                 ))
                 .child(botao(
                     "bloco_x",
@@ -644,12 +649,12 @@ impl Casca {
                     tr!("Tirar o bloco da fila"),
                     false,
                     AcaoFila::Tirar(bloco),
-                    cx,
+                    ds.cx,
                 ));
         }
         // soltar uma faixa no cabeçalho a põe no começo do bloco
         d.drag_over::<ArrastoFila>(move |s, _, _, _| s.bg(hsla(com_alfa([0.5, 0.5, 0.5, 1.0], 0.12))))
-            .on_drop(cx.listener(move |me, a: &ArrastoFila, w, cx| {
+            .on_drop(ds.cx.listener(move |me, a: &ArrastoFila, w, cx| {
                 let para = if a.de < inicio {
                     inicio.saturating_sub(1)
                 } else {
@@ -659,7 +664,8 @@ impl Casca {
             }))
     }
 
-    fn linha_fila(&mut self, i: usize, v: &V, cx: &mut Context<Self>) -> Stateful<Div> {
+    fn linha_fila(&mut self, i: usize, ds: &mut Desenho) -> Stateful<Div> {
+        let v = ds.v;
         let Some(it) = self.tocando.fila_itens.get(i).cloned() else {
             return div().id(("fila", i));
         };
@@ -671,7 +677,7 @@ impl Casca {
             .and_then(|&fi| self.colecao.as_ref()?.faixas.get(fi)?.artistas.first().cloned())
             .map(Acao::AbrirArtistaDoNome);
         let artista_el = (!artista.is_empty()).then(|| {
-            self.celula_link(("fila_art", i), artista.clone(), v.fraco(), ir_artista, v, cx)
+            self.celula_link(("fila_art", i), artista.clone(), v.fraco(), ir_artista, ds)
                 .text_size(px(t().tipo.caption.tamanho))
         });
         let atual = self.tocando.fila_pos == Some(i);
@@ -679,7 +685,7 @@ impl Casca {
         let tocando = atual && self.inst.estado == Estado::Tocando;
         let chave = format!("hq{i}");
         let h = self.v(&chave, 0.0);
-        let capa_el = self.capa_grade_el(capa.as_deref(), 40.0, t().raio.small, v, cx);
+        let capa_el = self.capa_grade_el(capa.as_deref(), 40.0, t().raio.small, ds);
         let num: AnyElement = if tocando {
             ico("audio-lines", 15.0, v.ac()).into_any_element()
         } else if h > 0.5 && !atual {
@@ -704,7 +710,7 @@ impl Casca {
             .child(ico("x", 14.0, v.fraco()))
             .tooltip(|w, cx| Tooltip::new(tr!("Tirar da fila")).build(w, cx))
             .botao_a11y(tr!("Tirar da fila"))
-            .on_click(cx.listener(move |me, _, w, cx| {
+            .on_click(ds.cx.listener(move |me, _, w, cx| {
                 cx.stop_propagation();
                 me.executar(&Acao::RemoverDaFila(i), w, cx);
             }));
@@ -761,16 +767,19 @@ impl Casca {
                 )
             })
             .child(remover)
-            .on_hover(cx.listener(move |me, e: &bool, _, cx| {
+            .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
                 me.alvo(&format!("hq{i}"), "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();
             }))
-            .on_click(cx.listener(move |me, _, w, cx| me.executar(&Acao::IrNaFila(i), w, cx)))
+            .on_click(
+                ds.cx
+                    .listener(move |me, _, w, cx| me.executar(&Acao::IrNaFila(i), w, cx)),
+            )
             .on_drag(arrasto, |d, _, _, cx| cx.new(|_| d.clone()))
             .drag_over::<ArrastoFila>(move |s, _, _, _| {
                 s.border_t_2().border_color(hsla(com_alfa([0.5, 0.5, 0.5, 1.0], 0.0)))
             })
-            .on_drop(cx.listener(move |me, d: &ArrastoFila, w, cx| {
+            .on_drop(ds.cx.listener(move |me, d: &ArrastoFila, w, cx| {
                 me.executar(&Acao::MoverNaFila { de: d.de, para: i }, w, cx);
             }))
     }
@@ -810,13 +819,8 @@ impl Casca {
 
     // ------------------------------------------------------------------ capa cheia
 
-    pub(crate) fn capa_cheia_vista(
-        &mut self,
-        v: &V,
-        largura: f32,
-        altura: f32,
-        cx: &mut Context<Self>,
-    ) -> Option<AnyElement> {
+    pub(crate) fn capa_cheia_vista(&mut self, ds: &mut Desenho, largura: f32, altura: f32) -> Option<AnyElement> {
+        let v = ds.v;
         let k = self.v("capa_cheia", 0.0).clamp(0.0, 1.0);
         if k < 0.005 && !self.tocando.capa_cheia {
             return None;
@@ -848,24 +852,14 @@ impl Casca {
         let dur = self.duracao();
         let pos = self.posicao_agora();
         let frac = dur.map_or(0.0, |d| (pos / d).clamp(0.0, 1.0)) as f32;
-        let b_ant = self.botao_icone(
-            "cc_ant",
-            "skip-back",
-            22.0,
-            false,
-            tr!("Anterior"),
-            v,
-            cx,
-            Acao::Anterior,
-        );
+        let b_ant = self.botao_icone("cc_ant", "skip-back", 22.0, false, tr!("Anterior"), ds, Acao::Anterior);
         let b_prox = self.botao_icone(
             "cc_prox",
             "skip-forward",
             22.0,
             false,
             tr!("Próxima"),
-            v,
-            cx,
+            ds,
             Acao::Proxima,
         );
         let hp = self.v("h_cc_play", 0.0);
@@ -881,26 +875,25 @@ impl Casca {
             .cursor_pointer()
             .child(ico(if tocando { "pause" } else { "play" }, 24.0, V::h(v.sobre_ui)))
             .botao_a11y(if tocando { tr!("Pausar") } else { tr!("Tocar") })
-            .on_hover(cx.listener(|me, e: &bool, _, cx| {
+            .on_hover(ds.cx.listener(|me, e: &bool, _, cx| {
                 me.alvo("h_cc_play", "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();
             }))
-            .on_click(cx.listener(|me, _, w, cx| me.executar(&Acao::TocarPausar, w, cx)));
+            .on_click(ds.cx.listener(|me, _, w, cx| me.executar(&Acao::TocarPausar, w, cx)));
         let b_fechar = self.botao_icone(
             "cc_fechar",
             "minimize-2",
             18.0,
             false,
             tr!("Sair da capa cheia (Esc)"),
-            v,
-            cx,
+            ds,
             Acao::AlternarCapaCheia,
         );
         // R7.8: Amei, "+" e os 5 atalhos (Dispositivos, Compartilhar, Letra, Fila, Mais), como no celular
         let b_amei = {
             let c = a.caminho.clone();
             let (_, amada) = self.avaliacao_de(&c);
-            Some(self.coracao_el("cc_amei", vec![c], amada, 20.0, v, cx))
+            Some(self.coracao_el("cc_amei", vec![c], amada, 20.0, ds))
         };
         let b_mais = self.botao_icone(
             "cc_mais",
@@ -908,8 +901,7 @@ impl Casca {
             20.0,
             false,
             tr!("Adicionar à playlist"),
-            v,
-            cx,
+            ds,
             Acao::Barra(AcaoBarra::Playlist),
         );
         use crate::telas::barra::AtalhoCheio as At;
@@ -939,7 +931,10 @@ impl Casca {
                 .child(ico(icone, 17.0, v.fraco()))
                 .tooltip(move |w, cx| Tooltip::new(rotulo).build(w, cx))
                 .botao_a11y(rotulo)
-                .on_click(cx.listener(move |me, _, w, cx| me.executar(&Acao::Barra(acao.clone()), w, cx)))
+                .on_click(
+                    ds.cx
+                        .listener(move |me, _, w, cx| me.executar(&Acao::Barra(acao.clone()), w, cx)),
+                )
                 .into_any_element()
         })
         .collect();
@@ -952,7 +947,7 @@ impl Casca {
         if !sempre && mostrar && self.tocando.capa_cheia {
             self.agendar_tique(
                 Duration::from_secs(3).saturating_sub(parado) + Duration::from_millis(20),
-                cx,
+                ds.cx,
             );
         }
         let mut fundo = div().absolute().size_full().bg(hsla(v.p.bg));
@@ -973,7 +968,7 @@ impl Casca {
                 .size_full()
                 .opacity(k)
                 .occlude()
-                .on_mouse_move(cx.listener(|me, _: &MouseMoveEvent, _, cx| {
+                .on_mouse_move(ds.cx.listener(|me, _: &MouseMoveEvent, _, cx| {
                     let antes = me.tocando.capa_cheia_mov.elapsed() >= Duration::from_secs(3);
                     me.tocando.capa_cheia_mov = Instant::now();
                     if antes {

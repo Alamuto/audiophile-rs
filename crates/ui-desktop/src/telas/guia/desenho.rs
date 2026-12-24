@@ -75,9 +75,10 @@ fn cor_do_tom(tom: TomGuia, v: &V) -> Hsla {
 impl Casca {
     // ------------------------------------------------------------------ a tela
 
-    pub(crate) fn tela_guia(&mut self, p: f32, v: &V, cx: &mut Context<Self>) -> Div {
-        self.guia_ao_mostrar(cx);
-        self.guia_rolar_ao_passo(cx);
+    pub(crate) fn tela_guia(&mut self, p: f32, ds: &mut Desenho) -> Div {
+        let v = ds.v;
+        self.guia_ao_mostrar(ds.cx);
+        self.guia_rolar_ao_passo(ds.cx);
         let f = self.guia_fatos();
         let pronto = f.completo();
         let topo = Self::cabecalho(
@@ -95,7 +96,7 @@ impl Casca {
             let progresso = self.guia_progresso(&f, v);
             let mut passos = Self::guia_caixa(v);
             for (i, q) in Passo::TODOS.into_iter().enumerate() {
-                let linha = self.guia_passo(i, q, &f, aberto == Some(q), v, cx);
+                let linha = self.guia_passo(i, q, &f, aberto == Some(q), ds);
                 passos = passos.child(
                     div()
                         .when(i > 0, |d| d.border_t_1().border_color(v.borda()))
@@ -107,8 +108,8 @@ impl Casca {
                 .child(Self::entrar(progresso, 1, p))
                 .child(Self::entrar(passos, 2, p));
         }
-        let ajudas = self.guia_ajudas(v, cx);
-        let opinar = self.guia_opinar(v, cx);
+        let ajudas = self.guia_ajudas(ds);
+        let opinar = self.guia_opinar(ds);
         div().size_full().flex().flex_col().child(
             div()
                 .id("guia_rola")
@@ -236,7 +237,8 @@ impl Casca {
             .child(dentro)
     }
 
-    fn guia_passo(&mut self, i: usize, q: Passo, f: &Fatos, aberto: bool, v: &V, cx: &mut Context<Self>) -> Div {
+    fn guia_passo(&mut self, i: usize, q: Passo, f: &Fatos, aberto: bool, ds: &mut Desenho) -> Div {
+        let v = ds.v;
         let sit = f.situacao(q);
         let (tom, frase) = self.guia_frase(q, f);
         let bola = self.guia_bola(i, sit, v);
@@ -284,15 +286,18 @@ impl Casca {
                 16.0,
                 v.tenue(),
             ))
-            .on_hover(cx.listener(move |me, e: &bool, _, cx| {
+            .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
                 me.alvo(&hk, "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();
             }))
-            .on_click(cx.listener(move |me, _, w, cx| me.executar(&g(AcaoGuia::Passo(q)), w, cx)));
+            .on_click(
+                ds.cx
+                    .listener(move |me, _, w, cx| me.executar(&g(AcaoGuia::Passo(q)), w, cx)),
+            );
         let mut d = div().flex().flex_col().child(cabeca);
         if aberto {
             let k = self.v("guia_abre", 1.0).clamp(0.0, 1.0);
-            let dentro = self.guia_passo_dentro(q, f, sit, (tom, frase), v, cx);
+            let dentro = self.guia_passo_dentro(q, f, sit, (tom, frase), ds);
             let caixa = self.guia.caixa_passo.clone();
             d = d.relative().child(
                 canvas(move |b, _, _| caixa.set(Some(b)), |_, _, _, _| {})
@@ -319,16 +324,16 @@ impl Casca {
         f: &Fatos,
         sit: Situacao,
         (tom, frase): (TomGuia, String),
-        v: &V,
-        cx: &mut Context<Self>,
+        ds: &mut Desenho,
     ) -> Div {
+        let v = ds.v;
         let mut acoes = div().flex().flex_wrap().items_center().gap(px(10.0));
         const IDS: [&str; 4] = ["guia_b0", "guia_b1", "guia_b2", "guia_b3"];
         let n_botoes = self.guia_botoes(q, f).len();
         for (i, b) in self.guia_botoes(q, f).into_iter().take(IDS.len()).enumerate() {
             let BotaoGuia { icone, rotulo, acao } = b;
             let principal = i == 0 && !sit.resolvido();
-            acoes = acoes.child(self.botao(IDS[i], Some(icone), rotulo, principal, v, cx, acao));
+            acoes = acoes.child(self.botao(IDS[i], Some(icone), rotulo, principal, ds, acao));
         }
         let top = topico_do(q);
         let saiba = self.guia_link(
@@ -336,8 +341,7 @@ impl Casca {
             "circle-question-mark",
             top.titulo(),
             g(AcaoGuia::Ver(top)),
-            v,
-            cx,
+            ds,
         );
         div()
             .flex()
@@ -347,7 +351,7 @@ impl Casca {
             .when(q == Passo::Musica && !sit.resolvido() && f.tem_fonte(), |d| {
                 d.child(self.guia_caminho(f, v))
             })
-            .child(self.guia_estado(tom, &frase, v, cx))
+            .child(self.guia_estado(tom, &frase, ds))
             .when(n_botoes > 0, |d| d.child(acoes))
             .when(!sit.resolvido(), |d| {
                 d.child(tipo(div(), t().tipo.caption).text_color(v.tenue()).child(se_nao_der(q)))
@@ -371,12 +375,13 @@ impl Casca {
     }
 
     /// O que o app está vendo agora, ao vivo.
-    fn guia_estado(&mut self, tom: TomGuia, frase: &str, v: &V, cx: &mut Context<Self>) -> Div {
+    fn guia_estado(&mut self, tom: TomGuia, frase: &str, ds: &mut Desenho) -> Div {
+        let v = ds.v;
         let c = cor_do_tom(tom, v);
         let simbolo = match tom {
             TomGuia::Andando if self.aparencia.reduzido => ico("loader-circle", 16.0, c),
             TomGuia::Andando => {
-                self.agendar_tique(Duration::from_millis(33), cx);
+                self.agendar_tique(Duration::from_millis(33), ds.cx);
                 Self::girando(16.0, v)
             }
             TomGuia::Bom => ico("circle-check", 16.0, c),
@@ -458,9 +463,9 @@ impl Casca {
         icone: &'static str,
         rotulo: &str,
         acao: Acao,
-        v: &V,
-        cx: &mut Context<Self>,
+        ds: &mut Desenho,
     ) -> Stateful<Div> {
+        let v = ds.v;
         let hk = format!("h_{id}");
         let h = self.v(&hk, 0.0);
         // sem ícone, é um "não" discreto
@@ -481,28 +486,21 @@ impl Casca {
             .when(!icone.is_empty(), |d| d.child(ico(icone, 15.0, c)))
             .botao_a11y(rotulo.to_owned())
             .child(rotulo.to_owned())
-            .on_hover(cx.listener(move |me, e: &bool, _, cx| {
+            .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
                 me.alvo(&hk, "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();
             }))
-            .on_click(cx.listener(move |me, _, w, cx| me.executar(&acao, w, cx)))
+            .on_click(ds.cx.listener(move |me, _, w, cx| me.executar(&acao, w, cx)))
     }
 
     /// A ajuda curta no lugar da dúvida.
-    pub(crate) fn link_ajuda(
-        &mut self,
-        id: &'static str,
-        topico: Topico,
-        v: &V,
-        cx: &mut Context<Self>,
-    ) -> Stateful<Div> {
+    pub(crate) fn link_ajuda(&mut self, id: &'static str, topico: Topico, ds: &mut Desenho) -> Stateful<Div> {
         self.guia_link(
             id,
             "circle-question-mark",
             topico.titulo(),
             g(AcaoGuia::Ver(topico)),
-            v,
-            cx,
+            ds,
         )
     }
 
@@ -544,7 +542,8 @@ impl Casca {
         d
     }
 
-    fn guia_ajudas(&mut self, v: &V, cx: &mut Context<Self>) -> Div {
+    fn guia_ajudas(&mut self, ds: &mut Desenho) -> Div {
+        let v = ds.v;
         let mut caixa = Self::guia_caixa(v);
         for (i, topico) in Topico::TODOS.into_iter().enumerate() {
             let aberto = self.guia.topico == Some(topico);
@@ -577,11 +576,14 @@ impl Casca {
                     16.0,
                     v.tenue(),
                 ))
-                .on_hover(cx.listener(move |me, e: &bool, _, cx| {
+                .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
                     me.alvo(&hk, "snappy", if *e { 1.0 } else { 0.0 });
                     cx.notify();
                 }))
-                .on_click(cx.listener(move |me, _, w, cx| me.executar(&g(AcaoGuia::Topico(topico)), w, cx)));
+                .on_click(
+                    ds.cx
+                        .listener(move |me, _, w, cx| me.executar(&g(AcaoGuia::Topico(topico)), w, cx)),
+                );
             let mut item = div()
                 .when(i > 0, |d| d.border_t_1().border_color(v.borda()))
                 .child(cabeca);
@@ -607,14 +609,14 @@ impl Casca {
     }
 
     /// O convite leve para contar onde travou.
-    fn guia_opinar(&mut self, v: &V, cx: &mut Context<Self>) -> Div {
+    fn guia_opinar(&mut self, ds: &mut Desenho) -> Div {
+        let v = ds.v;
         let contar = self.botao(
             "guia_opinar",
             Some("megaphone"),
             tr!("Contar"),
             false,
-            v,
-            cx,
+            ds,
             Acao::Ir(Tela::Feedback),
         );
         div()
@@ -634,14 +636,14 @@ impl Casca {
             .child(contar)
     }
 
-    pub(crate) fn dialogo_ajuda(&mut self, topico: Topico, v: &V, altura: f32, cx: &mut Context<Self>) -> Div {
+    pub(crate) fn dialogo_ajuda(&mut self, topico: Topico, ds: &mut Desenho, altura: f32) -> Div {
+        let v = ds.v;
         let ver = (self.tela != Tela::Guia).then(|| {
             self.botao_dialogo(
                 "guia_dlg_ver",
                 tr!("Abrir o tutorial"),
                 Estilo::Secundario,
-                v,
-                cx,
+                ds,
                 g(AcaoGuia::Abrir),
             )
         });
@@ -649,8 +651,7 @@ impl Casca {
             "guia_dlg_ok",
             tr!("Entendi"),
             Estilo::Primario,
-            v,
-            cx,
+            ds,
             l(AcaoLista::Fechar),
         );
         div()
@@ -690,23 +691,23 @@ impl Casca {
     /// Enquanto a pessoa faz um passo noutra tela: o que o app vê, e a volta.
     pub(crate) fn guia_acomp_vista(
         &mut self,
-        v: &V,
+        ds: &mut Desenho,
         (largura, altura): (f32, f32),
         esquerda: f32,
         barra_em_cima: bool,
-        cx: &mut Context<Self>,
     ) -> Option<AnyElement> {
+        let v = ds.v;
         let q = self.guia.acompanhando?;
         if self.tela == Tela::Guia || self.tocando.capa_cheia || self.guia.boas_vindas.is_some() {
             return None;
         }
-        self.guia_ao_mostrar(cx);
+        self.guia_ao_mostrar(ds.cx);
         let f = self.guia_fatos();
         let sit = f.situacao(q);
         let i = Passo::TODOS.iter().position(|x| *x == q).unwrap_or(0);
         let (tom, frase) = self.guia_frase(q, &f);
         let bola = self.guia_bola(i, sit, v);
-        let estado = self.guia_estado(tom, &frase, v, cx);
+        let estado = self.guia_estado(tom, &frase, ds);
         // só o que se faz noutro lugar: o botão desta tela já está à vista
         let aqui = self.tela;
         let acoes: Vec<_> = self
@@ -722,19 +723,18 @@ impl Casca {
             } else {
                 (tr!("Próximo passo"), AcaoGuia::Seguir)
             };
-            pe = pe.child(self.botao("guia_a_seguir", Some("arrow-right"), rotulo, true, v, cx, g(acao)));
+            pe = pe.child(self.botao("guia_a_seguir", Some("arrow-right"), rotulo, true, ds, g(acao)));
         } else {
             for (i, b) in acoes.into_iter().enumerate() {
                 let id = ["guia_a_fazer", "guia_a_outro", "guia_a_mais"][i];
-                pe = pe.child(self.botao(id, Some(b.icone), b.rotulo, i == 0, v, cx, b.acao));
+                pe = pe.child(self.botao(id, Some(b.icone), b.rotulo, i == 0, ds, b.acao));
             }
             pe = pe.child(self.guia_link(
                 "guia_a_volta",
                 "list-checks",
                 tr!("Ver os passos"),
                 g(AcaoGuia::Abrir),
-                v,
-                cx,
+                ds,
             ));
         }
         let hx = self.v("h_guia_a_x", 0.0);
@@ -750,11 +750,11 @@ impl Casca {
             .bg(hsla(com_alfa(v.p.text, 0.08 * hx)))
             .botao_a11y(tr!("Fechar"))
             .child(ico("x", 14.0, v.fraco()))
-            .on_hover(cx.listener(|me, e: &bool, _, cx| {
+            .on_hover(ds.cx.listener(|me, e: &bool, _, cx| {
                 me.alvo("h_guia_a_x", "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();
             }))
-            .on_click(cx.listener(|me, _, w, cx| me.executar(&g(AcaoGuia::Largar), w, cx)));
+            .on_click(ds.cx.listener(|me, _, w, cx| me.executar(&g(AcaoGuia::Largar), w, cx)));
         // numa janela estreita, o aviso do canto direito não fica por cima
         let aviso = self.aviso.as_ref().is_some_and(|a| a.mola.alvo > 0.0);
         let lado = LARGURA_ACOMP.min(largura - esquerda - 40.0);
@@ -816,7 +816,7 @@ impl Casca {
                                 .flex_col()
                                 .cursor_pointer()
                                 .botao_a11y(tr!("Voltar ao tutorial"))
-                                .on_click(cx.listener(|me, _, w, cx| me.executar(&g(AcaoGuia::Abrir), w, cx)))
+                                .on_click(ds.cx.listener(|me, _, w, cx| me.executar(&g(AcaoGuia::Abrir), w, cx)))
                                 .child(tipo(div(), t().tipo.caption).text_color(v.tenue()).child(trf!(
                                     "Passo {a} de {b}",
                                     a = i + 1,
@@ -837,12 +837,13 @@ impl Casca {
     }
 
     /// A dica da primeira visita, no canto de baixo à direita (o cartão que acompanha fica à esquerda).
-    pub(crate) fn guia_dica_vista(&mut self, v: &V, barra_em_cima: bool, cx: &mut Context<Self>) -> Option<AnyElement> {
+    pub(crate) fn guia_dica_vista(&mut self, ds: &mut Desenho, barra_em_cima: bool) -> Option<AnyElement> {
+        let v = ds.v;
         if self.tocando.capa_cheia || self.dialogos.dialogo.is_some() {
             return None;
         }
         let (icone, texto) = self.guia_dica_agora()?;
-        let ok = self.botao("dica_ok", None, tr!("Entendi"), false, v, cx, g(AcaoGuia::DicaVista));
+        let ok = self.botao("dica_ok", None, tr!("Entendi"), false, ds, g(AcaoGuia::DicaVista));
         let aviso = self.aviso.as_ref().is_some_and(|a| a.mola.alvo > 0.0);
         let base = if barra_em_cima { 16.0 } else { altura_barra() + 16.0 };
         Some(
@@ -871,13 +872,14 @@ impl Casca {
     // ------------------------------------------------------------------ o destaque
 
     /// O anel em volta do alvo: pulsa devagar (parado no movimento reduzido).
-    pub(crate) fn guia_anel(&mut self, v: &V, cx: &mut Context<Self>) -> Vec<BoxShadow> {
+    pub(crate) fn guia_anel(&mut self, ds: &mut Desenho) -> Vec<BoxShadow> {
+        let v = ds.v;
         let a = if self.aparencia.reduzido {
             // sem animação, só confere de vez em quando se o destaque já venceu
-            self.agendar_tique(Duration::from_secs(2), cx);
+            self.agendar_tique(Duration::from_secs(2), ds.cx);
             0.6
         } else {
-            self.agendar_tique(Duration::from_millis(33), cx);
+            self.agendar_tique(Duration::from_millis(33), ds.cx);
             pulso_lento()
         };
         let camada = |raio: f32, c: Hsla| BoxShadow::new(px(0.0), px(0.0), c).spread_radius(px(raio));
@@ -899,9 +901,9 @@ impl Casca {
     }
 
     /// O mesmo destaque para um pedaço da tela que não é botão.
-    pub(crate) fn guia_alvo(&mut self, id: &str, el: Div, v: &V, cx: &mut Context<Self>) -> Div {
+    pub(crate) fn guia_alvo(&mut self, id: &str, el: Div, ds: &mut Desenho) -> Div {
         if self.guia_destaca(id) {
-            let anel = self.guia_anel(v, cx);
+            let anel = self.guia_anel(ds);
             el.relative().shadow(anel).child(self.guia_medir())
         } else {
             el
@@ -911,7 +913,8 @@ impl Casca {
     // ------------------------------------------------------------------ convites
 
     /// O lembrete único do Início.
-    pub(crate) fn cartao_guia_inicio(&mut self, v: &V, cx: &mut Context<Self>) -> Div {
+    pub(crate) fn cartao_guia_inicio(&mut self, ds: &mut Desenho) -> Div {
+        let v = ds.v;
         let f = self.guia_fatos();
         let (feitos, total) = (f.resolvidos(), N);
         let nao = self.botao(
@@ -919,8 +922,7 @@ impl Casca {
             None,
             tr!("Agora não"),
             false,
-            v,
-            cx,
+            ds,
             g(AcaoGuia::LembreteNao),
         );
         let sim = self.botao(
@@ -928,8 +930,7 @@ impl Casca {
             Some("graduation-cap"),
             if feitos > 0 { tr!("Continuar") } else { tr!("Começar") },
             true,
-            v,
-            cx,
+            ds,
             g(AcaoGuia::Abrir),
         );
         let texto = if feitos > 0 {
