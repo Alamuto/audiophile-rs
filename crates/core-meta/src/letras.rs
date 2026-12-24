@@ -340,6 +340,8 @@ pub fn interpretar(texto: &str) -> Option<Letra> {
         return ttml(texto);
     }
     let mut offset: i64 = 0;
+    // o tempo das palavras, à parte (`letra_palavras`)
+    let mut das_palavras = "";
     let mut linhas: Vec<Linha> = Vec::new();
     let mut simples: Vec<String> = Vec::new();
     let mut tem_tempo = false;
@@ -356,6 +358,8 @@ pub fn interpretar(texto: &str) -> Option<Letra> {
                 // [ar:...], [ti:...], [offset:+250]
                 if chave.trim().eq_ignore_ascii_case("offset") {
                     offset = valor.trim().trim_start_matches('+').parse().unwrap_or(0);
+                } else if chave == crate::letra_palavras::MARCA {
+                    das_palavras = valor;
                 }
                 eh_meta = true;
             } else {
@@ -395,6 +399,7 @@ pub fn interpretar(texto: &str) -> Option<Letra> {
         if linhas.iter().all(|l| l.texto.is_empty()) {
             return None;
         }
+        crate::letra_palavras::aplicar(&mut linhas, das_palavras);
         return Some(Letra::Sincronizada(linhas));
     }
     while simples.first().is_some_and(|s| s.trim().is_empty()) {
@@ -404,6 +409,20 @@ pub fn interpretar(texto: &str) -> Option<Letra> {
         simples.pop();
     }
     (!simples.is_empty()).then_some(Letra::Simples(simples))
+}
+
+/// As linhas como um `.lrc` por linha.
+pub fn em_lrc(linhas: &[Linha]) -> String {
+    linhas.iter().fold(String::new(), |s, l| {
+        let cs = l.inicio_ms / 10;
+        format!(
+            "{s}[{:02}:{:02}.{:02}]{}\n",
+            cs / 6000,
+            cs / 100 % 60,
+            cs % 100,
+            l.texto
+        )
+    })
 }
 
 /// Índice da linha que está sendo cantada em `ms` (a última que já começou).

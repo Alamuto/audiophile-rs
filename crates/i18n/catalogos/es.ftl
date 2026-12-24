@@ -1172,6 +1172,10 @@ t-96ef1290 = Puede tardar unos minutos en una colección grande. Los conteos y f
 # tr: Por año
 t-4da6b58e = Por año
 
+# pt: Procura no LRCLIB a letra que falta e o tempo de cada palavra (vão só artista, título, álbum e duração) e guarda no app
+# tr: Busca en LRCLIB la letra que falta y el tiempo de cada palabra (solo se envían artista, título, álbum y duración) y los guarda en la app
+t-d25a46a2 = Busca en LRCLIB la letra que falta y el tiempo de cada palabra (solo se envían artista, título, álbum y duración) y los guarda en la app
+
 # pt: Procurando música nova
 # tr: Buscando música nueva
 t-665c8a5c = Buscando música nueva
@@ -1187,10 +1191,6 @@ t-80d77b97 = Buscar música ahora
 # pt: Pular de faixa pausado continua pausado
 # tr: Saltar de pista en pausa mantiene la pausa
 t-c2d5a4ee = Saltar de pista en pausa mantiene la pausa
-
-# pt: Quando a faixa não tem letra, procura no LRCLIB (vão só artista, título, álbum e duração) e guarda no app
-# tr: Cuando la pista no tiene letra, la busca en LRCLIB (solo se envían artista, título, álbum y duración) y la guarda en la app
-t-6835052f = Cuando la pista no tiene letra, la busca en LRCLIB (solo se envían artista, título, álbum y duración) y la guarda en la app
 
 # pt: Relê as etiquetas de todos os arquivos
 # tr: Vuelve a leer las etiquetas de todos los archivos
@@ -1548,6 +1548,14 @@ t-f16ab502 = Sin la cámara no se puede leer el QR
 # tr: Usa “Pegar el enlace” en la pestaña PC, o permite la cámara en los ajustes de Android.
 t-514178fd = Usa “Pegar el enlace” en la pestaña PC, o permite la cámara en los ajustes de Android.
 
+# pt: palavra por palavra · {origem}
+# tr: palabra por palabra · {origem}
+t-2049fe5e = palabra por palabra · { $origem }
+
+# pt: sincronizada · {origem}
+# tr: sincronizada · {origem}
+t-b7fb14c6 = sincronizada · { $origem }
+
 # pt: A seguir
 # tr: A continuación
 t-1477df1b = A continuación
@@ -1651,10 +1659,6 @@ t-5b77d39a = del PC, por el servidor relay
 # pt: guardada no celular
 # tr: guardada en el móvil
 t-8cba5d03 = guardada en el móvil
-
-# pt: sincronizada · {origem}
-# tr: sincronizada · {origem}
-t-b7fb14c6 = sincronizada · { $origem }
 
 # pt: A música passa cifrada por um servidor de apoio, a até 96 kbps. Baixar em massa espera o caminho direto.
 # tr: La música pasa cifrada por un servidor de apoyo, a hasta 96 kbps. Las descargas masivas esperan la ruta directa.
@@ -4420,205 +4424,21 @@ t-17cdc99a = No se pudo crear la lista Favoritas: { $e }
 # tr: Traer desde YouTube
 t-2b6085f9 = Traer desde YouTube
 
-# pt:  · até {a0}
-# tr:  · hasta {a0}
-t-777806b4 = {""} · hasta { $a0 }
+# pt: Claro
+# tr: Claro
+t-44fba952 = Claro
 
-# pt:  · tira o que não toca há {a0} meses
-# tr:  · quita lo que no se reproduce desde hace {a0} meses
-t-48bbdc74 = {""} · quita lo que no se reproduce desde hace { $a0 } meses
+# pt: Escuro
+# tr: Oscuro
+t-5b6b1b22 = Oscuro
 
-# pt: A escolha do que vai para ele some junto, e isto não dá para desfazer. Para voltar, só pareando de novo.
-# tr: Lo que se elija para él también se pierde, y esto no se puede deshacer. Para volver, solo emparejando de nuevo.
-t-0b924664 = Lo que se elija para él también se pierde, y esto no se puede deshacer. Para volver, solo emparejando de nuevo.
+# pt: Preto
+# tr: Negro
+t-da699cdb = Negro
 
-# pt: A escolha mudou no celular enquanto você editava. Juntei as duas: confira e salve de novo.
-# tr: La selección cambió en el celular mientras editabas. Las junté: revisa y guarda de nuevo.
-t-098b65cd = La selección cambió en el celular mientras editabas. Las junté: revisa y guarda de nuevo.
-
-# pt: Arctic Monkeys
-# tr: Arctic Monkeys
-t-b4eb7757 = Arctic Monkeys
-
-# pt: Björk
-# tr: Björk
-t-e23e0d0b = Björk
-
-# pt: Conexão com o celular ligada: leia o QR no app do celular
-# tr: Conexión con el celular activada: escanea el QR en la app del celular
-t-c2744de9 = Conexión con el celular activada: escanea el QR en la app del celular
-
-# pt: Conexão desligada: o celular não toca nem pede nada ao PC até você ligar de novo
-# tr: Conexión desactivada: el celular no reproduce ni pide nada al PC hasta que la vuelvas a activar
-t-0bfeb5ab = Conexión desactivada: el celular no reproduce ni pide nada al PC hasta que la vuelvas a activar
-
-# pt: Código novo: o QR anterior parou de valer
-# tr: Código nuevo: el QR anterior dejó de valer
-t-bd594bdf = Código nuevo: el QR anterior dejó de valer
-
-# pt: Domingo
-# tr: Domingo
-t-1a02da56 = Domingo
-
-# pt: Esquecer
-# tr: Olvidar
-t-b824faf4 = Olvidar
-
-# pt: Esquecer {nome}?
-# tr: ¿Olvidar {nome}?
-t-4dc752d8 = ¿Olvidar { $nome }?
-
-# pt: Favoritas
-# tr: Favoritas
-t-64233396 = Favoritas
-
-# pt: Legião Urbana
-# tr: Legião Urbana
-t-e41a4a8c = Legião Urbana
-
-# pt: Link do convite copiado
-# tr: Enlace de invitación copiado
-t-78a9edfd = Enlace de invitación copiado
-
-# pt: Massive Attack
-# tr: Massive Attack
-t-b9e763ff = Massive Attack
-
-# pt: Nada
-# tr: Ninguno
-t-3fcaf847 = Ninguno
-
-# pt: Não deu: {e}
-# tr: No se pudo: {e}
-t-adf02ca3 = No se pudo: { $e }
-
-# pt: Não gravei a configuração: {e}
-# tr: No guardé los ajustes: {e}
-t-b229f889 = No guardé los ajustes: { $e }
-
-# pt: Não gravei: {e}
-# tr: No guardé: {e}
-t-c5bd4075 = No guardé: { $e }
-
-# pt: O canal não ligou: {e}
-# tr: El canal no se activó: {e}
-t-4862fb5b = El canal no se activó: { $e }
-
-# pt: O que sai do aparelho mudou agora há pouco. Salve de novo para conferir.
-# tr: Lo que sale del aparato cambió hace un momento. Guarda de nuevo para revisar.
-t-bd5ae6d1 = Lo que sale del aparato cambió hace un momento. Guarda de nuevo para revisar.
-
-# pt: Para correr
-# tr: Para correr
-t-bc4e0e38 = Para correr
-
-# pt: Portishead
-# tr: Portishead
-t-5b8dc864 = Portishead
-
-# pt: Radiohead
-# tr: Radiohead
-t-7ef2c446 = Radiohead
-
-# pt: Titãs
-# tr: Titãs
-t-784caf2d = Titãs
-
-# pt: Tudo o que a Esteira preparou
-# tr: Todo lo que preparó la Cinta
-t-c8f3c1a9 = Todo lo que preparó la Cinta
-
-# pt: aparelho
-# tr: dispositivo
-t-4754c577 = dispositivo
-
-# pt: aparelho revogado
-# tr: dispositivo revocado
-t-17f1017e = dispositivo revocado
-
-# pt: aparelhos
-# tr: dispositivos
-t-4e72254c = dispositivos
-
-# pt: aparelhos revogados
-# tr: dispositivos revocados
-t-ac165424 = dispositivos revocados
-
-# pt: artista
-# tr: artista
-t-7e24d0ad = artista
-
-# pt: artistas
-# tr: artistas
-t-71f4cd7a = artistas
-
-# pt: as {a0} músicas mais ouvidas
-# tr: las {a0} canciones más escuchadas
-t-3f485674 = las { $a0 } canciones más escuchadas
-
-# pt: as “Amei”
-# tr: las “Favoritas”
-t-d40e0f08 = las “Favoritas”
-
-# pt: música
-# tr: canción
-t-f702a791 = canción
-
-# pt: músicas
-# tr: canciones
-t-bb2e48c6 = canciones
-
-# pt: o aparelho
-# tr: el dispositivo
-t-ec723b58 = el dispositivo
-
-# pt: os pedidos do celular
-# tr: los pedidos del celular
-t-d7a2fd50 = los pedidos del celular
-
-# pt: os {a0} álbuns mais tocados
-# tr: los {a0} álbumes más escuchados
-t-4271e4eb = los { $a0 } álbumes más escuchados
-
-# pt: playlist
-# tr: playlist
-t-ab7dbb6b = playlist
-
-# pt: playlists
-# tr: playlists
-t-0eed86c8 = playlists
-
-# pt: {a0} e {ultimo}
-# tr: {a0} y {ultimo}
-t-2c047b51 = { $a0 } y { $ultimo }
-
-# pt: {a0} fora da lista
-# tr: {a0} quitada de la lista
-t-f7397cbc = { $a0 } quitada de la lista
-
-# pt: {a0} permitido
-# tr: {a0} permitido
-t-21ef7855 = { $a0 } permitido
-
-# pt: {a0} quer parear: abra Aparelhos (Ctrl D) para permitir
-# tr: {a0} quiere vincularse: abre Dispositivos (Ctrl D) para permitirlo
-t-585182ff = { $a0 } quiere vincularse: abre Dispositivos (Ctrl D) para permitirlo
-
-# pt: {a0} recusado
-# tr: {a0} rechazado
-t-96b458fa = { $a0 } rechazado
-
-# pt: {a0} revogado: a conexão caiu e nada mais passa
-# tr: {a0} revocado: la conexión se cayó y ya no pasa nada
-t-e2dcff5b = { $a0 } revocado: la conexión se cayó y ya no pasa nada
-
-# pt: álbum
-# tr: álbum
-t-e50ea0c1 = álbum
-
-# pt: álbuns
-# tr: álbumes
-t-580055a1 = álbumes
+# pt: Sistema
+# tr: Sistema
+t-af21b997 = Sistema
 
 # pt: A coleção está vazia. Baixe alguma música ou escolha a pasta da coleção em Configurações › Coleção.
 # tr: La colección está vacía. Descarga alguna música o elige la carpeta de la colección en Configuración › Colección.
@@ -4628,45 +4448,17 @@ t-22ee8b29 = La colección está vacía. Descarga alguna música o elige la carp
 # tr: Dispositivos
 t-f7b280ec = Dispositivos
 
-# pt: Aparência
-# tr: Apariencia
-t-76aa042f = Apariencia
-
 # pt: Artistas
 # tr: Artistas
 t-c1be1e9a = Artistas
-
-# pt: Atalhos do teclado
-# tr: Atajos de teclado
-t-3ec93328 = Atajos de teclado
 
 # pt: Buscar
 # tr: Buscar
 t-2123cf5d = Buscar
 
-# pt: Buscar ações, telas e faixas…
-# tr: Buscar acciones, pantallas y pistas…
-t-7e966ed2 = Buscar acciones, pantallas y pistas…
-
-# pt: Buscar neste artista
-# tr: Buscar en este artista
-t-237f7e8e = Buscar en este artista
-
-# pt: Claro
-# tr: Claro
-t-44fba952 = Claro
-
 # pt: Comunidade
 # tr: Comunidad
 t-a649e898 = Comunidad
-
-# pt: Conectar ao Last.fm
-# tr: Conectar con Last.fm
-t-5c9acc5d = Conectar con Last.fm
-
-# pt: Conectar ao ListenBrainz
-# tr: Conectar con ListenBrainz
-t-a1b10c4b = Conectar con ListenBrainz
 
 # pt: Configurações
 # tr: Configuración
@@ -4676,17 +4468,9 @@ t-049df215 = Configuración
 # tr: Copiado: pégalo donde quieras compartirlo
 t-93ec326e = Copiado: pégalo donde quieras compartirlo
 
-# pt: Cor da capa no app
-# tr: Color de la carátula en la app
-t-34886ab3 = Color de la carátula en la app
-
 # pt: Ctrl ,
 # tr: Ctrl ,
 t-01abd100 = Ctrl ,
-
-# pt: Ctrl /
-# tr: Ctrl /
-t-04abd5b9 = Ctrl /
 
 # pt: Ctrl 0
 # tr: Ctrl 0
@@ -4744,53 +4528,17 @@ t-67ac7192 = Ctrl J
 # tr: Ctrl N
 t-63ac6b46 = Ctrl N
 
-# pt: Ctrl R
-# tr: Ctrl R
-t-7fac975a = Ctrl R
-
-# pt: Ctrl S
-# tr: Ctrl S
-t-80ac98ed = Ctrl S
-
-# pt: Ctrl ←
-# tr: Ctrl ←
-t-adfa0b5c = Ctrl ←
-
-# pt: Ctrl →
-# tr: Ctrl →
-t-affa0e82 = Ctrl →
+# pt: De volta ao tempo por linha
+# tr: De vuelta al tiempo por línea
+t-0844deee = De vuelta al tiempo por línea
 
 # pt: Descobrir
 # tr: Descubrir
 t-748cee5a = Descubrir
 
-# pt: Desligar
-# tr: Desactivar
-t-864f1af6 = Desactivar
-
-# pt: Desligar o aleatório
-# tr: Desactivar el aleatorio
-t-1ae7ecce = Desactivar el aleatorio
-
-# pt: Discord: mostrar o que está tocando
-# tr: Discord: mostrar lo que suena
-t-d952f29b = Discord: mostrar lo que suena
-
-# pt: Discord: parar de mostrar
-# tr: Discord: dejar de mostrar
-t-f6d1dbfe = Discord: dejar de mostrar
-
 # pt: Embaralhando a coleção
 # tr: Reproduciendo la colección en aleatorio
 t-d1207594 = Reproduciendo la colección en aleatorio
-
-# pt: Escuro
-# tr: Oscuro
-t-5b6b1b22 = Oscuro
-
-# pt: Espaço
-# tr: Espacio
-t-2f737ead = Espacio
 
 # pt: Estatísticas
 # tr: Estadísticas
@@ -4800,121 +4548,33 @@ t-3ddc1dd5 = Estadísticas
 # tr: Cinta
 t-4afa2974 = Cinta
 
-# pt: Faixa anterior
-# tr: Pista anterior
-t-ca8f6ea8 = Pista anterior
-
 # pt: Faixas
 # tr: Pistas
 t-b27d2c19 = Pistas
-
-# pt: Fazer backup das estrelas e do “amei”
-# tr: Hacer copia de las estrellas y de los favoritos
-t-711fd66f = Hacer copia de las estrellas y de los favoritos
 
 # pt: Feedback
 # tr: Comentarios
 t-3055fe22 = Comentarios
 
-# pt: Filtrar
-# tr: Filtrar
-t-942015e5 = Filtrar
-
-# pt: Filtrar artistas
-# tr: Filtrar artistas
-t-cbf37c48 = Filtrar artistas
-
-# pt: Filtrar faixas
-# tr: Filtrar pistas
-t-158cb773 = Filtrar pistas
-
-# pt: Filtrar gêneros
-# tr: Filtrar géneros
-t-5bbaa3c0 = Filtrar géneros
-
-# pt: Filtrar álbuns
-# tr: Filtrar álbumes
-t-d03bed5f = Filtrar álbumes
-
 # pt: Gêneros
 # tr: Géneros
 t-b62bdb1a = Géneros
-
-# pt: Importar playlist
-# tr: Importar playlist
-t-37c4b2cb = Importar playlist
 
 # pt: Início
 # tr: Inicio
 t-22a5c71f = Inicio
 
-# pt: Ir para
-# tr: Ir a
-t-a3eabd50 = Ir a
-
-# pt: LRCLIB
-# tr: LRCLIB
-t-58173947 = LRCLIB
-
-# pt: Last.fm, ListenBrainz, Discord, downloads, Windows
-# tr: Last.fm, ListenBrainz, Discord, descargas, Windows
-t-e9a26c25 = Last.fm, ListenBrainz, Discord, descargas, Windows
-
-# pt: Ligar
-# tr: Activar
-t-8ebba5cc = Activar
-
-# pt: Ligar o aleatório
-# tr: Activar el aleatorio
-t-9d1f4b44 = Activar el aleatorio
-
-# pt: M3U8, XSPF, CSV, JSON, TXT
-# tr: M3U8, XSPF, CSV, JSON, TXT
-t-07ff8921 = M3U8, XSPF, CSV, JSON, TXT
-
-# pt: Manter a taxa entre faixas
-# tr: Mantener la frecuencia entre pistas
-t-e77d5b55 = Mantener la frecuencia entre pistas
-
 # pt: Modo compartilhado: o Windows mistura o som dos apps.
 # tr: Modo compartido: Windows mezcla el sonido de las apps.
 t-e9783ae6 = Modo compartido: Windows mezcla el sonido de las apps.
-
-# pt: Modo exclusivo (bit-perfect)
-# tr: Modo exclusivo (bit-perfect)
-t-bb099b5c = Modo exclusivo (bit-perfect)
 
 # pt: Modo exclusivo: o app fala direto com a placa. Os sons da interface ficam mudos.
 # tr: Modo exclusivo: la app habla directo con la tarjeta de sonido. Los sonidos de la interfaz se silencian.
 t-1f0a0c7d = Modo exclusivo: la app habla directo con la tarjeta de sonido. Los sonidos de la interfaz se silencian.
 
-# pt: Mudar a repetição
-# tr: Cambiar la repetición
-t-366bff27 = Cambiar la repetición
-
-# pt: Nada tocando agora.
-# tr: No suena nada ahora.
-t-43475c93 = No suena nada ahora.
-
-# pt: Nome
-# tr: Nombre
-t-20569a90 = Nombre
-
 # pt: Notificações
 # tr: Notificaciones
 t-48b74a06 = Notificaciones
-
-# pt: Nova lista inteligente
-# tr: Nueva lista inteligente
-t-d27d80fc = Nueva lista inteligente
-
-# pt: Nova pasta de playlists
-# tr: Nueva carpeta de playlists
-t-40c4b200 = Nueva carpeta de playlists
-
-# pt: Nova playlist
-# tr: Nueva playlist
-t-338a3033 = Nueva playlist
 
 # pt: Não achei o arquivo de “{nome}”. Ele foi movido ou apagado?
 # tr: No encontré el archivo de “{nome}”. ¿Lo movieron o lo borraron?
@@ -4932,21 +4592,9 @@ t-5ee9411c = No se pudo reproducir esta canción.
 # tr: No se pudo reproducir “{nome}”. El archivo puede estar dañado.
 t-bbd8367c = No se pudo reproducir “{ $nome }”. El archivo puede estar dañado.
 
-# pt: O que você quer ouvir?
-# tr: ¿Qué quieres escuchar?
-t-ffd0e2a7 = ¿Qué quieres escuchar?
-
-# pt: Ouvir o som “{a0}”
-# tr: Escuchar el sonido “{a0}”
-t-a250a1b8 = Escuchar el sonido “{ $a0 }”
-
 # pt: Pastas
 # tr: Carpetas
 t-308b9ee5 = Carpetas
-
-# pt: Pausar
-# tr: Pausar
-t-dc1d8f69 = Pausar
 
 # pt: Playlists
 # tr: Playlists
@@ -4956,89 +4604,17 @@ t-3c235368 = Playlists
 # tr: Plugins
 t-847d7bcb = Plugins
 
-# pt: Postas na fila
-# tr: Puestas en la cola
-t-6220a706 = Puestas en la cola
-
-# pt: Preto
-# tr: Negro
-t-da699cdb = Negro
-
-# pt: Próxima faixa
-# tr: Pista siguiente
-t-48ec29c7 = Pista siguiente
-
-# pt: Recentes
-# tr: Recientes
-t-84b09776 = Recientes
-
-# pt: Reduzir movimento
-# tr: Reducir movimiento
-t-dc7ce27e = Reducir movimiento
-
 # pt: Repetidas
 # tr: Repetidas
 t-834ed084 = Repetidas
-
-# pt: Restaurar backup das estrelas e do “amei”
-# tr: Restaurar la copia de las estrellas y de los favoritos
-t-86c96e2c = Restaurar la copia de las estrellas y de los favoritos
-
-# pt: Sair do Last.fm
-# tr: Cerrar sesión en Last.fm
-t-9a0ac19c = Cerrar sesión en Last.fm
-
-# pt: Sair do ListenBrainz
-# tr: Cerrar sesión en ListenBrainz
-t-e2a67d98 = Cerrar sesión en ListenBrainz
-
-# pt: Saída de áudio
-# tr: Salida de audio
-t-e0b92ea2 = Salida de audio
-
-# pt: Serviços
-# tr: Servicios
-t-d2f263e4 = Servicios
-
-# pt: Serviços e integração
-# tr: Servicios e integración
-t-39622b10 = Servicios e integración
-
-# pt: Sistema
-# tr: Sistema
-t-af21b997 = Sistema
-
-# pt: Sons
-# tr: Sonidos
-t-7d8b39b8 = Sonidos
-
-# pt: Sons da interface
-# tr: Sonidos de la interfaz
-t-6d702168 = Sonidos de la interfaz
 
 # pt: Soulseek
 # tr: Soulseek
 t-31bf1546 = Soulseek
 
-# pt: Tema: {a0}
-# tr: Tema: {a0}
-t-e5bce5e9 = Tema: { $a0 }
-
 # pt: Tocando agora
 # tr: Reproduciendo ahora
 t-2c924b6f = Reproduciendo ahora
-
-# pt: Tocar
-# tr: Reproducir
-t-ef09ca9a = Reproducir
-
-# pt: Tocar a coleção no aleatório
-# tr: Reproducir la colección en aleatorio
-t-5a237e65 = Reproducir la colección en aleatorio
-
-# pt: Tocar a seguir
-# tr: Reproducir a continuación
-t-02a263b4 = Reproducir a continuación
 
 # pt: Trazer do Spotify
 # tr: Traer desde Spotify
@@ -5052,1713 +4628,81 @@ t-862a694f = Tutorial
 # tr: Verificaciones
 t-cbf8ea2e = Verificaciones
 
-# pt: Wikipédia e Wikimedia Commons
-# tr: Wikipedia y Wikimedia Commons
-t-25b0411e = Wikipedia y Wikimedia Commons
-
-# pt: agora: a fila toda
-# tr: ahora: toda la cola
-t-bc2d4f6c = ahora: toda la cola
-
-# pt: agora: desligada
-# tr: ahora: desactivada
-t-c08f315b = ahora: desactivada
-
-# pt: agora: uma faixa
-# tr: ahora: una pista
-t-f34f409d = ahora: una pista
-
-# pt: em uso
-# tr: en uso
-t-c9f42892 = en uso
-
-# pt: faixa
-# tr: pista
-t-d14c07b0 = pista
-
-# pt: faixa toca
-# tr: pista suena
-t-bc818afd = pista suena
-
-# pt: faixas
-# tr: pistas
-t-3db037f9 = pistas
-
-# pt: faixas tocam
-# tr: pistas suenan
-t-bec38de5 = pistas suenan
-
-# pt: regras que se atualizam sozinhas
-# tr: reglas que se actualizan solas
-t-471b85a5 = reglas que se actualizan solas
-
-# pt: salva um JSON
-# tr: guarda un JSON
-t-75315cf2 = guarda un JSON
-
-# pt: scrobbling aberto
-# tr: scrobbling abierto
-t-c159071d = scrobbling abierto
-
-# pt: scrobbling e “amei”
-# tr: scrobbling y favoritos
-t-0a49dee2 = scrobbling y favoritos
-
-# pt: {a0} faixas
-# tr: {a0} pistas
-t-5c4caf66 = { $a0 } pistas
-
-# pt: {a0} fotos e resumos de artistas
-# tr: {a0} fotos y biografías de artistas
-t-93f32872 = { $a0 } fotos y biografías de artistas
-
-# pt: {a0} o download de letras
-# tr: {a0} la descarga de letras
-t-3e7047f9 = { $a0 } la descarga de letras
-
-# pt: {a0} o ícone na área de notificação
-# tr: {a0} el icono del área de notificación
-t-0ac3c4fc = { $a0 } el icono del área de notificación
-
-# pt: {n} {a0} no fim da fila
-# tr: {n} {a0} al final de la cola
-t-26175fea = { $n } { $a0 } al final de la cola
-
 # pt: Álbuns
 # tr: Álbumes
 t-e5ac3781 = Álbumes
 
-# pt: “{nome}” fora da fila
-# tr: “{nome}” quitada de la cola
-t-e3f73788 = “{ $nome }” quitada de la cola
+# pt: 4 faixas
+# tr: 4 pistas
+t-303330a5 = 4 pistas
+
+# pt: Ao Vivo
+# tr: En Vivo
+t-71a67031 = En Vivo
+
+# pt: Artista da Bancada
+# tr: Artista del Banco de Pruebas
+t-ff1a69ce = Artista del Banco de Pruebas
+
+# pt: Duas Gravações
+# tr: Dos Grabaciones
+t-79d7a97d = Dos Grabaciones
+
+# pt: Dummy
+# tr: Dummy
+t-5e27297b = Dummy
+
+# pt: Estúdio
+# tr: Estudio
+t-9279ba8a = Estudio
+
+# pt: Instalar todos
+# tr: Instalar todos
+t-bc3778c2 = Instalar todos
+
+# pt: Instalar {n} plugins?
+# tr: ¿Instalar {n} plugins?
+t-d1a9d4f0 = ¿Instalar { $n } plugins?
+
+# pt: Legião Urbana - Tempo Perdido
+# tr: Legião Urbana - Tempo Perdido
+t-3352a3a5 = Legião Urbana - Tempo Perdido
+
+# pt: Mais de um minuto
+# tr: Más de un minuto
+t-c05f1c5a = Más de un minuto
+
+# pt: Os Paralamas do Sucesso - Lanterna dos Afogados
+# tr: Os Paralamas do Sucesso - Lanterna dos Afogados
+t-6b6dcaad = Os Paralamas do Sucesso - Lanterna dos Afogados
+
+# pt: Para a estrada
+# tr: Para la carretera
+t-fa45ff46 = Para la carretera
+
+# pt: Portishead
+# tr: Portishead
+t-5b8dc864 = Portishead
+
+# pt: Rock nacional
+# tr: Rock nacional
+t-57d1e131 = Rock nacional
+
+# pt: Third
+# tr: Third
+t-1230b6de = Third
+
+# pt: Titãs - Epitáfio
+# tr: Titãs - Epitáfio
+t-1c969a74 = Titãs - Epitáfio
+
+# pt: achei aquela prensagem japonesa que você procurava
+# tr: encontré aquella edición japonesa que buscabas
+t-07ce1c1e = encontré aquella edición japonesa que buscabas
 
 # pt: Sincronizada
 # tr: Sincronizada
 t-31adee86 = Sincronizada
-
-# pt: Adicionar à fila
-# tr: Añadir a la cola
-t-aab47f86 = Añadir a la cola
-
-# pt: Adicionar à playlist
-# tr: Añadir a la playlist
-t-4a204bfa = Añadir a la playlist
-
-# pt: Amar
-# tr: Marcar como favorita
-t-c6a923ac = Marcar como favorita
-
-# pt: Baixar no celular
-# tr: Descargar al móvil
-t-5b02bc87 = Descargar al móvil
-
-# pt: Certo, menos disso nesta rádio
-# tr: Entendido, menos de eso en esta radio
-t-543a58c5 = Entendido, menos de eso en esta radio
-
-# pt: Começar rádio
-# tr: Iniciar radio
-t-bc684766 = Iniciar radio
-
-# pt: Compartilhar
-# tr: Compartir
-t-7de96f2d = Compartir
-
-# pt: Créditos
-# tr: Créditos
-t-cc59aabb = Créditos
-
-# pt: Desligar a rádio
-# tr: Desactivar la radio
-t-cc8c99f9 = Desactivar la radio
-
-# pt: Ir para o artista
-# tr: Ir al artista
-t-4e35cdc3 = Ir al artista
-
-# pt: Ir para o álbum
-# tr: Ir al álbum
-t-3c3e3b3b = Ir al álbum
-
-# pt: Miniplayer
-# tr: Minirreproductor
-t-a89a1cd3 = Minirreproductor
-
-# pt: Mostrar a faixa de novo
-# tr: Mostrar la pista de nuevo
-t-640619ee = Mostrar la pista de nuevo
-
-# pt: Mostrar na pasta
-# tr: Mostrar en la carpeta
-t-bc2c2bfb = Mostrar en la carpeta
-
-# pt: Não achei faixas parecidas na biblioteca
-# tr: No encontré pistas parecidas en la biblioteca
-t-e67ef9c3 = No encontré pistas parecidas en la biblioteca
-
-# pt: Não curti (pular e evitar)
-# tr: No me gusta (omitir y evitar)
-t-afcf874e = No me gusta (omitir y evitar)
-
-# pt: Ocultar faixa
-# tr: Ocultar pista
-t-4b40092a = Ocultar pista
-
-# pt: Rádio de {a0}
-# tr: Radio de {a0}
-t-01d1b0f9 = Radio de { $a0 }
-
-# pt: Rádio desligada; a fila fica como está
-# tr: Radio desactivada; la cola se queda como está
-t-2bfac52e = Radio desactivada; la cola se queda como está
-
-# pt: Salva em Salvos
-# tr: Guardada en Guardados
-t-a4f78c40 = Guardada en Guardados
-
-# pt: Salvar
-# tr: Guardar
-t-488bf894 = Guardar
-
-# pt: Tirar do Amei
-# tr: Quitar de Favoritas
-t-296a9208 = Quitar de Favoritas
-
-# pt: Toque uma faixa da biblioteca para começar uma rádio
-# tr: Reproduce una pista de la biblioteca para iniciar una radio
-t-9adf481e = Reproduce una pista de la biblioteca para iniciar una radio
-
-# pt: {a0}: {n} faixas a seguir
-# tr: {a0}: {n} pistas a continuación
-t-1cab335a = { $a0 }: { $n } pistas a continuación
-
-# pt: Fixado na Biblioteca
-# tr: Fijado en la Biblioteca
-t-2d069d91 = Fijado en la Biblioteca
-
-# pt: Anos {a0}
-# tr: Años {a0}
-t-9f3d16ef = Años { $a0 }
-
-# pt: Catálogo
-# tr: Catálogo
-t-8f98eb48 = Catálogo
-
-# pt: Chegou agora
-# tr: Recién llegado
-t-ab1087c2 = Recién llegado
-
-# pt: Esquecidas
-# tr: Olvidadas
-t-ea41f20e = Olvidadas
-
-# pt: Na coleção e nunca tocados
-# tr: En la colección y nunca reproducidas
-t-6fc00579 = En la colección y nunca reproducidas
-
-# pt: Nunca tocadas
-# tr: Nunca reproducidas
-t-09ebbf6d = Nunca reproducidas
-
-# pt: Os álbuns que entraram por último na coleção
-# tr: Los álbumes que entraron más recientemente en la colección
-t-05d97ecc = Los álbumes que entraron más recientemente en la colección
-
-# pt: Pelo ano do álbum, os mais ouvidos primeiro
-# tr: Por año del álbum, los más escuchados primero
-t-7cae010e = Por año del álbum, los más escuchados primero
-
-# pt: Tudo
-# tr: Todo
-t-14da8447 = Todo
-
-# pt: Você ouvia, mas faz mais de seis meses que não toca
-# tr: Los escuchabas, pero hace más de seis meses que no suenan
-t-e36ee1d7 = Los escuchabas, pero hace más de seis meses que no suenan
-
-# pt: Aviso quando sair disco novo de {nome}
-# tr: Te aviso cuando salga un disco nuevo de {nome}
-t-a62f1404 = Te aviso cuando salga un disco nuevo de { $nome }
-
-# pt: Copie o link de uma música ou de um álbum e tente de novo
-# tr: Copia el enlace de una canción o de un álbum e inténtalo de nuevo
-t-2d471a7d = Copia el enlace de una canción o de un álbum e inténtalo de nuevo
-
-# pt: Lendo a playlist…
-# tr: Leyendo la playlist…
-t-c9845b64 = Leyendo la playlist…
-
-# pt: Link recebido: vendo que música é
-# tr: Enlace recibido: viendo qué música es
-t-e21f9ed5 = Enlace recibido: viendo qué música es
-
-# pt: Não consegui ler esta playlist: {e}
-# tr: No pude leer esta playlist: {e}
-t-047339fc = No pude leer esta playlist: { $e }
-
-# pt: Não deu para gravar: {e}
-# tr: No se pudo guardar: {e}
-t-7dc8589a = No se pudo guardar: { $e }
-
-# pt: Pedindo as músicas da playlist
-# tr: Pidiendo las canciones de la playlist
-t-190a10d0 = Pidiendo las canciones de la playlist
-
-# pt: Pedindo as {a0} músicas da playlist
-# tr: Pidiendo las {a0} canciones de la playlist
-t-58dd8b0d = Pidiendo las { $a0 } canciones de la playlist
-
-# pt: disco novo
-# tr: disco nuevo
-t-d7c957f7 = disco nuevo
-
-# pt: discos novos
-# tr: discos nuevos
-t-bc93d8cf = discos nuevos
-
-# pt: {a0} de quem você acompanha: veja em Buscar
-# tr: {a0} de quienes sigues: míralo en Buscar
-t-e6df3fa6 = { $a0 } de quienes sigues: míralo en Buscar
-
-# pt: “{titulo}” pedido: a esteira busca e baixa
-# tr: “{titulo}” solicitado: la Cinta lo busca y lo descarga
-t-017d1198 = “{ $titulo }” solicitado: la Cinta lo busca y lo descarga
-
-# pt: A esteira está desligada
-# tr: La Cinta está desactivada
-t-aec9aa37 = La Cinta está desactivada
-
-# pt: A esteira não respondeu; tente de novo
-# tr: La Cinta no respondió; inténtalo de nuevo
-t-a057f85d = La Cinta no respondió; inténtalo de nuevo
-
-# pt: Arquivo danificado
-# tr: Archivo dañado
-t-85dc69e2 = Archivo dañado
-
-# pt: Já pedido à esteira: acompanhe na tela Esteira
-# tr: Ya pedido a la Cinta: síguelo en la pantalla Cinta
-t-5f7d0da0 = Ya pedido a la Cinta: síguelo en la pantalla Cinta
-
-# pt: Lista copiada: {a0}
-# tr: Lista copiada: {a0}
-t-fa9d666e = Lista copiada: { $a0 }
-
-# pt: Não há plugin de baixar ligado, e o Soulseek não está conectado
-# tr: No hay ningún plugin de descarga activado y Soulseek no está conectado
-t-f560d72f = No hay ningún plugin de descarga activado y Soulseek no está conectado
-
-# pt: Procurando versão sem perdas de {a0}: a antiga só sai quando a nova chegar e passar na verificação (acompanhe na tela Esteira)
-# tr: Buscando una versión realmente sin pérdida de {a0}: la antigua solo se va cuando la nueva llega y pasa la verificación (síguelo en la pantalla Cinta)
-t-213d6c56 = Buscando una versión realmente sin pérdida de { $a0 }: la antigua solo se va cuando la nueva llega y pasa la verificación (síguelo en la pantalla Cinta)
-
-# pt: Procurando versão sem perdas de {a0}: a nova entra na coleção, e o seu arquivo fica onde está
-# tr: Buscando una versión sin pérdida de {a0}: la nueva entra en la colección y tu archivo se queda donde está
-t-81add93e = Buscando una versión sin pérdida de { $a0 }: la nueva entra en la colección y tu archivo se queda donde está
-
-# pt: arquivo
-# tr: archivo
-t-0fe3622c = archivo
-
-# pt: arquivos
-# tr: archivos
-t-61f3db8d = archivos
-
-# pt: {falta}: abrindo a busca do Soulseek para você escolher
-# tr: {falta}: abriendo la búsqueda de Soulseek para que elijas
-t-038cef45 = { $falta }: abriendo la búsqueda de Soulseek para que elijas
-
-# pt: : 1 filtro, exato
-# tr: : 1 filtro, exacto
-t-e20f4b8d = : 1 filtro, exacto
-
-# pt: : {n} filtros, exatos
-# tr: : {n} filtros, exactos
-t-babec5f8 = : { $n } filtros, exactos
-
-# pt: ; 1 filtro que não é pico nem prateleira ficou de fora
-# tr: ; se omitió 1 filtro que no es pico ni estante
-t-aa33be30 = ; se omitió 1 filtro que no es pico ni estante
-
-# pt: ; as 10 bandas ficam a ±{a0_f} dB do perfil
-# tr: ; las 10 bandas quedan a ±{a0_f} dB del perfil
-t-974a7e45 = ; las 10 bandas quedan a ±{ $a0_f } dB del perfil
-
-# pt: ; {n} filtros que não são pico nem prateleira ficaram de fora
-# tr: ; se omitieron {n} filtros que no son picos ni estantes
-t-61da73fd = ; se omitieron { $n } filtros que no son picos ni estantes
-
-# pt: A área de transferência está vazia. Copie o texto do ParametricEQ ou do GraphicEQ do AutoEQ.
-# tr: El portapapeles está vacío. Copia el texto de ParametricEQ o de GraphicEQ de AutoEQ.
-t-18e91240 = El portapapeles está vacío. Copia el texto de ParametricEQ o de GraphicEQ de AutoEQ.
-
-# pt: Abrir arquivo do AutoEQ…
-# tr: Abrir archivo de AutoEQ…
-t-e19e01ea = Abrir archivo de AutoEQ…
-
-# pt: Acessibilidade
-# tr: Accesibilidad
-t-87e1635f = Accesibilidad
-
-# pt: Acústico
-# tr: Acústica
-t-1a71ebec = Acústica
-
-# pt: Adicionar à coleção
-# tr: Añadir a la colección
-t-e069843a = Añadir a la colección
-
-# pt: Agora é uma pasta só: {p}. Nenhum arquivo saiu do lugar.
-# tr: Ahora es una sola carpeta: {p}. No se movió ningún archivo.
-t-c4dbbc7a = Ahora es una sola carpeta: { $p }. No se movió ningún archivo.
-
-# pt: Alt+
-# tr: Alt+
-t-b2f68f75 = Alt+
-
-# pt: Anterior
-# tr: Anterior
-t-7f5df705 = Anterior
-
-# pt: As pastas voltaram a ser como antes.
-# tr: Las carpetas volvieron a ser como antes.
-t-85c74add = Las carpetas volvieron a ser como antes.
-
-# pt: As próximas estrelas vão também para os arquivos (FLAC, Ogg, MP3, WAV). As antigas ficam só no banco.
-# tr: Las próximas estrellas también se guardan en los archivos (FLAC, Ogg, MP3, WAV). Las antiguas quedan solo en la base de datos.
-t-c921754a = Las próximas estrellas también se guardan en los archivos (FLAC, Ogg, MP3, WAV). Las antiguas quedan solo en la base de datos.
-
-# pt: Aumentar o volume
-# tr: Subir el volumen
-t-b0b4dcf9 = Subir el volumen
-
-# pt: AutoEQ de “{nome}” aplicado
-# tr: AutoEQ de “{nome}” aplicado
-t-40367b46 = AutoEQ de “{ $nome }” aplicado
-
-# pt: AutoEQ · {nome}
-# tr: AutoEQ · {nome}
-t-b3995e56 = AutoEQ · { $nome }
-
-# pt: Automático
-# tr: Automático
-t-aabe9118 = Automático
-
-# pt: Avançado
-# tr: Avanzado
-t-1fd4f743 = Avanzado
-
-# pt: Azul
-# tr: Azul
-t-cba84f3b = Azul
-
-# pt: Baixo
-# tr: Abajo
-t-bb9b5cbe = Abajo
-
-# pt: Ciano
-# tr: Cian
-t-76eb05bf = Cian
-
-# pt: Cima
-# tr: Arriba
-t-745543ff = Arriba
-
-# pt: Clássica
-# tr: Clásica
-t-29b7e0ff = Clásica
-
-# pt: Colar perfil do AutoEQ
-# tr: Pegar perfil de AutoEQ
-t-db5bf952 = Pegar perfil de AutoEQ
-
-# pt: Coleção
-# tr: Colección
-t-c27d48d9 = Colección
-
-# pt: Coleção atualizada: {n} novas, {m} alteradas, {x} saíram.
-# tr: Colección actualizada: {n} nuevas, {m} modificadas, {x} eliminadas.
-t-59db8794 = Colección actualizada: { $n } nuevas, { $m } modificadas, { $x } eliminadas.
-
-# pt: Coleção em dia: nada mudou nas pastas.
-# tr: Colección al día: nada cambió en las carpetas.
-t-0bce394d = Colección al día: nada cambió en las carpetas.
-
-# pt: Conexão, pareamento, nome do PC e o que não vai
-# tr: Conexión, emparejamiento, nombre del PC y lo que no va
-t-45fe5ef8 = Conexión, emparejamiento, nombre del PC y lo que no va
-
-# pt: Conta, rede, pastas, transferências, conversas e avisos
-# tr: Cuenta, red, carpetas, transferencias, chats y avisos
-t-80035e58 = Cuenta, red, carpetas, transferencias, chats y avisos
-
-# pt: Contas e downloads em segundo plano
-# tr: Cuentas y descargas en segundo plano
-t-5c493904 = Cuentas y descargas en segundo plano
-
-# pt: Ctrl+
-# tr: Ctrl+
-t-0d8b9c7d = Ctrl+
-
-# pt: Delete
-# tr: Delete
-t-5797ea6a = Delete
-
-# pt: Diminuir o volume
-# tr: Bajar el volumen
-t-09dfa333 = Bajar el volumen
-
-# pt: Direita
-# tr: Derecha
-t-4e4a67ed = Derecha
-
-# pt: Do sistema ({a0})
-# tr: Del sistema ({a0})
-t-56912e0e = Del sistema ({ $a0 })
-
-# pt: Dopamine, Nicotine+, Audiophile antigo: simular, trazer e desfazer
-# tr: Dopamine, Nicotine+, Audiophile antiguo: simular, traer y deshacer
-t-a56762b2 = Dopamine, Nicotine+, Audiophile antiguo: simular, traer y deshacer
-
-# pt: Eletrônica
-# tr: Electrónica
-t-8e203127 = Electrónica
-
-# pt: End
-# tr: End
-t-cf93764a = End
-
-# pt: Endereço das atualizações
-# tr: Dirección de las actualizaciones
-t-7c23cdea = Dirección de las actualizaciones
-
-# pt: Escreva alguma coisa.
-# tr: Escribe algo.
-t-2fdeb596 = Escribe algo.
-
-# pt: Esquerda
-# tr: Izquierda
-t-000d480b = Izquierda
-
-# pt: Essa pasta já está na coleção (ou dentro de uma que está).
-# tr: Esa carpeta ya está en la colección (o dentro de una que lo está).
-t-7ffb25c1 = Esa carpeta ya está en la colección (o dentro de una que lo está).
-
-# pt: Essa pasta não serve: ela guarda também as suas coisas, e o Soulseek compartilharia todo áudio que houver nela, até as suas gravações. Escolha uma pasta só de música, ou crie uma nova.
-# tr: Esta carpeta no sirve: también guarda tus cosas, y Soulseek compartiría todo el audio que haya en ella, incluso tus grabaciones. Elige una carpeta solo de música, o crea una nueva.
-t-e78703b4 = Esta carpeta no sirve: también guarda tus cosas, y Soulseek compartiría todo el audio que haya en ella, incluso tus grabaciones. Elige una carpeta solo de música, o crea una nueva.
-
-# pt: Grande
-# tr: Grande
-t-975dcea8 = Grande
-
-# pt: Home
-# tr: Home
-t-52f50eae = Home
-
-# pt: Importar
-# tr: Importar
-t-faa80647 = Importar
-
-# pt: Insert
-# tr: Insert
-t-0f317948 = Insert
-
-# pt: Já está na lista.
-# tr: Ya está en la lista.
-t-a96d12ed = Ya está en la lista.
-
-# pt: Laranja
-# tr: Naranja
-t-4f91b7be = Naranja
-
-# pt: Letras, dados, links e downloads por programas à parte
-# tr: Letras, datos, enlaces y descargas mediante programas aparte
-t-b0ebe61a = Letras, datos, enlaces y descargas mediante programas aparte
-
-# pt: Ligado
-# tr: Activado
-t-7488843b = Activado
-
-# pt: Maior
-# tr: Mayor
-t-90114a6b = Mayor
-
-# pt: Mais agudos
-# tr: Más agudos
-t-e84354ea = Más agudos
-
-# pt: Mais graves
-# tr: Más graves
-t-b12e543b = Más graves
-
-# pt: Menor
-# tr: Menor
-t-677ca93a = Menor
-
-# pt: Menos agudos
-# tr: Menos agudos
-t-c508ada0 = Menos agudos
-
-# pt: Menos graves
-# tr: Menos graves
-t-3fbd3c75 = Menos graves
-
-# pt: Migração
-# tr: Migración
-t-f90fe392 = Migración
-
-# pt: No máximo {n} filtros
-# tr: Como máximo {n} filtros
-t-cf514d49 = Como máximo { $n } filtros
-
-# pt: Nome do PC nos aparelhos
-# tr: Nombre del PC en los dispositivos
-t-d5ff3539 = Nombre del PC en los dispositivos
-
-# pt: Nome que nunca se separa
-# tr: Nombre que nunca se separa
-t-65ae70ca = Nombre que nunca se separa
-
-# pt: Normal
-# tr: Normal
-t-58de2772 = Normal
-
-# pt: Novo separador de artistas
-# tr: Nuevo separador de artistas
-t-17e36570 = Nuevo separador de artistas
-
-# pt: Nunca
-# tr: Nunca
-t-d8464a9a = Nunca
-
-# pt: Não consegui abrir o arquivo: {e}
-# tr: No se pudo abrir el archivo: {e}
-t-c490d0fe = No se pudo abrir el archivo: { $e }
-
-# pt: Não deu para atualizar a coleção: {e}
-# tr: No se pudo actualizar la colección: {e}
-t-b95474a5 = No se pudo actualizar la colección: { $e }
-
-# pt: Não deu para criar o pacote: {e}
-# tr: No se pudo crear el paquete: {e}
-t-3317e9dd = No se pudo crear el paquete: { $e }
-
-# pt: Não deu para gerar o pacote: {e}
-# tr: No se pudo generar el paquete: {e}
-t-361abe6b = No se pudo generar el paquete: { $e }
-
-# pt: Não deu para ler o perfil: {e}.
-# tr: No se pudo leer el perfil: {e}.
-t-697d9acd = No se pudo leer el perfil: { $e }.
-
-# pt: Não deu para recomeçar o app: {e}
-# tr: No se pudo reiniciar la app: {e}
-t-861a66a3 = No se pudo reiniciar la app: { $e }
-
-# pt: O Windows não deixa gravar nessa pasta: dá para ouvir o que está nela, mas o que você baixar não vai chegar. Prefira outra.
-# tr: Windows no deja escribir en esta carpeta: puedes escuchar lo que hay en ella, pero lo que descargues no llegará. Elige otra.
-t-d0b93886 = Windows no deja escribir en esta carpeta: puedes escuchar lo que hay en ella, pero lo que descargues no llegará. Elige otra.
-
-# pt: O Windows não ligou o IPv6
-# tr: Windows no activó el IPv6
-t-3d1f28ba = Windows no activó el IPv6
-
-# pt: O do Windows
-# tr: El de Windows
-t-9d1df9e2 = El de Windows
-
-# pt: O endereço precisa começar com https://
-# tr: La dirección debe empezar con https://
-t-482c0ec8 = La dirección debe empezar con https://
-
-# pt: O nome da pasta em Para o celular (Podcasts) ou o caminho (Rock/Antigos)
-# tr: El nombre de la carpeta en Para el celular (Podcasts) o la ruta (Rock/Antiguos)
-t-0b400676 = El nombre de la carpeta en Para el celular (Podcasts) o la ruta (Rock/Antiguos)
-
-# pt: O nome inteiro, como aparece: Simon & Garfunkel
-# tr: El nombre completo, tal como aparece: Simon & Garfunkel
-t-ed5d4e4b = El nombre completo, tal como aparece: Simon & Garfunkel
-
-# pt: O nome novo vale quando o canal religar
-# tr: El nombre nuevo se aplica cuando el canal se reactive
-t-6e7eb9ed = El nombre nuevo se aplica cuando el canal se reactive
-
-# pt: O que aparece enquanto toca, letras e estrelas
-# tr: Lo que se muestra mientras suena, letras y estrellas
-t-dc763a07 = Lo que se muestra mientras suena, letras y estrellas
-
-# pt: Opacidade
-# tr: Opacidad
-t-2f40c651 = Opacidad
-
-# pt: Pacote criado. Edite o tokens.toml e salve: o app aplica na hora.
-# tr: Paquete creado. Edita tokens.toml y guarda: la app lo aplica al instante.
-t-dbd8d1e0 = Paquete creado. Edita tokens.toml y guarda: la app lo aplica al instante.
-
-# pt: Pacote de diagnóstico pronto
-# tr: Paquete de diagnóstico listo
-t-31f96f95 = Paquete de diagnóstico listo
-
-# pt: Padrão do Audiophile
-# tr: Predeterminado de Audiophile
-t-ec391d36 = Predeterminado de Audiophile
-
-# pt: Padrão do Windows
-# tr: Predeterminado de Windows
-t-64235f8d = Predeterminado de Windows
-
-# pt: PageDown
-# tr: PageDown
-t-c13511be = PageDown
-
-# pt: PageUp
-# tr: PageUp
-t-3e3d06ab = PageUp
-
-# pt: Palavra ignorada ao ordenar
-# tr: Palabra ignorada al ordenar
-t-800dd4f0 = Palabra ignorada al ordenar
-
-# pt: Pasta da coleção
-# tr: Carpeta de la colección
-t-3da4a715 = Carpeta de la colección
-
-# pt: Pasta que não vai aos aparelhos
-# tr: Carpeta que no va a los dispositivos
-t-43e3e89c = Carpeta que no va a los dispositivos
-
-# pt: Pastas, artistas e telas
-# tr: Carpetas, artistas y pantallas
-t-463e9480 = Carpetas, artistas y pantallas
-
-# pt: Pastas, conferência, conversão, metadados e curadoria
-# tr: Carpetas, verificación, conversión, metadatos y curaduría
-t-fec31eac = Carpetas, verificación, conversión, metadatos y curaduría
-
-# pt: Plano
-# tr: Plana
-t-a4c58c67 = Plana
-
-# pt: Por exemplo: feat.  ·  ft.  ·  &  ·  ;  (com espaços em volta, se precisar)
-# tr: Por ejemplo: feat.  ·  ft.  ·  &  ·  ;  (con espacios alrededor, si hace falta)
-t-a38598b2 = Por ejemplo: feat.  ·  ft.  ·  &  ·  ;  (con espacios alrededor, si hace falta)
-
-# pt: Pré-amplificação
-# tr: Preamplificación
-t-f8ead167 = Preamplificación
-
-# pt: Próxima
-# tr: Siguiente
-t-15b7d664 = Siguiente
-
-# pt: Registros, dados e desempenho
-# tr: Registros, datos y rendimiento
-t-49f3af11 = Registros, datos y rendimiento
-
-# pt: Relay próprio
-# tr: Relay propio
-t-a19dc6c4 = Relay propio
-
-# pt: Reprodução
-# tr: Reproducción
-t-240131ad = Reproducción
-
-# pt: Rosa
-# tr: Rosa
-t-946e6a72 = Rosa
-
-# pt: Saída, transições, volume igual e equalizador
-# tr: Salida, transiciones, volumen uniforme y ecualizador
-t-4a19dac9 = Salida, transiciones, volumen uniforme y ecualizador
-
-# pt: Sempre
-# tr: Siempre
-t-d1b5c8e1 = Siempre
-
-# pt: Shift+
-# tr: Shift+
-t-f08e8d24 = Shift+
-
-# pt: Tamanho da letra
-# tr: Tamaño de la letra
-t-881ba71a = Tamaño de la letra
-
-# pt: Tema, cor e tamanho
-# tr: Tema, color y tamaño
-t-e0d02eeb = Tema, color y tamaño
-
-# pt: Tocar ou pausar
-# tr: Reproducir o pausar
-t-7ccc577a = Reproducir o pausar
-
-# pt: Toque, texto, contraste, foco e movimento
-# tr: Toque, texto, contraste, foco y movimiento
-t-d8ac5c84 = Toque, texto, contraste, foco y movimiento
-
-# pt: Transição entre faixas
-# tr: Transición entre canciones
-t-62c23a03 = Transición entre canciones
-
-# pt: Uma fonte do pacote de tema não carregou; usando a Figtree.
-# tr: Una fuente del paquete de tema no se cargó; se usa Figtree.
-t-b5a4f7e6 = Una fuente del paquete de tema no se cargó; se usa Figtree.
-
-# pt: Uma palavra: The, Los, Os…
-# tr: Una palabra: The, Los, Os…
-t-00793552 = Una palabra: The, Los, Os…
-
-# pt: Use Ctrl, Alt ou Win junto com uma letra, número, seta, F1–F24 ou Espaço.
-# tr: Usa Ctrl, Alt o Win junto con una letra, número, flecha, F1–F24 o Espacio.
-t-60300397 = Usa Ctrl, Alt o Win junto con una letra, número, flecha, F1–F24 o Espacio.
-
-# pt: Vazio usa o nome do computador
-# tr: Vacío usa el nombre del equipo
-t-e53dafd0 = Vacío usa el nombre del equipo
-
-# pt: Verde
-# tr: Verde
-t-7860b2f5 = Verde
-
-# pt: Vermelho
-# tr: Rojo
-t-d7c012b9 = Rojo
-
-# pt: Violeta
-# tr: Violeta
-t-a140c209 = Violeta
-
-# pt: Voz
-# tr: Voz
-t-e4abf598 = Voz
-
-# pt: Win+
-# tr: Win+
-t-c9419096 = Win+
-
-# pt: Windows, bandeja, atalhos, instalação e atualizações
-# tr: Windows, bandeja, atajos, instalación y actualizaciones
-t-8e4fbfc6 = Windows, bandeja, atajos, instalación y actualizaciones
-
-# pt: https://api.github.com/repos/DONO/REPO/releases · vazio desliga
-# tr: https://api.github.com/repos/DUENO/REPO/releases · vacío lo desactiva
-t-2097353e = https://api.github.com/repos/DUENO/REPO/releases · vacío lo desactiva
-
-# pt: https://relay.exemplo.org · vazio usa os públicos
-# tr: https://relay.example.org · vacío usa los públicos
-t-78f93f15 = https://relay.example.org · vacío usa los públicos
-
-# pt: perfil colado
-# tr: perfil pegado
-t-93a9d3bd = perfil pegado
-
-# pt: {a0} (com erro)
-# tr: {a0} (con error)
-t-a541ada4 = { $a0 } (con error)
-
-# pt: {a0} (padrão agora)
-# tr: {a0} (predeterminado ahora)
-t-50f07135 = { $a0 } (predeterminado ahora)
-
-# pt: {a0} saiu da coleção. Os arquivos continuam no disco.
-# tr: {a0} salió de la colección. Los archivos siguen en el disco.
-t-1b128116 = { $a0 } salió de la colección. Los archivos siguen en el disco.
-
-# pt: {a0} · a revisar
-# tr: {a0} · sin revisar
-t-06c28170 = { $a0 } · sin revisar
-
-# pt: {s} já é “{a0}”.
-# tr: {s} ya es “{a0}”.
-t-072ce554 = { $s } ya es “{ $a0 }”.
-
-# pt: Fim do feed: escolha outro gênero para continuar
-# tr: Fin del feed: elige otro género para continuar
-t-37d7b70d = Fin del feed: elige otro género para continuar
-
-# pt: Não deu para criar a lista Salvos: {e}
-# tr: No se pudo crear la lista Guardados: {e}
-t-65a603f6 = No se pudo crear la lista Guardados: { $e }
-
-# pt: Salvos
-# tr: Guardados
-t-497cef9d = Guardados
-
-# pt: Tirada dos Salvos
-# tr: Quitada de Guardados
-t-f049878a = Quitada de Guardados
-
-# pt: Boa noite: pausado pelo timer
-# tr: Buenas noches: pausado por el temporizador
-t-c8cff4a0 = Buenas noches: pausado por el temporizador
-
-# pt: Desligar o timer
-# tr: Desactivar el temporizador
-t-0d78d972 = Desactivar el temporizador
-
-# pt: Nada tocando
-# tr: No suena nada
-t-c781f24b = No suena nada
-
-# pt: No fim da faixa
-# tr: Al final de la pista
-t-df722f2a = Al final de la pista
-
-# pt: Pausa em {m} minutos
-# tr: Pausa en {m} minutos
-t-6fe34ae5 = Pausa en { $m } minutos
-
-# pt: Pausa no fim da faixa
-# tr: Pausa al final de la pista
-t-a6de34d4 = Pausa al final de la pista
-
-# pt: Timer desligado
-# tr: Temporizador desactivado
-t-ba497d8c = Temporizador desactivado
-
-# pt: Timer para dormir
-# tr: Temporizador de sueño
-t-a30ecdff = Temporizador de sueño
-
-# pt: Timer para dormir · {r}
-# tr: Temporizador de sueño · {r}
-t-c69baeaa = Temporizador de sueño · { $r }
-
-# pt: no fim da faixa
-# tr: al final de la pista
-t-07a0dc8a = al final de la pista
-
-# pt: {m} minutos
-# tr: {m} minutos
-t-98d6cd07 = { $m } minutos
-
-# pt: A fila começa às {a0}. Deixe o app aberto.
-# tr: La cola empieza a las {a0}. Deja la app abierta.
-t-62428cee = La cola empieza a las { $a0 }. Deja la app abierta.
-
-# pt: Copiado: {a0}
-# tr: Copiado: {a0}
-t-d9ab3b57 = Copiado: { $a0 }
-
-# pt: Downloads terminados
-# tr: Descargas terminadas
-t-f2431784 = Descargas terminadas
-
-# pt: Downloads terminados: {a0}
-# tr: Descargas terminadas: {a0}
-t-79e41349 = Descargas terminadas: { $a0 }
-
-# pt: Escreva a hora assim: 22:30
-# tr: Escribe la hora así: 22:30
-t-4956c19b = Escribe la hora así: 22:30
-
-# pt: Fechando o Audiophile
-# tr: Cerrando Audiophile
-t-0989b0ce = Cerrando Audiophile
-
-# pt: Fechar agora
-# tr: Cerrar ahora
-t-42608a20 = Cerrar ahora
-
-# pt: O app ficou aberto porque algo não baixou: {a0}
-# tr: La app siguió abierta porque algo no se descargó: {a0}
-t-3f6762bb = La app siguió abierta porque algo no se descargó: { $a0 }
-
-# pt: Os downloads começaram
-# tr: Las descargas empezaron
-t-b46d0185 = Las descargas empezaron
-
-# pt: Os downloads terminaram. O app fecha em 30 segundos, como você pediu.
-# tr: Las descargas terminaron. La app se cierra en 30 segundos, como pediste.
-t-c01a1200 = Las descargas terminaron. La app se cierra en 30 segundos, como pediste.
-
-# pt: Só restam {a0} no disco dos downloads
-# tr: Solo quedan {a0} en el disco de las descargas
-t-2a1452b7 = Solo quedan { $a0 } en el disco de las descargas
-
-# pt: baixado
-# tr: descargado
-t-3104be15 = descargado
-
-# pt: baixados
-# tr: descargados
-t-9077ba92 = descargados
-
-# pt: download que falhou
-# tr: descarga fallida
-t-f0441325 = descarga fallida
-
-# pt: downloads que falharam
-# tr: descargas fallidas
-t-dd18b399 = descargas fallidas
-
-# pt: falharam
-# tr: fallaron
-t-c3256195 = fallaron
-
-# pt: {a0} · {a1}
-# tr: {a0} · {a1}
-t-63a69cd1 = { $a0 } · { $a1 }
-
-# pt: Abrir
-# tr: Abrir
-t-5a216c13 = Abrir
-
-# pt: Capa salva
-# tr: Portada guardada
-t-33d2eb63 = Portada guardada
-
-# pt: Data
-# tr: Fecha
-t-3f5279c5 = Fecha
-
-# pt: Estes arquivos não guardam informações que dê para editar
-# tr: Estos archivos no guardan información que se pueda editar
-t-09aac542 = Estos archivos no guardan información que se pueda editar
-
-# pt: Gravado em {a0}
-# tr: Guardado en {a0}
-t-33790b36 = Guardado en { $a0 }
-
-# pt: Já estava assim: nada foi gravado
-# tr: Ya estaba así: no se grabó nada
-t-271da448 = Ya estaba así: no se grabó nada
-
-# pt: Nada encontrado
-# tr: No se encontró nada
-t-386b1912 = No se encontró nada
-
-# pt: Número da faixa
-# tr: Número de pista
-t-6841be6b = Número de pista
-
-# pt: Número do disco
-# tr: Número de disco
-t-ce9536f4 = Número de disco
-
-# pt: Use uma imagem JPEG ou PNG de até 20 MB
-# tr: Usa una imagen JPEG o PNG de hasta 20 MB
-t-df3f0f03 = Usa una imagen JPEG o PNG de hasta 20 MB
-
-# pt: Vários valores
-# tr: Varios valores
-t-568094c4 = Varios valores
-
-# pt: {a0} arquivos não puderam ser gravados. O primeiro: {um}
-# tr: No se pudieron grabar {a0} archivos. El primero: {um}
-t-04b4cc86 = No se pudieron grabar { $a0 } archivos. El primero: { $um }
-
-# pt: A busca falhou: {e}
-# tr: La búsqueda falló: {e}
-t-04a15f7c = La búsqueda falló: { $e }
-
-# pt: A esteira não ligou: {e}
-# tr: La Cinta no se activó: {e}
-t-bfc9e9f5 = La Cinta no se activó: { $e }
-
-# pt: Andando
-# tr: En curso
-t-90c43e00 = En curso
-
-# pt: Cada um volta ao começo: primeiro o site do link e os seus plugins, depois o Soulseek. Com muitos pedidos, pode levar horas.
-# tr: Cada uno vuelve al principio: primero el sitio del enlace y tus plugins, después Soulseek. Con muchas solicitudes, puede tardar horas.
-t-d64e07ff = Cada uno vuelve al principio: primero el sitio del enlace y tus plugins, después Soulseek. Con muchas solicitudes, puede tardar horas.
-
-# pt: Cancelar todos
-# tr: Cancelar todo
-t-1d9e0395 = Cancelar todo
-
-# pt: Cancelar {n} pedidos?
-# tr: ¿Cancelar {n} solicitudes?
-t-69bca98f = ¿Cancelar { $n } solicitudes?
-
-# pt: Coleção da esteira
-# tr: Colección de la Cinta
-t-47d407bf = Colección de la Cinta
-
-# pt: Completando {a0}: a esteira busca o álbum e baixa só as faixas que faltam (acompanhe na tela Esteira)
-# tr: Completando {a0}: la Cinta busca el álbum y descarga solo las pistas que faltan (síguelo en la pantalla Cinta)
-t-8a0b088b = Completando { $a0 }: la Cinta busca el álbum y descarga solo las pistas que faltan (síguelo en la pantalla Cinta)
-
-# pt: Completar a discografia
-# tr: Completar la discografía
-t-634b1eb9 = Completar la discografía
-
-# pt: Completar a discografia de {a}
-# tr: Completar la discografía de {a}
-t-79aedfff = Completar la discografía de { $a }
-
-# pt: Completar o álbum
-# tr: Completar el álbum
-t-f1bc6a0f = Completar el álbum
-
-# pt: Completar os {a0} álbuns
-# tr: Completar los {a0} álbumes
-t-f4302faf = Completar los { $a0 } álbumes
-
-# pt: Conecte ao Soulseek para buscar
-# tr: Conéctate a Soulseek para buscar
-t-b8479875 = Conéctate a Soulseek para buscar
-
-# pt: Curadoria rodando
-# tr: Curaduría en marcha
-t-29bd7910 = Curaduría en marcha
-
-# pt: Escolha a pasta da coleção para ligar a esteira
-# tr: Elige la carpeta de la colección para activar la Cinta
-t-407d1880 = Elige la carpeta de la colección para activar la Cinta
-
-# pt: Esperando você
-# tr: Esperándote
-t-a7f6b7eb = Esperándote
-
-# pt: Gravando {n} revisão(ões) de metadados
-# tr: Guardando {n} revisión(es) de metadatos
-t-36d7861b = Guardando { $n } revisión(es) de metadatos
-
-# pt: Ligue a esteira para buscar
-# tr: Activa la Cinta para buscar
-t-962a33cb = Activa la Cinta para buscar
-
-# pt: Na coleção
-# tr: En la colección
-t-698e4f26 = En la colección
-
-# pt: Não achei o audiophile.exe ao lado do app para rodar o perfil
-# tr: No encontré audiophile.exe junto a la app para ejecutar el perfil
-t-64f5b4f2 = No encontré audiophile.exe junto a la app para ejecutar el perfil
-
-# pt: Não gravou a configuração: {e}
-# tr: No se guardó la configuración: {e}
-t-c467f777 = No se guardó la configuración: { $e }
-
-# pt: O Soulseek não está conectado
-# tr: Soulseek no está conectado
-t-b5f3f334 = Soulseek no está conectado
-
-# pt: O perfil “{nome}” não rodou: {e}
-# tr: El perfil “{nome}” no se ejecutó: {e}
-t-0212dc0f = El perfil “{ $nome }” no se ejecutó: { $e }
-
-# pt: Pasta Para o celular
-# tr: Carpeta Para el celular
-t-2cd76465 = Carpeta Para el celular
-
-# pt: Pasta da saída extra (ex.: o arquivo em MP3)
-# tr: Carpeta de salida extra (ej.: los MP3)
-t-9e2431ec = Carpeta de salida extra (ej.: los MP3)
-
-# pt: Pasta de recebidos
-# tr: Carpeta de recibidos
-t-541e1169 = Carpeta de recibidos
-
-# pt: Perfil “{nome}” concluído
-# tr: Perfil “{nome}” terminado
-t-68166102 = Perfil “{ $nome }” terminado
-
-# pt: Perfil “{nome}” rodando
-# tr: Perfil “{nome}” en ejecución
-t-604ce550 = Perfil “{ $nome }” en ejecución
-
-# pt: Perfil “{nome}” terminou com problemas (código {a0}); detalhes: audiophile converter --profile
-# tr: El perfil “{nome}” terminó con problemas (código {a0}); detalles: audiophile converter --profile
-t-ae07f08a = El perfil “{ $nome }” terminó con problemas (código { $a0 }); detalles: audiophile converter --profile
-
-# pt: Procurando versão melhor de {a0}: acompanhe na tela Esteira
-# tr: Buscando una versión mejor de {a0}: síguelo en la pantalla Cinta
-t-b3a4e580 = Buscando una versión mejor de { $a0 }: síguelo en la pantalla Cinta
-
-# pt: Procurar de novo {n} pedidos?
-# tr: ¿Buscar de nuevo {n} solicitudes?
-t-db29b31f = ¿Buscar de nuevo { $n } solicitudes?
-
-# pt: Procurar versão melhor
-# tr: Buscar una versión mejor
-t-e4c99093 = Buscar una versión mejor
-
-# pt: Procurar versão melhor de tudo
-# tr: Buscar una versión mejor de todo
-t-8b816a84 = Buscar una versión mejor de todo
-
-# pt: Remoção confirmada: as cópias do celular vão para a lixeira
-# tr: Eliminación confirmada: las copias del celular van a la papelera
-t-a569ff40 = Eliminación confirmada: las copias del celular van a la papelera
-
-# pt: Rever todos
-# tr: Revisar todo
-t-8f48f994 = Revisar todo
-
-# pt: Revisões descartadas: os arquivos ficam como estão
-# tr: Revisiones descartadas: los archivos se quedan como están
-t-6750deae = Revisiones descartadas: los archivos se quedan como están
-
-# pt: Saída tirada da lista. Os arquivos continuam na pasta
-# tr: Salida quitada de la lista. Los archivos siguen en la carpeta
-t-237fa683 = Salida quitada de la lista. Los archivos siguen en la carpeta
-
-# pt: Só os que esperam você. A wishlist, a quarentena e a sua coleção ficam como estão.
-# tr: Solo las que esperan tu respuesta. La wishlist, la cuarentena y tu colección se quedan como están.
-t-868c64c8 = Solo las que esperan tu respuesta. La wishlist, la cuarentena y tu colección se quedan como están.
-
-# pt: Todos
-# tr: All
-t-f5e31faa = All
-
-# pt: Vai para a wishlist: a esteira tenta de novo de tempos em tempos
-# tr: Va a la wishlist: la Cinta lo intenta de nuevo cada cierto tiempo
-t-f6679fc1 = Va a la wishlist: la Cinta lo intenta de nuevo cada cierto tiempo
-
-# pt: {falta}: ligue a esteira e conecte ao Soulseek
-# tr: {falta}: activa la Cinta y conéctate a Soulseek
-t-10adb368 = { $falta }: activa la Cinta y conéctate a Soulseek
-
-# pt: A busca ficou girando e não trouxe nada
-# tr: La búsqueda se quedó dando vueltas y no encontró nada
-t-24b7139d = La búsqueda se quedó dando vueltas y no encontró nada
-
-# pt: Apareceu este erro: {erro}
-# tr: Apareció este error: {erro}
-t-0d504612 = Apareció este error: { $erro }
-
-# pt: Código trocado: os próximos relatos não se ligam aos anteriores.
-# tr: Código cambiado: tus próximos reportes no se vincularán con los anteriores.
-t-b6089649 = Código cambiado: tus próximos reportes no se vincularán con los anteriores.
-
-# pt: E-mail, só se quiser resposta (opcional)
-# tr: Correo, solo si quieres respuesta (opcional)
-t-f99d3865 = Correo, solo si quieres respuesta (opcional)
-
-# pt: Escreva ao menos uma frase para eu entender.
-# tr: Escribe al menos una frase para que pueda entenderlo.
-t-908cc097 = Escribe al menos una frase para que pueda entenderlo.
-
-# pt: Escreva do seu jeito
-# tr: Escríbelo a tu manera
-t-a980b525 = Escríbelo a tu manera
-
-# pt: Não deu para abrir a pasta
-# tr: No se pudo abrir la carpeta
-t-7cd22b2c = No se pudo abrir la carpeta
-
-# pt: Não deu para desfazer: {e}
-# tr: No se pudo deshacer: {e}
-t-8660cf8b = No se pudo deshacer: { $e }
-
-# pt: Não mandei: sobrou algo pessoal no relato ({o}). Desligue os dados anônimos e tente de novo.
-# tr: No se envió: quedó algo personal en el reporte ({o}). Desactiva los datos anónimos e inténtalo de nuevo.
-t-1bd42cc9 = No se envió: quedó algo personal en el reporte ({ $o }). Desactiva los datos anónimos e inténtalo de nuevo.
-
-# pt: O app fechou sozinho da última vez. Estou mandando o relatório anônimo, como você pediu.
-# tr: La app se cerró sola la última vez. Estoy enviando el reporte anónimo, como pediste.
-t-6e60dd6b = La app se cerró sola la última vez. Estoy enviando el reporte anónimo, como pediste.
-
-# pt: O que aconteceu?
-# tr: ¿Qué pasó?
-t-914daa67 = ¿Qué pasó?
-
-# pt: O que está funcionando e o que atrapalha?
-# tr: ¿Qué funciona y qué estorba?
-t-b2aebd99 = ¿Qué funciona y qué estorba?
-
-# pt: O que mais faz falta, vindo do Spotify ou de outro app?
-# tr: ¿Qué echas más de menos, viniendo de Spotify u otra app?
-t-55bb6d97 = ¿Qué echas más de menos, viniendo de Spotify u otra app?
-
-# pt: O que você esperava?
-# tr: ¿Qué esperabas?
-t-8b657a3e = ¿Qué esperabas?
-
-# pt: O que você estava fazendo?
-# tr: ¿Qué estabas haciendo?
-t-d81df834 = ¿Qué estabas haciendo?
-
-# pt: O que você queria fazer?
-# tr: ¿Qué querías hacer?
-t-09eb8878 = ¿Qué querías hacer?
-
-# pt: O relato foi recusado. Salve em arquivo e mande do seu jeito.
-# tr: El reporte fue rechazado. Guárdalo en un archivo y envíalo a tu manera.
-t-76ac0b02 = El reporte fue rechazado. Guárdalo en un archivo y envíalo a tu manera.
-
-# pt: Opcional
-# tr: Opcional
-t-94b26e62 = Opcional
-
-# pt: Ouvir uma playlist sem as faixas ao vivo
-# tr: Escuchar una lista sin las pistas en directo
-t-5119cc1e = Escuchar una lista sin las pistas en directo
-
-# pt: Por que isso ajudaria?
-# tr: ¿Por qué esto ayudaría?
-t-b8f0b1c3 = ¿Por qué esto ayudaría?
-
-# pt: Recebido, obrigado. O número do seu relato é {n}; o andamento aparece em Meus envios.
-# tr: Recibido, gracias. El número de tu reporte es {n}; puedes seguir su avance en Mis reportes.
-t-c8464b05 = Recibido, gracias. El número de tu reporte es { $n }; puedes seguir su avance en Mis reportes.
-
-# pt: Relato fora da lista
-# tr: Reporte quitado de la lista
-t-9c0e54ec = Reporte quitado de la lista
-
-# pt: Relato salvo
-# tr: Reporte guardado
-t-3540c281 = Reporte guardado
-
-# pt: Sem resposta agora. O relato ficou guardado e sai sozinho quando der.
-# tr: Sin respuesta por ahora. El reporte quedó guardado y saldrá solo cuando se pueda.
-t-3825c3cd = Sin respuesta por ahora. El reporte quedó guardado y saldrá solo cuando se pueda.
-
-# pt: Tinha acabado de entrar na conta e procurei um álbum
-# tr: Acababa de iniciar sesión y busqué un álbum
-t-15dadee7 = Acababa de iniciar sesión y busqué un álbum
-
-# pt: A SEGUIR
-# tr: A CONTINUACIÓN
-t-b2c11b9b = A CONTINUACIÓN
-
-# pt: De volta à fila
-# tr: De vuelta a la cola
-t-70a2d7f7 = De vuelta a la cola
-
-# pt: JÁ TOCOU
-# tr: YA SONÓ
-t-332cbfb7 = YA SONÓ
-
-# pt: Na fila
-# tr: En la cola
-t-2afae2f2 = En la cola
-
-# pt: TOCANDO DE
-# tr: REPRODUCIENDO DESDE
-t-b4c0421e = REPRODUCIENDO DESDE
-
-# pt: {n} {a0} de "{nome}" fora da fila
-# tr: {n} {a0} de "{nome}" fuera de la cola
-t-60b6190f = { $n } { $a0 } de "{ $nome }" fuera de la cola
-
-# pt: "Começar rádio", no menu da música
-# tr: «Iniciar radio», en el menú de la canción
-t-4d45fa77 = «Iniciar radio», en el menú de la canción
-
-# pt: "Começar rádio", no menu de uma música, monta uma fila com as parecidas da sua coleção.
-# tr: «Iniciar radio», en el menú de una canción, crea una cola con canciones parecidas de tu colección.
-t-dfc0ad41 = «Iniciar radio», en el menú de una canción, crea una cola con canciones parecidas de tu colección.
-
-# pt: "Completar a discografia", no menu de um artista, mostra os álbuns que faltam e pede os que você quiser.
-# tr: «Completar la discografía», en el menú de un artista, muestra los álbumes que faltan y pide los que quieras.
-t-855da0be = «Completar la discografía», en el menú de un artista, muestra los álbumes que faltan y pide los que quieras.
-
-# pt: A coleção inteira do PC aparece no celular e toca na hora, sem baixar antes. Em casa vai o arquivo original; fora, uma versão leve.
-# tr: Toda la colección del PC aparece en el móvil y suena al instante, sin descargar antes. En casa va el archivo original; fuera, una versión ligera.
-t-5d2e827c = Toda la colección del PC aparece en el móvil y suena al instante, sin descargar antes. En casa va el archivo original; fuera, una versión ligera.
-
-# pt: A coleção tem {n}.
-# tr: La colección tiene {n}.
-t-3b2363be = La colección tiene { $n }.
-
-# pt: A pasta da coleção é compartilhada sozinha. No Soulseek, cada um divide o que tem.
-# tr: La carpeta de la colección se comparte sola. En Soulseek, cada uno comparte lo que tiene.
-t-5a8aa9bd = La carpeta de la colección se comparte sola. En Soulseek, cada uno comparte lo que tiene.
-
-# pt: A pasta está vazia. Baixe a primeira música por um plugin ou pelo Soulseek.
-# tr: La carpeta está vacía. Descarga la primera canción con un plugin o con Soulseek.
-t-617cf86e = La carpeta está vacía. Descarga la primera canción con un plugin o con Soulseek.
-
-# pt: Amei, na sua biblioteca
-# tr: Favorita, en tu biblioteca
-t-5f646ea1 = Favorita, en tu biblioteca
-
-# pt: As 200 mais ouvidas e as “Amei” ficam guardadas no celular, em boa qualidade, e tocam até no avião. Para guardar mais, use “Baixar no celular”, no menu de um álbum ou de uma música.
-# tr: Las 200 más escuchadas y las “Favoritas” se guardan en el celular, en buena calidad, y suenan incluso en el avión. Para guardar más, usa “Descargar al celular”, en el menú de un álbum o de una canción.
-t-fb833f42 = Las 200 más escuchadas y las “Favoritas” se guardan en el celular, en buena calidad, y suenan incluso en el avión. Para guardar más, usa “Descargar al celular”, en el menú de un álbum o de una canción.
-
-# pt: As mais ouvidas e as “Amei” já ficam no celular
-# tr: Las más escuchadas y las “Favoritas” ya se guardan en el móvil
-t-e14129e9 = Las más escuchadas y las “Favoritas” ya se guardan en el móvil
-
-# pt: Assim que houver música na coleção, é só tocar.
-# tr: En cuanto haya música en la colección, basta con reproducir.
-t-c33c30c9 = En cuanto haya música en la colección, basta con reproducir.
-
-# pt: Baixando. No Soulseek, ele pode esperar a vez na fila da pessoa.
-# tr: Descargando. En Soulseek puede esperar su turno en la cola de la otra persona.
-t-3e0ebbfe = Descargando. En Soulseek puede esperar su turno en la cola de la otra persona.
-
-# pt: Baixar o app
-# tr: Descargar la app
-t-44127798 = Descargar la app
-
-# pt: Buscar a sugestão
-# tr: Obtener la sugerencia
-t-1c12756c = Obtener la sugerencia
-
-# pt: Buscar uma música
-# tr: Buscar una canción
-t-f482b982 = Buscar una canción
-
-# pt: Busque uma música e baixe um resultado. Ela entra na coleção sozinha.
-# tr: Busca una canción y descarga un resultado. Entra sola en la colección.
-t-fa3c10dd = Busca una canción y descarga un resultado. Entra sola en la colección.
-
-# pt: Chegou! A Esteira espera uns 2 minutos e então põe na coleção.
-# tr: ¡Llegó! La Cinta espera unos 2 minutos y luego la pone en la colección.
-t-799f8207 = ¡Llegó! La Cinta espera unos 2 minutos y luego la pone en la colección.
-
-# pt: Chegou. A Esteira está arrumando.
-# tr: Llegó. La Cinta la está ordenando.
-t-b0c561df = Llegó. La Cinta la está ordenando.
-
-# pt: Clique em "Ligar a conexão": o código para o celular aparece em seguida.
-# tr: Haz clic en "Activar la conexión": el código para el celular aparece enseguida.
-t-1181ae33 = Haz clic en "Activar la conexión": el código para el celular aparece enseguida.
-
-# pt: Com um que baixa músicas, procure na aba Plugins da Busca ou cole um link. O que chega passa pela Esteira, como tudo.
-# tr: Con uno que descarga música, busca en la pestaña Plugins de Buscar o pega un enlace. Lo que llegue pasa por la Cinta, como todo.
-t-87fbde9f = Con uno que descarga música, busca en la pestaña Plugins de Buscar o pega un enlace. Lo que llegue pasa por la Cinta, como todo.
-
-# pt: Como achar música nova
-# tr: Cómo encontrar música nueva
-t-e6abdfa4 = Cómo encontrar música nueva
-
-# pt: Como escolher um resultado
-# tr: Cómo elegir un resultado
-t-5989d3eb = Cómo elegir un resultado
-
-# pt: Como o Audiophile funciona
-# tr: Cómo funciona Audiophile
-t-b24fbfe3 = Cómo funciona Audiophile
-
-# pt: Conectar
-# tr: Conectar
-t-b3212762 = Conectar
-
-# pt: Configurações › Reprodução
-# tr: Configuración › Reproducción
-t-8dc9156f = Configuración › Reproducción
-
-# pt: Confira a sua internet. O app continua tentando sozinho.
-# tr: Revisa tu conexión a internet. La app sigue intentándolo sola.
-t-f138c5cc = Revisa tu conexión a internet. La app sigue intentándolo sola.
-
-# pt: Corrigir a conta
-# tr: Corregir la cuenta
-t-b1a913a0 = Corregir la cuenta
-
-# pt: Descobertas
-# tr: Descubrimientos
-t-f63d7c1a = Descubrimientos
-
-# pt: Descobrir, só com o que você já tem
-# tr: Descubrir, solo con lo que ya tienes
-t-50246bf9 = Descubrir, solo con lo que ya tienes
-
-# pt: Do Spotify para cá: onde está cada coisa
-# tr: De Spotify para acá: dónde está cada cosa
-t-eb651ff1 = De Spotify para acá: dónde está cada cosa
-
-# pt: Dê preferência a quem está sem fila: começa na hora. Os outros fazem você esperar a vez.
-# tr: Prefiere a quien esté sin cola: empieza al instante. Los demás te hacen esperar tu turno.
-t-f629a926 = Prefiere a quien esté sin cola: empieza al instante. Los demás te hacen esperar tu turno.
-
-# pt: Ela procura o que você pede (site do link, plugins e Soulseek) e, depois do download, trabalha sozinha: confere se o arquivo está inteiro, completa os dados e a capa, e guarda na pasta certa.
-# tr: Ella busca lo que pides (sitio del enlace, plugins y Soulseek) y, después de la descarga, trabaja sola: comprueba que el archivo esté completo, completa los datos y la portada, y lo guarda en la carpeta correcta.
-t-f9775371 = Ella busca lo que pides (sitio del enlace, plugins y Soulseek) y, después de la descarga, trabaja sola: comprueba que el archivo esté completo, completa los datos y la portada, y lo guarda en la carpeta correcta.
-
-# pt: Em “Diagnóstico da conexão”, no celular, dá para ver por onde a música chega e quanto ela gastou neste mês.
-# tr: En “Diagnóstico de la conexión”, en el móvil, puedes ver por dónde llega la música y cuántos datos gastó este mes.
-t-80dfac8e = En “Diagnóstico de la conexión”, en el móvil, puedes ver por dónde llega la música y cuántos datos gastó este mes.
-
-# pt: Entrando no Soulseek…
-# tr: Entrando en Soulseek…
-t-62fab41c = Entrando en Soulseek…
-
-# pt: Equalizador
-# tr: Ecualizador
-t-cfd3613c = Ecualizador
-
-# pt: Escolher a pasta
-# tr: Elegir la carpeta
-t-913d3e84 = Elegir la carpeta
-
-# pt: Escolher outra
-# tr: Elegir otra
-t-796759a5 = Elegir otra
-
-# pt: Estatísticas: o ícone de barras no topo da janela
-# tr: Estadísticas: el icono de barras en la parte superior de la ventana
-t-43a231b8 = Estadísticas: el icono de barras en la parte superior de la ventana
-
-# pt: FLAC guarda o som inteiro e ocupa mais. MP3 de 320 já soa muito bem e baixa mais rápido.
-# tr: FLAC guarda todo el sonido y ocupa más espacio. MP3 de 320 suena muy bien y se descarga más rápido.
-t-d830bd91 = FLAC guarda todo el sonido y ocupa más espacio. MP3 de 320 suena muy bien y se descarga más rápido.
-
-# pt: Instalar um plugin
-# tr: Instalar un plugin
-t-8cb7d3d2 = Instalar un plugin
-
-# pt: Instale o app no Android e toque em Parear. Ele toca a coleção inteira do PC, sem baixar.
-# tr: Instala la app en Android y toca Emparejar. Reproduce toda la colección de la PC, sin descargar.
-t-7842e979 = Instala la app en Android y toca Emparejar. Reproduce toda la colección de la PC, sin descargar.
-
-# pt: Já tocou. A sua coleção inteira fica na barra lateral.
-# tr: Ya suena. Tu colección completa queda en la barra lateral.
-t-a0f85654 = Ya suena. Tu colección completa queda en la barra lateral.
-
-# pt: Lendo a pasta…
-# tr: Leyendo la carpeta…
-t-d7ebe06b = Leyendo la carpeta…
-
-# pt: Ler de novo
-# tr: Leer de nuevo
-t-2e9317c5 = Leer de nuevo
-
-# pt: Letra e fila
-# tr: Letra y cola
-t-32b0f706 = Letra y cola
-
-# pt: Ligar a Esteira
-# tr: Encender la Cinta
-t-da75ad7c = Encender la Cinta
-
-# pt: Ligue a Esteira: é ela que põe na coleção o que você baixar.
-# tr: Enciende la Cinta: es ella la que pone en la colección lo que descargues.
-t-d143d446 = Enciende la Cinta: es ella la que pone en la colección lo que descargues.
-
-# pt: Modo offline
-# tr: Modo sin conexión
-t-abfd344b = Modo sin conexión
-
-# pt: Músicas curtidas
-# tr: Canciones favoritas
-t-87d6fec9 = Canciones favoritas
-
-# pt: No Spotify a música fica no servidor deles. Aqui ela é sua: são arquivos no seu computador.
-# tr: En Spotify la música vive en sus servidores. Aquí es tuya: archivos en tu computadora.
-t-fcd2c529 = En Spotify la música vive en sus servidores. Aquí es tuya: archivos en tu computadora.
-
-# pt: No fim, prepara a cópia que vai para o celular. Se precisar de você, o pedido aparece em "Esperando você".
-# tr: Al final prepara la copia que va al teléfono. Si necesita de ti, la solicitud aparece en «Esperándote».
-t-b6925e21 = Al final prepara la copia que va al teléfono. Si necesita de ti, la solicitud aparece en «Esperándote».
-
-# pt: Não achei a pasta {p}. Conecte o disco e leia de novo, ou escolha outra.
-# tr: No encontré la carpeta {p}. Conecta el disco y lee de nuevo, o elige otra.
-t-9d37900f = No encontré la carpeta { $p }. Conecta el disco y lee de nuevo, o elige otra.
-
-# pt: Não achou? Tente só o artista, ou só parte do título. Na Wishlist, o app repete a busca por você de tempos em tempos.
-# tr: ¿No encontraste nada? Prueba solo el artista, o una parte del título. En la Wishlist, la app repite la búsqueda por ti de vez en cuando.
-t-ddb02b96 = ¿No encontraste nada? Prueba solo el artista, o una parte del título. En la Wishlist, la app repite la búsqueda por ti de vez en cuando.
-
-# pt: Não uso celular
-# tr: No uso el celular
-t-1ce798cb = No uso el celular
-
-# pt: O Descobrir toca trechos do que você já tem e quase não ouve.
-# tr: Descubrir reproduce fragmentos de música que ya tienes y casi no escuchas.
-t-a2d0e721 = Descubrir reproduce fragmentos de música que ya tienes y casi no escuchas.
-
-# pt: O PC precisa estar ligado, com o Audiophile aberto. Enquanto ele estiver aberto, o computador não dorme; a tela pode apagar.
-# tr: El PC tiene que estar encendido, con Audiophile abierto. Mientras esté abierto, el ordenador no se duerme; la pantalla puede apagarse.
-t-1d28b035 = El PC tiene que estar encendido, con Audiophile abierto. Mientras esté abierto, el ordenador no se duerme; la pantalla puede apagarse.
-
-# pt: O PC procura, baixa, arruma e toca. O celular toca a coleção do PC pela rede e guarda as que você mais ouve.
-# tr: El PC busca, descarga, ordena y reproduce. El móvil reproduce la colección del PC por la red y guarda las canciones que más escuchas.
-t-174815b3 = El PC busca, descarga, ordena y reproduce. El móvil reproduce la colección del PC por la red y guarda las canciones que más escuchas.
-
-# pt: O Soulseek está desconectado. Conecte para buscar.
-# tr: Soulseek está desconectado. Conéctalo para buscar.
-t-f9983ef6 = Soulseek está desconectado. Conéctalo para buscar.
-
-# pt: O Soulseek recusou a entrada: {m}
-# tr: Soulseek rechazó el inicio de sesión: {m}
-t-63bb9cac = Soulseek rechazó el inicio de sesión: { $m }
-
-# pt: O celular acha o PC sozinho, em qualquer rede, sem abrir porta no roteador. O que está baixado toca mesmo sem rede.
-# tr: El móvil encuentra el PC solo, en cualquier red, sin abrir ningún puerto en el router. Lo descargado suena incluso sin red.
-t-b8019f4c = El móvil encuentra el PC solo, en cualquier red, sin abrir ningún puerto en el router. Lo descargado suena incluso sin red.
-
-# pt: O celular controla o que toca no PC
-# tr: El teléfono controla lo que suena en el PC
-t-c4207f0d = El teléfono controla lo que suena en el PC
-
-# pt: O celular fora de casa
-# tr: El teléfono fuera de casa
-t-fba5769f = El teléfono fuera de casa
-
-# pt: O nome da sua conta é público. Os outros veem só as músicas que você compartilha e o que acompanha os discos (letras, capas, encarte).
-# tr: Tu nombre de cuenta es público. Los demás solo ven la música que compartes y lo que acompaña a los discos (letras, portadas, libreto).
-t-c2d43e1b = Tu nombre de cuenta es público. Los demás solo ven la música que compartes y lo que acompaña a los discos (letras, portadas, libreto).
-
-# pt: O que a Esteira faz
-# tr: Qué hace la Cinta
-t-ec81ed7a = Qué hace la Cinta
-
-# pt: O que faltar fica marcado na playlist, e “Baixar o que falta” pede tudo de uma vez.
-# tr: Lo que falte queda marcado en la lista, y “Descargar lo que falta” pide todo de una vez.
-t-eff7767a = Lo que falte queda marcado en la lista, y “Descargar lo que falta” pide todo de una vez.
-
-# pt: O que são os plugins
-# tr: Qué son los plugins
-t-5ef8dcf5 = Qué son los plugins
-
-# pt: O que é o Soulseek
-# tr: Qué es Soulseek
-t-b1149a2f = Qué es Soulseek
-
-# pt: Os botões na barra de baixo
-# tr: Los botones de la barra inferior
-t-e7fffd3f = Los botones de la barra inferior
-
-# pt: Os plugins procuram em outros lugares. O app não vem com nenhum: instale só os de quem você confia.
-# tr: Los plugins buscan en otros lugares. La app no trae ninguno: instala solo los de gente de confianza.
-t-853e3731 = Los plugins buscan en otros lugares. La app no trae ninguno: instala solo los de gente de confianza.
-
-# pt: Ouvir no celular sem baixar
-# tr: Escuchar en el móvil sin descargar
-t-dcb892e7 = Escuchar en el móvil sin descargar
-
-# pt: Pareado, o celular toca a coleção inteira do PC, em casa ou fora, sem baixar antes.
-# tr: Emparejado, el celular reproduce toda la colección de la PC, en casa o fuera, sin descargar antes.
-t-bf69f401 = Emparejado, el celular reproduce toda la colección de la PC, en casa o fuera, sin descargar antes.
-
-# pt: Pareado. No celular, toque em qualquer música: ela vem do PC na hora.
-# tr: Emparejado. En el celular, toca cualquier canción: llega de la PC al instante.
-t-daceb3e7 = Emparejado. En el celular, toca cualquier canción: llega de la PC al instante.
-
-# pt: Parear o celular
-# tr: Vincular el teléfono
-t-562ffa57 = Vincular el teléfono
-
-# pt: Playlists, na barra lateral
-# tr: Listas, en la barra lateral
-t-1c670dc6 = Listas, en la barra lateral
-
-# pt: Por isso a mesma busca muda de um dia para o outro, e um download pode esperar a vez ou parar se a pessoa desligar o computador.
-# tr: Por eso la misma búsqueda cambia de un día para otro, y una descarga puede esperar su turno o detenerse si la persona apaga la computadora.
-t-c2bc0e3d = Por eso la misma búsqueda cambia de un día para otro, y una descarga puede esperar su turno o detenerse si la persona apaga la computadora.
-
-# pt: Quando as duas redes não deixam a ligação direta, a música passa, cifrada, por um servidor de apoio, a até 96 kbps. Aí as baixadas esperam o caminho direto.
-# tr: Cuando las dos redes no permiten la conexión directa, la música pasa cifrada por un servidor relay, a hasta 96 kbps. Las descargadas esperan entonces la vía directa.
-t-d0a21902 = Cuando las dos redes no permiten la conexión directa, la música pasa cifrada por un servidor relay, a hasta 96 kbps. Las descargadas esperan entonces la vía directa.
-
-# pt: Retrospectiva
-# tr: Retrospectiva
-t-02f9a196 = Retrospectiva
-
-# pt: Rádio da música
-# tr: Radio de la canción
-t-a7a642a0 = Radio de la canción
-
-# pt: Seguir artistas
-# tr: Seguir artistas
-t-9ff8fa1d = Seguir artistas
-
-# pt: Sem música ainda? Baixe a primeira pelo Soulseek ou por um plugin.
-# tr: ¿Sin música todavía? Descarga la primera por Soulseek o por un plugin.
-t-11e1829a = ¿Sin música todavía? Descarga la primera por Soulseek o por un plugin.
-
-# pt: Spotify Connect
-# tr: Spotify Connect
-t-c4768193 = Spotify Connect
-
-# pt: São programas pequenos que você instala em Configurações › Plugins. Cada um faz uma coisa: baixar músicas, trazer letras, corrigir informações ou achar links.
-# tr: Son programas pequeños que instalas en Configuración › Plugins. Cada uno hace una cosa: descargar música, traer letras, corregir datos o encontrar enlaces.
-t-0944958b = Son programas pequeños que instalas en Configuración › Plugins. Cada uno hace una cosa: descargar música, traer letras, corregir datos o encontrar enlaces.
-
-# pt: Tentar agora
-# tr: Intentar ahora
-t-66958387 = Intentar ahora
-
-# pt: Tocar agora
-# tr: Reproducir ahora
-t-b70ab696 = Reproducir ahora
-
-# pt: Toque a primeira. Depois, é só dar dois cliques em qualquer faixa.
-# tr: Reproduce la primera. Después, basta con hacer doble clic en cualquier pista.
-t-8da10541 = Reproduce la primera. Después, basta con hacer doble clic en cualquier pista.
-
-# pt: Trocar a pasta
-# tr: Cambiar carpeta
-t-a02ffebe = Cambiar carpeta
-
-# pt: Trocar de conta
-# tr: Cambiar de cuenta
-t-ba4ccb02 = Cambiar de cuenta
-
-# pt: Tudo o que você baixa passa por aqui: a Esteira confere, arruma os nomes e põe na coleção.
-# tr: Todo lo que descargas pasa por aquí: la Cinta lo revisa, arregla los nombres y lo pone en la colección.
-t-af8f8d9f = Todo lo que descargas pasa por aquí: la Cinta lo revisa, arregla los nombres y lo pone en la colección.
-
-# pt: Um aparelho está pedindo para entrar. Confira o nome e permita.
-# tr: Un dispositivo quiere entrar. Revisa el nombre y permítelo.
-t-371b0bf5 = Un dispositivo quiere entrar. Revisa el nombre y permítelo.
-
-# pt: Um pedido parou e precisa de você: veja o motivo na Esteira.
-# tr: Una solicitud se detuvo y necesita de ti: mira el motivo en la Cinta.
-t-70106ac6 = Una solicitud se detuvo y necesita de ti: mira el motivo en la Cinta.
-
-# pt: Usar o Soulseek
-# tr: Usar Soulseek
-t-896ebd7e = Usar Soulseek
-
-# pt: Ver na Esteira
-# tr: Ver en la Cinta
-t-62b50240 = Ver en la Cinta
-
-# pt: Ver os aparelhos
-# tr: Ver los dispositivos
-t-21418bb7 = Ver los dispositivos
-
-# pt: Você disse que não usa o celular com o app.
-# tr: Dijiste que no usas el celular con la app.
-t-70d188d7 = Dijiste que no usas el celular con la app.
-
-# pt: É uma rede em que pessoas trocam as próprias coleções. Não há um catálogo central: cada resultado é um arquivo no computador de alguém.
-# tr: Es una red en la que la gente intercambia sus propias colecciones. No hay un catálogo central: cada resultado es un archivo en la computadora de alguien.
-t-14d92885 = Es una red en la que la gente intercambia sus propias colecciones. No hay un catálogo central: cada resultado es un archivo en la computadora de alguien.
-
-# pt: “Acompanhar”, no artista do Catálogo, na Busca: avisa quando sai disco novo
-# tr: “Seguir”, en el artista del Catálogo, en la Búsqueda: avisa cuando sale un disco nuevo
-t-63237e59 = “Seguir”, en el artista del Catálogo, en la Búsqueda: avisa cuando sale un disco nuevo
-
-# pt: Capa trocada. As músicas não foram alteradas.
-# tr: Carátula cambiada. Tus canciones no se modificaron.
-t-200c5c0a = Carátula cambiada. Tus canciones no se modificaron.
-
-# pt: De volta à escolha automática.
-# tr: De vuelta a la elección automática.
-t-104aad0f = De vuelta a la elección automática.
-
-# pt: Foto trocada.
-# tr: Foto cambiada.
-t-225eb49f = Foto cambiada.
-
-# pt: Esconder do Início
-# tr: Ocultar de Inicio
-t-4c56ab2b = Ocultar de Inicio
-
-# pt: Mostrar
-# tr: Mostrar
-t-9b6f5f33 = Mostrar
-
-# pt: Personalizar o Início
-# tr: Personalizar Inicio
-t-387cc700 = Personalizar Inicio
-
-# pt: Pôr no topo
-# tr: Poner arriba
-t-884d8abf = Poner arriba
-
-# pt: Seção adicionada ao Início
-# tr: Sección añadida a Inicio
-t-e1bb8d03 = Sección añadida a Inicio
-
-# pt: Tirar do Início
-# tr: Quitar de Inicio
-t-65d59840 = Quitar de Inicio
-
-# pt: Tudo da biblioteca já está no Início
-# tr: Todo lo de la biblioteca ya está en Inicio
-t-287af42b = Todo lo de la biblioteca ya está en Inicio
 
 # pt: Desinstalado, com pendências (feche o app e tente de novo):\n{f}
 # tr: Desinstalado, con pendientes (cierra la app e inténtalo de nuevo):\n{f}
@@ -6861,254 +4805,6 @@ t-3676beff = layout.toml tiene un error en la línea { $n }; se usa el diseño p
 # tr: layout.toml tiene un error; se usa el diseño predeterminado.
 t-685116b6 = layout.toml tiene un error; se usa el diseño predeterminado.
 
-# pt:  (e mais {a0})
-# tr:  (y {a0} más)
-t-c66410a4 = {""} (y { $a0 } más)
-
-# pt:  ({repetidas} já estavam)
-# tr:  ({repetidas} ya estaban)
-t-d96d9a8e = {""} ({ $repetidas } ya estaban)
-
-# pt: 1 faixa
-# tr: 1 pista
-t-ab3e429f = 1 pista
-
-# pt: A pasta está vazia.
-# tr: La carpeta está vacía.
-t-455934da = La carpeta está vacía.
-
-# pt: A playlist
-# tr: La playlist
-t-b2e6f27a = La playlist
-
-# pt: A playlist e a ordem das suas {a0} somem. As faixas continuam na coleção.
-# tr: La playlist y el orden de sus {a0} desaparecen. Las pistas siguen en la colección.
-t-74e2ac44 = La playlist y el orden de sus { $a0 } desaparecen. Las pistas siguen en la colección.
-
-# pt: A regra {a0} está sem valor.
-# tr: La regla {a0} no tiene valor.
-t-c564eaa3 = La regla { $a0 } no tiene valor.
-
-# pt: A regra {a0} precisa de um número.
-# tr: La regla {a0} necesita un número.
-t-65ef327c = La regla { $a0 } necesita un número.
-
-# pt: Apagar
-# tr: Eliminar
-t-554a454b = Eliminar
-
-# pt: Apagar a pasta “{a0}”?
-# tr: ¿Eliminar la carpeta “{a0}”?
-t-9ac0dbbc = ¿Eliminar la carpeta “{ $a0 }”?
-
-# pt: Apagar “{a0}”?
-# tr: ¿Eliminar “{a0}”?
-t-5adb03d0 = ¿Eliminar “{ $a0 }”?
-
-# pt: As regras somem. As faixas continuam na coleção.
-# tr: Las reglas desaparecen. Las pistas siguen en la colección.
-t-e3f4d449 = Las reglas desaparecen. Las pistas siguen en la colección.
-
-# pt: As {dentro} playlists
-# tr: Las {dentro} playlists
-t-d69356ca = Las { $dentro } playlists
-
-# pt: Avaliações restauradas em {a0}
-# tr: Valoraciones restauradas en {a0}
-t-6c089819 = Valoraciones restauradas en { $a0 }
-
-# pt: Backup de {a0} salvo
-# tr: Copia de {a0} guardada
-t-6b6826a2 = Copia de { $a0 } guardada
-
-# pt: Criar
-# tr: Crear
-t-2f804e84 = Crear
-
-# pt: Dê um nome à lista.
-# tr: Ponle un nombre a la lista.
-t-c4421b87 = Ponle un nombre a la lista.
-
-# pt: Dê um nome.
-# tr: Ponle un nombre.
-t-72293425 = Ponle un nombre.
-
-# pt: Espere a coleção carregar para importar.
-# tr: Espera a que la colección se cargue para importar.
-t-d4114f19 = Espera a que la colección se cargue para importar.
-
-# pt: Esta lista casa “qualquer uma” das regras; o filtro não dá para somar. Troque por “todas”.
-# tr: Esta lista cumple “cualquiera” de las reglas; el filtro no se puede sumar. Cámbiala a “todas”.
-t-090dbcc9 = Esta lista cumple “cualquiera” de las reglas; el filtro no se puede sumar. Cámbiala a “todas”.
-
-# pt: Estrelas salvas no app, mas não no arquivo {nome}{mais}: {motivo}
-# tr: Estrellas guardadas en la app, pero no en el archivo {nome}{mais}: {motivo}
-t-96f806af = Estrellas guardadas en la app, pero no en el archivo { $nome }{ $mais }: { $motivo }
-
-# pt: Faixas de volta à playlist
-# tr: Pistas de vuelta a la playlist
-t-29510b41 = Pistas de vuelta a la playlist
-
-# pt: Já estava em “{nome}”
-# tr: Ya estaba en “{nome}”
-t-0837e035 = Ya estaba en “{ $nome }”
-
-# pt: Lista inteligente “{nome}” criada
-# tr: Lista inteligente “{nome}” creada
-t-cb066016 = Lista inteligente “{ $nome }” creada
-
-# pt: Lista “{nome}” atualizada
-# tr: Lista “{nome}” actualizada
-t-757f1dbc = Lista “{ $nome }” actualizada
-
-# pt: Movida para {onde}
-# tr: Movida a {onde}
-t-d9fa09fb = Movida a { $onde }
-
-# pt: Nada para tocar: a playlist está vazia.
-# tr: Nada que reproducir: la playlist está vacía.
-t-c99a7c12 = Nada que reproducir: la playlist está vacía.
-
-# pt: Nenhuma faixa para substituir
-# tr: Ninguna pista para reemplazar
-t-44977a3e = Ninguna pista para reemplazar
-
-# pt: Nome trocado
-# tr: Nombre cambiado
-t-19ffb6ea = Nombre cambiado
-
-# pt: Nova pasta
-# tr: Nueva carpeta
-t-cb35bfec = Nueva carpeta
-
-# pt: Nova playlist com {a0}
-# tr: Nueva playlist con {a0}
-t-14c4b419 = Nueva playlist con { $a0 }
-
-# pt: Não consegui exportar: {e}
-# tr: No pude exportar: {e}
-t-b9ca261d = No pude exportar: { $e }
-
-# pt: Não consegui ler as playlists: {e}
-# tr: No pude leer las playlists: {e}
-t-9afd1ad4 = No pude leer las playlists: { $e }
-
-# pt: Não consegui restaurar: {e}
-# tr: No pude restaurar: {e}
-t-52dcbe17 = No pude restaurar: { $e }
-
-# pt: Não consegui salvar as estrelas: {e}
-# tr: No pude guardar las estrellas: {e}
-t-ef302bbc = No pude guardar las estrellas: { $e }
-
-# pt: Não consegui salvar o backup: {e}
-# tr: No pude guardar la copia: {e}
-t-6cce1902 = No pude guardar la copia: { $e }
-
-# pt: Não deu para apagar: {e}
-# tr: No se pudo eliminar: {e}
-t-7e82dac3 = No se pudo eliminar: { $e }
-
-# pt: Não deu para juntar as playlists: {e}
-# tr: No se pudieron unir las playlists: {e}
-t-d8b561d4 = No se pudieron unir las playlists: { $e }
-
-# pt: Não deu para procurar substitutas: {e}
-# tr: No se pudieron buscar sustitutas: {e}
-t-12df6b66 = No se pudieron buscar sustitutas: { $e }
-
-# pt: Não deu para trocar: {e}
-# tr: No se pudo cambiar: {e}
-t-0e747f88 = No se pudo cambiar: { $e }
-
-# pt: O limite precisa ser maior que zero.
-# tr: El límite debe ser mayor que cero.
-t-b9917fb6 = El límite debe ser mayor que cero.
-
-# pt: Pasta “{nome}” apagada
-# tr: Carpeta “{nome}” eliminada
-t-1680de95 = Carpeta “{ $nome }” eliminada
-
-# pt: Pasta “{nome}” criada
-# tr: Carpeta “{nome}” creada
-t-ba0a1136 = Carpeta “{ $nome }” creada
-
-# pt: Playlist “{nome}” apagada
-# tr: Playlist “{nome}” eliminada
-t-67203e14 = Playlist “{ $nome }” eliminada
-
-# pt: Playlist “{nome}” criada
-# tr: Playlist “{nome}” creada
-t-063be54d = Playlist “{ $nome }” creada
-
-# pt: Playlist “{nome}” criada com {a0}
-# tr: Playlist “{nome}” creada con {a0}
-t-b4e28473 = Playlist “{ $nome }” creada con { $a0 }
-
-# pt: Renomear pasta
-# tr: Renombrar carpeta
-t-ed718521 = Renombrar carpeta
-
-# pt: Renomear playlist
-# tr: Renombrar playlist
-t-001f803c = Renombrar playlist
-
-# pt: Restaurar
-# tr: Restaurar
-t-dea9007a = Restaurar
-
-# pt: Troca desfeita: a faixa voltou a ser a que não foi encontrada
-# tr: Cambio deshecho: la pista volvió a ser la que no se encontró
-t-14dee109 = Cambio deshecho: la pista volvió a ser la que no se encontró
-
-# pt: Uma lista inteligente escolhe as faixas pelas regras: não há entrada para trocar.
-# tr: Una lista inteligente elige las pistas por reglas: no hay entrada para cambiar.
-t-0b4f7c64 = Una lista inteligente elige las pistas por reglas: no hay entrada para cambiar.
-
-# pt: a raiz
-# tr: la raíz
-t-54b7717e = la raíz
-
-# pt: {a0} (cópia)
-# tr: {a0} (copia)
-t-6d56d814 = { $a0 } (copia)
-
-# pt: {a0} em “{nome}”{extra}
-# tr: {a0} en “{nome}”{extra}
-t-b93d84fa = { $a0 } en “{ $nome }”{ $extra }
-
-# pt: {a0} fora da playlist
-# tr: {a0} fuera de la playlist
-t-16b26f47 = { $a0 } fuera de la playlist
-
-# pt: {a0} para escolher
-# tr: {a0} para elegir
-t-b7799225 = { $a0 } para elegir
-
-# pt: {a0} repetidas saíram; ficou a mais antiga de cada
-# tr: Se quitaron {a0} repetidas; quedó la más antigua de cada una
-t-a9a76f23 = Se quitaron { $a0 } repetidas; quedó la más antigua de cada una
-
-# pt: {a0} sem par
-# tr: {a0} sin pareja
-t-7caef5be = { $a0 } sin pareja
-
-# pt: {a0} trocadas por uma cópia da coleção
-# tr: {a0} cambiadas por una copia de la colección
-t-2c965b5b = { $a0 } cambiadas por una copia de la colección
-
-# pt: {a0} trocas desfeitas
-# tr: {a0} cambios deshechos
-t-af668d46 = { $a0 } cambios deshechos
-
-# pt: “{a0}” importada: {a1}
-# tr: “{a0}” importada: {a1}
-t-005c9c44 = “{ $a0 }” importada: { $a1 }
-
-# pt: “{nome}” criada
-# tr: “{nome}” creada
-t-95cd5809 = “{ $nome }” creada
-
 # pt: Atualizado da {de} para a {v}
 # tr: Actualizado de la {de} a la {v}
 t-1bfb50c6 = Actualizado de la { $de } a la { $v }
@@ -7133,245 +4829,17 @@ t-32bc289d = No se pudo abrir la biblioteca.
 # tr: No se pudo abrir la ventana.
 t-e73772ac = No se pudo abrir la ventana.
 
+# pt: Não deu: {e}
+# tr: No se pudo: {e}
+t-adf02ca3 = No se pudo: { $e }
+
 # pt: Perfil devolvido ao ponto de volta ({p}).
 # tr: Perfil devuelto al punto de restauración ({p}).
 t-6d08036f = Perfil devuelto al punto de restauración ({ $p }).
 
-# pt: Não consegui abrir o miniplayer: {e}
-# tr: No pude abrir el minirreproductor: {e}
-t-45ac1a2d = No pude abrir el minirreproductor: { $e }
-
-# pt: Artista e álbum
-# tr: Artista y álbum
-t-6c8bb28a = Artista y álbum
-
-# pt: Com o ano
-# tr: Con el año
-t-fbb212b3 = Con el año
-
-# pt: Como chegou
-# tr: Como llegó
-t-9f50196a = Como llegó
-
-# pt: Disco
-# tr: Disco
-t-ba204579 = Disco
-
-# pt: Este modelo tem uma parte que o app não conhece
-# tr: Este modelo tiene una parte que la app no conoce
-t-9e6207da = Este modelo tiene una parte que la app no conoce
-
-# pt: Não deu para limpar: {e}
-# tr: No se pudo limpiar: {e}
-t-95e17ace = No se pudo limpiar: { $e }
-
-# pt: O nome do arquivo precisa do título ou do número da faixa
-# tr: El nombre del archivo necesita el título o el número de pista
-t-3763c4f2 = El nombre del archivo necesita el título o el número de pista
-
-# pt: Outra pasta
-# tr: Otra carpeta
-t-83c13c8d = Otra carpeta
-
-# pt: Só o nome do arquivo
-# tr: Solo el nombre del archivo
-t-ecb0d9b8 = Solo el nombre del archivo
-
-# pt: {a0} liberados
-# tr: {a0} liberados
-t-02b3a84d = { $a0 } liberados
-
-# pt: Abrir {onde}
-# tr: Abrir {onde}
-t-b07b7db3 = Abrir { $onde }
-
-# pt: Aplicativo
-# tr: Aplicación
-t-1504faeb = Aplicación
-
-# pt: Discos novos de quem você acompanha
-# tr: Discos nuevos de quienes sigues
-t-00f69c8b = Discos nuevos de quienes sigues
-
-# pt: Downloads que terminaram ou falharam e achados da wishlist
-# tr: Descargas que terminaron o fallaron y hallazgos de la wishlist
-t-ceec6a8f = Descargas que terminaron o fallaron y hallazgos de la wishlist
-
-# pt: Este pedido não está mais na Esteira
-# tr: Esta solicitud ya no está en la Cinta
-t-3a141a8c = Esta solicitud ya no está en la Cinta
-
-# pt: Estou cuidando do seu relato
-# tr: Estoy atendiendo tu informe
-t-0de11bdb = Estoy atendiendo tu informe
-
-# pt: Hoje
-# tr: Hoy
-t-22ee0759 = Hoy
-
-# pt: Há {a0} dias
-# tr: Hace {a0} días
-t-272ca9dd = Hace { $a0 } días
-
-# pt: Lançamentos
-# tr: Lanzamientos
-t-15a8c023 = Lanzamientos
-
-# pt: Mensagens
-# tr: Mensajes
-t-6720b59c = Mensajes
-
-# pt: Mensagens que chegaram com você em outra tela
-# tr: Mensajes que llegaron mientras estabas en otra pantalla
-t-4d72c2d0 = Mensajes que llegaron mientras estabas en otra pantalla
-
-# pt: Músicas
-# tr: Canciones
-t-41af9026 = Canciones
-
-# pt: Notificação dispensada
-# tr: Notificación descartada
-t-525561af = Notificación descartada
-
-# pt: O que a Esteira trouxe, o que falhou e o que espera você
-# tr: Lo que trajo la Cinta, lo que falló y lo que te espera
-t-a99d0c49 = Lo que trajo la Cinta, lo que falló y lo que te espera
-
-# pt: Ontem
-# tr: Ayer
-t-0bf5e492 = Ayer
-
-# pt: Pareamento, músicas que foram para o celular e problemas
-# tr: Emparejamiento, canciones que fueron al móvil y problemas
-t-985dd629 = Emparejamiento, canciones que fueron al móvil y problemas
-
-# pt: Plugins que falharam
-# tr: Plugins que fallaron
-t-01539a1e = Plugins que fallaron
-
-# pt: Seu relato foi resolvido
-# tr: Tu informe se resolvió
-t-e89496f0 = Tu informe se resolvió
-
-# pt: Um relato seu foi recusado
-# tr: Se rechazó un informe tuyo
-t-5699ced9 = Se rechazó un informe tuyo
-
-# pt: Verificação concluída: {n} resultado(s) para revisar
-# tr: Verificación completada: {n} resultado(s) para revisar
-t-72e74ebd = Verificación completada: { $n } resultado(s) para revisar
-
-# pt: Verificações, conversões, FLAC falso e pastas com problema
-# tr: Verificaciones, conversiones, FLAC falso y carpetas con problemas
-t-1e6d0f6d = Verificaciones, conversiones, FLAC falso y carpetas con problemas
-
-# pt: Versão nova, relatos respondidos e outros erros
-# tr: Versión nueva, informes respondidos y otros errores
-t-4c32fffe = Versión nueva, informes respondidos y otros errores
-
-# pt: Versão {v} disponível
-# tr: Versión {v} disponible
-t-e0a69c4e = Versión { $v } disponible
-
-# pt: aparelho quer entrar
-# tr: dispositivo quiere entrar
-t-bb46dff2 = dispositivo quiere entrar
-
-# pt: aparelhos querem entrar
-# tr: dispositivos quieren entrar
-t-8a7b9f7f = dispositivos quieren entrar
-
-# pt: download falhou
-# tr: descarga falló
-t-dc81f46a = descarga falló
-
-# pt: download terminou
-# tr: descarga terminó
-t-f9a3766e = descarga terminó
-
-# pt: downloads falharam
-# tr: descargas fallaron
-t-007f74de = descargas fallaron
-
-# pt: downloads terminaram
-# tr: descargas terminaron
-t-4eb38612 = descargas terminaron
-
-# pt: mensagem nova no Soulseek
-# tr: mensaje nuevo en Soulseek
-t-dde07ace = mensaje nuevo en Soulseek
-
-# pt: mensagens novas no Soulseek
-# tr: mensajes nuevos en Soulseek
-t-d02b63e9 = mensajes nuevos en Soulseek
-
-# pt: música chegou
-# tr: canción llegó
-t-6553a198 = canción llegó
-
-# pt: música foi para o aparelho
-# tr: canción fue al dispositivo
-t-0b46f9d8 = canción fue al dispositivo
-
-# pt: música não tocou
-# tr: canción no sonó
-t-58543e84 = canción no sonó
-
-# pt: músicas chegaram
-# tr: canciones llegaron
-t-2cd56e08 = canciones llegaron
-
-# pt: músicas foram para o aparelho
-# tr: canciones fueron al dispositivo
-t-021352d4 = canciones fueron al dispositivo
-
-# pt: músicas não tocaram
-# tr: canciones no sonaron
-t-9ad29b74 = canciones no sonaron
-
-# pt: notificação dispensada
-# tr: notificación descartada
-t-78ec788f = notificación descartada
-
-# pt: notificações dispensadas
-# tr: notificaciones descartadas
-t-5e0b2a9f = notificaciones descartadas
-
-# pt: pedido espera você
-# tr: solicitud te espera
-t-695ae5fb = solicitud te espera
-
-# pt: pedido não deu certo
-# tr: solicitud no salió bien
-t-9724221c = solicitud no salió bien
-
-# pt: pedidos esperam você
-# tr: solicitudes te esperan
-t-25f6afbd = solicitudes te esperan
-
-# pt: pedidos não deram certo
-# tr: solicitudes no salieron bien
-t-6e6ac9e4 = solicitudes no salieron bien
-
-# pt: problema na coleção
-# tr: problema en la colección
-t-72163226 = problema en la colección
-
-# pt: problemas na coleção
-# tr: problemas en la colección
-t-3a3ec113 = problemas en la colección
-
-# pt: {nomes} e mais {n}
-# tr: {nomes} y {n} más
-t-0270b66e = { $nomes } y { $n } más
-
-# pt: {nome} pareado
-# tr: {nome} emparejado
-t-def64682 = { $nome } emparejado
-
-# pt: {titulo} ({n} vezes)
-# tr: {titulo} ({n} veces)
-t-4658bc0e = { $titulo } ({ $n } veces)
+# pt: Uma fonte do pacote de tema não carregou; usando a Figtree.
+# tr: Una fuente del paquete de tema no se cargó; se usa Figtree.
+t-b5a4f7e6 = Una fuente del paquete de tema no se cargó; se usa Figtree.
 
 # pt: Amarelo claro, quente e macio
 # tr: Amarillo claro, cálido y suave
@@ -7445,273 +4913,157 @@ t-84b4f669 = Verde de hoja y luz filtrada
 # tr: Vino
 t-9d9adfab = Vino
 
-# pt: A faixa voltou a aparecer
-# tr: La pista vuelve a aparecer
-t-e24b8106 = La pista vuelve a aparecer
-
-# pt: Baixar todas
-# tr: Descargar todas
-t-1d15b55d = Descargar todas
-
-# pt: Baixar {a0} que faltam?
-# tr: ¿Descargar las {a0} que faltan?
-t-de55c11c = ¿Descargar las { $a0 } que faltan?
-
-# pt: Coletâneas
-# tr: Recopilatorios
-t-f6b31750 = Recopilatorios
-
-# pt: Elas vão para a esteira, uma de cada vez: primeiro os plugins, depois o Soulseek, com as mesmas regras de qualidade e a mesma pasta de destino. Dá para cancelar no meio.
-# tr: Van a la cola, una por una: primero los plugins, luego Soulseek, con las mismas reglas de calidad y la misma carpeta de destino. Se puede cancelar en medio.
-t-504e3fcd = Van a la cola, una por una: primero los plugins, luego Soulseek, con las mismas reglas de calidad y la misma carpeta de destino. Se puede cancelar en medio.
-
-# pt: Faixa escondida: some das rádios e do Descobrir, e a fila pula ela
-# tr: Pista oculta: desaparece de las radios y de Descubrir, y la cola la omite
-t-4ece94d0 = Pista oculta: desaparece de las radios y de Descubrir, y la cola la omite
-
-# pt: Já estavam em {a0}
-# tr: Ya estaban en {a0}
-t-16f87e65 = Ya estaban en { $a0 }
-
-# pt: Letra
-# tr: Letra
-t-3bd9b61b = Letra
-
-# pt: Não deu para criar a lista: {e}
-# tr: No se pudo crear la lista: {e}
-t-f4d070f4 = No se pudo crear la lista: { $e }
-
-# pt: Parecidas
-# tr: Similares
-t-80f2ed19 = Similares
-
-# pt: Participações
-# tr: Aparece en
-t-48b9c806 = Aparece en
-
-# pt: Singles e EPs
-# tr: Sencillos y EPs
-t-628fc2e3 = Sencillos y EPs
-
-# pt: Sobre
-# tr: Acerca de
-t-9ea631c6 = Acerca de
-
-# pt: {a0} em "{PARA_CELULAR}": marque essa playlist na escolha do aparelho para ela ficar guardada no celular
-# tr: {a0} en "{PARA_CELULAR}": marca esta playlist en la elección del dispositivo para que se quede guardada en el celular
-t-757381d2 = { $a0 } en "{ $PARA_CELULAR }": marca esta playlist en la elección del dispositivo para que se quede guardada en el celular
-
-# pt: {a0} em {a1}
-# tr: {a0} en {a1}
-t-e3c3560e = { $a0 } en { $a1 }
-
-# pt: Baixar
-# tr: Descargar
-t-21840a9a = Descargar
-
-# pt: Dados das músicas
-# tr: Datos de las canciones
-t-322232c7 = Datos de las canciones
-
-# pt: Ele baixa músicas dos sites que declara.
-# tr: Descarga música de los sitios que declara.
-t-ab6a51e0 = Descarga música de los sitios que declara.
-
-# pt: Ele diz em que outros lugares está a música de um link.
-# tr: Dice en qué otros lugares está la música de un enlace.
-t-0c9589e2 = Dice en qué otros lugares está la música de un enlace.
-
-# pt: Ele precisa do navegador dos plugins, que você escolhe nesta mesma tela.
-# tr: Necesita el navegador de plugins, que eliges en esta misma pantalla.
-t-f7ff214b = Necesita el navegador de plugins, que eliges en esta misma pantalla.
-
-# pt: Ele procura dados das músicas.
-# tr: Busca datos de las canciones.
-t-3bc1d9f5 = Busca datos de las canciones.
-
-# pt: Ele procura letras.
-# tr: Busca letras.
-t-18b4134c = Busca letras.
-
-# pt: Ficam de fora: {s}
-# tr: Quedan fuera: {s}
-t-11ae3bb3 = Quedan fuera: { $s }
-
-# pt: Fora do ar agora: {m}
-# tr: Fuera de servicio ahora: {m}
-t-2cbaca20 = Fuera de servicio ahora: { $m }
-
-# pt: Funcionando agora
-# tr: Funcionando ahora
-t-40b9c0d9 = Funcionando ahora
-
-# pt: Funcionando agora: {s}
-# tr: Funcionando ahora: {s}
-t-02df449c = Funcionando ahora: { $s }
-
-# pt: Instalar
-# tr: Instalar
-t-3f2e391f = Instalar
-
-# pt: Instalar todos
-# tr: Instalar todos
-t-bc3778c2 = Instalar todos
-
-# pt: Instalar {nome}?
-# tr: ¿Instalar {nome}?
-t-52d090bf = ¿Instalar { $nome }?
-
-# pt: Instalar {n} plugins?
-# tr: ¿Instalar {n} plugins?
-t-d1a9d4f0 = ¿Instalar { $n } plugins?
-
-# pt: Links
-# tr: Enlaces
-t-9202088e = Enlaces
-
-# pt: Nenhum serviço funcionando agora
-# tr: Ningún servicio funcionando ahora
-t-f533b240 = Ningún servicio funcionando ahora
-
-# pt: Novidades: {n}
-# tr: Novedades: {n}
-t-68a679ce = Novedades: { $n }
-
-# pt: Não deu para remover: {e}
-# tr: No se pudo quitar: {e}
-t-43647167 = No se pudo quitar: { $e }
-
-# pt: O pacote não trazia a ficha (browser.json), então o app montou uma. Programa escolhido: {p}. Depois de instalar, você pode trocar o programa e editar a ficha nesta tela.
-# tr: El paquete no traía la ficha (browser.json), así que la app creó una. Programa elegido: {p}. Después de instalar, puedes cambiar el programa y editar la ficha en esta pantalla.
-t-73d59e81 = El paquete no traía la ficha (browser.json), así que la app creó una. Programa elegido: { $p }. Después de instalar, puedes cambiar el programa y editar la ficha en esta pantalla.
-
-# pt: Os plugins que precisam dele deixam de abrir até você escolher outro.
-# tr: Los plugins que lo necesitan dejan de abrir hasta que elijas otro.
-t-246b1337 = Los plugins que lo necesitan dejan de abrir hasta que elijas otro.
-
-# pt: Precisa destes programas instalados: {p}
-# tr: Necesita estos programas instalados: {p}
-t-84e008b4 = Necesita estos programas instalados: { $p }
-
-# pt: Remover
-# tr: Quitar
-t-66a25ebd = Quitar
-
-# pt: Remover o navegador dos plugins?
-# tr: ¿Quitar el navegador de plugins?
-t-037722e8 = ¿Quitar el navegador de plugins?
-
-# pt: Sites que ele declara: {s}
-# tr: Sitios que declara: {s}
-t-c8ebb11f = Sitios que declara: { $s }
-
-# pt: São programas feitos por outras pessoas e rodam no seu computador com as suas permissões: instale só se você confia em quem fez cada um.
-# tr: Son programas hechos por otras personas y se ejecutan en tu computadora con tus permisos: instálalos solo si confías en quien hizo cada uno.
-t-2d047098 = Son programas hechos por otras personas y se ejecutan en tu computadora con tus permisos: instálalos solo si confías en quien hizo cada uno.
-
-# pt: Usar este
-# tr: Usar este
-t-ed3ae28d = Usar este
-
-# pt: Usar {nome} como navegador dos plugins?
-# tr: ¿Usar {nome} como navegador de plugins?
-t-e57ed2d3 = ¿Usar { $nome } como navegador de plugins?
-
-# pt: Versão {v}. Os plugins que precisam de um navegador passam a abrir este.
-# tr: Versión {v}. Los plugins que necesitan un navegador pasan a abrir este.
-t-576810c6 = Versión { $v }. Los plugins que necesitan un navegador pasan a abrir este.
-
-# pt: {nome} agora abre {p}
-# tr: {nome} ahora abre {p}
-t-3126490e = { $nome } ahora abre { $p }
-
-# pt: {nome} de volta
-# tr: {nome} volvió
-t-2bb837eb = { $nome } volvió
-
-# pt: {nome} instalado
-# tr: {nome} instalado
-t-792a934b = { $nome } instalado
-
-# pt: {nome} removido
-# tr: {nome} quitado
-t-104a5843 = { $nome } quitado
-
-# pt: {n} plugins instalados
-# tr: {n} plugins instalados
-t-399695a3 = { $n } plugins instalados
-
-# pt: É um programa e roda no seu computador com as suas permissões: use só se você confia em quem fez.
-# tr: Es un programa y se ejecuta en tu computadora con tus permisos: úsalo solo si confías en quien lo hizo.
-t-cb8ca839 = Es un programa y se ejecuta en tu computadora con tus permisos: úsalo solo si confías en quien lo hizo.
-
-# pt: É um programa feito por outra pessoa e roda no seu computador com as suas permissões: instale só se você confia em quem fez.
-# tr: Es un programa hecho por otra persona y se ejecuta en tu ordenador con tus permisos: instálalo solo si confías en quien lo hizo.
-t-2e99a0b2 = Es un programa hecho por otra persona y se ejecuta en tu ordenador con tus permisos: instálalo solo si confías en quien lo hizo.
-
-# pt: Parado: {a0} de {a1} pedidas
-# tr: Detenido: {a0} de {a1} pedidas
-t-fb1777cc = Detenido: { $a0 } de { $a1 } pedidas
-
-# pt: Pedido cancelado
-# tr: Solicitud cancelada
-t-692e5e4c = Solicitud cancelada
-
-# pt: {a0} pedidas: a esteira busca e baixa
-# tr: {a0} pedidas: la cola busca y descarga
-t-6fecb472 = { $a0 } pedidas: la cola busca y descarga
-
-# pt: Desta playlist não sei ler as músicas. Servem as do Spotify e as do YouTube; de outros sites, cole o link de uma música ou de um álbum.
-# tr: No puedo leer las canciones de esta playlist. Sirven las de Spotify y las de YouTube; de otros sitios, pega el enlace de una canción o de un álbum.
-t-fd4a8629 = No puedo leer las canciones de esta playlist. Sirven las de Spotify y las de YouTube; de otros sitios, pega el enlace de una canción o de un álbum.
-
-# pt: Este link é de um álbum ou de uma playlist. Aqui vai o link de uma música só.
-# tr: Este enlace es de un álbum o de una playlist. Aquí va el enlace de una sola canción.
-t-67c3eef5 = Este enlace es de un álbum o de una playlist. Aquí va el enlace de una sola canción.
-
-# pt: Nome ou link
-# tr: Nombre o enlace
-t-528e0e48 = Nombre o enlace
-
-# pt: Pedido: acompanhe na Esteira
-# tr: Pedido: síguelo en la Cinta
-t-fdea283c = Pedido: síguelo en la Cinta
-
-# pt: Abrir Tocando agora
-# tr: Abrir Reproduciendo ahora
-t-4739c4e3 = Abrir Reproduciendo ahora
-
-# pt: Aleatório (Ctrl S)
-# tr: Aleatorio (Ctrl S)
-t-50f226a9 = Aleatorio (Ctrl S)
-
-# pt: Anterior (Ctrl ←)
-# tr: Anterior (Ctrl ←)
-t-f3e832df = Anterior (Ctrl ←)
-
-# pt: Bit-perfect
-# tr: Bit-perfect
-t-b59d2a40 = Bit-perfect
-
-# pt: Começar rádio desta faixa
-# tr: Iniciar radio de esta pista
-t-c97fd3ae = Iniciar radio de esta pista
-
-# pt: Compartilhado
-# tr: Compartido
-t-78440aec = Compartido
-
-# pt: Ctrl K para buscar
-# tr: Ctrl K para buscar
-t-3295ca8b = Ctrl K para buscar
+# pt: Violeta
+# tr: Violeta
+t-a140c209 = Violeta
 
 # pt: Desfazer
 # tr: Deshacer
 t-76ce2857 = Deshacer
 
-# pt: Dispositivos
-# tr: Dispositivos
-t-619d37ef = Dispositivos
+# pt: Fechar
+# tr: Cerrar
+t-7a900460 = Cerrar
+
+# pt: Relatar isso
+# tr: Reportar esto
+t-47b317a0 = Reportar esto
+
+# pt: Faixas repetidas não entram duas vezes
+# tr: Las pistas repetidas no entran dos veces
+t-bf2cbd00 = Las pistas repetidas no entran dos veces
+
+# pt: Nova playlist
+# tr: Nueva playlist
+t-338a3033 = Nueva playlist
+
+# pt: Soltar numa playlist
+# tr: Soltar en una playlist
+t-eb21abcf = Soltar en una playlist
+
+# pt: 1 a 9
+# tr: 1 a 9
+t-4001498c = 1 a 9
+
+# pt: Aba anterior
+# tr: Pestaña anterior
+t-f747b0d3 = Pestaña anterior
+
+# pt: Abas
+# tr: Pestañas
+t-47653806 = Pestañas
+
+# pt: Abrir numa aba nova
+# tr: Abrir en una pestaña nueva
+t-8cd294ba = Abrir en una pestaña nueva
+
+# pt: Abrir ou tocar
+# tr: Abrir o reproducir
+t-a8ff0134 = Abrir o reproducir
+
+# pt: Aleatório
+# tr: Aleatorio
+t-160ece5e = Aleatorio
+
+# pt: Andar pela lista
+# tr: Moverse por la lista
+t-83c19480 = Moverse por la lista
+
+# pt: Atalhos do teclado
+# tr: Atajos de teclado
+t-3ec93328 = Atajos de teclado
+
+# pt: Capa cheia
+# tr: Portada completa
+t-44ce9a12 = Portada completa
+
+# pt: Comparar no Verificador
+# tr: Comparar en el Verificador
+t-aa22acb7 = Comparar en el Verificador
+
+# pt: Ctrl /
+# tr: Ctrl /
+t-04abd5b9 = Ctrl /
+
+# pt: Ctrl 1 2 3
+# tr: Ctrl 1 2 3
+t-42a153d4 = Ctrl 1 2 3
+
+# pt: Ctrl 4 a 8
+# tr: Ctrl 4 a 8
+t-ca1ada9b = Ctrl 4 a 8
+
+# pt: Ctrl A
+# tr: Ctrl A
+t-6eac7c97 = Ctrl A
+
+# pt: Ctrl F
+# tr: Ctrl F
+t-6bac77de = Ctrl F
+
+# pt: Ctrl K
+# tr: Ctrl K
+t-68ac7325 = Ctrl K
+
+# pt: Ctrl L
+# tr: Ctrl L
+t-61ac6820 = Ctrl L
+
+# pt: Ctrl M
+# tr: Ctrl M
+t-62ac69b3 = Ctrl M
+
+# pt: Ctrl Q
+# tr: Ctrl Q
+t-7eac95c7 = Ctrl Q
+
+# pt: Ctrl R
+# tr: Ctrl R
+t-7fac975a = Ctrl R
+
+# pt: Ctrl S
+# tr: Ctrl S
+t-80ac98ed = Ctrl S
+
+# pt: Ctrl Shift T
+# tr: Ctrl Shift T
+t-eff41d04 = Ctrl Shift T
+
+# pt: Ctrl Shift Tab
+# tr: Ctrl Shift Tab
+t-97eb9627 = Ctrl Shift Tab
+
+# pt: Ctrl T
+# tr: Ctrl T
+t-79ac8de8 = Ctrl T
+
+# pt: Ctrl Tab
+# tr: Ctrl Tab
+t-b24b866b = Ctrl Tab
+
+# pt: Ctrl W
+# tr: Ctrl W
+t-7cac92a1 = Ctrl W
+
+# pt: Ctrl Z
+# tr: Ctrl Z
+t-77ac8ac2 = Ctrl Z
+
+# pt: Ctrl clique
+# tr: Ctrl clic
+t-360e5867 = Ctrl clic
+
+# pt: Ctrl ←
+# tr: Ctrl ←
+t-adfa0b5c = Ctrl ←
+
+# pt: Ctrl →
+# tr: Ctrl →
+t-affa0e82 = Ctrl →
+
+# pt: Entendi
+# tr: Entendido
+t-e077616a = Entendido
 
 # pt: Enter
 # tr: Enter
@@ -7721,77 +5073,97 @@ t-aff863ad = Enter
 # tr: Esc
 t-caa03a5e = Esc
 
-# pt: Exclusivo
-# tr: Exclusivo
-t-31bf6e09 = Exclusivo
+# pt: Espaço
+# tr: Espacio
+t-2f737ead = Espacio
 
-# pt: Fechar
-# tr: Cerrar
-t-7a900460 = Cerrar
+# pt: Esta lista de atalhos
+# tr: Esta lista de atajos
+t-fa91053a = Esta lista de atajos
 
-# pt: Fila (Ctrl Q)
-# tr: Cola (Ctrl Q)
-t-d7c51d28 = Cola (Ctrl Q)
+# pt: F11
+# tr: F11
+t-ddbd6b0b = F11
 
-# pt: Letra (Ctrl L)
-# tr: Letra (Ctrl L)
-t-09eca86d = Letra (Ctrl L)
+# pt: Faixa anterior
+# tr: Pista anterior
+t-ca8f6ea8 = Pista anterior
 
-# pt: Letra sem tempos
-# tr: Letra sin tiempos
-t-d6e0b92c = Letra sin tiempos
+# pt: Fechar a aba
+# tr: Cerrar la pestaña
+t-0a497c7d = Cerrar la pestaña
 
-# pt: Mais
-# tr: Más
-t-3e705b3f = Más
+# pt: Ficar com a escolhida
+# tr: Quedarse con la elegida
+t-f5a926ca = Quedarse con la elegida
 
-# pt: Nada encontrado para “{q}”
-# tr: No se encontró nada para “{q}”
-t-8d781cc2 = No se encontró nada para “{ $q }”
+# pt: Ficar com uma pelo número
+# tr: Quedarse con una por su número
+t-1ab9dd1e = Quedarse con una por su número
 
-# pt: Parar
-# tr: Detener
-t-35833fbb = Detener
+# pt: Fila
+# tr: Cola
+t-2f183caf = Cola
 
-# pt: Pausar (Espaço)
-# tr: Pausar (Espacio)
-t-355a7a68 = Pausar (Espacio)
+# pt: Filtrar
+# tr: Filtrar
+t-942015e5 = Filtrar
 
-# pt: Posição na música
-# tr: Posición en la canción
-t-86a8e278 = Posición en la canción
+# pt: Início, Soulseek e Busca
+# tr: Inicio, Soulseek y Búsqueda
+t-f3ebe221 = Inicio, Soulseek y Búsqueda
 
-# pt: Próxima (Ctrl →)
-# tr: Siguiente (Ctrl →)
-t-646426fe = Siguiente (Ctrl →)
+# pt: Ir para
+# tr: Ir a
+t-a3eabd50 = Ir a
 
-# pt: Relatar isso
-# tr: Reportar esto
-t-47b317a0 = Reportar esto
+# pt: Letra
+# tr: Letra
+t-3bd9b61b = Letra
 
-# pt: Repetir (Ctrl R)
-# tr: Repetir (Ctrl R)
-t-7fa43e7c = Repetir (Ctrl R)
+# pt: Listas
+# tr: Listas
+t-6cf94949 = Listas
 
-# pt: Rádio ligada: clique para desligar
-# tr: Radio activada: haz clic para desactivar
-t-722fab9d = Radio activada: haz clic para desactivar
+# pt: Miniplayer
+# tr: Minirreproductor
+t-a89a1cd3 = Minirreproductor
 
-# pt: Sem letra para esta faixa
-# tr: Sin letra para esta pista
-t-72cd83ea = Sin letra para esta pista
+# pt: Não são repetidas
+# tr: No son repetidas
+t-5420519b = No son repetidas
 
-# pt: Sem som
-# tr: Sin sonido
-t-e98215e5 = Sin sonido
+# pt: Procurar qualquer coisa
+# tr: Buscar cualquier cosa
+t-68abffac = Buscar cualquier cosa
 
-# pt: Tente parte do título, do artista ou do álbum.
-# tr: Prueba con parte del título, del artista o del álbum.
-t-bd08d8ce = Prueba con parte del título, del artista o del álbum.
+# pt: Próxima aba
+# tr: Pestaña siguiente
+t-abf3094a = Pestaña siguiente
 
-# pt: Tocar (Espaço)
-# tr: Reproducir (Espacio)
-t-0e16276b = Reproducir (Espacio)
+# pt: Próxima faixa
+# tr: Pista siguiente
+t-48ec29c7 = Pista siguiente
+
+# pt: Pular para a letra
+# tr: Saltar a la letra
+t-b89f53d6 = Saltar a la letra
+
+# pt: Reabrir a aba fechada
+# tr: Reabrir la pestaña cerrada
+t-33b22d93 = Reabrir la pestaña cerrada
+
+# pt: Repetir
+# tr: Repetir
+t-2f63872e = Repetir
+
+# pt: Selecionar tudo
+# tr: Seleccionar todo
+t-b0a57ece = Seleccionar todo
+
+# pt: Tocar ou pausar
+# tr: Reproducir o pausar
+t-7ccc577a = Reproducir o pausar
 
 # pt: Voltar
 # tr: Atrás
@@ -7801,17 +5173,241 @@ t-f730f279 = Atrás
 # tr: Volumen
 t-74f576af = Volumen
 
-# pt: abrir
-# tr: abrir
-t-b465fa73 = abrir
+# pt: Álbuns, Artistas, Gêneros, Faixas, Playlists
+# tr: Álbumes, Artistas, Géneros, Pistas, Playlists
+t-f551a090 = Álbumes, Artistas, Géneros, Pistas, Playlists
 
-# pt: fechar
-# tr: cerrar
-t-4dc93f40 = cerrar
+# pt: ↑ ↓
+# tr: ↑ ↓
+t-deac9fe1 = ↑ ↓
 
-# pt: navegar
-# tr: navegar
-t-1bfc58e5 = navegar
+# pt: Cancelar
+# tr: Cancelar
+t-ea3d2b54 = Cancelar
+
+# pt: Achar versão melhor
+# tr: Encontrar una versión mejor
+t-7864ef04 = Encontrar una versión mejor
+
+# pt: Achar versão melhor dos {a0} álbuns
+# tr: Encontrar una versión mejor de los {a0} álbumes
+t-fa507163 = Encontrar una versión mejor de los { $a0 } álbumes
+
+# pt: Adicionar à fila
+# tr: Añadir a la cola
+t-aab47f86 = Añadir a la cola
+
+# pt: Adicionar à playlist
+# tr: Añadir a la playlist
+t-4a204bfa = Añadir a la playlist
+
+# pt: Baixar no celular
+# tr: Descargar al móvil
+t-5b02bc87 = Descargar al móvil
+
+# pt: Começar rádio
+# tr: Iniciar radio
+t-bc684766 = Iniciar radio
+
+# pt: Comparar as letras dos plugins
+# tr: Comparar las letras de los plugins
+t-82268aa5 = Comparar las letras de los plugins
+
+# pt: Compartilhar
+# tr: Compartir
+t-7de96f2d = Compartir
+
+# pt: Completar o álbum
+# tr: Completar el álbum
+t-f1bc6a0f = Completar el álbum
+
+# pt: Completar os {a0} álbuns
+# tr: Completar los {a0} álbumes
+t-f4302faf = Completar los { $a0 } álbumes
+
+# pt: Conferir no Verificador
+# tr: Comprobar en el Verificador
+t-bbc55d88 = Comprobar en el Verificador
+
+# pt: Criar
+# tr: Crear
+t-2f804e84 = Crear
+
+# pt: Créditos
+# tr: Créditos
+t-cc59aabb = Créditos
+
+# pt: Desfazer a troca
+# tr: Deshacer el cambio
+t-2448b32b = Deshacer el cambio
+
+# pt: Editar informações
+# tr: Editar información
+t-453c2f24 = Editar información
+
+# pt: Gravar a letra no arquivo
+# tr: Grabar la letra en el archivo
+t-8fcadf41 = Grabar la letra en el archivo
+
+# pt: Ir para o artista
+# tr: Ir al artista
+t-4e35cdc3 = Ir al artista
+
+# pt: Ir para o álbum
+# tr: Ir al álbum
+t-3c3e3b3b = Ir al álbum
+
+# pt: Mais opções
+# tr: Más opciones
+t-e0a98dcc = Más opciones
+
+# pt: Mostrar a faixa de novo
+# tr: Mostrar la pista de nuevo
+t-640619ee = Mostrar la pista de nuevo
+
+# pt: Mostrar na pasta
+# tr: Mostrar en la carpeta
+t-bc2c2bfb = Mostrar en la carpeta
+
+# pt: Ocultar faixa
+# tr: Ocultar pista
+t-4b40092a = Ocultar pista
+
+# pt: Onde mais está
+# tr: Dónde más está
+t-807644f3 = Dónde más está
+
+# pt: Procurar a letra de novo
+# tr: Buscar la letra de nuevo
+t-f482308b = Buscar la letra de nuevo
+
+# pt: Procurar uma letra melhor
+# tr: Buscar una letra mejor
+t-821dac8f = Buscar una letra mejor
+
+# pt: Salva em Salvos
+# tr: Guardada en Guardados
+t-a4f78c40 = Guardada en Guardados
+
+# pt: Salvar
+# tr: Guardar
+t-488bf894 = Guardar
+
+# pt: Tirar desta playlist
+# tr: Quitar de esta playlist
+t-41b2c31a = Quitar de esta playlist
+
+# pt: Tocar a seguir
+# tr: Reproducir a continuación
+t-02a263b4 = Reproducir a continuación
+
+# pt: Trocar capa
+# tr: Cambiar carátula
+t-aff3a515 = Cambiar carátula
+
+# pt: Trocar foto
+# tr: Cambiar foto
+t-d6eca054 = Cambiar foto
+
+# pt: Ver o espectro
+# tr: Ver el espectro
+t-390a2152 = Ver el espectro
+
+# pt: Voltar a letra ao tempo por linha
+# tr: Volver la letra al tiempo por línea
+t-44432628 = Volver la letra al tiempo por línea
+
+# pt: {a0} · {a1} faixas
+# tr: {a0} · {a1} pistas
+t-16d0da4f = { $a0 } · { $a1 } pistas
+
+# pt: Álbuns que faltam de {a}
+# tr: Álbumes que faltan de {a}
+t-73b4dd29 = Álbumes que faltan de { $a }
+
+# pt: Ajuda
+# tr: Ayuda
+t-304ee1f6 = Ayuda
+
+# pt: Amigos e conversas do Soulseek (Ctrl 0)
+# tr: Amigos y chats de Soulseek (Ctrl 0)
+t-e317e658 = Amigos y chats de Soulseek (Ctrl 0)
+
+# pt: Configurações (Ctrl ,)
+# tr: Configuración (Ctrl ,)
+t-b895928b = Configuración (Ctrl ,)
+
+# pt: Estatísticas: o que você mais ouviu
+# tr: Estadísticas: lo que más escuchaste
+t-42285192 = Estadísticas: lo que más escuchaste
+
+# pt: Fechar (Ctrl W)
+# tr: Cerrar (Ctrl W)
+t-b360458f = Cerrar (Ctrl W)
+
+# pt: Feedback: relatar um problema ou sugerir
+# tr: Comentarios: reportar un problema o sugerir
+t-92de8eee = Comentarios: reportar un problema o sugerir
+
+# pt: Mais abas
+# tr: Más pestañas
+t-4609f34e = Más pestañas
+
+# pt: Notificações (Ctrl N)
+# tr: Notificaciones (Ctrl N)
+t-127903c8 = Notificaciones (Ctrl N)
+
+# pt: Você: ferramentas, Tutorial e Feedback
+# tr: Tú: herramientas, Tutorial y Feedback
+t-8c9d9b10 = Tú: herramientas, Tutorial y Feedback
+
+# pt: Voltar (Alt ←)
+# tr: Atrás (Alt ←)
+t-8a7aa373 = Atrás (Alt ←)
+
+# pt: {rotulo} (Ctrl {a0})
+# tr: {rotulo} (Ctrl {a0})
+t-f6193259 = { $rotulo } (Ctrl { $a0 })
+
+# pt: <toast launch="{a0}"><visual><binding template="ToastGeneric"><text>{a1}</text><text>{a2}</text></binding></visual><audio silent="true"/></toast>
+# tr: <toast launch="{a0}"><visual><binding template="ToastGeneric"><text>{a1}</text><text>{a2}</text></binding></visual><audio silent="true"/></toast>
+t-3baab1f0 = <toast launch="{ $a0 }"><visual><binding template="ToastGeneric"><text>{ $a1 }</text><text>{ $a2 }</text></binding></visual><audio silent="true"/></toast>
+
+# pt: Anterior
+# tr: Anterior
+t-7f5df705 = Anterior
+
+# pt: Mostrar o Audiophile
+# tr: Mostrar Audiophile
+t-302e4028 = Mostrar Audiophile
+
+# pt: Pausar
+# tr: Pausar
+t-dc1d8f69 = Pausar
+
+# pt: Próxima
+# tr: Siguiente
+t-15b7d664 = Siguiente
+
+# pt: Sair
+# tr: Salir
+t-2a2f64e6 = Salir
+
+# pt: Tocar
+# tr: Reproducir
+t-ef09ca9a = Reproducir
+
+# pt: não vale no modo portátil
+# tr: no disponible en modo portátil
+t-faaf3b86 = no disponible en modo portátil
+
+# pt: {texto} (não entendi)
+# tr: {texto} (no entendido)
+t-4282dd30 = { $texto } (no entendido)
+
+# pt: atenção
+# tr: atención
+t-abed719c = atención
 
 # pt: 12 meses
 # tr: 12 meses
@@ -7853,10 +5449,6 @@ t-dbb10b6c = Descargado en el móvil
 # tr: Descargado en {nome}
 t-989da2cc = Descargado en { $nome }
 
-# pt: Cancelar
-# tr: Cancelar
-t-ea3d2b54 = Cancelar
-
 # pt: Conectado agora · {c}
 # tr: Conectado ahora · {c}
 t-c2955ec1 = Conectado ahora · { $c }
@@ -7881,9 +5473,17 @@ t-596718e9 = Copiar enlace
 # tr: Desactivada
 t-f16429f7 = Desactivada
 
+# pt: Desligar
+# tr: Desactivar
+t-864f1af6 = Desactivar
+
 # pt: Elas vieram deste PC e não estão na escolha nova. Continuam no PC, e voltam ao aparelho se você as escolher de novo. O que já era do aparelho não é tocado.
 # tr: Vinieron de este PC y no están en la selección nueva. Se quedan en el PC, y vuelven al aparato si las eliges de nuevo. Lo que ya era del aparato no se toca.
 t-b127e102 = Vinieron de este PC y no están en la selección nueva. Se quedan en el PC, y vuelven al aparato si las eliges de nuevo. Lo que ya era del aparato no se toca.
+
+# pt: Esquecer
+# tr: Olvidar
+t-b824faf4 = Olvidar
 
 # pt: Esquecer todos
 # tr: Olvidar todos
@@ -7908,6 +5508,14 @@ t-5d38f64b = LIMPIEZA
 # pt: Ligada, o celular pareia pelo QR, toca a coleção do PC, pede álbuns, controla o player e guarda as músicas que você escolher. Nenhum aparelho entra sem você permitir, e cada um tem as próprias permissões.
 # tr: Activada, el celular se empareja con el QR, reproduce la colección del PC, pide álbumes, controla el reproductor y guarda las músicas que elijas. Ningún dispositivo entra sin tu permiso, y cada uno tiene sus propios permisos.
 t-ce790c59 = Activada, el celular se empareja con el QR, reproduce la colección del PC, pide álbumes, controla el reproductor y guarda las músicas que elijas. Ningún dispositivo entra sin tu permiso, y cada uno tiene sus propios permisos.
+
+# pt: Ligado
+# tr: Activado
+t-7488843b = Activado
+
+# pt: Ligar
+# tr: Activar
+t-8ebba5cc = Activar
 
 # pt: Ligar a conexão
 # tr: Activar la conexión
@@ -8025,6 +5633,10 @@ t-28f23b34 = Revocado: ya no se conecta
 # tr: Revocar
 t-b42a4313 = Revocar
 
+# pt: Sem
+# tr: Sin
+t-1fb19078 = Sin
+
 # pt: Sem a permissão de receber músicas: nada vai para este aparelho.
 # tr: Sin permiso para recibir música: nada va a este dispositivo.
 t-5cfbd926 = Sin permiso para recibir música: nada va a este dispositivo.
@@ -8049,6 +5661,10 @@ t-73c07f93 = Todas las “Favoritas”
 # tr: Todo lo que la Cinta ya preparó para el celular. Con límite de espacio, lo que esté marcado abajo entra primero.
 t-286a6282 = Todo lo que la Cinta ya preparó para el celular. Con límite de espacio, lo que esté marcado abajo entra primero.
 
+# pt: Tudo o que a Esteira preparou
+# tr: Todo lo que preparó la Cinta
+t-c8f3c1a9 = Todo lo que preparó la Cinta
+
 # pt: Visto {a0}
 # tr: Visto {a0}
 t-9baf927f = Visto { $a0 }
@@ -8061,9 +5677,17 @@ t-dbc39e1c = Van a salir de { $nome }: { $a0 }
 # tr: dispositivo permitido
 t-f30337fc = dispositivo permitido
 
+# pt: aparelho revogado
+# tr: dispositivo revocado
+t-17f1017e = dispositivo revocado
+
 # pt: aparelhos permitidos
 # tr: dispositivos permitidos
 t-6c79420c = dispositivos permitidos
+
+# pt: aparelhos revogados
+# tr: dispositivos revocados
+t-ac165424 = dispositivos revocados
 
 # pt: conectado
 # tr: conectado
@@ -8080,6 +5704,14 @@ t-7abbef95 = y { $a0 } más
 # pt: fora de casa, direto
 # tr: fuera de casa, directo
 t-8da42991 = fuera de casa, directo
+
+# pt: música
+# tr: canción
+t-f702a791 = canción
+
+# pt: músicas
+# tr: canciones
+t-bb2e48c6 = canciones
 
 # pt: na rede de casa
 # tr: en la red de casa
@@ -8125,241 +5757,361 @@ t-a766c725 = ÁLBUMES COMPLETOS DE PLAYLISTS
 # tr: ÁLBUMES MÁS ESCUCHADOS
 t-93f8807c = ÁLBUMES MÁS ESCUCHADOS
 
-# pt: Faixas repetidas não entram duas vezes
-# tr: Las pistas repetidas no entran dos veces
-t-bf2cbd00 = Las pistas repetidas no entran dos veces
+# pt: álbum
+# tr: álbum
+t-e50ea0c1 = álbum
 
-# pt: Soltar numa playlist
-# tr: Soltar en una playlist
-t-eb21abcf = Soltar en una playlist
+# pt: álbuns
+# tr: álbumes
+t-580055a1 = álbumes
 
-# pt: 1 a 9
-# tr: 1 a 9
-t-4001498c = 1 a 9
+# pt:  · até {a0}
+# tr:  · hasta {a0}
+t-777806b4 = {""} · hasta { $a0 }
 
-# pt: Aba anterior
-# tr: Pestaña anterior
-t-f747b0d3 = Pestaña anterior
+# pt:  · tira o que não toca há {a0} meses
+# tr:  · quita lo que no se reproduce desde hace {a0} meses
+t-48bbdc74 = {""} · quita lo que no se reproduce desde hace { $a0 } meses
 
-# pt: Abas
-# tr: Pestañas
-t-47653806 = Pestañas
+# pt: A escolha do que vai para ele some junto, e isto não dá para desfazer. Para voltar, só pareando de novo.
+# tr: Lo que se elija para él también se pierde, y esto no se puede deshacer. Para volver, solo emparejando de nuevo.
+t-0b924664 = Lo que se elija para él también se pierde, y esto no se puede deshacer. Para volver, solo emparejando de nuevo.
 
-# pt: Abrir numa aba nova
-# tr: Abrir en una pestaña nueva
-t-8cd294ba = Abrir en una pestaña nueva
+# pt: A escolha mudou no celular enquanto você editava. Juntei as duas: confira e salve de novo.
+# tr: La selección cambió en el celular mientras editabas. Las junté: revisa y guarda de nuevo.
+t-098b65cd = La selección cambió en el celular mientras editabas. Las junté: revisa y guarda de nuevo.
 
-# pt: Abrir ou tocar
-# tr: Abrir o reproducir
-t-a8ff0134 = Abrir o reproducir
+# pt: Arctic Monkeys
+# tr: Arctic Monkeys
+t-b4eb7757 = Arctic Monkeys
 
-# pt: Aleatório
-# tr: Aleatorio
-t-160ece5e = Aleatorio
+# pt: Björk
+# tr: Björk
+t-e23e0d0b = Björk
 
-# pt: Andar pela lista
-# tr: Moverse por la lista
-t-83c19480 = Moverse por la lista
+# pt: Conexão com o celular ligada: leia o QR no app do celular
+# tr: Conexión con el celular activada: escanea el QR en la app del celular
+t-c2744de9 = Conexión con el celular activada: escanea el QR en la app del celular
 
-# pt: Capa cheia
-# tr: Portada completa
-t-44ce9a12 = Portada completa
+# pt: Conexão desligada: o celular não toca nem pede nada ao PC até você ligar de novo
+# tr: Conexión desactivada: el celular no reproduce ni pide nada al PC hasta que la vuelvas a activar
+t-0bfeb5ab = Conexión desactivada: el celular no reproduce ni pide nada al PC hasta que la vuelvas a activar
 
-# pt: Comparar no Verificador
-# tr: Comparar en el Verificador
-t-aa22acb7 = Comparar en el Verificador
+# pt: Código novo: o QR anterior parou de valer
+# tr: Código nuevo: el QR anterior dejó de valer
+t-bd594bdf = Código nuevo: el QR anterior dejó de valer
 
-# pt: Ctrl 1 2 3
-# tr: Ctrl 1 2 3
-t-42a153d4 = Ctrl 1 2 3
+# pt: Domingo
+# tr: Domingo
+t-1a02da56 = Domingo
 
-# pt: Ctrl 4 a 8
-# tr: Ctrl 4 a 8
-t-ca1ada9b = Ctrl 4 a 8
+# pt: Esquecer {nome}?
+# tr: ¿Olvidar {nome}?
+t-4dc752d8 = ¿Olvidar { $nome }?
 
-# pt: Ctrl A
-# tr: Ctrl A
-t-6eac7c97 = Ctrl A
+# pt: Favoritas
+# tr: Favoritas
+t-64233396 = Favoritas
 
-# pt: Ctrl F
-# tr: Ctrl F
-t-6bac77de = Ctrl F
+# pt: Legião Urbana
+# tr: Legião Urbana
+t-e41a4a8c = Legião Urbana
 
-# pt: Ctrl K
-# tr: Ctrl K
-t-68ac7325 = Ctrl K
+# pt: Link do convite copiado
+# tr: Enlace de invitación copiado
+t-78a9edfd = Enlace de invitación copiado
 
-# pt: Ctrl L
-# tr: Ctrl L
-t-61ac6820 = Ctrl L
+# pt: Massive Attack
+# tr: Massive Attack
+t-b9e763ff = Massive Attack
 
-# pt: Ctrl M
-# tr: Ctrl M
-t-62ac69b3 = Ctrl M
+# pt: Nada
+# tr: Ninguno
+t-3fcaf847 = Ninguno
 
-# pt: Ctrl Q
-# tr: Ctrl Q
-t-7eac95c7 = Ctrl Q
+# pt: Não gravei a configuração: {e}
+# tr: No guardé los ajustes: {e}
+t-b229f889 = No guardé los ajustes: { $e }
 
-# pt: Ctrl Shift T
-# tr: Ctrl Shift T
-t-eff41d04 = Ctrl Shift T
+# pt: Não gravei: {e}
+# tr: No guardé: {e}
+t-c5bd4075 = No guardé: { $e }
 
-# pt: Ctrl Shift Tab
-# tr: Ctrl Shift Tab
-t-97eb9627 = Ctrl Shift Tab
+# pt: O canal não ligou: {e}
+# tr: El canal no se activó: {e}
+t-4862fb5b = El canal no se activó: { $e }
 
-# pt: Ctrl T
-# tr: Ctrl T
-t-79ac8de8 = Ctrl T
+# pt: O que sai do aparelho mudou agora há pouco. Salve de novo para conferir.
+# tr: Lo que sale del aparato cambió hace un momento. Guarda de nuevo para revisar.
+t-bd5ae6d1 = Lo que sale del aparato cambió hace un momento. Guarda de nuevo para revisar.
 
-# pt: Ctrl Tab
-# tr: Ctrl Tab
-t-b24b866b = Ctrl Tab
+# pt: Para correr
+# tr: Para correr
+t-bc4e0e38 = Para correr
 
-# pt: Ctrl W
-# tr: Ctrl W
-t-7cac92a1 = Ctrl W
+# pt: Radiohead
+# tr: Radiohead
+t-7ef2c446 = Radiohead
 
-# pt: Ctrl Z
-# tr: Ctrl Z
-t-77ac8ac2 = Ctrl Z
+# pt: Titãs
+# tr: Titãs
+t-784caf2d = Titãs
 
-# pt: Ctrl clique
-# tr: Ctrl clic
-t-360e5867 = Ctrl clic
+# pt: aparelho
+# tr: dispositivo
+t-4754c577 = dispositivo
 
-# pt: Entendi
-# tr: Entendido
-t-e077616a = Entendido
+# pt: aparelhos
+# tr: dispositivos
+t-4e72254c = dispositivos
 
-# pt: Esta lista de atalhos
-# tr: Esta lista de atajos
-t-fa91053a = Esta lista de atajos
+# pt: artista
+# tr: artista
+t-7e24d0ad = artista
 
-# pt: F11
-# tr: F11
-t-ddbd6b0b = F11
+# pt: artistas
+# tr: artistas
+t-71f4cd7a = artistas
 
-# pt: Fechar a aba
-# tr: Cerrar la pestaña
-t-0a497c7d = Cerrar la pestaña
+# pt: as {a0} músicas mais ouvidas
+# tr: las {a0} canciones más escuchadas
+t-3f485674 = las { $a0 } canciones más escuchadas
 
-# pt: Ficar com a escolhida
-# tr: Quedarse con la elegida
-t-f5a926ca = Quedarse con la elegida
+# pt: as “Amei”
+# tr: las “Favoritas”
+t-d40e0f08 = las “Favoritas”
 
-# pt: Ficar com uma pelo número
-# tr: Quedarse con una por su número
-t-1ab9dd1e = Quedarse con una por su número
+# pt: o aparelho
+# tr: el dispositivo
+t-ec723b58 = el dispositivo
 
-# pt: Fila
-# tr: Cola
-t-2f183caf = Cola
+# pt: os pedidos do celular
+# tr: los pedidos del celular
+t-d7a2fd50 = los pedidos del celular
 
-# pt: Início, Soulseek e Busca
-# tr: Inicio, Soulseek y Búsqueda
-t-f3ebe221 = Inicio, Soulseek y Búsqueda
+# pt: os {a0} álbuns mais tocados
+# tr: los {a0} álbumes más escuchados
+t-4271e4eb = los { $a0 } álbumes más escuchados
 
-# pt: Listas
-# tr: Listas
-t-6cf94949 = Listas
+# pt: playlist
+# tr: playlist
+t-ab7dbb6b = playlist
 
-# pt: Não são repetidas
-# tr: No son repetidas
-t-5420519b = No son repetidas
+# pt: playlists
+# tr: playlists
+t-0eed86c8 = playlists
 
-# pt: Procurar qualquer coisa
-# tr: Buscar cualquier cosa
-t-68abffac = Buscar cualquier cosa
+# pt: {a0} e {ultimo}
+# tr: {a0} y {ultimo}
+t-2c047b51 = { $a0 } y { $ultimo }
 
-# pt: Próxima aba
-# tr: Pestaña siguiente
-t-abf3094a = Pestaña siguiente
+# pt: {a0} fora da lista
+# tr: {a0} quitada de la lista
+t-f7397cbc = { $a0 } quitada de la lista
 
-# pt: Pular para a letra
-# tr: Saltar a la letra
-t-b89f53d6 = Saltar a la letra
+# pt: {a0} permitido
+# tr: {a0} permitido
+t-21ef7855 = { $a0 } permitido
 
-# pt: Reabrir a aba fechada
-# tr: Reabrir la pestaña cerrada
-t-33b22d93 = Reabrir la pestaña cerrada
+# pt: {a0} quer parear: abra Aparelhos (Ctrl D) para permitir
+# tr: {a0} quiere vincularse: abre Dispositivos (Ctrl D) para permitirlo
+t-585182ff = { $a0 } quiere vincularse: abre Dispositivos (Ctrl D) para permitirlo
 
-# pt: Repetir
-# tr: Repetir
-t-2f63872e = Repetir
+# pt: {a0} recusado
+# tr: {a0} rechazado
+t-96b458fa = { $a0 } rechazado
 
-# pt: Selecionar tudo
-# tr: Seleccionar todo
-t-b0a57ece = Seleccionar todo
+# pt: {a0} revogado: a conexão caiu e nada mais passa
+# tr: {a0} revocado: la conexión se cayó y ya no pasa nada
+t-e2dcff5b = { $a0 } revocado: la conexión se cayó y ya no pasa nada
 
-# pt: Álbuns, Artistas, Gêneros, Faixas, Playlists
-# tr: Álbumes, Artistas, Géneros, Pistas, Playlists
-t-f551a090 = Álbumes, Artistas, Géneros, Pistas, Playlists
+# pt: Abrir Tocando agora
+# tr: Abrir Reproduciendo ahora
+t-4739c4e3 = Abrir Reproduciendo ahora
 
-# pt: ↑ ↓
-# tr: ↑ ↓
-t-deac9fe1 = ↑ ↓
+# pt: Aleatório (Ctrl S)
+# tr: Aleatorio (Ctrl S)
+t-50f226a9 = Aleatorio (Ctrl S)
 
-# pt: Boas-vindas ao Audiophile
-# tr: Te damos la bienvenida a Audiophile
-t-350315b8 = Te damos la bienvenida a Audiophile
+# pt: Anterior (Ctrl ←)
+# tr: Anterior (Ctrl ←)
+t-f3e832df = Anterior (Ctrl ←)
 
-# pt: Começar
-# tr: Empezar
-t-4fbc898c = Empezar
+# pt: Bit-perfect
+# tr: Bit-perfect
+t-b59d2a40 = Bit-perfect
 
-# pt: Começar a ouvir
-# tr: Empezar a escuchar
-t-a18b779a = Empezar a escuchar
+# pt: Começar rádio desta faixa
+# tr: Iniciar radio de esta pista
+t-c97fd3ae = Iniciar radio de esta pista
 
-# pt: Continuar
-# tr: Continuar
-t-b9c116de = Continuar
+# pt: Compartilhado
+# tr: Compartido
+t-78440aec = Compartido
 
-# pt: Escolha a pasta das suas músicas. Ainda não tem nenhuma? Pule: logo depois, o app ajuda a baixar.
-# tr: Elige la carpeta de tus músicas. ¿Todavía no tienes ninguna? Sáltalo: enseguida la app te ayuda a descargar.
-t-591116da = Elige la carpeta de tus músicas. ¿Todavía no tienes ninguna? Sáltalo: enseguida la app te ayuda a descargar.
+# pt: Ctrl K para buscar
+# tr: Ctrl K para buscar
+t-3295ca8b = Ctrl K para buscar
 
-# pt: IDIOMA
-# tr: LANGUAGE
-t-f14391d6 = LANGUAGE
+# pt: Dispositivos
+# tr: Dispositivos
+t-619d37ef = Dispositivos
 
-# pt: Nenhuma pasta ainda. Clique para escolher
-# tr: Aún no hay carpetas. Haz clic para elegir
-t-ed41ea8d = Aún no hay carpetas. Haz clic para elegir
+# pt: Exclusivo
+# tr: Exclusivo
+t-31bf6e09 = Exclusivo
 
-# pt: Onde está a sua música?
-# tr: ¿Dónde está tu música?
-t-b7fa1132 = ¿Dónde está tu música?
+# pt: Fila (Ctrl Q)
+# tr: Cola (Ctrl Q)
+t-d7c51d28 = Cola (Ctrl Q)
 
-# pt: Pular
-# tr: Omitir
-t-10973eb5 = Omitir
+# pt: Letra (Ctrl L)
+# tr: Letra (Ctrl L)
+t-09eca86d = Letra (Ctrl L)
 
-# pt: Pular por agora
-# tr: Omitir por ahora
-t-8872148c = Omitir por ahora
+# pt: Letra sem tempos
+# tr: Letra sin tiempos
+t-d6e0b92c = Letra sin tiempos
 
-# pt: Se o app cair, ele pode me mandar um relatório com os passos até o erro, sem seu nome, suas senhas, seus arquivos nem o que você digitou. Vem desligado. Se você puder ligar, me ajuda muito: a maior parte dos problemas nunca chega até mim, porque ninguém tem tempo de escrever.
-# tr: Si la app se cae, puede enviarme un reporte con los pasos hasta el error, sin tu nombre, tus contraseñas, tus archivos ni lo que escribiste. Viene desactivado. Si puedes activarlo, me ayuda mucho: la mayoría de los problemas nunca me llegan, porque nadie tiene tiempo de escribir.
-t-2b7cd085 = Si la app se cae, puede enviarme un reporte con los pasos hasta el error, sin tu nombre, tus contraseñas, tus archivos ni lo que escribiste. Viene desactivado. Si puedes activarlo, me ayuda mucho: la mayoría de los problemas nunca me llegan, porque nadie tiene tiempo de escribir.
+# pt: Mais
+# tr: Más
+t-3e705b3f = Más
 
-# pt: Um pedido
-# tr: Una petición
-t-58ed8214 = Una petición
+# pt: Nada tocando
+# tr: No suena nada
+t-c781f24b = No suena nada
 
-# pt: Um player para a sua coleção: o som sai como está no arquivo, as capas dão a cor e nada disputa atenção com a música. São poucos passos, e dá para pular.
-# tr: Un reproductor para tu colección: el sonido sale tal como está en el archivo, las portadas dan el color y nada compite con la música. Son pocos pasos, y puedes saltarlos.
-t-883da930 = Un reproductor para tu colección: el sonido sale tal como está en el archivo, las portadas dan el color y nada compite con la música. Son pocos pasos, y puedes saltarlos.
+# pt: Parar
+# tr: Detener
+t-35833fbb = Detener
 
-# pt: pula as boas-vindas
-# tr: omite la bienvenida
-t-523a04b2 = omite la bienvenida
+# pt: Pausar (Espaço)
+# tr: Pausar (Espacio)
+t-355a7a68 = Pausar (Espacio)
 
-# pt: A seguir: {a0} · {a1}
-# tr: A continuación: {a0} · {a1}
-t-3930addd = A continuación: { $a0 } · { $a1 }
+# pt: Posição na música
+# tr: Posición en la canción
+t-86a8e278 = Posición en la canción
+
+# pt: Próxima (Ctrl →)
+# tr: Siguiente (Ctrl →)
+t-646426fe = Siguiente (Ctrl →)
+
+# pt: Repetir (Ctrl R)
+# tr: Repetir (Ctrl R)
+t-7fa43e7c = Repetir (Ctrl R)
+
+# pt: Rádio ligada: clique para desligar
+# tr: Radio activada: haz clic para desactivar
+t-722fab9d = Radio activada: haz clic para desactivar
+
+# pt: Sem letra para esta faixa
+# tr: Sin letra para esta pista
+t-72cd83ea = Sin letra para esta pista
+
+# pt: Sem som
+# tr: Sin sonido
+t-e98215e5 = Sin sonido
+
+# pt: Tocar (Espaço)
+# tr: Reproducir (Espacio)
+t-0e16276b = Reproducir (Espacio)
+
+# pt: Boa noite: pausado pelo timer
+# tr: Buenas noches: pausado por el temporizador
+t-c8cff4a0 = Buenas noches: pausado por el temporizador
+
+# pt: Desligar o timer
+# tr: Desactivar el temporizador
+t-0d78d972 = Desactivar el temporizador
+
+# pt: No fim da faixa
+# tr: Al final de la pista
+t-df722f2a = Al final de la pista
+
+# pt: Pausa em {m} minutos
+# tr: Pausa en {m} minutos
+t-6fe34ae5 = Pausa en { $m } minutos
+
+# pt: Pausa no fim da faixa
+# tr: Pausa al final de la pista
+t-a6de34d4 = Pausa al final de la pista
+
+# pt: Timer desligado
+# tr: Temporizador desactivado
+t-ba497d8c = Temporizador desactivado
+
+# pt: Timer para dormir
+# tr: Temporizador de sueño
+t-a30ecdff = Temporizador de sueño
+
+# pt: Timer para dormir · {r}
+# tr: Temporizador de sueño · {r}
+t-c69baeaa = Temporizador de sueño · { $r }
+
+# pt: no fim da faixa
+# tr: al final de la pista
+t-07a0dc8a = al final de la pista
+
+# pt: {m} minutos
+# tr: {m} minutos
+t-98d6cd07 = { $m } minutos
+
+# pt: Amar
+# tr: Marcar como favorita
+t-c6a923ac = Marcar como favorita
+
+# pt: Certo, menos disso nesta rádio
+# tr: Entendido, menos de eso en esta radio
+t-543a58c5 = Entendido, menos de eso en esta radio
+
+# pt: Desligar a rádio
+# tr: Desactivar la radio
+t-cc8c99f9 = Desactivar la radio
+
+# pt: Não achei faixas parecidas na biblioteca
+# tr: No encontré pistas parecidas en la biblioteca
+t-e67ef9c3 = No encontré pistas parecidas en la biblioteca
+
+# pt: Não curti (pular e evitar)
+# tr: No me gusta (omitir y evitar)
+t-afcf874e = No me gusta (omitir y evitar)
+
+# pt: Rádio de {a0}
+# tr: Radio de {a0}
+t-01d1b0f9 = Radio de { $a0 }
+
+# pt: Rádio desligada; a fila fica como está
+# tr: Radio desactivada; la cola se queda como está
+t-2bfac52e = Radio desactivada; la cola se queda como está
+
+# pt: Tirar do Amei
+# tr: Quitar de Favoritas
+t-296a9208 = Quitar de Favoritas
+
+# pt: Toque uma faixa da biblioteca para começar uma rádio
+# tr: Reproduce una pista de la biblioteca para iniciar una radio
+t-9adf481e = Reproduce una pista de la biblioteca para iniciar una radio
+
+# pt: {a0}: {n} faixas a seguir
+# tr: {a0}: {n} pistas a continuación
+t-1cab335a = { $a0 }: { $n } pistas a continuación
+
+# pt: Barras
+# tr: Barras
+t-108ef358 = Barras
+
+# pt: Chamas
+# tr: Llamas
+t-53e30470 = Llamas
+
+# pt: Linhas
+# tr: Líneas
+t-761ac970 = Líneas
+
+# pt: Visualizador · {a0} (clique troca)
+# tr: Visualizador · {a0} (clic para cambiar)
+t-db6a89b7 = Visualizador · { $a0 } (clic para cambiar)
 
 # pt: Abre a tela do Soulseek com esta busca; o que você baixar entra na Esteira.
 # tr: Abre la pantalla de Soulseek con esta búsqueda; lo que descargues entra en la Cinta.
@@ -8409,10 +6161,6 @@ t-d38a5197 = Nada aquí por ahora.
 # tr: Nada en tu colección con “{q}”.
 t-da11e784 = Nada en tu colección con “{ $q }”.
 
-# pt: Nada para descobrir aqui: escolha outro gênero.
-# tr: Nada que descubrir aquí: elige otro género.
-t-283221fe = Nada que descubrir aquí: elige otro género.
-
 # pt: Nenhum artista.
 # tr: Ningún artista.
 t-c114a818 = Ningún artista.
@@ -8437,10 +6185,6 @@ t-8bd66cc9 = ¿No lo encontraste? Busca en Soulseek
 # tr: Soulseek está desconectado: su pantalla se abre para que inicies sesión y busques.
 t-e579ddc6 = Soulseek está desconectado: su pantalla se abre para que inicies sesión y busques.
 
-# pt: Para você
-# tr: Para ti
-t-133cce52 = Para ti
-
 # pt: Pedindo, o seu plugin de baixar tenta primeiro. No Soulseek, você escolhe de quem baixar.
 # tr: Al pedir, tu plugin de descarga lo intenta primero. En Soulseek, eliges de quién descargar.
 t-1dfc57ea = Al pedir, tu plugin de descarga lo intenta primero. En Soulseek, eliges de quién descargar.
@@ -8453,17 +6197,9 @@ t-76fbbaf4 = Pedir la canción
 # tr: Pedir el álbum
 t-9d7f8700 = Pedir el álbum
 
-# pt: Prévias da sua coleção, começando no melhor trecho. O que você menos ouviu vem antes.
-# tr: Avances de tu colección, empezando por el mejor fragmento. Lo que menos escuchaste va primero.
-t-eb5598af = Avances de tu colección, empezando por el mejor fragmento. Lo que menos escuchaste va primero.
-
 # pt: Prévias do que você quase não ouve
 # tr: Avances de lo que casi no escuchas
 t-19fb7948 = Avances de lo que casi no escuchas
-
-# pt: Salva
-# tr: Guardada
-t-38f6d1ee = Guardada
 
 # pt: Salve no Descobrir
 # tr: Guardar en Descubrir
@@ -8473,10 +6209,6 @@ t-78007018 = Guardar en Descubrir
 # tr: Quitar del historial
 t-bdbe1f99 = Quitar del historial
 
-# pt: Tocar inteira
-# tr: Reproducir completa
-t-e50d879c = Reproducir completa
-
 # pt: Ver todo o histórico
 # tr: Ver todo el historial
 t-5986d150 = Ver todo el historial
@@ -8485,9 +6217,49 @@ t-5986d150 = Ver todo el historial
 # tr: Ver todo
 t-90798938 = Ver todo
 
-# pt: ↑ ↓ ou a roda do mouse trocam · S salva · Enter toca inteira · Espaço pausa
-# tr: ↑ ↓ o la rueda del ratón cambian · S guarda · Enter reproduce completa · Espacio pausa
-t-f0b0b60a = ↑ ↓ o la rueda del ratón cambian · S guarda · Enter reproduce completa · Espacio pausa
+# pt: Anos {a0}
+# tr: Años {a0}
+t-9f3d16ef = Años { $a0 }
+
+# pt: Catálogo
+# tr: Catálogo
+t-8f98eb48 = Catálogo
+
+# pt: Chegou agora
+# tr: Recién llegado
+t-ab1087c2 = Recién llegado
+
+# pt: Esquecidas
+# tr: Olvidadas
+t-ea41f20e = Olvidadas
+
+# pt: Na coleção e nunca tocados
+# tr: En la colección y nunca reproducidas
+t-6fc00579 = En la colección y nunca reproducidas
+
+# pt: Nunca tocadas
+# tr: Nunca reproducidas
+t-09ebbf6d = Nunca reproducidas
+
+# pt: O que você quer ouvir?
+# tr: ¿Qué quieres escuchar?
+t-ffd0e2a7 = ¿Qué quieres escuchar?
+
+# pt: Os álbuns que entraram por último na coleção
+# tr: Los álbumes que entraron más recientemente en la colección
+t-05d97ecc = Los álbumes que entraron más recientemente en la colección
+
+# pt: Pelo ano do álbum, os mais ouvidos primeiro
+# tr: Por año del álbum, los más escuchados primero
+t-7cae010e = Por año del álbum, los más escuchados primero
+
+# pt: Tudo
+# tr: Todo
+t-14da8447 = Todo
+
+# pt: Você ouvia, mas faz mais de seis meses que não toca
+# tr: Los escuchabas, pero hace más de seis meses que no suenan
+t-e36ee1d7 = Los escuchabas, pero hace más de seis meses que no suenan
 
 # pt: Acompanhar: avisa quando sair disco novo
 # tr: Seguir: avisa cuando salga un disco nuevo
@@ -8592,6 +6364,54 @@ t-6dfbdbce = Sigues a
 # pt: Álbuns que faltam
 # tr: Álbumes que faltan
 t-70e7bfb3 = Álbumes que faltan
+
+# pt: Aviso quando sair disco novo de {nome}
+# tr: Te aviso cuando salga un disco nuevo de {nome}
+t-a62f1404 = Te aviso cuando salga un disco nuevo de { $nome }
+
+# pt: Copie o link de uma música ou de um álbum e tente de novo
+# tr: Copia el enlace de una canción o de un álbum e inténtalo de nuevo
+t-2d471a7d = Copia el enlace de una canción o de un álbum e inténtalo de nuevo
+
+# pt: Lendo a playlist…
+# tr: Leyendo la playlist…
+t-c9845b64 = Leyendo la playlist…
+
+# pt: Link recebido: vendo que música é
+# tr: Enlace recibido: viendo qué música es
+t-e21f9ed5 = Enlace recibido: viendo qué música es
+
+# pt: Não consegui ler esta playlist: {e}
+# tr: No pude leer esta playlist: {e}
+t-047339fc = No pude leer esta playlist: { $e }
+
+# pt: Não deu para gravar: {e}
+# tr: No se pudo guardar: {e}
+t-7dc8589a = No se pudo guardar: { $e }
+
+# pt: Pedindo as músicas da playlist
+# tr: Pidiendo las canciones de la playlist
+t-190a10d0 = Pidiendo las canciones de la playlist
+
+# pt: Pedindo as {a0} músicas da playlist
+# tr: Pidiendo las {a0} canciones de la playlist
+t-58dd8b0d = Pidiendo las { $a0 } canciones de la playlist
+
+# pt: disco novo
+# tr: disco nuevo
+t-d7c957f7 = disco nuevo
+
+# pt: discos novos
+# tr: discos nuevos
+t-bc93d8cf = discos nuevos
+
+# pt: {a0} de quem você acompanha: veja em Buscar
+# tr: {a0} de quienes sigues: míralo en Buscar
+t-e6df3fa6 = { $a0 } de quienes sigues: míralo en Buscar
+
+# pt: “{titulo}” pedido: a esteira busca e baixa
+# tr: “{titulo}” solicitado: la Cinta lo busca y lo descarga
+t-017d1198 = “{ $titulo }” solicitado: la Cinta lo busca y lo descarga
 
 # pt: ALEMANHA
 # tr: ALEMANIA
@@ -8845,9 +6665,9 @@ t-851585e5 = Reproducir carpeta
 # tr: Reproducir {a0}
 t-42bfb2c9 = Reproducir { $a0 }
 
-# pt: Trocar capa
-# tr: Cambiar carátula
-t-aff3a515 = Cambiar carátula
+# pt: Todos
+# tr: All
+t-f5e31faa = All
 
 # pt: Wikipédia
 # tr: Wikipedia
@@ -8856,6 +6676,14 @@ t-61ef8907 = Wikipedia
 # pt: Wikipédia (em inglês)
 # tr: Wikipedia (en inglés)
 t-23d6e942 = Wikipedia (en inglés)
+
+# pt: faixa
+# tr: pista
+t-d14c07b0 = pista
+
+# pt: faixas
+# tr: pistas
+t-3db037f9 = pistas
 
 # pt: gênero
 # tr: género
@@ -8913,6 +6741,70 @@ t-21eb0c2d = AUSTRIA
 # tr: INDIA
 t-f865cbb1 = INDIA
 
+# pt: 1 estrela ou mais
+# tr: 1 estrella o más
+t-7e90384c = 1 estrella o más
+
+# pt: Alta resolução
+# tr: Alta resolución
+t-ec50cb86 = Alta resolución
+
+# pt: Com perdas
+# tr: Con pérdida
+t-83be8e63 = Con pérdida
+
+# pt: Limpar filtros
+# tr: Limpiar filtros
+t-8d4b6457 = Limpiar filtros
+
+# pt: Qualquer nota
+# tr: Cualquier nota
+t-25d6a591 = Cualquier nota
+
+# pt: Qualquer qualidade
+# tr: Cualquier calidad
+t-33b2b191 = Cualquier calidad
+
+# pt: Sem perdas
+# tr: Sin pérdidas
+t-78412809 = Sin pérdidas
+
+# pt: Todos os artistas
+# tr: Todos los artistas
+t-1d7ad44f = Todos los artistas
+
+# pt: Todos os gêneros
+# tr: Todos los géneros
+t-a44f96a7 = Todos los géneros
+
+# pt: Todos os álbuns
+# tr: Todos los álbumes
+t-d28470ae = Todos los álbumes
+
+# pt: {a0} estrelas ou mais
+# tr: {a0} estrellas o más
+t-6b21e2df = { $a0 } estrellas o más
+
+# pt: Filtrar artistas
+# tr: Filtrar artistas
+t-cbf37c48 = Filtrar artistas
+
+# pt: Filtrar faixas
+# tr: Filtrar pistas
+t-158cb773 = Filtrar pistas
+
+# pt: Filtrar gêneros
+# tr: Filtrar géneros
+t-5bbaa3c0 = Filtrar géneros
+
+# pt: Filtrar álbuns
+# tr: Filtrar álbumes
+t-d03bed5f = Filtrar álbumes
+
+# pt: Nada tocando agora.
+# tr: No suena nada ahora.
+t-43475c93 = No suena nada ahora.
+
 # pt:  (unidade desconectada)
 # tr:  (unidad desconectada)
 t-759e7b26 = {""} (unidad desconectada)
@@ -8924,6 +6816,10 @@ t-a3cc9906 = {""} · sin SHA-256 publicado: descárgalo desde la página
 # pt:  · sem pacote para Windows
 # tr:  · sin paquete para Windows
 t-3aed599a = {""} · sin paquete para Windows
+
+# pt: 1 faixa
+# tr: 1 pista
+t-ab3e429f = 1 pista
 
 # pt: 12 h
 # tr: 12 h
@@ -8988,6 +6884,10 @@ t-4bec38e2 = Por debajo del 80% de certeza, espera a que lo apruebes
 # pt: Abre minimizado ao entrar no Windows
 # tr: Se abre minimizado al iniciar Windows
 t-592b2dd0 = Se abre minimizado al iniciar Windows
+
+# pt: Abrir
+# tr: Abrir
+t-5a216c13 = Abrir
 
 # pt: Abrir a pasta de temas
 # tr: Abrir la carpeta de temas
@@ -9257,6 +7157,10 @@ t-54e0044f = El clic muestra u oculta; el clic derecho, los controles
 # tr: Haz clic para cambiar
 t-93d79a3b = Haz clic para cambiar
 
+# pt: Coleção
+# tr: Colección
+t-c27d48d9 = Colección
+
 # pt: Colunas da lista de faixas
 # tr: Columnas de la lista de pistas
 t-e25f6a17 = Columnas de la lista de pistas
@@ -9453,6 +7357,10 @@ t-d8a4330b = Debajo del artista
 # tr: Encontrado: la app también verifica y convierte APE, WMA y DSD
 t-fc9d55e3 = Encontrado: la app también verifica y convierte APE, WMA y DSD
 
+# pt: Endereço das atualizações
+# tr: Dirección de las actualizaciones
+t-7c23cdea = Dirección de las actualizaciones
+
 # pt: Enquanto a esteira trabalha, o Windows não suspende
 # tr: Mientras la Cinta trabaja, Windows no se suspende
 t-02b501eb = Mientras la Cinta trabaja, Windows no se suspende
@@ -9460,6 +7368,10 @@ t-02b501eb = Mientras la Cinta trabaja, Windows no se suspende
 # pt: Entre as faixas
 # tr: Entre pistas
 t-403a53cb = Entre pistas
+
+# pt: Equalizador
+# tr: Ecualizador
+t-cfd3613c = Ecualizador
 
 # pt: Erros
 # tr: Errores
@@ -9629,6 +7541,10 @@ t-2fae8c10 = Incluir prelanzamientos
 # tr: Instalado en este PC
 t-9ef6b534 = Instalado en este PC
 
+# pt: Instalar
+# tr: Instalar
+t-3f2e391f = Instalar
+
 # pt: Instalar neste PC
 # tr: Instalar en este PC
 t-11ecdb83 = Instalar en este PC
@@ -9708,6 +7624,10 @@ t-95f115fb = Más fácil de ver y de agarrar
 # pt: Mais quadros deixam o movimento mais liso e gastam um pouco mais de bateria
 # tr: Más fotogramas hacen el movimiento más fluido y gastan un poco más de batería
 t-b5ea4add = Más fotogramas hacen el movimiento más fluido y gastan un poco más de batería
+
+# pt: Manter a taxa entre faixas
+# tr: Mantener la frecuencia entre pistas
+t-e77d5b55 = Mantener la frecuencia entre pistas
 
 # pt: Manter o PC acordado
 # tr: Mantener el PC activo
@@ -9853,6 +7773,10 @@ t-f6ea0326 = Nombre del PC
 # tr: Nombres que tienen un separador pero son un solo artista (Simon & Garfunkel)
 t-c286c4a1 = Nombres que tienen un separador pero son un solo artista (Simon & Garfunkel)
 
+# pt: Normal
+# tr: Normal
+t-58de2772 = Normal
+
 # pt: Notas
 # tr: Valoraciones
 t-f7e6fb46 = Valoraciones
@@ -9864,6 +7788,10 @@ t-a3badb0f = Notificaciones de Windows y de las conversaciones
 # pt: Notificações no sino
 # tr: Notificaciones en la campana
 t-1b9b9270 = Notificaciones en la campana
+
+# pt: Nunca
+# tr: Nunca
+t-d8464a9a = Nunca
 
 # pt: Nunca deixa o pico passar do máximo, mesmo com a pré-amplificação
 # tr: Nunca deja que el pico supere el máximo, ni con la preamplificación
@@ -9989,6 +7917,10 @@ t-e857d8d0 = Dónde van los álbumes organizados
 # tr: Dónde suena el sonido
 t-e804dfe4 = Dónde suena el sonido
 
+# pt: Opacidade
+# tr: Opacidad
+t-2f40c651 = Opacidad
+
 # pt: Organizar arquivos
 # tr: Organizar archivos
 t-080848de = Organizar archivos
@@ -10037,6 +7969,14 @@ t-fd527376 = Paquetes instalados
 # tr: Predeterminado
 t-17aae17b = Predeterminado
 
+# pt: Padrão do Audiophile
+# tr: Predeterminado de Audiophile
+t-ec391d36 = Predeterminado de Audiophile
+
+# pt: Padrão do Windows
+# tr: Predeterminado de Windows
+t-64235f8d = Predeterminado de Windows
+
 # pt: Para barras de tarefas claras
 # tr: Para barras de tareas claras
 t-a4cb64ed = Para barras de tareas claras
@@ -10064,6 +8004,10 @@ t-363c4ff2 = Pasos
 # pt: Pasta
 # tr: Carpeta
 t-b74a08d4 = Carpeta
+
+# pt: Pasta da coleção
+# tr: Carpeta de la colección
+t-3da4a715 = Carpeta de la colección
 
 # pt: Pasta de dados
 # tr: Carpeta de datos
@@ -10141,6 +8085,10 @@ t-2fe06f61 = Buscar ahora
 # tr: Buscar versiones nuevas al abrir
 t-a4657252 = Buscar versiones nuevas al abrir
 
+# pt: Pré-amplificação
+# tr: Preamplificación
+t-f8ead167 = Preamplificación
+
 # pt: Pré-lançamento {v} disponível
 # tr: Prelanzamiento {v} disponible
 t-1ebec997 = Prelanzamiento { $v } disponible
@@ -10189,9 +8137,17 @@ t-c4056831 = Recomendado para APE, WMA y DSD. En la terminal: winget install Gya
 # tr: Recomprimir lo que ya tiene pérdidas
 t-f5d89fdf = Recomprimir lo que ya tiene pérdidas
 
+# pt: Reduzir movimento
+# tr: Reducir movimiento
+t-dc7ce27e = Reducir movimiento
+
 # pt: Registro
 # tr: Log
 t-24559ba4 = Log
+
+# pt: Relay próprio
+# tr: Relay propio
+t-a19dc6c4 = Relay propio
 
 # pt: Relê as pastas: o que entrou, mudou ou saiu
 # tr: Vuelve a leer las carpetas: lo que entró, cambió o salió
@@ -10249,10 +8205,6 @@ t-4f3047f2 = Sin dirección de actualizaciones
 # tr: Sin pausa cuando cambia la frecuencia; esas pistas dejan de ser bit-perfect
 t-bcf5fdfa = Sin pausa cuando cambia la frecuencia; esas pistas dejan de ser bit-perfect
 
-# pt: Sem perdas
-# tr: Sin pérdidas
-t-78412809 = Sin pérdidas
-
 # pt: Sempre por cima
 # tr: Siempre encima
 t-83f7d062 = Siempre encima
@@ -10281,6 +8233,10 @@ t-9b7c6c61 = Simulación
 # tr: Campanillas discretas en Soulseek y en la Comunidad, solo con la música parada
 t-03de2592 = Campanillas discretas en Soulseek y en la Comunidad, solo con la música parada
 
+# pt: Sobre
+# tr: Acerca de
+t-9ea631c6 = Acerca de
+
 # pt: Somada às faixas que têm ReplayGain
 # tr: Se suma a las pistas que tienen ReplayGain
 t-ecf2458f = Se suma a las pistas que tienen ReplayGain
@@ -10288,6 +8244,14 @@ t-ecf2458f = Se suma a las pistas que tienen ReplayGain
 # pt: Some da barra de tarefas e fica só o ícone
 # tr: Desaparece de la barra de tareas y solo queda el icono
 t-2e8a5eae = Desaparece de la barra de tareas y solo queda el icono
+
+# pt: Sons
+# tr: Sonidos
+t-7d8b39b8 = Sonidos
+
+# pt: Sons da interface
+# tr: Sonidos de la interfaz
+t-6d702168 = Sonidos de la interfaz
 
 # pt: Símbolo
 # tr: Símbolo
@@ -10324,6 +8288,10 @@ t-e962fbb8 = Solo vale en el formato carátula
 # pt: Tamanho da interface
 # tr: Tamaño de la interfaz
 t-fe568ae5 = Tamaño de la interfaz
+
+# pt: Tamanho da letra
+# tr: Tamaño de la letra
+t-881ba71a = Tamaño de la letra
 
 # pt: Tamanho do texto
 # tr: Tamaño del texto
@@ -10448,6 +8416,10 @@ t-43ac7f0e = Versión { $a0 } · reconstrucción en Rust
 # pt: Versão {v}
 # tr: Versión {v}
 t-a007f07a = Versión { $v }
+
+# pt: Versão {v} disponível
+# tr: Versión {v} disponible
+t-e0a69c4e = Versión { $v } disponible
 
 # pt: Versões de teste, que chegam antes e podem ter defeitos
 # tr: Versiones de prueba, que llegan antes y pueden tener fallos
@@ -10577,6 +8549,10 @@ t-04298155 = scrobbling favoritos perfil cuenta
 # tr: {a0} color acento windows violeta azul verde rosa
 t-5a8b8e48 = { $a0 } color acento windows violeta azul verde rosa
 
+# pt: {a0} faixas
+# tr: {a0} pistas
+t-5c4caf66 = { $a0 } pistas
+
 # pt: {a0} fontes
 # tr: {a0} fuentes
 t-4d86e3b7 = { $a0 } fuentes
@@ -10657,6 +8633,498 @@ t-6f95c2b2 = “Fulano feat. Mengano” se convierte en dos artistas. Se aplica 
 # tr: “The Beatles” va en la B. El nombre sigue igual en pantalla
 t-6605eeea = “The Beatles” va en la B. El nombre sigue igual en pantalla
 
+# pt: : 1 filtro, exato
+# tr: : 1 filtro, exacto
+t-e20f4b8d = : 1 filtro, exacto
+
+# pt: : {n} filtros, exatos
+# tr: : {n} filtros, exactos
+t-babec5f8 = : { $n } filtros, exactos
+
+# pt: ; 1 filtro que não é pico nem prateleira ficou de fora
+# tr: ; se omitió 1 filtro que no es pico ni estante
+t-aa33be30 = ; se omitió 1 filtro que no es pico ni estante
+
+# pt: ; as 10 bandas ficam a ±{a0_f} dB do perfil
+# tr: ; las 10 bandas quedan a ±{a0_f} dB del perfil
+t-974a7e45 = ; las 10 bandas quedan a ±{ $a0_f } dB del perfil
+
+# pt: ; {n} filtros que não são pico nem prateleira ficaram de fora
+# tr: ; se omitieron {n} filtros que no son picos ni estantes
+t-61da73fd = ; se omitieron { $n } filtros que no son picos ni estantes
+
+# pt: A área de transferência está vazia. Copie o texto do ParametricEQ ou do GraphicEQ do AutoEQ.
+# tr: El portapapeles está vacío. Copia el texto de ParametricEQ o de GraphicEQ de AutoEQ.
+t-18e91240 = El portapapeles está vacío. Copia el texto de ParametricEQ o de GraphicEQ de AutoEQ.
+
+# pt: Abrir arquivo do AutoEQ…
+# tr: Abrir archivo de AutoEQ…
+t-e19e01ea = Abrir archivo de AutoEQ…
+
+# pt: Acessibilidade
+# tr: Accesibilidad
+t-87e1635f = Accesibilidad
+
+# pt: Acústico
+# tr: Acústica
+t-1a71ebec = Acústica
+
+# pt: Adicionar à coleção
+# tr: Añadir a la colección
+t-e069843a = Añadir a la colección
+
+# pt: Agora é uma pasta só: {p}. Nenhum arquivo saiu do lugar.
+# tr: Ahora es una sola carpeta: {p}. No se movió ningún archivo.
+t-c4dbbc7a = Ahora es una sola carpeta: { $p }. No se movió ningún archivo.
+
+# pt: Alt+
+# tr: Alt+
+t-b2f68f75 = Alt+
+
+# pt: Aparência
+# tr: Apariencia
+t-76aa042f = Apariencia
+
+# pt: As pastas voltaram a ser como antes.
+# tr: Las carpetas volvieron a ser como antes.
+t-85c74add = Las carpetas volvieron a ser como antes.
+
+# pt: As próximas estrelas vão também para os arquivos (FLAC, Ogg, MP3, WAV). As antigas ficam só no banco.
+# tr: Las próximas estrellas también se guardan en los archivos (FLAC, Ogg, MP3, WAV). Las antiguas quedan solo en la base de datos.
+t-c921754a = Las próximas estrellas también se guardan en los archivos (FLAC, Ogg, MP3, WAV). Las antiguas quedan solo en la base de datos.
+
+# pt: Aumentar o volume
+# tr: Subir el volumen
+t-b0b4dcf9 = Subir el volumen
+
+# pt: AutoEQ de “{nome}” aplicado
+# tr: AutoEQ de “{nome}” aplicado
+t-40367b46 = AutoEQ de “{ $nome }” aplicado
+
+# pt: AutoEQ · {nome}
+# tr: AutoEQ · {nome}
+t-b3995e56 = AutoEQ · { $nome }
+
+# pt: Automático
+# tr: Automático
+t-aabe9118 = Automático
+
+# pt: Avançado
+# tr: Avanzado
+t-1fd4f743 = Avanzado
+
+# pt: Azul
+# tr: Azul
+t-cba84f3b = Azul
+
+# pt: Baixo
+# tr: Abajo
+t-bb9b5cbe = Abajo
+
+# pt: Ciano
+# tr: Cian
+t-76eb05bf = Cian
+
+# pt: Cima
+# tr: Arriba
+t-745543ff = Arriba
+
+# pt: Clássica
+# tr: Clásica
+t-29b7e0ff = Clásica
+
+# pt: Colar perfil do AutoEQ
+# tr: Pegar perfil de AutoEQ
+t-db5bf952 = Pegar perfil de AutoEQ
+
+# pt: Coleção atualizada: {n} novas, {m} alteradas, {x} saíram.
+# tr: Colección actualizada: {n} nuevas, {m} modificadas, {x} eliminadas.
+t-59db8794 = Colección actualizada: { $n } nuevas, { $m } modificadas, { $x } eliminadas.
+
+# pt: Coleção em dia: nada mudou nas pastas.
+# tr: Colección al día: nada cambió en las carpetas.
+t-0bce394d = Colección al día: nada cambió en las carpetas.
+
+# pt: Conexão, pareamento, nome do PC e o que não vai
+# tr: Conexión, emparejamiento, nombre del PC y lo que no va
+t-45fe5ef8 = Conexión, emparejamiento, nombre del PC y lo que no va
+
+# pt: Conta, rede, pastas, transferências, conversas e avisos
+# tr: Cuenta, red, carpetas, transferencias, chats y avisos
+t-80035e58 = Cuenta, red, carpetas, transferencias, chats y avisos
+
+# pt: Contas e downloads em segundo plano
+# tr: Cuentas y descargas en segundo plano
+t-5c493904 = Cuentas y descargas en segundo plano
+
+# pt: Ctrl+
+# tr: Ctrl+
+t-0d8b9c7d = Ctrl+
+
+# pt: Delete
+# tr: Delete
+t-5797ea6a = Delete
+
+# pt: Diminuir o volume
+# tr: Bajar el volumen
+t-09dfa333 = Bajar el volumen
+
+# pt: Direita
+# tr: Derecha
+t-4e4a67ed = Derecha
+
+# pt: Do sistema ({a0})
+# tr: Del sistema ({a0})
+t-56912e0e = Del sistema ({ $a0 })
+
+# pt: Dopamine, Nicotine+, Audiophile antigo: simular, trazer e desfazer
+# tr: Dopamine, Nicotine+, Audiophile antiguo: simular, traer y deshacer
+t-a56762b2 = Dopamine, Nicotine+, Audiophile antiguo: simular, traer y deshacer
+
+# pt: Eletrônica
+# tr: Electrónica
+t-8e203127 = Electrónica
+
+# pt: End
+# tr: End
+t-cf93764a = End
+
+# pt: Escreva alguma coisa.
+# tr: Escribe algo.
+t-2fdeb596 = Escribe algo.
+
+# pt: Esquerda
+# tr: Izquierda
+t-000d480b = Izquierda
+
+# pt: Essa pasta já está na coleção (ou dentro de uma que está).
+# tr: Esa carpeta ya está en la colección (o dentro de una que lo está).
+t-7ffb25c1 = Esa carpeta ya está en la colección (o dentro de una que lo está).
+
+# pt: Essa pasta não serve: ela guarda também as suas coisas, e o Soulseek compartilharia todo áudio que houver nela, até as suas gravações. Escolha uma pasta só de música, ou crie uma nova.
+# tr: Esta carpeta no sirve: también guarda tus cosas, y Soulseek compartiría todo el audio que haya en ella, incluso tus grabaciones. Elige una carpeta solo de música, o crea una nueva.
+t-e78703b4 = Esta carpeta no sirve: también guarda tus cosas, y Soulseek compartiría todo el audio que haya en ella, incluso tus grabaciones. Elige una carpeta solo de música, o crea una nueva.
+
+# pt: Grande
+# tr: Grande
+t-975dcea8 = Grande
+
+# pt: Home
+# tr: Home
+t-52f50eae = Home
+
+# pt: Importar
+# tr: Importar
+t-faa80647 = Importar
+
+# pt: Insert
+# tr: Insert
+t-0f317948 = Insert
+
+# pt: Já está na lista.
+# tr: Ya está en la lista.
+t-a96d12ed = Ya está en la lista.
+
+# pt: Laranja
+# tr: Naranja
+t-4f91b7be = Naranja
+
+# pt: Letras, dados, links e downloads por programas à parte
+# tr: Letras, datos, enlaces y descargas mediante programas aparte
+t-b0ebe61a = Letras, datos, enlaces y descargas mediante programas aparte
+
+# pt: Maior
+# tr: Mayor
+t-90114a6b = Mayor
+
+# pt: Mais agudos
+# tr: Más agudos
+t-e84354ea = Más agudos
+
+# pt: Mais graves
+# tr: Más graves
+t-b12e543b = Más graves
+
+# pt: Menor
+# tr: Menor
+t-677ca93a = Menor
+
+# pt: Menos agudos
+# tr: Menos agudos
+t-c508ada0 = Menos agudos
+
+# pt: Menos graves
+# tr: Menos graves
+t-3fbd3c75 = Menos graves
+
+# pt: Migração
+# tr: Migración
+t-f90fe392 = Migración
+
+# pt: No máximo {n} filtros
+# tr: Como máximo {n} filtros
+t-cf514d49 = Como máximo { $n } filtros
+
+# pt: Nome do PC nos aparelhos
+# tr: Nombre del PC en los dispositivos
+t-d5ff3539 = Nombre del PC en los dispositivos
+
+# pt: Nome que nunca se separa
+# tr: Nombre que nunca se separa
+t-65ae70ca = Nombre que nunca se separa
+
+# pt: Novo separador de artistas
+# tr: Nuevo separador de artistas
+t-17e36570 = Nuevo separador de artistas
+
+# pt: Não consegui abrir o arquivo: {e}
+# tr: No se pudo abrir el archivo: {e}
+t-c490d0fe = No se pudo abrir el archivo: { $e }
+
+# pt: Não deu para atualizar a coleção: {e}
+# tr: No se pudo actualizar la colección: {e}
+t-b95474a5 = No se pudo actualizar la colección: { $e }
+
+# pt: Não deu para criar o pacote: {e}
+# tr: No se pudo crear el paquete: {e}
+t-3317e9dd = No se pudo crear el paquete: { $e }
+
+# pt: Não deu para gerar o pacote: {e}
+# tr: No se pudo generar el paquete: {e}
+t-361abe6b = No se pudo generar el paquete: { $e }
+
+# pt: Não deu para ler o perfil: {e}.
+# tr: No se pudo leer el perfil: {e}.
+t-697d9acd = No se pudo leer el perfil: { $e }.
+
+# pt: Não deu para recomeçar o app: {e}
+# tr: No se pudo reiniciar la app: {e}
+t-861a66a3 = No se pudo reiniciar la app: { $e }
+
+# pt: O Windows não deixa gravar nessa pasta: dá para ouvir o que está nela, mas o que você baixar não vai chegar. Prefira outra.
+# tr: Windows no deja escribir en esta carpeta: puedes escuchar lo que hay en ella, pero lo que descargues no llegará. Elige otra.
+t-d0b93886 = Windows no deja escribir en esta carpeta: puedes escuchar lo que hay en ella, pero lo que descargues no llegará. Elige otra.
+
+# pt: O Windows não ligou o IPv6
+# tr: Windows no activó el IPv6
+t-3d1f28ba = Windows no activó el IPv6
+
+# pt: O do Windows
+# tr: El de Windows
+t-9d1df9e2 = El de Windows
+
+# pt: O endereço precisa começar com https://
+# tr: La dirección debe empezar con https://
+t-482c0ec8 = La dirección debe empezar con https://
+
+# pt: O nome da pasta em Para o celular (Podcasts) ou o caminho (Rock/Antigos)
+# tr: El nombre de la carpeta en Para el celular (Podcasts) o la ruta (Rock/Antiguos)
+t-0b400676 = El nombre de la carpeta en Para el celular (Podcasts) o la ruta (Rock/Antiguos)
+
+# pt: O nome inteiro, como aparece: Simon & Garfunkel
+# tr: El nombre completo, tal como aparece: Simon & Garfunkel
+t-ed5d4e4b = El nombre completo, tal como aparece: Simon & Garfunkel
+
+# pt: O nome novo vale quando o canal religar
+# tr: El nombre nuevo se aplica cuando el canal se reactive
+t-6e7eb9ed = El nombre nuevo se aplica cuando el canal se reactive
+
+# pt: O que aparece enquanto toca, letras e estrelas
+# tr: Lo que se muestra mientras suena, letras y estrellas
+t-dc763a07 = Lo que se muestra mientras suena, letras y estrellas
+
+# pt: Pacote criado. Edite o tokens.toml e salve: o app aplica na hora.
+# tr: Paquete creado. Edita tokens.toml y guarda: la app lo aplica al instante.
+t-dbd8d1e0 = Paquete creado. Edita tokens.toml y guarda: la app lo aplica al instante.
+
+# pt: Pacote de diagnóstico pronto
+# tr: Paquete de diagnóstico listo
+t-31f96f95 = Paquete de diagnóstico listo
+
+# pt: PageDown
+# tr: PageDown
+t-c13511be = PageDown
+
+# pt: PageUp
+# tr: PageUp
+t-3e3d06ab = PageUp
+
+# pt: Palavra ignorada ao ordenar
+# tr: Palabra ignorada al ordenar
+t-800dd4f0 = Palabra ignorada al ordenar
+
+# pt: Pasta que não vai aos aparelhos
+# tr: Carpeta que no va a los dispositivos
+t-43e3e89c = Carpeta que no va a los dispositivos
+
+# pt: Pastas, artistas e telas
+# tr: Carpetas, artistas y pantallas
+t-463e9480 = Carpetas, artistas y pantallas
+
+# pt: Pastas, conferência, conversão, metadados e curadoria
+# tr: Carpetas, verificación, conversión, metadatos y curaduría
+t-fec31eac = Carpetas, verificación, conversión, metadatos y curaduría
+
+# pt: Plano
+# tr: Plana
+t-a4c58c67 = Plana
+
+# pt: Por exemplo: feat.  ·  ft.  ·  &  ·  ;  (com espaços em volta, se precisar)
+# tr: Por ejemplo: feat.  ·  ft.  ·  &  ·  ;  (con espacios alrededor, si hace falta)
+t-a38598b2 = Por ejemplo: feat.  ·  ft.  ·  &  ·  ;  (con espacios alrededor, si hace falta)
+
+# pt: Registros, dados e desempenho
+# tr: Registros, datos y rendimiento
+t-49f3af11 = Registros, datos y rendimiento
+
+# pt: Reprodução
+# tr: Reproducción
+t-240131ad = Reproducción
+
+# pt: Rosa
+# tr: Rosa
+t-946e6a72 = Rosa
+
+# pt: Saída, transições, volume igual e equalizador
+# tr: Salida, transiciones, volumen uniforme y ecualizador
+t-4a19dac9 = Salida, transiciones, volumen uniforme y ecualizador
+
+# pt: Sempre
+# tr: Siempre
+t-d1b5c8e1 = Siempre
+
+# pt: Serviços
+# tr: Servicios
+t-d2f263e4 = Servicios
+
+# pt: Shift+
+# tr: Shift+
+t-f08e8d24 = Shift+
+
+# pt: Tema, cor e tamanho
+# tr: Tema, color y tamaño
+t-e0d02eeb = Tema, color y tamaño
+
+# pt: Toque, texto, contraste, foco e movimento
+# tr: Toque, texto, contraste, foco y movimiento
+t-d8ac5c84 = Toque, texto, contraste, foco y movimiento
+
+# pt: Transição entre faixas
+# tr: Transición entre canciones
+t-62c23a03 = Transición entre canciones
+
+# pt: Uma palavra: The, Los, Os…
+# tr: Una palabra: The, Los, Os…
+t-00793552 = Una palabra: The, Los, Os…
+
+# pt: Use Ctrl, Alt ou Win junto com uma letra, número, seta, F1–F24 ou Espaço.
+# tr: Usa Ctrl, Alt o Win junto con una letra, número, flecha, F1–F24 o Espacio.
+t-60300397 = Usa Ctrl, Alt o Win junto con una letra, número, flecha, F1–F24 o Espacio.
+
+# pt: Vazio usa o nome do computador
+# tr: Vacío usa el nombre del equipo
+t-e53dafd0 = Vacío usa el nombre del equipo
+
+# pt: Verde
+# tr: Verde
+t-7860b2f5 = Verde
+
+# pt: Vermelho
+# tr: Rojo
+t-d7c012b9 = Rojo
+
+# pt: Voz
+# tr: Voz
+t-e4abf598 = Voz
+
+# pt: Win+
+# tr: Win+
+t-c9419096 = Win+
+
+# pt: Windows, bandeja, atalhos, instalação e atualizações
+# tr: Windows, bandeja, atajos, instalación y actualizaciones
+t-8e4fbfc6 = Windows, bandeja, atajos, instalación y actualizaciones
+
+# pt: https://api.github.com/repos/DONO/REPO/releases · vazio desliga
+# tr: https://api.github.com/repos/DUENO/REPO/releases · vacío lo desactiva
+t-2097353e = https://api.github.com/repos/DUENO/REPO/releases · vacío lo desactiva
+
+# pt: https://relay.exemplo.org · vazio usa os públicos
+# tr: https://relay.example.org · vacío usa los públicos
+t-78f93f15 = https://relay.example.org · vacío usa los públicos
+
+# pt: perfil colado
+# tr: perfil pegado
+t-93a9d3bd = perfil pegado
+
+# pt: {a0} (com erro)
+# tr: {a0} (con error)
+t-a541ada4 = { $a0 } (con error)
+
+# pt: {a0} (padrão agora)
+# tr: {a0} (predeterminado ahora)
+t-50f07135 = { $a0 } (predeterminado ahora)
+
+# pt: {a0} saiu da coleção. Os arquivos continuam no disco.
+# tr: {a0} salió de la colección. Los archivos siguen en el disco.
+t-1b128116 = { $a0 } salió de la colección. Los archivos siguen en el disco.
+
+# pt: {a0} · a revisar
+# tr: {a0} · sin revisar
+t-06c28170 = { $a0 } · sin revisar
+
+# pt: {s} já é “{a0}”.
+# tr: {s} ya es “{a0}”.
+t-072ce554 = { $s } ya es “{ $a0 }”.
+
+# pt: A seguir: {a0} · {a1}
+# tr: A continuación: {a0} · {a1}
+t-3930addd = A continuación: { $a0 } · { $a1 }
+
+# pt: Nada para descobrir aqui: escolha outro gênero.
+# tr: Nada que descubrir aquí: elige otro género.
+t-283221fe = Nada que descubrir aquí: elige otro género.
+
+# pt: Para você
+# tr: Para ti
+t-133cce52 = Para ti
+
+# pt: Prévias da sua coleção, começando no melhor trecho. O que você menos ouviu vem antes.
+# tr: Avances de tu colección, empezando por el mejor fragmento. Lo que menos escuchaste va primero.
+t-eb5598af = Avances de tu colección, empezando por el mejor fragmento. Lo que menos escuchaste va primero.
+
+# pt: Salva
+# tr: Guardada
+t-38f6d1ee = Guardada
+
+# pt: Tocar inteira
+# tr: Reproducir completa
+t-e50d879c = Reproducir completa
+
+# pt: ↑ ↓ ou a roda do mouse trocam · S salva · Enter toca inteira · Espaço pausa
+# tr: ↑ ↓ o la rueda del ratón cambian · S guarda · Enter reproduce completa · Espacio pausa
+t-f0b0b60a = ↑ ↓ o la rueda del ratón cambian · S guarda · Enter reproduce completa · Espacio pausa
+
+# pt: Fim do feed: escolha outro gênero para continuar
+# tr: Fin del feed: elige otro género para continuar
+t-37d7b70d = Fin del feed: elige otro género para continuar
+
+# pt: Não deu para criar a lista Salvos: {e}
+# tr: No se pudo crear la lista Guardados: {e}
+t-65a603f6 = No se pudo crear la lista Guardados: { $e }
+
+# pt: Salvos
+# tr: Guardados
+t-497cef9d = Guardados
+
+# pt: Tirada dos Salvos
+# tr: Quitada de Guardados
+t-f049878a = Quitada de Guardados
+
+# pt: A fila começa às {a0}. Deixe o app aberto.
+# tr: La cola empieza a las {a0}. Deja la app abierta.
+t-62428cee = La cola empieza a las { $a0 }. Deja la app abierta.
+
 # pt: Abrir a pasta
 # tr: Abrir la carpeta
 t-d37a11cf = Abrir la carpeta
@@ -10705,17 +9173,77 @@ t-1fb010e8 = Cuando la cola acabe, la app avisa
 # tr: Cuando la cola acabe, la app se cierra
 t-910cc5df = Cuando la cola acabe, la app se cierra
 
+# pt: Só restam {a0} no disco dos downloads
+# tr: Solo quedan {a0} en el disco de las descargas
+t-2a1452b7 = Solo quedan { $a0 } en el disco de las descargas
+
 # pt: Vale só para esta fila. O app só fecha se tudo tiver baixado e a esteira tiver parado.
 # tr: Vale solo para esta cola. La app solo se cierra si todo se descargó y la cadena se detuvo.
 t-4d364add = Vale solo para esta cola. La app solo se cierra si todo se descargó y la cadena se detuvo.
 
+# pt: Copiado: {a0}
+# tr: Copiado: {a0}
+t-d9ab3b57 = Copiado: { $a0 }
+
+# pt: Downloads terminados
+# tr: Descargas terminadas
+t-f2431784 = Descargas terminadas
+
+# pt: Downloads terminados: {a0}
+# tr: Descargas terminadas: {a0}
+t-79e41349 = Descargas terminadas: { $a0 }
+
+# pt: Escreva a hora assim: 22:30
+# tr: Escribe la hora así: 22:30
+t-4956c19b = Escribe la hora así: 22:30
+
+# pt: Fechando o Audiophile
+# tr: Cerrando Audiophile
+t-0989b0ce = Cerrando Audiophile
+
+# pt: Fechar agora
+# tr: Cerrar ahora
+t-42608a20 = Cerrar ahora
+
+# pt: O app ficou aberto porque algo não baixou: {a0}
+# tr: La app siguió abierta porque algo no se descargó: {a0}
+t-3f6762bb = La app siguió abierta porque algo no se descargó: { $a0 }
+
+# pt: Os downloads começaram
+# tr: Las descargas empezaron
+t-b46d0185 = Las descargas empezaron
+
+# pt: Os downloads terminaram. O app fecha em 30 segundos, como você pediu.
+# tr: Las descargas terminaron. La app se cierra en 30 segundos, como pediste.
+t-c01a1200 = Las descargas terminaron. La app se cierra en 30 segundos, como pediste.
+
+# pt: baixado
+# tr: descargado
+t-3104be15 = descargado
+
+# pt: baixados
+# tr: descargados
+t-9077ba92 = descargados
+
+# pt: download que falhou
+# tr: descarga fallida
+t-f0441325 = descarga fallida
+
+# pt: downloads que falharam
+# tr: descargas fallidas
+t-dd18b399 = descargas fallidas
+
+# pt: falharam
+# tr: fallaron
+t-c3256195 = fallaron
+
+# pt: {a0} · {a1}
+# tr: {a0} · {a1}
+t-63a69cd1 = { $a0 } · { $a1 }
+
 # pt: Antes: {a0}
 # tr: Antes: {a0}
 t-ffc034c3 = Antes: { $a0 }
-
-# pt: Editar informações
-# tr: Editar información
-t-453c2f24 = Editar información
 
 # pt: Editar {n} faixas
 # tr: Editar {n} pistas
@@ -10760,6 +9288,58 @@ t-db34e203 = separa con ;
 # pt: {a0} de {a1}
 # tr: {a0} of {a1}
 t-b399c9d9 = { $a0 } of { $a1 }
+
+# pt: Capa salva
+# tr: Portada guardada
+t-33d2eb63 = Portada guardada
+
+# pt: Data
+# tr: Fecha
+t-3f5279c5 = Fecha
+
+# pt: Estes arquivos não guardam informações que dê para editar
+# tr: Estos archivos no guardan información que se pueda editar
+t-09aac542 = Estos archivos no guardan información que se pueda editar
+
+# pt: Gravado em {a0}
+# tr: Guardado en {a0}
+t-33790b36 = Guardado en { $a0 }
+
+# pt: Já estava assim: nada foi gravado
+# tr: Ya estaba así: no se grabó nada
+t-271da448 = Ya estaba así: no se grabó nada
+
+# pt: Nada encontrado
+# tr: No se encontró nada
+t-386b1912 = No se encontró nada
+
+# pt: Número da faixa
+# tr: Número de pista
+t-6841be6b = Número de pista
+
+# pt: Número do disco
+# tr: Número de disco
+t-ce9536f4 = Número de disco
+
+# pt: Use uma imagem JPEG ou PNG de até 20 MB
+# tr: Usa una imagen JPEG o PNG de hasta 20 MB
+t-df3f0f03 = Usa una imagen JPEG o PNG de hasta 20 MB
+
+# pt: Vários valores
+# tr: Varios valores
+t-568094c4 = Varios valores
+
+# pt: arquivo
+# tr: archivo
+t-0fe3622c = archivo
+
+# pt: arquivos
+# tr: archivos
+t-61f3db8d = archivos
+
+# pt: {a0} arquivos não puderam ser gravados. O primeiro: {um}
+# tr: No se pudieron grabar {a0} archivos. El primero: {um}
+t-04b4cc86 = No se pudieron grabar { $a0 } archivos. El primero: { $um }
 
 # pt: 4 semanas
 # tr: 4 semanas
@@ -10893,6 +9473,10 @@ t-3e3bcc39 = La coincidencia quedó por debajo del 80%: no se guardó nada. Marc
 # tr: La Cinta aún no tiene colección
 t-27029ad1 = La Cinta aún no tiene colección
 
+# pt: A esteira está desligada
+# tr: La Cinta está desactivada
+t-aec9aa37 = La Cinta está desactivada
+
 # pt: Abrir pasta
 # tr: Abrir carpeta
 t-0847c118 = Abrir carpeta
@@ -10905,9 +9489,17 @@ t-5cbc1aca = Aceptar de todos modos
 # tr: Descargando
 t-4811f10b = Descargando
 
+# pt: Baixar
+# tr: Descargar
+t-21840a9a = Descargar
+
 # pt: Busca: {c}
 # tr: Búsqueda: {c}
 t-ce573740 = Búsqueda: { $c }
+
+# pt: Cancelar todos
+# tr: Cancelar todo
+t-1d9e0395 = Cancelar todo
 
 # pt: Colar link
 # tr: Pegar enlace
@@ -11021,6 +9613,10 @@ t-4b766b07 = Marca al menos una
 # tr: En la colección, sin la copia convertida
 t-2ee6ef16 = En la colección, sin la copia convertida
 
+# pt: Na fila do outro lado
+# tr: En la cola del otro lado
+t-39b95506 = En la cola del otro lado
+
 # pt: Nada ainda
 # tr: Aún nada
 t-9d86944c = Aún nada
@@ -11065,6 +9661,10 @@ t-0e934865 = Pide en la Búsqueda, pega un enlace, trae desde Spotify o pide des
 # tr: Pide una canción en la Búsqueda, pega un enlace o descarga en Soulseek: el pedido aparece aquí mientras avanza.
 t-9ab64d4d = Pide una canción en la Búsqueda, pega un enlace o descarga en Soulseek: el pedido aparece aquí mientras avanza.
 
+# pt: Rever todos
+# tr: Revisar todo
+t-8f48f994 = Revisar todo
+
 # pt: Revisão de metadados · {a0}
 # tr: Revisión de metadatos · {a0}
 t-8e538a2e = Revisión de metadatos · { $a0 }
@@ -11092,6 +9692,10 @@ t-3bfee714 = Todo al día. Lo que pidas, pegues o descargues entra aquí solo.
 # pt: Tudo o que você pede ou baixa passa por aqui: a Esteira procura, confere, organiza na coleção e prepara a cópia do celular.
 # tr: Todo lo que pides o descargas pasa por aquí: la Cinta busca, comprueba, organiza en la colección y prepara la copia para el celular.
 t-3dd110f5 = Todo lo que pides o descargas pasa por aquí: la Cinta busca, comprueba, organiza en la colección y prepara la copia para el celular.
+
+# pt: Usar o Soulseek
+# tr: Usar Soulseek
+t-896ebd7e = Usar Soulseek
 
 # pt: corte em {a0_f} kHz
 # tr: corte en {a0_f} kHz
@@ -11145,9 +9749,161 @@ t-eed181eb = { $a0 }/{ $a1 } pistas
 # tr: {esperando} esperándote
 t-bd94470e = { $esperando } esperándote
 
+# pt: A busca falhou: {e}
+# tr: La búsqueda falló: {e}
+t-04a15f7c = La búsqueda falló: { $e }
+
+# pt: A esteira não ligou: {e}
+# tr: La Cinta no se activó: {e}
+t-bfc9e9f5 = La Cinta no se activó: { $e }
+
+# pt: Andando
+# tr: En curso
+t-90c43e00 = En curso
+
+# pt: Cada um volta ao começo: primeiro o site do link e os seus plugins, depois o Soulseek. Com muitos pedidos, pode levar horas.
+# tr: Cada uno vuelve al principio: primero el sitio del enlace y tus plugins, después Soulseek. Con muchas solicitudes, puede tardar horas.
+t-d64e07ff = Cada uno vuelve al principio: primero el sitio del enlace y tus plugins, después Soulseek. Con muchas solicitudes, puede tardar horas.
+
+# pt: Cancelar {n} pedidos?
+# tr: ¿Cancelar {n} solicitudes?
+t-69bca98f = ¿Cancelar { $n } solicitudes?
+
+# pt: Coleção da esteira
+# tr: Colección de la Cinta
+t-47d407bf = Colección de la Cinta
+
+# pt: Completando {a0}: a esteira busca o álbum e baixa só as faixas que faltam (acompanhe na tela Esteira)
+# tr: Completando {a0}: la Cinta busca el álbum y descarga solo las pistas que faltan (síguelo en la pantalla Cinta)
+t-8a0b088b = Completando { $a0 }: la Cinta busca el álbum y descarga solo las pistas que faltan (síguelo en la pantalla Cinta)
+
+# pt: Completar a discografia
+# tr: Completar la discografía
+t-634b1eb9 = Completar la discografía
+
+# pt: Completar a discografia de {a}
+# tr: Completar la discografía de {a}
+t-79aedfff = Completar la discografía de { $a }
+
+# pt: Conecte ao Soulseek para buscar
+# tr: Conéctate a Soulseek para buscar
+t-b8479875 = Conéctate a Soulseek para buscar
+
+# pt: Curadoria rodando
+# tr: Curaduría en marcha
+t-29bd7910 = Curaduría en marcha
+
+# pt: Escolha a pasta da coleção para ligar a esteira
+# tr: Elige la carpeta de la colección para activar la Cinta
+t-407d1880 = Elige la carpeta de la colección para activar la Cinta
+
+# pt: Esperando você
+# tr: Esperándote
+t-a7f6b7eb = Esperándote
+
+# pt: Gravando {n} revisão(ões) de metadados
+# tr: Guardando {n} revisión(es) de metadatos
+t-36d7861b = Guardando { $n } revisión(es) de metadatos
+
+# pt: Ligue a esteira para buscar
+# tr: Activa la Cinta para buscar
+t-962a33cb = Activa la Cinta para buscar
+
+# pt: Na coleção
+# tr: En la colección
+t-698e4f26 = En la colección
+
+# pt: Não achei o audiophile.exe ao lado do app para rodar o perfil
+# tr: No encontré audiophile.exe junto a la app para ejecutar el perfil
+t-64f5b4f2 = No encontré audiophile.exe junto a la app para ejecutar el perfil
+
+# pt: Não gravou a configuração: {e}
+# tr: No se guardó la configuración: {e}
+t-c467f777 = No se guardó la configuración: { $e }
+
+# pt: O Soulseek não está conectado
+# tr: Soulseek no está conectado
+t-b5f3f334 = Soulseek no está conectado
+
+# pt: O perfil “{nome}” não rodou: {e}
+# tr: El perfil “{nome}” no se ejecutó: {e}
+t-0212dc0f = El perfil “{ $nome }” no se ejecutó: { $e }
+
+# pt: Pasta Para o celular
+# tr: Carpeta Para el celular
+t-2cd76465 = Carpeta Para el celular
+
+# pt: Pasta da saída extra (ex.: o arquivo em MP3)
+# tr: Carpeta de salida extra (ej.: los MP3)
+t-9e2431ec = Carpeta de salida extra (ej.: los MP3)
+
+# pt: Pasta de recebidos
+# tr: Carpeta de recibidos
+t-541e1169 = Carpeta de recibidos
+
+# pt: Perfil “{nome}” concluído
+# tr: Perfil “{nome}” terminado
+t-68166102 = Perfil “{ $nome }” terminado
+
+# pt: Perfil “{nome}” rodando
+# tr: Perfil “{nome}” en ejecución
+t-604ce550 = Perfil “{ $nome }” en ejecución
+
+# pt: Perfil “{nome}” terminou com problemas (código {a0}); detalhes: audiophile converter --profile
+# tr: El perfil “{nome}” terminó con problemas (código {a0}); detalles: audiophile converter --profile
+t-ae07f08a = El perfil “{ $nome }” terminó con problemas (código { $a0 }); detalles: audiophile converter --profile
+
+# pt: Procurando versão melhor de {a0}: acompanhe na tela Esteira
+# tr: Buscando una versión mejor de {a0}: síguelo en la pantalla Cinta
+t-b3a4e580 = Buscando una versión mejor de { $a0 }: síguelo en la pantalla Cinta
+
+# pt: Procurar de novo {n} pedidos?
+# tr: ¿Buscar de nuevo {n} solicitudes?
+t-db29b31f = ¿Buscar de nuevo { $n } solicitudes?
+
+# pt: Procurar versão melhor
+# tr: Buscar una versión mejor
+t-e4c99093 = Buscar una versión mejor
+
+# pt: Procurar versão melhor de tudo
+# tr: Buscar una versión mejor de todo
+t-8b816a84 = Buscar una versión mejor de todo
+
+# pt: Remoção confirmada: as cópias do celular vão para a lixeira
+# tr: Eliminación confirmada: las copias del celular van a la papelera
+t-a569ff40 = Eliminación confirmada: las copias del celular van a la papelera
+
+# pt: Revisões descartadas: os arquivos ficam como estão
+# tr: Revisiones descartadas: los archivos se quedan como están
+t-6750deae = Revisiones descartadas: los archivos se quedan como están
+
+# pt: Saída tirada da lista. Os arquivos continuam na pasta
+# tr: Salida quitada de la lista. Los archivos siguen en la carpeta
+t-237fa683 = Salida quitada de la lista. Los archivos siguen en la carpeta
+
+# pt: Só os que esperam você. A wishlist, a quarentena e a sua coleção ficam como estão.
+# tr: Solo las que esperan tu respuesta. La wishlist, la cuarentena y tu colección se quedan como están.
+t-868c64c8 = Solo las que esperan tu respuesta. La wishlist, la cuarentena y tu colección se quedan como están.
+
+# pt: Vai para a wishlist: a esteira tenta de novo de tempos em tempos
+# tr: Va a la wishlist: la Cinta lo intenta de nuevo cada cierto tiempo
+t-f6679fc1 = Va a la wishlist: la Cinta lo intenta de nuevo cada cierto tiempo
+
+# pt: {falta}: abrindo a busca do Soulseek para você escolher
+# tr: {falta}: abriendo la búsqueda de Soulseek para que elijas
+t-038cef45 = { $falta }: abriendo la búsqueda de Soulseek para que elijas
+
+# pt: {falta}: ligue a esteira e conecte ao Soulseek
+# tr: {falta}: activa la Cinta y conéctate a Soulseek
+t-10adb368 = { $falta }: activa la Cinta y conéctate a Soulseek
+
 # pt: Aleatório. Serve para eu saber que dois relatos vieram do mesmo lugar, sem saber de quem
 # tr: Aleatorio. Sirve para saber que dos reportes vinieron del mismo lugar, sin saber de quién son.
 t-3fde3640 = Aleatorio. Sirve para saber que dos reportes vinieron del mismo lugar, sin saber de quién son.
+
+# pt: Continuar
+# tr: Continuar
+t-b9c116de = Continuar
 
 # pt: Código desta instalação: {c}
 # tr: Código de esta instalación: {c}
@@ -11216,6 +9972,10 @@ t-fdd6860a = En cola: se envía cuando haya conexión
 # pt: Na próxima tela você lê tudo o que vai sair, antes de mandar.
 # tr: En la siguiente pantalla lees todo lo que va a salir antes de enviarlo.
 t-1040bfb9 = En la siguiente pantalla lees todo lo que va a salir antes de enviarlo.
+
+# pt: Nota {k} de 5
+# tr: Nota {k} de 5
+t-b7d6f028 = Nota { $k } de 5
 
 # pt: O Audiophile é feito por uma pessoa só, no tempo livre. Não tenho equipe de testes e não vejo o que acontece no seu computador: só fico sabendo de um problema quando alguém me conta. Cada relato, mesmo pequeno, me ajuda a consertar e a escolher o que fazer em seguida. Obrigado por estar aqui.
 # tr: Audiophile lo hace una sola persona en su tiempo libre. No tengo un equipo de pruebas y no veo lo que pasa en tu ordenador: solo me entero de un problema cuando alguien me lo cuenta. Cada reporte, aunque sea pequeño, me ayuda a arreglar cosas y a decidir qué hacer después. Gracias por estar aquí.
@@ -11321,45 +10081,161 @@ t-8b4ef3be = Esto, y solo esto, sale de tu ordenador. Va a una bandeja privada q
 # tr: Es un detalle
 t-f2edd7de = Es un detalle
 
-# pt: 1 estrela ou mais
-# tr: 1 estrella o más
-t-7e90384c = 1 estrella o más
+# pt: A busca ficou girando e não trouxe nada
+# tr: La búsqueda se quedó dando vueltas y no encontró nada
+t-24b7139d = La búsqueda se quedó dando vueltas y no encontró nada
 
-# pt: Alta resolução
-# tr: Alta resolución
-t-ec50cb86 = Alta resolución
+# pt: Apareceu este erro: {erro}
+# tr: Apareció este error: {erro}
+t-0d504612 = Apareció este error: { $erro }
 
-# pt: Com perdas
-# tr: Con pérdida
-t-83be8e63 = Con pérdida
+# pt: Código trocado: os próximos relatos não se ligam aos anteriores.
+# tr: Código cambiado: tus próximos reportes no se vincularán con los anteriores.
+t-b6089649 = Código cambiado: tus próximos reportes no se vincularán con los anteriores.
 
-# pt: Limpar filtros
-# tr: Limpiar filtros
-t-8d4b6457 = Limpiar filtros
+# pt: E-mail, só se quiser resposta (opcional)
+# tr: Correo, solo si quieres respuesta (opcional)
+t-f99d3865 = Correo, solo si quieres respuesta (opcional)
 
-# pt: Qualquer nota
-# tr: Cualquier nota
-t-25d6a591 = Cualquier nota
+# pt: Escreva ao menos uma frase para eu entender.
+# tr: Escribe al menos una frase para que pueda entenderlo.
+t-908cc097 = Escribe al menos una frase para que pueda entenderlo.
 
-# pt: Qualquer qualidade
-# tr: Cualquier calidad
-t-33b2b191 = Cualquier calidad
+# pt: Escreva do seu jeito
+# tr: Escríbelo a tu manera
+t-a980b525 = Escríbelo a tu manera
 
-# pt: Todos os artistas
-# tr: Todos los artistas
-t-1d7ad44f = Todos los artistas
+# pt: Não deu para abrir a pasta
+# tr: No se pudo abrir la carpeta
+t-7cd22b2c = No se pudo abrir la carpeta
 
-# pt: Todos os gêneros
-# tr: Todos los géneros
-t-a44f96a7 = Todos los géneros
+# pt: Não deu para desfazer: {e}
+# tr: No se pudo deshacer: {e}
+t-8660cf8b = No se pudo deshacer: { $e }
 
-# pt: Todos os álbuns
-# tr: Todos los álbumes
-t-d28470ae = Todos los álbumes
+# pt: Não mandei: sobrou algo pessoal no relato ({o}). Desligue os dados anônimos e tente de novo.
+# tr: No se envió: quedó algo personal en el reporte ({o}). Desactiva los datos anónimos e inténtalo de nuevo.
+t-1bd42cc9 = No se envió: quedó algo personal en el reporte ({ $o }). Desactiva los datos anónimos e inténtalo de nuevo.
 
-# pt: {a0} estrelas ou mais
-# tr: {a0} estrellas o más
-t-6b21e2df = { $a0 } estrellas o más
+# pt: O app fechou sozinho da última vez. Estou mandando o relatório anônimo, como você pediu.
+# tr: La app se cerró sola la última vez. Estoy enviando el reporte anónimo, como pediste.
+t-6e60dd6b = La app se cerró sola la última vez. Estoy enviando el reporte anónimo, como pediste.
+
+# pt: O que aconteceu?
+# tr: ¿Qué pasó?
+t-914daa67 = ¿Qué pasó?
+
+# pt: O que está funcionando e o que atrapalha?
+# tr: ¿Qué funciona y qué estorba?
+t-b2aebd99 = ¿Qué funciona y qué estorba?
+
+# pt: O que mais faz falta, vindo do Spotify ou de outro app?
+# tr: ¿Qué echas más de menos, viniendo de Spotify u otra app?
+t-55bb6d97 = ¿Qué echas más de menos, viniendo de Spotify u otra app?
+
+# pt: O que você esperava?
+# tr: ¿Qué esperabas?
+t-8b657a3e = ¿Qué esperabas?
+
+# pt: O que você estava fazendo?
+# tr: ¿Qué estabas haciendo?
+t-d81df834 = ¿Qué estabas haciendo?
+
+# pt: O que você queria fazer?
+# tr: ¿Qué querías hacer?
+t-09eb8878 = ¿Qué querías hacer?
+
+# pt: O relato foi recusado. Salve em arquivo e mande do seu jeito.
+# tr: El reporte fue rechazado. Guárdalo en un archivo y envíalo a tu manera.
+t-76ac0b02 = El reporte fue rechazado. Guárdalo en un archivo y envíalo a tu manera.
+
+# pt: Opcional
+# tr: Opcional
+t-94b26e62 = Opcional
+
+# pt: Ouvir uma playlist sem as faixas ao vivo
+# tr: Escuchar una lista sin las pistas en directo
+t-5119cc1e = Escuchar una lista sin las pistas en directo
+
+# pt: Por que isso ajudaria?
+# tr: ¿Por qué esto ayudaría?
+t-b8f0b1c3 = ¿Por qué esto ayudaría?
+
+# pt: Recebido, obrigado. O número do seu relato é {n}; o andamento aparece em Meus envios.
+# tr: Recibido, gracias. El número de tu reporte es {n}; puedes seguir su avance en Mis reportes.
+t-c8464b05 = Recibido, gracias. El número de tu reporte es { $n }; puedes seguir su avance en Mis reportes.
+
+# pt: Relato fora da lista
+# tr: Reporte quitado de la lista
+t-9c0e54ec = Reporte quitado de la lista
+
+# pt: Relato salvo
+# tr: Reporte guardado
+t-3540c281 = Reporte guardado
+
+# pt: Sem resposta agora. O relato ficou guardado e sai sozinho quando der.
+# tr: Sin respuesta por ahora. El reporte quedó guardado y saldrá solo cuando se pueda.
+t-3825c3cd = Sin respuesta por ahora. El reporte quedó guardado y saldrá solo cuando se pueda.
+
+# pt: Tinha acabado de entrar na conta e procurei um álbum
+# tr: Acababa de iniciar sesión y busqué un álbum
+t-15dadee7 = Acababa de iniciar sesión y busqué un álbum
+
+# pt: Boas-vindas ao Audiophile
+# tr: Te damos la bienvenida a Audiophile
+t-350315b8 = Te damos la bienvenida a Audiophile
+
+# pt: Começar
+# tr: Empezar
+t-4fbc898c = Empezar
+
+# pt: Começar a ouvir
+# tr: Empezar a escuchar
+t-a18b779a = Empezar a escuchar
+
+# pt: Escolha a pasta das suas músicas. Ainda não tem nenhuma? Pule: logo depois, o app ajuda a baixar.
+# tr: Elige la carpeta de tus músicas. ¿Todavía no tienes ninguna? Sáltalo: enseguida la app te ayuda a descargar.
+t-591116da = Elige la carpeta de tus músicas. ¿Todavía no tienes ninguna? Sáltalo: enseguida la app te ayuda a descargar.
+
+# pt: IDIOMA
+# tr: LANGUAGE
+t-f14391d6 = LANGUAGE
+
+# pt: Nenhuma pasta ainda. Clique para escolher
+# tr: Aún no hay carpetas. Haz clic para elegir
+t-ed41ea8d = Aún no hay carpetas. Haz clic para elegir
+
+# pt: Onde está a sua música?
+# tr: ¿Dónde está tu música?
+t-b7fa1132 = ¿Dónde está tu música?
+
+# pt: Pular
+# tr: Omitir
+t-10973eb5 = Omitir
+
+# pt: Pular por agora
+# tr: Omitir por ahora
+t-8872148c = Omitir por ahora
+
+# pt: Se o app cair, ele pode me mandar um relatório com os passos até o erro, sem seu nome, suas senhas, seus arquivos nem o que você digitou. Vem desligado. Se você puder ligar, me ajuda muito: a maior parte dos problemas nunca chega até mim, porque ninguém tem tempo de escrever.
+# tr: Si la app se cae, puede enviarme un reporte con los pasos hasta el error, sin tu nombre, tus contraseñas, tus archivos ni lo que escribiste. Viene desactivado. Si puedes activarlo, me ayuda mucho: la mayoría de los problemas nunca me llegan, porque nadie tiene tiempo de escribir.
+t-2b7cd085 = Si la app se cae, puede enviarme un reporte con los pasos hasta el error, sin tu nombre, tus contraseñas, tus archivos ni lo que escribiste. Viene desactivado. Si puedes activarlo, me ayuda mucho: la mayoría de los problemas nunca me llegan, porque nadie tiene tiempo de escribir.
+
+# pt: Trocar a pasta
+# tr: Cambiar carpeta
+t-a02ffebe = Cambiar carpeta
+
+# pt: Um pedido
+# tr: Una petición
+t-58ed8214 = Una petición
+
+# pt: Um player para a sua coleção: o som sai como está no arquivo, as capas dão a cor e nada disputa atenção com a música. São poucos passos, e dá para pular.
+# tr: Un reproductor para tu colección: el sonido sale tal como está en el archivo, las portadas dan el color y nada compite con la música. Son pocos pasos, y puedes saltarlos.
+t-883da930 = Un reproductor para tu colección: el sonido sale tal como está en el archivo, las portadas dan el color y nada compite con la música. Son pocos pasos, y puedes saltarlos.
+
+# pt: pula as boas-vindas
+# tr: omite la bienvenida
+t-523a04b2 = omite la bienvenida
 
 # pt: Abrir o tutorial
 # tr: Abrir el tutorial
@@ -11473,6 +10349,378 @@ t-2ebde0fb = Volver al tutorial
 # tr: {a} de {b}
 t-c040b39f = { $a } de { $b }
 
+# pt: "Começar rádio", no menu da música
+# tr: «Iniciar radio», en el menú de la canción
+t-4d45fa77 = «Iniciar radio», en el menú de la canción
+
+# pt: "Começar rádio", no menu de uma música, monta uma fila com as parecidas da sua coleção.
+# tr: «Iniciar radio», en el menú de una canción, crea una cola con canciones parecidas de tu colección.
+t-dfc0ad41 = «Iniciar radio», en el menú de una canción, crea una cola con canciones parecidas de tu colección.
+
+# pt: "Completar a discografia", no menu de um artista, mostra os álbuns que faltam e pede os que você quiser.
+# tr: «Completar la discografía», en el menú de un artista, muestra los álbumes que faltan y pide los que quieras.
+t-855da0be = «Completar la discografía», en el menú de un artista, muestra los álbumes que faltan y pide los que quieras.
+
+# pt: A coleção inteira do PC aparece no celular e toca na hora, sem baixar antes. Em casa vai o arquivo original; fora, uma versão leve.
+# tr: Toda la colección del PC aparece en el móvil y suena al instante, sin descargar antes. En casa va el archivo original; fuera, una versión ligera.
+t-5d2e827c = Toda la colección del PC aparece en el móvil y suena al instante, sin descargar antes. En casa va el archivo original; fuera, una versión ligera.
+
+# pt: A coleção tem {n}.
+# tr: La colección tiene {n}.
+t-3b2363be = La colección tiene { $n }.
+
+# pt: A pasta da coleção é compartilhada sozinha. No Soulseek, cada um divide o que tem.
+# tr: La carpeta de la colección se comparte sola. En Soulseek, cada uno comparte lo que tiene.
+t-5a8aa9bd = La carpeta de la colección se comparte sola. En Soulseek, cada uno comparte lo que tiene.
+
+# pt: A pasta está vazia. Baixe a primeira música por um plugin ou pelo Soulseek.
+# tr: La carpeta está vacía. Descarga la primera canción con un plugin o con Soulseek.
+t-617cf86e = La carpeta está vacía. Descarga la primera canción con un plugin o con Soulseek.
+
+# pt: Amei, na sua biblioteca
+# tr: Favorita, en tu biblioteca
+t-5f646ea1 = Favorita, en tu biblioteca
+
+# pt: As 200 mais ouvidas e as “Amei” ficam guardadas no celular, em boa qualidade, e tocam até no avião. Para guardar mais, use “Baixar no celular”, no menu de um álbum ou de uma música.
+# tr: Las 200 más escuchadas y las “Favoritas” se guardan en el celular, en buena calidad, y suenan incluso en el avión. Para guardar más, usa “Descargar al celular”, en el menú de un álbum o de una canción.
+t-fb833f42 = Las 200 más escuchadas y las “Favoritas” se guardan en el celular, en buena calidad, y suenan incluso en el avión. Para guardar más, usa “Descargar al celular”, en el menú de un álbum o de una canción.
+
+# pt: As mais ouvidas e as “Amei” já ficam no celular
+# tr: Las más escuchadas y las “Favoritas” ya se guardan en el móvil
+t-e14129e9 = Las más escuchadas y las “Favoritas” ya se guardan en el móvil
+
+# pt: Assim que houver música na coleção, é só tocar.
+# tr: En cuanto haya música en la colección, basta con reproducir.
+t-c33c30c9 = En cuanto haya música en la colección, basta con reproducir.
+
+# pt: Baixando. No Soulseek, ele pode esperar a vez na fila da pessoa.
+# tr: Descargando. En Soulseek puede esperar su turno en la cola de la otra persona.
+t-3e0ebbfe = Descargando. En Soulseek puede esperar su turno en la cola de la otra persona.
+
+# pt: Baixar o app
+# tr: Descargar la app
+t-44127798 = Descargar la app
+
+# pt: Buscar a sugestão
+# tr: Obtener la sugerencia
+t-1c12756c = Obtener la sugerencia
+
+# pt: Buscar uma música
+# tr: Buscar una canción
+t-f482b982 = Buscar una canción
+
+# pt: Busque uma música e baixe um resultado. Ela entra na coleção sozinha.
+# tr: Busca una canción y descarga un resultado. Entra sola en la colección.
+t-fa3c10dd = Busca una canción y descarga un resultado. Entra sola en la colección.
+
+# pt: Chegou! A Esteira espera uns 2 minutos e então põe na coleção.
+# tr: ¡Llegó! La Cinta espera unos 2 minutos y luego la pone en la colección.
+t-799f8207 = ¡Llegó! La Cinta espera unos 2 minutos y luego la pone en la colección.
+
+# pt: Chegou. A Esteira está arrumando.
+# tr: Llegó. La Cinta la está ordenando.
+t-b0c561df = Llegó. La Cinta la está ordenando.
+
+# pt: Clique em "Ligar a conexão": o código para o celular aparece em seguida.
+# tr: Haz clic en "Activar la conexión": el código para el celular aparece enseguida.
+t-1181ae33 = Haz clic en "Activar la conexión": el código para el celular aparece enseguida.
+
+# pt: Com um que baixa músicas, procure na aba Plugins da Busca ou cole um link. O que chega passa pela Esteira, como tudo.
+# tr: Con uno que descarga música, busca en la pestaña Plugins de Buscar o pega un enlace. Lo que llegue pasa por la Cinta, como todo.
+t-87fbde9f = Con uno que descarga música, busca en la pestaña Plugins de Buscar o pega un enlace. Lo que llegue pasa por la Cinta, como todo.
+
+# pt: Como achar música nova
+# tr: Cómo encontrar música nueva
+t-e6abdfa4 = Cómo encontrar música nueva
+
+# pt: Como escolher um resultado
+# tr: Cómo elegir un resultado
+t-5989d3eb = Cómo elegir un resultado
+
+# pt: Como o Audiophile funciona
+# tr: Cómo funciona Audiophile
+t-b24fbfe3 = Cómo funciona Audiophile
+
+# pt: Conectar
+# tr: Conectar
+t-b3212762 = Conectar
+
+# pt: Configurações › Reprodução
+# tr: Configuración › Reproducción
+t-8dc9156f = Configuración › Reproducción
+
+# pt: Confira a sua internet. O app continua tentando sozinho.
+# tr: Revisa tu conexión a internet. La app sigue intentándolo sola.
+t-f138c5cc = Revisa tu conexión a internet. La app sigue intentándolo sola.
+
+# pt: Corrigir a conta
+# tr: Corregir la cuenta
+t-b1a913a0 = Corregir la cuenta
+
+# pt: Descobertas
+# tr: Descubrimientos
+t-f63d7c1a = Descubrimientos
+
+# pt: Descobrir, só com o que você já tem
+# tr: Descubrir, solo con lo que ya tienes
+t-50246bf9 = Descubrir, solo con lo que ya tienes
+
+# pt: Do Spotify para cá: onde está cada coisa
+# tr: De Spotify para acá: dónde está cada cosa
+t-eb651ff1 = De Spotify para acá: dónde está cada cosa
+
+# pt: Dê preferência a quem está sem fila: começa na hora. Os outros fazem você esperar a vez.
+# tr: Prefiere a quien esté sin cola: empieza al instante. Los demás te hacen esperar tu turno.
+t-f629a926 = Prefiere a quien esté sin cola: empieza al instante. Los demás te hacen esperar tu turno.
+
+# pt: Ela procura o que você pede (site do link, plugins e Soulseek) e, depois do download, trabalha sozinha: confere se o arquivo está inteiro, completa os dados e a capa, e guarda na pasta certa.
+# tr: Ella busca lo que pides (sitio del enlace, plugins y Soulseek) y, después de la descarga, trabaja sola: comprueba que el archivo esté completo, completa los datos y la portada, y lo guarda en la carpeta correcta.
+t-f9775371 = Ella busca lo que pides (sitio del enlace, plugins y Soulseek) y, después de la descarga, trabaja sola: comprueba que el archivo esté completo, completa los datos y la portada, y lo guarda en la carpeta correcta.
+
+# pt: Em “Diagnóstico da conexão”, no celular, dá para ver por onde a música chega e quanto ela gastou neste mês.
+# tr: En “Diagnóstico de la conexión”, en el móvil, puedes ver por dónde llega la música y cuántos datos gastó este mes.
+t-80dfac8e = En “Diagnóstico de la conexión”, en el móvil, puedes ver por dónde llega la música y cuántos datos gastó este mes.
+
+# pt: Entrando no Soulseek…
+# tr: Entrando en Soulseek…
+t-62fab41c = Entrando en Soulseek…
+
+# pt: Escolher a pasta
+# tr: Elegir la carpeta
+t-913d3e84 = Elegir la carpeta
+
+# pt: Escolher outra
+# tr: Elegir otra
+t-796759a5 = Elegir otra
+
+# pt: Estatísticas: o ícone de barras no topo da janela
+# tr: Estadísticas: el icono de barras en la parte superior de la ventana
+t-43a231b8 = Estadísticas: el icono de barras en la parte superior de la ventana
+
+# pt: FLAC guarda o som inteiro e ocupa mais. MP3 de 320 já soa muito bem e baixa mais rápido.
+# tr: FLAC guarda todo el sonido y ocupa más espacio. MP3 de 320 suena muy bien y se descarga más rápido.
+t-d830bd91 = FLAC guarda todo el sonido y ocupa más espacio. MP3 de 320 suena muy bien y se descarga más rápido.
+
+# pt: Instalar um plugin
+# tr: Instalar un plugin
+t-8cb7d3d2 = Instalar un plugin
+
+# pt: Instale o app no Android e toque em Parear. Ele toca a coleção inteira do PC, sem baixar.
+# tr: Instala la app en Android y toca Emparejar. Reproduce toda la colección de la PC, sin descargar.
+t-7842e979 = Instala la app en Android y toca Emparejar. Reproduce toda la colección de la PC, sin descargar.
+
+# pt: Já tocou. A sua coleção inteira fica na barra lateral.
+# tr: Ya suena. Tu colección completa queda en la barra lateral.
+t-a0f85654 = Ya suena. Tu colección completa queda en la barra lateral.
+
+# pt: Lendo a pasta…
+# tr: Leyendo la carpeta…
+t-d7ebe06b = Leyendo la carpeta…
+
+# pt: Ler de novo
+# tr: Leer de nuevo
+t-2e9317c5 = Leer de nuevo
+
+# pt: Letra e fila
+# tr: Letra y cola
+t-32b0f706 = Letra y cola
+
+# pt: Ligar a Esteira
+# tr: Encender la Cinta
+t-da75ad7c = Encender la Cinta
+
+# pt: Ligue a Esteira: é ela que põe na coleção o que você baixar.
+# tr: Enciende la Cinta: es ella la que pone en la colección lo que descargues.
+t-d143d446 = Enciende la Cinta: es ella la que pone en la colección lo que descargues.
+
+# pt: Modo offline
+# tr: Modo sin conexión
+t-abfd344b = Modo sin conexión
+
+# pt: Músicas curtidas
+# tr: Canciones favoritas
+t-87d6fec9 = Canciones favoritas
+
+# pt: No Spotify a música fica no servidor deles. Aqui ela é sua: são arquivos no seu computador.
+# tr: En Spotify la música vive en sus servidores. Aquí es tuya: archivos en tu computadora.
+t-fcd2c529 = En Spotify la música vive en sus servidores. Aquí es tuya: archivos en tu computadora.
+
+# pt: No fim, prepara a cópia que vai para o celular. Se precisar de você, o pedido aparece em "Esperando você".
+# tr: Al final prepara la copia que va al teléfono. Si necesita de ti, la solicitud aparece en «Esperándote».
+t-b6925e21 = Al final prepara la copia que va al teléfono. Si necesita de ti, la solicitud aparece en «Esperándote».
+
+# pt: Não achei a pasta {p}. Conecte o disco e leia de novo, ou escolha outra.
+# tr: No encontré la carpeta {p}. Conecta el disco y lee de nuevo, o elige otra.
+t-9d37900f = No encontré la carpeta { $p }. Conecta el disco y lee de nuevo, o elige otra.
+
+# pt: Não achou? Tente só o artista, ou só parte do título. Na Wishlist, o app repete a busca por você de tempos em tempos.
+# tr: ¿No encontraste nada? Prueba solo el artista, o una parte del título. En la Wishlist, la app repite la búsqueda por ti de vez en cuando.
+t-ddb02b96 = ¿No encontraste nada? Prueba solo el artista, o una parte del título. En la Wishlist, la app repite la búsqueda por ti de vez en cuando.
+
+# pt: Não uso celular
+# tr: No uso el celular
+t-1ce798cb = No uso el celular
+
+# pt: O Descobrir toca trechos do que você já tem e quase não ouve.
+# tr: Descubrir reproduce fragmentos de música que ya tienes y casi no escuchas.
+t-a2d0e721 = Descubrir reproduce fragmentos de música que ya tienes y casi no escuchas.
+
+# pt: O PC precisa estar ligado, com o Audiophile aberto. Enquanto ele estiver aberto, o computador não dorme; a tela pode apagar.
+# tr: El PC tiene que estar encendido, con Audiophile abierto. Mientras esté abierto, el ordenador no se duerme; la pantalla puede apagarse.
+t-1d28b035 = El PC tiene que estar encendido, con Audiophile abierto. Mientras esté abierto, el ordenador no se duerme; la pantalla puede apagarse.
+
+# pt: O PC procura, baixa, arruma e toca. O celular toca a coleção do PC pela rede e guarda as que você mais ouve.
+# tr: El PC busca, descarga, ordena y reproduce. El móvil reproduce la colección del PC por la red y guarda las canciones que más escuchas.
+t-174815b3 = El PC busca, descarga, ordena y reproduce. El móvil reproduce la colección del PC por la red y guarda las canciones que más escuchas.
+
+# pt: O Soulseek está desconectado. Conecte para buscar.
+# tr: Soulseek está desconectado. Conéctalo para buscar.
+t-f9983ef6 = Soulseek está desconectado. Conéctalo para buscar.
+
+# pt: O Soulseek recusou a entrada: {m}
+# tr: Soulseek rechazó el inicio de sesión: {m}
+t-63bb9cac = Soulseek rechazó el inicio de sesión: { $m }
+
+# pt: O celular acha o PC sozinho, em qualquer rede, sem abrir porta no roteador. O que está baixado toca mesmo sem rede.
+# tr: El móvil encuentra el PC solo, en cualquier red, sin abrir ningún puerto en el router. Lo descargado suena incluso sin red.
+t-b8019f4c = El móvil encuentra el PC solo, en cualquier red, sin abrir ningún puerto en el router. Lo descargado suena incluso sin red.
+
+# pt: O celular controla o que toca no PC
+# tr: El teléfono controla lo que suena en el PC
+t-c4207f0d = El teléfono controla lo que suena en el PC
+
+# pt: O celular fora de casa
+# tr: El teléfono fuera de casa
+t-fba5769f = El teléfono fuera de casa
+
+# pt: O nome da sua conta é público. Os outros veem só as músicas que você compartilha e o que acompanha os discos (letras, capas, encarte).
+# tr: Tu nombre de cuenta es público. Los demás solo ven la música que compartes y lo que acompaña a los discos (letras, portadas, libreto).
+t-c2d43e1b = Tu nombre de cuenta es público. Los demás solo ven la música que compartes y lo que acompaña a los discos (letras, portadas, libreto).
+
+# pt: O que a Esteira faz
+# tr: Qué hace la Cinta
+t-ec81ed7a = Qué hace la Cinta
+
+# pt: O que faltar fica marcado na playlist, e “Baixar o que falta” pede tudo de uma vez.
+# tr: Lo que falte queda marcado en la lista, y “Descargar lo que falta” pide todo de una vez.
+t-eff7767a = Lo que falte queda marcado en la lista, y “Descargar lo que falta” pide todo de una vez.
+
+# pt: O que são os plugins
+# tr: Qué son los plugins
+t-5ef8dcf5 = Qué son los plugins
+
+# pt: O que é o Soulseek
+# tr: Qué es Soulseek
+t-b1149a2f = Qué es Soulseek
+
+# pt: Os botões na barra de baixo
+# tr: Los botones de la barra inferior
+t-e7fffd3f = Los botones de la barra inferior
+
+# pt: Os plugins procuram em outros lugares. O app não vem com nenhum: instale só os de quem você confia.
+# tr: Los plugins buscan en otros lugares. La app no trae ninguno: instala solo los de gente de confianza.
+t-853e3731 = Los plugins buscan en otros lugares. La app no trae ninguno: instala solo los de gente de confianza.
+
+# pt: Ouvir no celular sem baixar
+# tr: Escuchar en el móvil sin descargar
+t-dcb892e7 = Escuchar en el móvil sin descargar
+
+# pt: Pareado, o celular toca a coleção inteira do PC, em casa ou fora, sem baixar antes.
+# tr: Emparejado, el celular reproduce toda la colección de la PC, en casa o fuera, sin descargar antes.
+t-bf69f401 = Emparejado, el celular reproduce toda la colección de la PC, en casa o fuera, sin descargar antes.
+
+# pt: Pareado. No celular, toque em qualquer música: ela vem do PC na hora.
+# tr: Emparejado. En el celular, toca cualquier canción: llega de la PC al instante.
+t-daceb3e7 = Emparejado. En el celular, toca cualquier canción: llega de la PC al instante.
+
+# pt: Parear o celular
+# tr: Vincular el teléfono
+t-562ffa57 = Vincular el teléfono
+
+# pt: Playlists, na barra lateral
+# tr: Listas, en la barra lateral
+t-1c670dc6 = Listas, en la barra lateral
+
+# pt: Por isso a mesma busca muda de um dia para o outro, e um download pode esperar a vez ou parar se a pessoa desligar o computador.
+# tr: Por eso la misma búsqueda cambia de un día para otro, y una descarga puede esperar su turno o detenerse si la persona apaga la computadora.
+t-c2bc0e3d = Por eso la misma búsqueda cambia de un día para otro, y una descarga puede esperar su turno o detenerse si la persona apaga la computadora.
+
+# pt: Quando as duas redes não deixam a ligação direta, a música passa, cifrada, por um servidor de apoio, a até 96 kbps. Aí as baixadas esperam o caminho direto.
+# tr: Cuando las dos redes no permiten la conexión directa, la música pasa cifrada por un servidor relay, a hasta 96 kbps. Las descargadas esperan entonces la vía directa.
+t-d0a21902 = Cuando las dos redes no permiten la conexión directa, la música pasa cifrada por un servidor relay, a hasta 96 kbps. Las descargadas esperan entonces la vía directa.
+
+# pt: Retrospectiva
+# tr: Retrospectiva
+t-02f9a196 = Retrospectiva
+
+# pt: Rádio da música
+# tr: Radio de la canción
+t-a7a642a0 = Radio de la canción
+
+# pt: Seguir artistas
+# tr: Seguir artistas
+t-9ff8fa1d = Seguir artistas
+
+# pt: Sem música ainda? Baixe a primeira pelo Soulseek ou por um plugin.
+# tr: ¿Sin música todavía? Descarga la primera por Soulseek o por un plugin.
+t-11e1829a = ¿Sin música todavía? Descarga la primera por Soulseek o por un plugin.
+
+# pt: Spotify Connect
+# tr: Spotify Connect
+t-c4768193 = Spotify Connect
+
+# pt: São programas pequenos que você instala em Configurações › Plugins. Cada um faz uma coisa: baixar músicas, trazer letras, corrigir informações ou achar links.
+# tr: Son programas pequeños que instalas en Configuración › Plugins. Cada uno hace una cosa: descargar música, traer letras, corregir datos o encontrar enlaces.
+t-0944958b = Son programas pequeños que instalas en Configuración › Plugins. Cada uno hace una cosa: descargar música, traer letras, corregir datos o encontrar enlaces.
+
+# pt: Tentar agora
+# tr: Intentar ahora
+t-66958387 = Intentar ahora
+
+# pt: Tocar agora
+# tr: Reproducir ahora
+t-b70ab696 = Reproducir ahora
+
+# pt: Toque a primeira. Depois, é só dar dois cliques em qualquer faixa.
+# tr: Reproduce la primera. Después, basta con hacer doble clic en cualquier pista.
+t-8da10541 = Reproduce la primera. Después, basta con hacer doble clic en cualquier pista.
+
+# pt: Trocar de conta
+# tr: Cambiar de cuenta
+t-ba4ccb02 = Cambiar de cuenta
+
+# pt: Tudo o que você baixa passa por aqui: a Esteira confere, arruma os nomes e põe na coleção.
+# tr: Todo lo que descargas pasa por aquí: la Cinta lo revisa, arregla los nombres y lo pone en la colección.
+t-af8f8d9f = Todo lo que descargas pasa por aquí: la Cinta lo revisa, arregla los nombres y lo pone en la colección.
+
+# pt: Um aparelho está pedindo para entrar. Confira o nome e permita.
+# tr: Un dispositivo quiere entrar. Revisa el nombre y permítelo.
+t-371b0bf5 = Un dispositivo quiere entrar. Revisa el nombre y permítelo.
+
+# pt: Um pedido parou e precisa de você: veja o motivo na Esteira.
+# tr: Una solicitud se detuvo y necesita de ti: mira el motivo en la Cinta.
+t-70106ac6 = Una solicitud se detuvo y necesita de ti: mira el motivo en la Cinta.
+
+# pt: Ver na Esteira
+# tr: Ver en la Cinta
+t-62b50240 = Ver en la Cinta
+
+# pt: Ver os aparelhos
+# tr: Ver los dispositivos
+t-21418bb7 = Ver los dispositivos
+
+# pt: Você disse que não usa o celular com o app.
+# tr: Dijiste que no usas el celular con la app.
+t-70d188d7 = Dijiste que no usas el celular con la app.
+
+# pt: É uma rede em que pessoas trocam as próprias coleções. Não há um catálogo central: cada resultado é um arquivo no computador de alguém.
+# tr: Es una red en la que la gente intercambia sus propias colecciones. No hay un catálogo central: cada resultado es un archivo en la computadora de alguien.
+t-14d92885 = Es una red en la que la gente intercambia sus propias colecciones. No hay un catálogo central: cada resultado es un archivo en la computadora de alguien.
+
+# pt: “Acompanhar”, no artista do Catálogo, na Busca: avisa quando sai disco novo
+# tr: “Seguir”, en el artista del Catálogo, en la Búsqueda: avisa cuando sale un disco nuevo
+t-63237e59 = “Seguir”, en el artista del Catálogo, en la Búsqueda: avisa cuando sale un disco nuevo
+
 # pt: A busca parou no meio. Confira a internet.
 # tr: La búsqueda se detuvo a la mitad. Revisa tu conexión a internet.
 t-807af036 = La búsqueda se detuvo a la mitad. Revisa tu conexión a internet.
@@ -11517,10 +10765,6 @@ t-0d0edcec = Buscando en tus plugins…
 # tr: Buscar en internet
 t-26c939ef = Buscar en internet
 
-# pt: Trocar foto
-# tr: Cambiar foto
-t-d6eca054 = Cambiar foto
-
 # pt: Usar esta
 # tr: Usar esta
 t-e93adc41 = Usar esta
@@ -11532,6 +10776,18 @@ t-de5f1461 = Usar un archivo…
 # pt: Voltar à automática
 # tr: Volver a la automática
 t-0306e92d = Volver a la automática
+
+# pt: Capa trocada. As músicas não foram alteradas.
+# tr: Carátula cambiada. Tus canciones no se modificaron.
+t-200c5c0a = Carátula cambiada. Tus canciones no se modificaron.
+
+# pt: De volta à escolha automática.
+# tr: De vuelta a la elección automática.
+t-104aad0f = De vuelta a la elección automática.
+
+# pt: Foto trocada.
+# tr: Foto cambiada.
+t-225eb49f = Foto cambiada.
 
 # pt: Adicionar da biblioteca
 # tr: Añadir desde la biblioteca
@@ -11592,6 +10848,10 @@ t-a441b637 = Bajar
 # pt: Do seu gênero favorito, os que menos tocaram
 # tr: De tu género favorito, los que menos sonaron
 t-a2c93627 = De tu género favorito, los que menos sonaron
+
+# pt: Esconder do Início
+# tr: Ocultar de Inicio
+t-4c56ab2b = Ocultar de Inicio
 
 # pt: Lendo a coleção: {feitos} de {total} arquivos
 # tr: Leyendo la colección: {feitos} de {total} archivos
@@ -11657,6 +10917,10 @@ t-f60eaaa6 = Tus playlists
 # tr: Subir
 t-362e39d2 = Subir
 
+# pt: Tirar do Início
+# tr: Quitar de Inicio
+t-65d59840 = Quitar de Inicio
+
 # pt: Tocadas há pouco
 # tr: Reproducidas hace poco
 t-74d88b42 = Reproducidas hace poco
@@ -11684,6 +10948,26 @@ t-715dfa84 = en el disco
 # pt: Álbuns que você ouviu
 # tr: Álbumes que escuchaste
 t-52847bad = Álbumes que escuchaste
+
+# pt: Mostrar
+# tr: Mostrar
+t-9b6f5f33 = Mostrar
+
+# pt: Personalizar o Início
+# tr: Personalizar Inicio
+t-387cc700 = Personalizar Inicio
+
+# pt: Pôr no topo
+# tr: Poner arriba
+t-884d8abf = Poner arriba
+
+# pt: Seção adicionada ao Início
+# tr: Sección añadida a Inicio
+t-e1bb8d03 = Sección añadida a Inicio
+
+# pt: Tudo da biblioteca já está no Início
+# tr: Todo lo de la biblioteca ya está en Inicio
+t-287af42b = Todo lo de la biblioteca ya está en Inicio
 
 # pt: Abrir a Biblioteca em tela cheia
 # tr: Abrir la Biblioteca en pantalla completa
@@ -11757,69 +11041,9 @@ t-d16db10b = Reproduciendo
 # tr: Álbum · {a0}
 t-99707263 = Álbum · { $a0 }
 
-# pt: Cancelada. {r}
-# tr: Cancelada. {r}
-t-fc7363d1 = Cancelada. { $r }
-
-# pt: Cancelando…
-# tr: Cancelando…
-t-9461bb6f = Cancelando…
-
-# pt: Ligue as letras da internet ou instale um plugin de letra
-# tr: Activa las letras de internet o instala un plugin de letras
-t-1c643108 = Activa las letras de internet o instala un plugin de letras
-
-# pt: No LRCLIB (instale um plugin de letra para procurar nele antes)
-# tr: En LRCLIB (instala un plugin de letras para buscar en él antes)
-t-9d9fb240 = En LRCLIB (instala un plugin de letras para buscar en él antes)
-
-# pt: Parou sem internet ({e}). {r}
-# tr: Detenido sin internet ({e}). {r}
-t-2b43257c = Detenido sin internet ({ $e }). { $r }
-
-# pt: Plugins de letra primeiro, depois o LRCLIB
-# tr: Primero los plugins de letras, luego LRCLIB
-t-0038ad16 = Primero los plugins de letras, luego LRCLIB
-
-# pt: Procurando {a0} de {a1} · {a2}
-# tr: Buscando {a0} de {a1} · {a2}
-t-758a7528 = Buscando { $a0 } de { $a1 } · { $a2 }
-
-# pt: Procurar letras
-# tr: Buscar letras
-t-35d86796 = Buscar letras
-
-# pt: Só as que faltam
-# tr: Solo las que faltan
-t-75104d08 = Solo las que faltan
-
-# pt: Só os plugins de letra (a busca no LRCLIB está desligada)
-# tr: Solo los plugins de letras (la búsqueda en LRCLIB está desactivada)
-t-cde97170 = Solo los plugins de letras (la búsqueda en LRCLIB está desactivada)
-
-# pt: Todas sem sincronizada
-# tr: Todas sin sincronizada
-t-ae3e1272 = Todas sin sincronizada
-
-# pt: {a0} já tinham
-# tr: {a0} ya las tenían
-t-bae2a1eb = { $a0 } ya las tenían
-
-# pt: {a0} sem letra melhor
-# tr: {a0} sin letra mejor
-t-54920820 = { $a0 } sin letra mejor
-
-# pt: {a0} sem tempos
-# tr: {a0} sin tiempos
-t-c58e5307 = { $a0 } sin tiempos
-
-# pt: {a0} sincronizadas novas
-# tr: {a0} sincronizadas nuevas
-t-5a56b9c9 = { $a0 } sincronizadas nuevas
-
-# pt: Última procura: {r}
-# tr: Última búsqueda: {r}
-t-011551c3 = Última búsqueda: { $r }
+# pt: Fixado na Biblioteca
+# tr: Fijado en la Biblioteca
+t-2d069d91 = Fijado en la Biblioteca
 
 # pt: Formato barra
 # tr: Formato barra
@@ -11844,6 +11068,10 @@ t-f16b4ab3 = Siempre encima (activado)
 # pt: Voltar à janela completa
 # tr: Volver a la ventana completa
 t-cd8f4932 = Volver a la ventana completa
+
+# pt: Não consegui abrir o miniplayer: {e}
+# tr: No pude abrir el minirreproductor: {e}
+t-45ac1a2d = No pude abrir el minirreproductor: { $e }
 
 # pt: A prévia aparece quando a coleção tiver músicas.
 # tr: La vista previa aparece cuando la colección tenga música.
@@ -11893,6 +11121,46 @@ t-41ad0573 = { $a0 } · nada sobrante
 # tr: {a0} · {a1} de canciones que ya salieron de la colección
 t-7873fddd = { $a0 } · { $a1 } de canciones que ya salieron de la colección
 
+# pt: Artista e álbum
+# tr: Artista y álbum
+t-6c8bb28a = Artista y álbum
+
+# pt: Com o ano
+# tr: Con el año
+t-fbb212b3 = Con el año
+
+# pt: Como chegou
+# tr: Como llegó
+t-9f50196a = Como llegó
+
+# pt: Disco
+# tr: Disco
+t-ba204579 = Disco
+
+# pt: Este modelo tem uma parte que o app não conhece
+# tr: Este modelo tiene una parte que la app no conoce
+t-9e6207da = Este modelo tiene una parte que la app no conoce
+
+# pt: Não deu para limpar: {e}
+# tr: No se pudo limpiar: {e}
+t-95e17ace = No se pudo limpiar: { $e }
+
+# pt: O nome do arquivo precisa do título ou do número da faixa
+# tr: El nombre del archivo necesita el título o el número de pista
+t-3763c4f2 = El nombre del archivo necesita el título o el número de pista
+
+# pt: Outra pasta
+# tr: Otra carpeta
+t-83c13c8d = Otra carpeta
+
+# pt: Só o nome do arquivo
+# tr: Solo el nombre del archivo
+t-ecb0d9b8 = Solo el nombre del archivo
+
+# pt: {a0} liberados
+# tr: {a0} liberados
+t-02b3a84d = { $a0 } liberados
+
 # pt: Esteira · {n} andando
 # tr: Cinta · {n} en curso
 t-68c312e4 = Cinta · { $n } en curso
@@ -11925,6 +11193,194 @@ t-3072bc50 = Cuando llegue una canción, falle una descarga, un dispositivo pida
 # tr: All
 t-ddc067a0 = All
 
+# pt: Abrir {onde}
+# tr: Abrir {onde}
+t-b07b7db3 = Abrir { $onde }
+
+# pt: Aplicativo
+# tr: Aplicación
+t-1504faeb = Aplicación
+
+# pt: Discos novos de quem você acompanha
+# tr: Discos nuevos de quienes sigues
+t-00f69c8b = Discos nuevos de quienes sigues
+
+# pt: Downloads que terminaram ou falharam e achados da wishlist
+# tr: Descargas que terminaron o fallaron y hallazgos de la wishlist
+t-ceec6a8f = Descargas que terminaron o fallaron y hallazgos de la wishlist
+
+# pt: Este pedido não está mais na Esteira
+# tr: Esta solicitud ya no está en la Cinta
+t-3a141a8c = Esta solicitud ya no está en la Cinta
+
+# pt: Estou cuidando do seu relato
+# tr: Estoy atendiendo tu informe
+t-0de11bdb = Estoy atendiendo tu informe
+
+# pt: Hoje
+# tr: Hoy
+t-22ee0759 = Hoy
+
+# pt: Há {a0} dias
+# tr: Hace {a0} días
+t-272ca9dd = Hace { $a0 } días
+
+# pt: Lançamentos
+# tr: Lanzamientos
+t-15a8c023 = Lanzamientos
+
+# pt: Mensagens
+# tr: Mensajes
+t-6720b59c = Mensajes
+
+# pt: Mensagens que chegaram com você em outra tela
+# tr: Mensajes que llegaron mientras estabas en otra pantalla
+t-4d72c2d0 = Mensajes que llegaron mientras estabas en otra pantalla
+
+# pt: Músicas
+# tr: Canciones
+t-41af9026 = Canciones
+
+# pt: Notificação dispensada
+# tr: Notificación descartada
+t-525561af = Notificación descartada
+
+# pt: O que a Esteira trouxe, o que falhou e o que espera você
+# tr: Lo que trajo la Cinta, lo que falló y lo que te espera
+t-a99d0c49 = Lo que trajo la Cinta, lo que falló y lo que te espera
+
+# pt: Ontem
+# tr: Ayer
+t-0bf5e492 = Ayer
+
+# pt: Pareamento, músicas que foram para o celular e problemas
+# tr: Emparejamiento, canciones que fueron al móvil y problemas
+t-985dd629 = Emparejamiento, canciones que fueron al móvil y problemas
+
+# pt: Plugins que falharam
+# tr: Plugins que fallaron
+t-01539a1e = Plugins que fallaron
+
+# pt: Seu relato foi resolvido
+# tr: Tu informe se resolvió
+t-e89496f0 = Tu informe se resolvió
+
+# pt: Um relato seu foi recusado
+# tr: Se rechazó un informe tuyo
+t-5699ced9 = Se rechazó un informe tuyo
+
+# pt: Verificação concluída: {n} resultado(s) para revisar
+# tr: Verificación completada: {n} resultado(s) para revisar
+t-72e74ebd = Verificación completada: { $n } resultado(s) para revisar
+
+# pt: Verificações, conversões, FLAC falso e pastas com problema
+# tr: Verificaciones, conversiones, FLAC falso y carpetas con problemas
+t-1e6d0f6d = Verificaciones, conversiones, FLAC falso y carpetas con problemas
+
+# pt: Versão nova, relatos respondidos e outros erros
+# tr: Versión nueva, informes respondidos y otros errores
+t-4c32fffe = Versión nueva, informes respondidos y otros errores
+
+# pt: aparelho quer entrar
+# tr: dispositivo quiere entrar
+t-bb46dff2 = dispositivo quiere entrar
+
+# pt: aparelhos querem entrar
+# tr: dispositivos quieren entrar
+t-8a7b9f7f = dispositivos quieren entrar
+
+# pt: download falhou
+# tr: descarga falló
+t-dc81f46a = descarga falló
+
+# pt: download terminou
+# tr: descarga terminó
+t-f9a3766e = descarga terminó
+
+# pt: downloads falharam
+# tr: descargas fallaron
+t-007f74de = descargas fallaron
+
+# pt: downloads terminaram
+# tr: descargas terminaron
+t-4eb38612 = descargas terminaron
+
+# pt: mensagem nova no Soulseek
+# tr: mensaje nuevo en Soulseek
+t-dde07ace = mensaje nuevo en Soulseek
+
+# pt: mensagens novas no Soulseek
+# tr: mensajes nuevos en Soulseek
+t-d02b63e9 = mensajes nuevos en Soulseek
+
+# pt: música chegou
+# tr: canción llegó
+t-6553a198 = canción llegó
+
+# pt: música foi para o aparelho
+# tr: canción fue al dispositivo
+t-0b46f9d8 = canción fue al dispositivo
+
+# pt: música não tocou
+# tr: canción no sonó
+t-58543e84 = canción no sonó
+
+# pt: músicas chegaram
+# tr: canciones llegaron
+t-2cd56e08 = canciones llegaron
+
+# pt: músicas foram para o aparelho
+# tr: canciones fueron al dispositivo
+t-021352d4 = canciones fueron al dispositivo
+
+# pt: músicas não tocaram
+# tr: canciones no sonaron
+t-9ad29b74 = canciones no sonaron
+
+# pt: notificação dispensada
+# tr: notificación descartada
+t-78ec788f = notificación descartada
+
+# pt: notificações dispensadas
+# tr: notificaciones descartadas
+t-5e0b2a9f = notificaciones descartadas
+
+# pt: pedido espera você
+# tr: solicitud te espera
+t-695ae5fb = solicitud te espera
+
+# pt: pedido não deu certo
+# tr: solicitud no salió bien
+t-9724221c = solicitud no salió bien
+
+# pt: pedidos esperam você
+# tr: solicitudes te esperan
+t-25f6afbd = solicitudes te esperan
+
+# pt: pedidos não deram certo
+# tr: solicitudes no salieron bien
+t-6e6ac9e4 = solicitudes no salieron bien
+
+# pt: problema na coleção
+# tr: problema en la colección
+t-72163226 = problema en la colección
+
+# pt: problemas na coleção
+# tr: problemas en la colección
+t-3a3ec113 = problemas en la colección
+
+# pt: {nomes} e mais {n}
+# tr: {nomes} y {n} más
+t-0270b66e = { $nomes } y { $n } más
+
+# pt: {nome} pareado
+# tr: {nome} emparejado
+t-def64682 = { $nome } emparejado
+
+# pt: {titulo} ({n} vezes)
+# tr: {titulo} ({n} veces)
+t-4658bc0e = { $titulo } ({ $n } veces)
+
 # pt: Arquivo
 # tr: Archivo
 t-e7d400cc = Archivo
@@ -11932,6 +11388,10 @@ t-e7d400cc = Archivo
 # pt: CHEGOU POR ÚLTIMO
 # tr: LLEGÓ POR ÚLTIMO
 t-70b7bbe3 = LLEGÓ POR ÚLTIMO
+
+# pt: Coletâneas
+# tr: Recopilatorios
+t-f6b31750 = Recopilatorios
 
 # pt: Compositor, produtor e os outros créditos aparecem quando estão nas etiquetas do arquivo.
 # tr: El compositor, el productor y los demás créditos aparecen cuando están en las etiquetas del archivo.
@@ -11989,6 +11449,18 @@ t-83ff95b5 = LO QUE MÁS REPRODUCES
 # tr: Ocultar
 t-9831da1d = Ocultar
 
+# pt: Palavra por palavra
+# tr: Palabra por palabra
+t-c8619c8e = Palabra por palabra
+
+# pt: Parecidas
+# tr: Similares
+t-80f2ed19 = Similares
+
+# pt: Participações
+# tr: Aparece en
+t-48b9c806 = Aparece en
+
 # pt: Playlist e mais…
 # tr: Playlist y más…
 t-2e164bf2 = Playlist y más…
@@ -12013,6 +11485,14 @@ t-a1266fd8 = Aún no hay biografía. Activa los servicios en Configuración › 
 # tr: Sin letra
 t-692a0964 = Sin letra
 
+# pt: Simples
+# tr: Simple
+t-0e010f84 = Simple
+
+# pt: Singles e EPs
+# tr: Sencillos y EPs
+t-628fc2e3 = Sencillos y EPs
+
 # pt: Tocar em seguida
 # tr: Reproducir a continuación
 t-9e3f58ac = Reproducir a continuación
@@ -12024,6 +11504,266 @@ t-9c8f9639 = { $a0 } (disco { $a1 })
 # pt: {a0} selecionadas
 # tr: {a0} seleccionadas
 t-0e1d6d65 = { $a0 } seleccionadas
+
+# pt: A faixa voltou a aparecer
+# tr: La pista vuelve a aparecer
+t-e24b8106 = La pista vuelve a aparecer
+
+# pt: Baixar todas
+# tr: Descargar todas
+t-1d15b55d = Descargar todas
+
+# pt: Baixar {a0} que faltam?
+# tr: ¿Descargar las {a0} que faltan?
+t-de55c11c = ¿Descargar las { $a0 } que faltan?
+
+# pt: Buscar neste artista
+# tr: Buscar en este artista
+t-237f7e8e = Buscar en este artista
+
+# pt: Elas vão para a esteira, uma de cada vez: primeiro os plugins, depois o Soulseek, com as mesmas regras de qualidade e a mesma pasta de destino. Dá para cancelar no meio.
+# tr: Van a la cola, una por una: primero los plugins, luego Soulseek, con las mismas reglas de calidad y la misma carpeta de destino. Se puede cancelar en medio.
+t-504e3fcd = Van a la cola, una por una: primero los plugins, luego Soulseek, con las mismas reglas de calidad y la misma carpeta de destino. Se puede cancelar en medio.
+
+# pt: Faixa escondida: some das rádios e do Descobrir, e a fila pula ela
+# tr: Pista oculta: desaparece de las radios y de Descubrir, y la cola la omite
+t-4ece94d0 = Pista oculta: desaparece de las radios y de Descubrir, y la cola la omite
+
+# pt: Já estavam em {a0}
+# tr: Ya estaban en {a0}
+t-16f87e65 = Ya estaban en { $a0 }
+
+# pt: Não deu para criar a lista: {e}
+# tr: No se pudo crear la lista: {e}
+t-f4d070f4 = No se pudo crear la lista: { $e }
+
+# pt: {a0} em "{PARA_CELULAR}": marque essa playlist na escolha do aparelho para ela ficar guardada no celular
+# tr: {a0} en "{PARA_CELULAR}": marca esta playlist en la elección del dispositivo para que se quede guardada en el celular
+t-757381d2 = { $a0 } en "{ $PARA_CELULAR }": marca esta playlist en la elección del dispositivo para que se quede guardada en el celular
+
+# pt: {a0} em {a1}
+# tr: {a0} en {a1}
+t-e3c3560e = { $a0 } en { $a1 }
+
+# pt: Parado: {a0} de {a1} pedidas
+# tr: Detenido: {a0} de {a1} pedidas
+t-fb1777cc = Detenido: { $a0 } de { $a1 } pedidas
+
+# pt: Pedido cancelado
+# tr: Solicitud cancelada
+t-692e5e4c = Solicitud cancelada
+
+# pt: {a0} pedidas: a esteira busca e baixa
+# tr: {a0} pedidas: la cola busca y descarga
+t-6fecb472 = { $a0 } pedidas: la cola busca y descarga
+
+# pt: Baixar todas as que faltam ({a0})
+# tr: Descargar todas las que faltan ({a0})
+t-4b8b7e89 = Descargar todas las que faltan ({ $a0 })
+
+# pt: Baixar “{titulo}”
+# tr: Descargar “{titulo}”
+t-5c98c22c = Descargar “{ $titulo }”
+
+# pt: Mais tocadas
+# tr: Más escuchadas
+t-cd4950e0 = Más escuchadas
+
+# pt: NÃO BAIXADA
+# tr: NO DESCARGADA
+t-f706e450 = NO DESCARGADA
+
+# pt: PEDIDA
+# tr: PEDIDA
+t-61be62d6 = PEDIDA
+
+# pt: Pedindo {a0} de {a1}
+# tr: Pidiendo {a0} de {a1}
+t-65d374bc = Pidiendo { $a0 } de { $a1 }
+
+# pt: Pelas suas reproduções
+# tr: Según tus reproducciones
+t-49838afb = Según tus reproducciones
+
+# pt: Pelo ListenBrainz e pelas suas reproduções
+# tr: Según ListenBrainz y tus reproducciones
+t-8ead9a5f = Según ListenBrainz y tus reproducciones
+
+# pt: Procurando as mais ouvidas…
+# tr: Buscando las más escuchadas…
+t-4c0ebb5f = Buscando las más escuchadas…
+
+# pt: Nada encontrado para “{q}”
+# tr: No se encontró nada para “{q}”
+t-8d781cc2 = No se encontró nada para “{ $q }”
+
+# pt: Tente parte do título, do artista ou do álbum.
+# tr: Prueba con parte del título, del artista o del álbum.
+t-bd08d8ce = Prueba con parte del título, del artista o del álbum.
+
+# pt: abrir
+# tr: abrir
+t-b465fa73 = abrir
+
+# pt: fechar
+# tr: cerrar
+t-4dc93f40 = cerrar
+
+# pt: navegar
+# tr: navegar
+t-1bfc58e5 = navegar
+
+# pt: Buscar ações, telas e faixas…
+# tr: Buscar acciones, pantallas y pistas…
+t-7e966ed2 = Buscar acciones, pantallas y pistas…
+
+# pt: Conectar ao Last.fm
+# tr: Conectar con Last.fm
+t-5c9acc5d = Conectar con Last.fm
+
+# pt: Conectar ao ListenBrainz
+# tr: Conectar con ListenBrainz
+t-a1b10c4b = Conectar con ListenBrainz
+
+# pt: Cor da capa no app
+# tr: Color de la carátula en la app
+t-34886ab3 = Color de la carátula en la app
+
+# pt: Desligar o aleatório
+# tr: Desactivar el aleatorio
+t-1ae7ecce = Desactivar el aleatorio
+
+# pt: Discord: mostrar o que está tocando
+# tr: Discord: mostrar lo que suena
+t-d952f29b = Discord: mostrar lo que suena
+
+# pt: Discord: parar de mostrar
+# tr: Discord: dejar de mostrar
+t-f6d1dbfe = Discord: dejar de mostrar
+
+# pt: Fazer backup das estrelas e do “amei”
+# tr: Hacer copia de las estrellas y de los favoritos
+t-711fd66f = Hacer copia de las estrellas y de los favoritos
+
+# pt: Importar playlist
+# tr: Importar playlist
+t-37c4b2cb = Importar playlist
+
+# pt: LRCLIB
+# tr: LRCLIB
+t-58173947 = LRCLIB
+
+# pt: Last.fm, ListenBrainz, Discord, downloads, Windows
+# tr: Last.fm, ListenBrainz, Discord, descargas, Windows
+t-e9a26c25 = Last.fm, ListenBrainz, Discord, descargas, Windows
+
+# pt: Ligar o aleatório
+# tr: Activar el aleatorio
+t-9d1f4b44 = Activar el aleatorio
+
+# pt: M3U8, XSPF, CSV, JSON, TXT
+# tr: M3U8, XSPF, CSV, JSON, TXT
+t-07ff8921 = M3U8, XSPF, CSV, JSON, TXT
+
+# pt: Modo exclusivo (bit-perfect)
+# tr: Modo exclusivo (bit-perfect)
+t-bb099b5c = Modo exclusivo (bit-perfect)
+
+# pt: Mudar a repetição
+# tr: Cambiar la repetición
+t-366bff27 = Cambiar la repetición
+
+# pt: Nova lista inteligente
+# tr: Nueva lista inteligente
+t-d27d80fc = Nueva lista inteligente
+
+# pt: Nova pasta de playlists
+# tr: Nueva carpeta de playlists
+t-40c4b200 = Nueva carpeta de playlists
+
+# pt: Ouvir o som “{a0}”
+# tr: Escuchar el sonido “{a0}”
+t-a250a1b8 = Escuchar el sonido “{ $a0 }”
+
+# pt: Recentes
+# tr: Recientes
+t-84b09776 = Recientes
+
+# pt: Restaurar backup das estrelas e do “amei”
+# tr: Restaurar la copia de las estrellas y de los favoritos
+t-86c96e2c = Restaurar la copia de las estrellas y de los favoritos
+
+# pt: Sair do Last.fm
+# tr: Cerrar sesión en Last.fm
+t-9a0ac19c = Cerrar sesión en Last.fm
+
+# pt: Sair do ListenBrainz
+# tr: Cerrar sesión en ListenBrainz
+t-e2a67d98 = Cerrar sesión en ListenBrainz
+
+# pt: Saída de áudio
+# tr: Salida de audio
+t-e0b92ea2 = Salida de audio
+
+# pt: Serviços e integração
+# tr: Servicios e integración
+t-39622b10 = Servicios e integración
+
+# pt: Tema: {a0}
+# tr: Tema: {a0}
+t-e5bce5e9 = Tema: { $a0 }
+
+# pt: Tocar a coleção no aleatório
+# tr: Reproducir la colección en aleatorio
+t-5a237e65 = Reproducir la colección en aleatorio
+
+# pt: Wikipédia e Wikimedia Commons
+# tr: Wikipedia y Wikimedia Commons
+t-25b0411e = Wikipedia y Wikimedia Commons
+
+# pt: agora: a fila toda
+# tr: ahora: toda la cola
+t-bc2d4f6c = ahora: toda la cola
+
+# pt: agora: desligada
+# tr: ahora: desactivada
+t-c08f315b = ahora: desactivada
+
+# pt: agora: uma faixa
+# tr: ahora: una pista
+t-f34f409d = ahora: una pista
+
+# pt: em uso
+# tr: en uso
+t-c9f42892 = en uso
+
+# pt: regras que se atualizam sozinhas
+# tr: reglas que se actualizan solas
+t-471b85a5 = reglas que se actualizan solas
+
+# pt: salva um JSON
+# tr: guarda un JSON
+t-75315cf2 = guarda un JSON
+
+# pt: scrobbling aberto
+# tr: scrobbling abierto
+t-c159071d = scrobbling abierto
+
+# pt: scrobbling e “amei”
+# tr: scrobbling y favoritos
+t-0a49dee2 = scrobbling y favoritos
+
+# pt: {a0} fotos e resumos de artistas
+# tr: {a0} fotos y biografías de artistas
+t-93f32872 = { $a0 } fotos y biografías de artistas
+
+# pt: {a0} o download de letras
+# tr: {a0} la descarga de letras
+t-3e7047f9 = { $a0 } la descarga de letras
+
+# pt: {a0} o ícone na área de notificação
+# tr: {a0} el icono del área de notificación
+t-0ac3c4fc = { $a0 } el icono del área de notificación
 
 # pt: 1 estrela (clique nela de novo para tirar)
 # tr: 1 estrella (haz clic de nuevo para quitarla)
@@ -12040,10 +11780,6 @@ t-310e7ed3 = 1 sustituta para elegir
 # pt: 1 substituta · desfazer
 # tr: 1 sustituta · deshacer
 t-2ea1f7af = 1 sustituta · deshacer
-
-# pt: 4 faixas
-# tr: 4 pistas
-t-303330a5 = 4 pistas
 
 # pt: A coleção já tem todos os álbuns de estúdio de {artista} (pelo MusicBrainz).
 # tr: La colección ya tiene todos los álbumes de estudio de {artista} (según MusicBrainz).
@@ -12065,10 +11801,6 @@ t-ec58f11e = Afloja una regla o cambia “todas” por “cualquiera”.
 # tr: Ahora: {a0} · {a1}
 t-5e6d867d = Ahora: { $a0 } · { $a1 }
 
-# pt: Ao Vivo
-# tr: En Vivo
-t-71a67031 = En Vivo
-
 # pt: Apagar pasta…
 # tr: Eliminar carpeta…
 t-4091d78c = Eliminar carpeta…
@@ -12080,10 +11812,6 @@ t-168a3a55 = Eliminar…
 # pt: Arquivos que saíram da coleção (movidos ou apagados)
 # tr: Archivos que salieron de la colección (movidos o eliminados)
 t-d033a00b = Archivos que salieron de la colección (movidos o eliminados)
-
-# pt: Artista da Bancada
-# tr: Artista del Banco de Pruebas
-t-ff1a69ce = Artista del Banco de Pruebas
 
 # pt: COMEÇAR DE UM MODELO
 # tr: EMPEZAR DESDE UNA PLANTILLA
@@ -12129,14 +11857,6 @@ t-8ee8c0da = Dejar como está
 # tr: Deshacer todos los cambios
 t-c11e5b24 = Deshacer todos los cambios
 
-# pt: Duas Gravações
-# tr: Dos Grabaciones
-t-79d7a97d = Dos Grabaciones
-
-# pt: Dummy
-# tr: Dummy
-t-5e27297b = Dummy
-
 # pt: Duplicar
 # tr: Duplicar
 t-60a546b1 = Duplicar
@@ -12168,10 +11888,6 @@ t-de603032 = Elige una playlist a la izquierda.
 # pt: Esta playlist está vazia
 # tr: Esta playlist está vacía
 t-53f578eb = Esta playlist está vacía
-
-# pt: Estúdio
-# tr: Estudio
-t-9279ba8a = Estudio
 
 # pt: Exportar {a0}
 # tr: Exportar {a0}
@@ -12209,21 +11925,17 @@ t-8d6d9be7 = Unir { $a0 } repetidas
 # tr: SMART LIST
 t-8d64ef94 = SMART LIST
 
-# pt: Legião Urbana - Tempo Perdido
-# tr: Legião Urbana - Tempo Perdido
-t-3352a3a5 = Legião Urbana - Tempo Perdido
-
 # pt: Limitar a
 # tr: Limitar a
 t-3e455b6c = Limitar a
 
+# pt: MB
+# tr: MB
+t-44dfd4ae = MB
+
 # pt: MODELOS DE LISTA INTELIGENTE
 # tr: PLANTILLAS DE LISTA INTELIGENTE
 t-2483f684 = PLANTILLAS DE LISTA INTELIGENTE
-
-# pt: Mais de um minuto
-# tr: Más de un minuto
-t-c05f1c5a = Más de un minuto
 
 # pt: Manter as trocas
 # tr: Mantener los cambios
@@ -12249,13 +11961,17 @@ t-780ff338 = Aún no hay nada que reproducir en esta playlist
 # tr: Ninguna pista cumple las reglas
 t-bc34f3ed = Ninguna pista cumple las reglas
 
-# pt: Nota {k} de 5
-# tr: Nota {k} de 5
-t-b7d6f028 = Nota { $k } de 5
+# pt: Nome
+# tr: Nombre
+t-20569a90 = Nombre
 
 # pt: Nova lista inteligente aqui
 # tr: Nueva lista inteligente aquí
 t-b4b397dc = Nueva lista inteligente aquí
+
+# pt: Nova pasta
+# tr: Nueva carpeta
+t-cb35bfec = Nueva carpeta
 
 # pt: Nova pasta dentro
 # tr: Nueva carpeta dentro
@@ -12277,17 +11993,9 @@ t-3063fbd8 = MusicBrainz no respondió: { $e }
 # tr: Ordenar por
 t-26578e31 = Ordenar por
 
-# pt: Os Paralamas do Sucesso - Lanterna dos Afogados
-# tr: Os Paralamas do Sucesso - Lanterna dos Afogados
-t-6b6dcaad = Os Paralamas do Sucesso - Lanterna dos Afogados
-
 # pt: PLAYLIST
 # tr: PLAYLIST
 t-5351826b = PLAYLIST
-
-# pt: Para a estrada
-# tr: Para la carretera
-t-fa45ff46 = Para la carretera
 
 # pt: Pedir manda à Esteira: ela procura nos seus plugins e no Soulseek, baixa e põe na coleção.
 # tr: Pedir envía el pedido a la Cinta: ella busca en tus plugins y en Soulseek, descarga y lo pone en la colección.
@@ -12309,10 +12017,6 @@ t-92911095 = Buscar sustitutas para todas
 # tr: Renombrar…
 t-ed7efd3e = Renombrar…
 
-# pt: Rock nacional
-# tr: Rock nacional
-t-57d1e131 = Rock nacional
-
 # pt: Sem estrelas: clique para dar
 # tr: Sin estrellas: haz clic para valorar
 t-32fc7887 = Sin estrellas: haz clic para valorar
@@ -12333,17 +12037,9 @@ t-12b0d902 = Sustituta de “{ $a0 }”
 # tr: SONANDO DESDE AQUÍ
 t-cc68760f = SONANDO DESDE AQUÍ
 
-# pt: Third
-# tr: Third
-t-1230b6de = Third
-
 # pt: Tirar da playlist
 # tr: Quitar de la playlist
 t-cbb57864 = Quitar de la playlist
-
-# pt: Tirar desta playlist
-# tr: Quitar de esta playlist
-t-41b2c31a = Quitar de esta playlist
 
 # pt: Tirar do “amei”
 # tr: Quitar de favoritos
@@ -12356,10 +12052,6 @@ t-c91dff29 = Quitar esta regla
 # pt: Tirar todas as não encontradas
 # tr: Quitar todas las no encontradas
 t-bfafd8bf = Quitar todas las no encontradas
-
-# pt: Titãs - Epitáfio
-# tr: Titãs - Epitáfio
-t-1c969a74 = Titãs - Epitáfio
 
 # pt: Todas as faixas
 # tr: Todas las pistas
@@ -12380,10 +12072,6 @@ t-be6a79b8 = Una lista inteligente nueva: estas reglas más el filtro
 # pt: Ver as playlists
 # tr: Ver las playlists
 t-4b67b3c9 = Ver las playlists
-
-# pt: achei aquela prensagem japonesa que você procurava
-# tr: encontré aquella edición japonesa que buscabas
-t-07ce1c1e = encontré aquella edición japonesa que buscabas
 
 # pt: até {a0} {a1}
 # tr: hasta {a0} {a1}
@@ -12456,6 +12144,242 @@ t-cb3d1cb6 = Álbumes que faltan de { $artista }
 # pt: “{nome}” importada
 # tr: “{nome}” importada
 t-f40cab2c = “{ $nome }” importada
+
+# pt:  (e mais {a0})
+# tr:  (y {a0} más)
+t-c66410a4 = {""} (y { $a0 } más)
+
+# pt:  ({repetidas} já estavam)
+# tr:  ({repetidas} ya estaban)
+t-d96d9a8e = {""} ({ $repetidas } ya estaban)
+
+# pt: A pasta está vazia.
+# tr: La carpeta está vacía.
+t-455934da = La carpeta está vacía.
+
+# pt: A playlist
+# tr: La playlist
+t-b2e6f27a = La playlist
+
+# pt: A playlist e a ordem das suas {a0} somem. As faixas continuam na coleção.
+# tr: La playlist y el orden de sus {a0} desaparecen. Las pistas siguen en la colección.
+t-74e2ac44 = La playlist y el orden de sus { $a0 } desaparecen. Las pistas siguen en la colección.
+
+# pt: A regra {a0} está sem valor.
+# tr: La regla {a0} no tiene valor.
+t-c564eaa3 = La regla { $a0 } no tiene valor.
+
+# pt: A regra {a0} precisa de um número.
+# tr: La regla {a0} necesita un número.
+t-65ef327c = La regla { $a0 } necesita un número.
+
+# pt: Apagar
+# tr: Eliminar
+t-554a454b = Eliminar
+
+# pt: Apagar a pasta “{a0}”?
+# tr: ¿Eliminar la carpeta “{a0}”?
+t-9ac0dbbc = ¿Eliminar la carpeta “{ $a0 }”?
+
+# pt: Apagar “{a0}”?
+# tr: ¿Eliminar “{a0}”?
+t-5adb03d0 = ¿Eliminar “{ $a0 }”?
+
+# pt: As regras somem. As faixas continuam na coleção.
+# tr: Las reglas desaparecen. Las pistas siguen en la colección.
+t-e3f4d449 = Las reglas desaparecen. Las pistas siguen en la colección.
+
+# pt: As {dentro} playlists
+# tr: Las {dentro} playlists
+t-d69356ca = Las { $dentro } playlists
+
+# pt: Avaliações restauradas em {a0}
+# tr: Valoraciones restauradas en {a0}
+t-6c089819 = Valoraciones restauradas en { $a0 }
+
+# pt: Backup de {a0} salvo
+# tr: Copia de {a0} guardada
+t-6b6826a2 = Copia de { $a0 } guardada
+
+# pt: Dê um nome à lista.
+# tr: Ponle un nombre a la lista.
+t-c4421b87 = Ponle un nombre a la lista.
+
+# pt: Dê um nome.
+# tr: Ponle un nombre.
+t-72293425 = Ponle un nombre.
+
+# pt: Espere a coleção carregar para importar.
+# tr: Espera a que la colección se cargue para importar.
+t-d4114f19 = Espera a que la colección se cargue para importar.
+
+# pt: Esta lista casa “qualquer uma” das regras; o filtro não dá para somar. Troque por “todas”.
+# tr: Esta lista cumple “cualquiera” de las reglas; el filtro no se puede sumar. Cámbiala a “todas”.
+t-090dbcc9 = Esta lista cumple “cualquiera” de las reglas; el filtro no se puede sumar. Cámbiala a “todas”.
+
+# pt: Estrelas salvas no app, mas não no arquivo {nome}{mais}: {motivo}
+# tr: Estrellas guardadas en la app, pero no en el archivo {nome}{mais}: {motivo}
+t-96f806af = Estrellas guardadas en la app, pero no en el archivo { $nome }{ $mais }: { $motivo }
+
+# pt: Faixas de volta à playlist
+# tr: Pistas de vuelta a la playlist
+t-29510b41 = Pistas de vuelta a la playlist
+
+# pt: Já estava em “{nome}”
+# tr: Ya estaba en “{nome}”
+t-0837e035 = Ya estaba en “{ $nome }”
+
+# pt: Lista inteligente “{nome}” criada
+# tr: Lista inteligente “{nome}” creada
+t-cb066016 = Lista inteligente “{ $nome }” creada
+
+# pt: Lista “{nome}” atualizada
+# tr: Lista “{nome}” actualizada
+t-757f1dbc = Lista “{ $nome }” actualizada
+
+# pt: Movida para {onde}
+# tr: Movida a {onde}
+t-d9fa09fb = Movida a { $onde }
+
+# pt: Nada para tocar: a playlist está vazia.
+# tr: Nada que reproducir: la playlist está vacía.
+t-c99a7c12 = Nada que reproducir: la playlist está vacía.
+
+# pt: Nenhuma faixa para substituir
+# tr: Ninguna pista para reemplazar
+t-44977a3e = Ninguna pista para reemplazar
+
+# pt: Nome trocado
+# tr: Nombre cambiado
+t-19ffb6ea = Nombre cambiado
+
+# pt: Nova playlist com {a0}
+# tr: Nueva playlist con {a0}
+t-14c4b419 = Nueva playlist con { $a0 }
+
+# pt: Não consegui exportar: {e}
+# tr: No pude exportar: {e}
+t-b9ca261d = No pude exportar: { $e }
+
+# pt: Não consegui ler as playlists: {e}
+# tr: No pude leer las playlists: {e}
+t-9afd1ad4 = No pude leer las playlists: { $e }
+
+# pt: Não consegui restaurar: {e}
+# tr: No pude restaurar: {e}
+t-52dcbe17 = No pude restaurar: { $e }
+
+# pt: Não consegui salvar as estrelas: {e}
+# tr: No pude guardar las estrellas: {e}
+t-ef302bbc = No pude guardar las estrellas: { $e }
+
+# pt: Não consegui salvar o backup: {e}
+# tr: No pude guardar la copia: {e}
+t-6cce1902 = No pude guardar la copia: { $e }
+
+# pt: Não deu para apagar: {e}
+# tr: No se pudo eliminar: {e}
+t-7e82dac3 = No se pudo eliminar: { $e }
+
+# pt: Não deu para juntar as playlists: {e}
+# tr: No se pudieron unir las playlists: {e}
+t-d8b561d4 = No se pudieron unir las playlists: { $e }
+
+# pt: Não deu para procurar substitutas: {e}
+# tr: No se pudieron buscar sustitutas: {e}
+t-12df6b66 = No se pudieron buscar sustitutas: { $e }
+
+# pt: Não deu para trocar: {e}
+# tr: No se pudo cambiar: {e}
+t-0e747f88 = No se pudo cambiar: { $e }
+
+# pt: O limite precisa ser maior que zero.
+# tr: El límite debe ser mayor que cero.
+t-b9917fb6 = El límite debe ser mayor que cero.
+
+# pt: Pasta “{nome}” apagada
+# tr: Carpeta “{nome}” eliminada
+t-1680de95 = Carpeta “{ $nome }” eliminada
+
+# pt: Pasta “{nome}” criada
+# tr: Carpeta “{nome}” creada
+t-ba0a1136 = Carpeta “{ $nome }” creada
+
+# pt: Playlist “{nome}” apagada
+# tr: Playlist “{nome}” eliminada
+t-67203e14 = Playlist “{ $nome }” eliminada
+
+# pt: Playlist “{nome}” criada
+# tr: Playlist “{nome}” creada
+t-063be54d = Playlist “{ $nome }” creada
+
+# pt: Playlist “{nome}” criada com {a0}
+# tr: Playlist “{nome}” creada con {a0}
+t-b4e28473 = Playlist “{ $nome }” creada con { $a0 }
+
+# pt: Renomear pasta
+# tr: Renombrar carpeta
+t-ed718521 = Renombrar carpeta
+
+# pt: Renomear playlist
+# tr: Renombrar playlist
+t-001f803c = Renombrar playlist
+
+# pt: Restaurar
+# tr: Restaurar
+t-dea9007a = Restaurar
+
+# pt: Troca desfeita: a faixa voltou a ser a que não foi encontrada
+# tr: Cambio deshecho: la pista volvió a ser la que no se encontró
+t-14dee109 = Cambio deshecho: la pista volvió a ser la que no se encontró
+
+# pt: Uma lista inteligente escolhe as faixas pelas regras: não há entrada para trocar.
+# tr: Una lista inteligente elige las pistas por reglas: no hay entrada para cambiar.
+t-0b4f7c64 = Una lista inteligente elige las pistas por reglas: no hay entrada para cambiar.
+
+# pt: a raiz
+# tr: la raíz
+t-54b7717e = la raíz
+
+# pt: {a0} (cópia)
+# tr: {a0} (copia)
+t-6d56d814 = { $a0 } (copia)
+
+# pt: {a0} em “{nome}”{extra}
+# tr: {a0} en “{nome}”{extra}
+t-b93d84fa = { $a0 } en “{ $nome }”{ $extra }
+
+# pt: {a0} fora da playlist
+# tr: {a0} fuera de la playlist
+t-16b26f47 = { $a0 } fuera de la playlist
+
+# pt: {a0} para escolher
+# tr: {a0} para elegir
+t-b7799225 = { $a0 } para elegir
+
+# pt: {a0} repetidas saíram; ficou a mais antiga de cada
+# tr: Se quitaron {a0} repetidas; quedó la más antigua de cada una
+t-a9a76f23 = Se quitaron { $a0 } repetidas; quedó la más antigua de cada una
+
+# pt: {a0} sem par
+# tr: {a0} sin pareja
+t-7caef5be = { $a0 } sin pareja
+
+# pt: {a0} trocadas por uma cópia da coleção
+# tr: {a0} cambiadas por una copia de la colección
+t-2c965b5b = { $a0 } cambiadas por una copia de la colección
+
+# pt: {a0} trocas desfeitas
+# tr: {a0} cambios deshechos
+t-af668d46 = { $a0 } cambios deshechos
+
+# pt: “{a0}” importada: {a1}
+# tr: “{a0}” importada: {a1}
+t-005c9c44 = “{ $a0 }” importada: { $a1 }
+
+# pt: “{nome}” criada
+# tr: “{nome}” creada
+t-95cd5809 = “{ $nome }” creada
 
 # pt: A pasta que o plugin procura lá dentro, um nível só; {marca} vira a versão.
 # tr: La carpeta que busca el plugin dentro, un solo nivel; {marca} se convierte en la versión.
@@ -12589,6 +12513,10 @@ t-c5814c7d = Cuántos pedidos descargan los plugins a la vez
 # tr: Reglas
 t-752ec18d = Reglas
 
+# pt: Remover
+# tr: Quitar
+t-66a25ebd = Quitar
+
 # pt: Sem subpasta: a variável recebe a pasta do pacote
 # tr: Sin subcarpeta: la variable recibe la carpeta del paquete
 t-3b31d64a = Sin subcarpeta: la variable recibe la carpeta del paquete
@@ -12657,41 +12585,129 @@ t-85dc7d82 = regla de la app
 # tr: regla tuya
 t-8587a753 = regla tuya
 
-# pt: Baixar todas as que faltam ({a0})
-# tr: Descargar todas las que faltan ({a0})
-t-4b8b7e89 = Descargar todas las que faltan ({ $a0 })
+# pt: Dados das músicas
+# tr: Datos de las canciones
+t-322232c7 = Datos de las canciones
 
-# pt: Baixar “{titulo}”
-# tr: Descargar “{titulo}”
-t-5c98c22c = Descargar “{ $titulo }”
+# pt: Ele baixa músicas dos sites que declara.
+# tr: Descarga música de los sitios que declara.
+t-ab6a51e0 = Descarga música de los sitios que declara.
 
-# pt: Mais tocadas
-# tr: Más escuchadas
-t-cd4950e0 = Más escuchadas
+# pt: Ele diz em que outros lugares está a música de um link.
+# tr: Dice en qué otros lugares está la música de un enlace.
+t-0c9589e2 = Dice en qué otros lugares está la música de un enlace.
 
-# pt: NÃO BAIXADA
-# tr: NO DESCARGADA
-t-f706e450 = NO DESCARGADA
+# pt: Ele precisa do navegador dos plugins, que você escolhe nesta mesma tela.
+# tr: Necesita el navegador de plugins, que eliges en esta misma pantalla.
+t-f7ff214b = Necesita el navegador de plugins, que eliges en esta misma pantalla.
 
-# pt: PEDIDA
-# tr: PEDIDA
-t-61be62d6 = PEDIDA
+# pt: Ele procura dados das músicas.
+# tr: Busca datos de las canciones.
+t-3bc1d9f5 = Busca datos de las canciones.
 
-# pt: Pedindo {a0} de {a1}
-# tr: Pidiendo {a0} de {a1}
-t-65d374bc = Pidiendo { $a0 } de { $a1 }
+# pt: Ele procura letras.
+# tr: Busca letras.
+t-18b4134c = Busca letras.
 
-# pt: Pelas suas reproduções
-# tr: Según tus reproducciones
-t-49838afb = Según tus reproducciones
+# pt: Ficam de fora: {s}
+# tr: Quedan fuera: {s}
+t-11ae3bb3 = Quedan fuera: { $s }
 
-# pt: Pelo ListenBrainz e pelas suas reproduções
-# tr: Según ListenBrainz y tus reproducciones
-t-8ead9a5f = Según ListenBrainz y tus reproducciones
+# pt: Fora do ar agora: {m}
+# tr: Fuera de servicio ahora: {m}
+t-2cbaca20 = Fuera de servicio ahora: { $m }
 
-# pt: Procurando as mais ouvidas…
-# tr: Buscando las más escuchadas…
-t-4c0ebb5f = Buscando las más escuchadas…
+# pt: Funcionando agora
+# tr: Funcionando ahora
+t-40b9c0d9 = Funcionando ahora
+
+# pt: Funcionando agora: {s}
+# tr: Funcionando ahora: {s}
+t-02df449c = Funcionando ahora: { $s }
+
+# pt: Instalar {nome}?
+# tr: ¿Instalar {nome}?
+t-52d090bf = ¿Instalar { $nome }?
+
+# pt: Links
+# tr: Enlaces
+t-9202088e = Enlaces
+
+# pt: Nenhum serviço funcionando agora
+# tr: Ningún servicio funcionando ahora
+t-f533b240 = Ningún servicio funcionando ahora
+
+# pt: Novidades: {n}
+# tr: Novedades: {n}
+t-68a679ce = Novedades: { $n }
+
+# pt: Não deu para remover: {e}
+# tr: No se pudo quitar: {e}
+t-43647167 = No se pudo quitar: { $e }
+
+# pt: O pacote não trazia a ficha (browser.json), então o app montou uma. Programa escolhido: {p}. Depois de instalar, você pode trocar o programa e editar a ficha nesta tela.
+# tr: El paquete no traía la ficha (browser.json), así que la app creó una. Programa elegido: {p}. Después de instalar, puedes cambiar el programa y editar la ficha en esta pantalla.
+t-73d59e81 = El paquete no traía la ficha (browser.json), así que la app creó una. Programa elegido: { $p }. Después de instalar, puedes cambiar el programa y editar la ficha en esta pantalla.
+
+# pt: Os plugins que precisam dele deixam de abrir até você escolher outro.
+# tr: Los plugins que lo necesitan dejan de abrir hasta que elijas otro.
+t-246b1337 = Los plugins que lo necesitan dejan de abrir hasta que elijas otro.
+
+# pt: Precisa destes programas instalados: {p}
+# tr: Necesita estos programas instalados: {p}
+t-84e008b4 = Necesita estos programas instalados: { $p }
+
+# pt: Remover o navegador dos plugins?
+# tr: ¿Quitar el navegador de plugins?
+t-037722e8 = ¿Quitar el navegador de plugins?
+
+# pt: Sites que ele declara: {s}
+# tr: Sitios que declara: {s}
+t-c8ebb11f = Sitios que declara: { $s }
+
+# pt: São programas feitos por outras pessoas e rodam no seu computador com as suas permissões: instale só se você confia em quem fez cada um.
+# tr: Son programas hechos por otras personas y se ejecutan en tu computadora con tus permisos: instálalos solo si confías en quien hizo cada uno.
+t-2d047098 = Son programas hechos por otras personas y se ejecutan en tu computadora con tus permisos: instálalos solo si confías en quien hizo cada uno.
+
+# pt: Usar este
+# tr: Usar este
+t-ed3ae28d = Usar este
+
+# pt: Usar {nome} como navegador dos plugins?
+# tr: ¿Usar {nome} como navegador de plugins?
+t-e57ed2d3 = ¿Usar { $nome } como navegador de plugins?
+
+# pt: Versão {v}. Os plugins que precisam de um navegador passam a abrir este.
+# tr: Versión {v}. Los plugins que necesitan un navegador pasan a abrir este.
+t-576810c6 = Versión { $v }. Los plugins que necesitan un navegador pasan a abrir este.
+
+# pt: {nome} agora abre {p}
+# tr: {nome} ahora abre {p}
+t-3126490e = { $nome } ahora abre { $p }
+
+# pt: {nome} de volta
+# tr: {nome} volvió
+t-2bb837eb = { $nome } volvió
+
+# pt: {nome} instalado
+# tr: {nome} instalado
+t-792a934b = { $nome } instalado
+
+# pt: {nome} removido
+# tr: {nome} quitado
+t-104a5843 = { $nome } quitado
+
+# pt: {n} plugins instalados
+# tr: {n} plugins instalados
+t-399695a3 = { $n } plugins instalados
+
+# pt: É um programa e roda no seu computador com as suas permissões: use só se você confia em quem fez.
+# tr: Es un programa y se ejecuta en tu computadora con tus permisos: úsalo solo si confías en quien lo hizo.
+t-cb8ca839 = Es un programa y se ejecuta en tu computadora con tus permisos: úsalo solo si confías en quien lo hizo.
+
+# pt: É um programa feito por outra pessoa e roda no seu computador com as suas permissões: instale só se você confia em quem fez.
+# tr: Es un programa hecho por otra persona y se ejecuta en tu ordenador con tus permisos: instálalo solo si confías en quien lo hizo.
+t-2e99a0b2 = Es un programa hecho por otra persona y se ejecuta en tu ordenador con tus permisos: instálalo solo si confías en quien lo hizo.
 
 # pt: Abrir no navegador
 # tr: Abrir en el navegador
@@ -12773,6 +12789,22 @@ t-bb1317c2 = Usar y guardar en el archivo
 # tr: Mira dónde más está una canción, por nombre o por enlace.
 t-f40f2c1d = Mira dónde más está una canción, por nombre o por enlace.
 
+# pt: Desta playlist não sei ler as músicas. Servem as do Spotify e as do YouTube; de outros sites, cole o link de uma música ou de um álbum.
+# tr: No puedo leer las canciones de esta playlist. Sirven las de Spotify y las de YouTube; de otros sitios, pega el enlace de una canción o de un álbum.
+t-fd4a8629 = No puedo leer las canciones de esta playlist. Sirven las de Spotify y las de YouTube; de otros sitios, pega el enlace de una canción o de un álbum.
+
+# pt: Este link é de um álbum ou de uma playlist. Aqui vai o link de uma música só.
+# tr: Este enlace es de un álbum o de una playlist. Aquí va el enlace de una sola canción.
+t-67c3eef5 = Este enlace es de un álbum o de una playlist. Aquí va el enlace de una sola canción.
+
+# pt: Nome ou link
+# tr: Nombre o enlace
+t-528e0e48 = Nombre o enlace
+
+# pt: Pedido: acompanhe na Esteira
+# tr: Pedido: síguelo en la Cinta
+t-fdea283c = Pedido: síguelo en la Cinta
+
 # pt: A mais antiga; são iguais
 # tr: La más antigua; son idénticas
 t-de581a39 = La más antigua; son idénticas
@@ -12796,6 +12828,10 @@ t-83393d1e = En álbumes diferentes
 # pt: Escolha a versão que fica. As outras vão para a lixeira do app, e tudo pode ser desfeito.
 # tr: Elige la versión que se queda. Las demás van a la papelera de la app, y todo se puede deshacer.
 t-4c30183c = Elige la versión que se queda. Las demás van a la papelera de la app, y todo se puede deshacer.
+
+# pt: Ficar com as sugeridas
+# tr: Quedarse con las sugeridas
+t-c056db7e = Quedarse con las sugeridas
 
 # pt: Ficar com esta
 # tr: Quedarme con esta
@@ -12921,6 +12957,102 @@ t-7180e34b = { $a0 } · { $a1 } de más · libera { $a2 }
 # tr: Álbum más completo
 t-a65061be = Álbum más completo
 
+# pt: A coleção está vazia
+# tr: La colección está vacía
+t-bff13d9d = La colección está vacía
+
+# pt: A letra agora acende palavra por palavra
+# tr: La letra ahora se ilumina palabra por palabra
+t-fcbb9c0d = La letra ahora se ilumina palabra por palabra
+
+# pt: Achei o tempo das palavras, mas ele muda a hora das linhas: confira em Verificações
+# tr: Encontré el tiempo de las palabras, pero cambia la hora de las líneas: revísalo en Verificaciones
+t-a8a3e786 = Encontré el tiempo de las palabras, pero cambia la hora de las líneas: revísalo en Verificaciones
+
+# pt: Achei uma letra (sem tempos)
+# tr: Encontré una letra (sin tiempos)
+t-9a6ab870 = Encontré una letra (sin tiempos)
+
+# pt: Achei uma letra sincronizada
+# tr: Encontré una letra sincronizada
+t-50a754e7 = Encontré una letra sincronizada
+
+# pt: Coleção exportada: {a0}
+# tr: Colección exportada: {a0}
+t-5cef719a = Colección exportada: { $a0 }
+
+# pt: Desfeito: está como antes
+# tr: Deshecho: está como antes
+t-bf6e6215 = Deshecho: está como antes
+
+# pt: Esta faixa já tem letra sincronizada
+# tr: Esta pista ya tiene letra sincronizada
+t-9252cb58 = Esta pista ya tiene letra sincronizada
+
+# pt: Ficar com a sugerida em {a0}?
+# tr: ¿Quedarse con la sugerida para {a0}?
+t-98c1bc44 = ¿Quedarse con la sugerida para { $a0 }?
+
+# pt: Letra gravada no arquivo
+# tr: Letra grabada en el archivo
+t-a21a888f = Letra grabada en el archivo
+
+# pt: Nenhuma letra melhor nos plugins nem no LRCLIB
+# tr: Ninguna letra mejor en los plugins ni en LRCLIB
+t-673e466d = Ninguna letra mejor en los plugins ni en LRCLIB
+
+# pt: Não deu para desfazer tudo: {e}
+# tr: No se pudo deshacer todo: {e}
+t-732ae1d5 = No se pudo deshacer todo: { $e }
+
+# pt: Não deu para guardar: {e}
+# tr: No se pudo guardar: {e}
+t-7335f9fb = No se pudo guardar: { $e }
+
+# pt: Não há letra baixada para esta faixa
+# tr: No hay letra descargada para esta pista
+t-de535dca = No hay letra descargada para esta pista
+
+# pt: O grupo voltou para a lista
+# tr: El grupo volvió a la lista
+t-3703cb28 = El grupo volvió a la lista
+
+# pt: Procurando a letra…
+# tr: Buscando la letra…
+t-47deaabd = Buscando la letra…
+
+# pt: Procurando uma letra melhor…
+# tr: Buscando una letra mejor…
+t-32f05c5c = Buscando una letra mejor…
+
+# pt: ficou a versão {a0}, {a1} na lixeira do app
+# tr: se queda la versión {a0}, {a1} en la papelera de la app
+t-101f4543 = se queda la versión { $a0 }, { $a1 } en la papelera de la app
+
+# pt: guardado como “não são repetidas”
+# tr: guardado como “no son repetidas”
+t-1336fc19 = guardado como “no son repetidas”
+
+# pt: {a0} ({a1}) vão para a lixeira do app, que se esvazia em 30 dias. Notas, amei e playlists passam para a que fica. Dá para desfazer tudo de uma vez.
+# tr: {a0} ({a1}) van a la papelera de la app, que se vacía en 30 días. Notas, me gusta y playlists pasan a la que se queda. Puedes deshacer todo de una vez.
+t-ffeb1c01 = { $a0 } ({ $a1 }) van a la papelera de la app, que se vacía en 30 días. Notas, me gusta y playlists pasan a la que se queda. Puedes deshacer todo de una vez.
+
+# pt: {a0} resolvidas, {a1} continuam na lista. {e}
+# tr: {a0} resueltas, {a1} siguen en la lista. {e}
+t-9a393143 = { $a0 } resueltas, { $a1 } siguen en la lista. { $e }
+
+# pt: {a0} resolvidas, {a1} na lixeira do app
+# tr: {a0} resueltas, {a1} en la papelera de la app
+t-c09bf3ff = { $a0 } resueltas, { $a1 } en la papelera de la app
+
+# pt: {titulo}: nada foi tirado, {e}
+# tr: {titulo}: no se quitó nada, {e}
+t-9d653f32 = { $titulo }: no se quitó nada, { $e }
+
+# pt: {titulo}: não aparece mais como repetida
+# tr: {titulo}: ya no aparece como repetida
+t-7301ab8a = { $titulo }: ya no aparece como repetida
+
 # pt:  · falta 1
 # tr:  · falta 1
 t-13cb0ce3 = {""} · falta 1
@@ -13021,6 +13153,10 @@ t-f61f96b6 = Mantener al día
 # tr: Cambiaron fuera de la app y se quedan como están: {n}
 t-c02461e0 = Cambiaron fuera de la app y se quedan como están: { $n }
 
+# pt: Na fila
+# tr: En la cola
+t-2afae2f2 = En la cola
+
 # pt: Não deu para conferir a pasta
 # tr: No se pudo revisar la carpeta
 t-e57e1ef2 = No se pudo revisar la carpeta
@@ -13116,6 +13252,10 @@ t-24749fe0 = { $n } de { $t }
 # pt: Última conversão {q}: {n}
 # tr: Última conversión {q}: {n}
 t-53738f25 = Última conversión { $q }: { $n }
+
+# pt: Conversão cancelada. O que já foi convertido fica na pasta
+# tr: Conversión cancelada. Lo que ya se convirtió se queda en la carpeta
+t-2926151e = Conversión cancelada. Lo que ya se convirtió se queda en la carpeta
 
 # pt:  · {a0} na fila
 # tr:  · {a0} en la cola
@@ -13237,6 +13377,14 @@ t-6a385032 = En la página de Last.fm que se abrió en el navegador, haz clic en
 # tr: Scrobbling y favoritos en tu perfil
 t-06a431c4 = Scrobbling y favoritos en tu perfil
 
+# pt: Segredo compartilhado
+# tr: Secreto compartido
+t-3c7ff569 = Secreto compartido
+
+# pt: Token do usuário
+# tr: Token del usuario
+t-a58687e6 = Token del usuario
+
 # pt: Tudo é opcional. O que vem da internet fica no banco do programa; nada é gravado nos seus arquivos.
 # tr: Todo es opcional. Lo que viene de internet se queda en la base de datos del programa; no se escribe nada en tus archivos.
 t-eb5b563e = Todo es opcional. Lo que viene de internet se queda en la base de datos del programa; no se escribe nada en tus archivos.
@@ -13292,6 +13440,982 @@ t-6c457ed6 = “Escuchando” en tu perfil
 # pt: “Ouvindo” no seu perfil, pelo Discord aberto
 # tr: “Escuchando” en tu perfil, con Discord abierto
 t-fbbb3aa1 = “Escuchando” en tu perfil, con Discord abierto
+
+# pt: Cancelada. {r}
+# tr: Cancelada. {r}
+t-fc7363d1 = Cancelada. { $r }
+
+# pt: Cancelando…
+# tr: Cancelando…
+t-9461bb6f = Cancelando…
+
+# pt: Ligue as letras da internet ou instale um plugin de letra
+# tr: Activa las letras de internet o instala un plugin de letras
+t-1c643108 = Activa las letras de internet o instala un plugin de letras
+
+# pt: No LRCLIB (instale um plugin de letra para procurar nele antes)
+# tr: En LRCLIB (instala un plugin de letras para buscar en él antes)
+t-9d9fb240 = En LRCLIB (instala un plugin de letras para buscar en él antes)
+
+# pt: Parou sem internet ({e}). {r}
+# tr: Detenido sin internet ({e}). {r}
+t-2b43257c = Detenido sin internet ({ $e }). { $r }
+
+# pt: Plugins de letra primeiro, depois o LRCLIB
+# tr: Primero los plugins de letras, luego LRCLIB
+t-0038ad16 = Primero los plugins de letras, luego LRCLIB
+
+# pt: Procurando {a0} de {a1} · {a2}
+# tr: Buscando {a0} de {a1} · {a2}
+t-758a7528 = Buscando { $a0 } de { $a1 } · { $a2 }
+
+# pt: Procurar letras
+# tr: Buscar letras
+t-35d86796 = Buscar letras
+
+# pt: Só as que faltam
+# tr: Solo las que faltan
+t-75104d08 = Solo las que faltan
+
+# pt: Só os plugins de letra (a busca no LRCLIB está desligada)
+# tr: Solo los plugins de letras (la búsqueda en LRCLIB está desactivada)
+t-cde97170 = Solo los plugins de letras (la búsqueda en LRCLIB está desactivada)
+
+# pt: Todas as que podem melhorar
+# tr: Todas las que pueden mejorar
+t-eb3d8eec = Todas las que pueden mejorar
+
+# pt: {a0} ganharam palavra por palavra
+# tr: {a0} pasaron a palabra por palabra
+t-478b20b0 = { $a0 } pasaron a palabra por palabra
+
+# pt: {a0} já tinham
+# tr: {a0} ya las tenían
+t-bae2a1eb = { $a0 } ya las tenían
+
+# pt: {a0} para conferir em Verificações
+# tr: {a0} por revisar en Verificaciones
+t-37de2f2f = { $a0 } por revisar en Verificaciones
+
+# pt: {a0} sem letra melhor
+# tr: {a0} sin letra mejor
+t-54920820 = { $a0 } sin letra mejor
+
+# pt: {a0} sem tempos
+# tr: {a0} sin tiempos
+t-c58e5307 = { $a0 } sin tiempos
+
+# pt: {a0} sincronizadas novas
+# tr: {a0} sincronizadas nuevas
+t-5a56b9c9 = { $a0 } sincronizadas nuevas
+
+# pt: Última procura: {r}
+# tr: Última búsqueda: {r}
+t-011551c3 = Última búsqueda: { $r }
+
+# pt: A chave e o segredo têm 32 letras e números cada. Copie os dois da página da API.
+# tr: La clave y el secreto tienen 32 letras y números cada uno. Copia los dos de la página de la API.
+t-6b1e62a9 = La clave y el secreto tienen 32 letras y números cada uno. Copia los dos de la página de la API.
+
+# pt: Chave da API (32 letras e números)
+# tr: Clave de la API (32 letras y números)
+t-d46d8182 = Clave de la API (32 letras y números)
+
+# pt: Cole o token inteiro (fica em listenbrainz.org/settings).
+# tr: Pega el token completo (está en listenbrainz.org/settings).
+t-94e9ede1 = Pega el token completo (está en listenbrainz.org/settings).
+
+# pt: Conectado ao Last.fm como {u}
+# tr: Conectado a Last.fm como {u}
+t-a53d6861 = Conectado a Last.fm como { $u }
+
+# pt: Conectado ao ListenBrainz como {u}
+# tr: Conectado a ListenBrainz como {u}
+t-8dab037d = Conectado a ListenBrainz como { $u }
+
+# pt: Conferindo o token…
+# tr: Comprobando el token…
+t-4b3109ca = Comprobando el token…
+
+# pt: Discord ligado: aparece no perfil quando algo tocar
+# tr: Discord activado: aparece en tu perfil cuando algo suene
+t-79422e3b = Discord activado: aparece en tu perfil cuando algo suene
+
+# pt: Falando com o Last.fm…
+# tr: Hablando con Last.fm…
+t-0624c577 = Hablando con Last.fm…
+
+# pt: Ficha de {nome} salva
+# tr: Manifiesto de {nome} guardado
+t-ac137605 = Manifiesto de { $nome } guardado
+
+# pt: ID do aplicativo (só números)
+# tr: ID de la aplicación (solo números)
+t-f2761a92 = ID de la aplicación (solo números)
+
+# pt: Nome de usuário
+# tr: Nombre de usuario
+t-7b53efa6 = Nombre de usuario
+
+# pt: O ID do aplicativo tem de 17 a 20 números (Developer Portal → General Information).
+# tr: El ID de la aplicación tiene de 17 a 20 números (Developer Portal → General Information).
+t-c99d61dc = El ID de la aplicación tiene de 17 a 20 números (Developer Portal → General Information).
+
+# pt: O tempo para autorizar acabou. Clique em Continuar para tentar de novo.
+# tr: Se acabó el tiempo para autorizar. Haz clic en Continuar para intentarlo de nuevo.
+t-315dc12c = Se acabó el tiempo para autorizar. Haz clic en Continuar para intentarlo de nuevo.
+
+# pt: Saiu do Last.fm. As escutas não vão mais para lá.
+# tr: Cerraste sesión en Last.fm. Las escuchas ya no van allí.
+t-bb952003 = Cerraste sesión en Last.fm. Las escuchas ya no van allí.
+
+# pt: Saiu do ListenBrainz. As escutas não vão mais para lá.
+# tr: Cerraste sesión en ListenBrainz. Las escuchas ya no van allí.
+t-951b1011 = Cerraste sesión en ListenBrainz. Las escuchas ya no van allí.
+
+# pt: Senha
+# tr: Contraseña
+t-9bb5410e = Contraseña
+
+# pt: $a - $t
+# tr: $a - $t
+t-d96972f7 = $a - $t
+
+# pt: *.exe, *.msi, desktop.ini
+# tr: *.exe, *.msi, desktop.ini
+t-f15d32e6 = {""}*.exe, *.msi, desktop.ini
+
+# pt: A imagem passa de 4 MB; escolha uma menor.
+# tr: La imagen supera los 4 MB; elige una más pequeña.
+t-286143e0 = La imagen supera los 4 MB; elige una más pequeña.
+
+# pt: A pasta não pode ficar vazia
+# tr: La carpeta no puede quedar vacía
+t-9c3b57e4 = La carpeta no puede quedar vacía
+
+# pt: A porta do servidor vai de 1 a 65535
+# tr: El puerto del servidor va de 1 a 65535
+t-299cd028 = El puerto del servidor va de 1 a 65535
+
+# pt: Comando ($ é a pasta)
+# tr: Comando ($ es la carpeta)
+t-1cdd5777 = Comando ($ es la carpeta)
+
+# pt: Comando ($ é o arquivo)
+# tr: Comando ($ es el archivo)
+t-ff2482f1 = Comando ($ es el archivo)
+
+# pt: Códigos de duas letras: XX, YY
+# tr: Códigos de dos letras: XX, YY
+t-e20e7d8d = Códigos de dos letras: XX, YY
+
+# pt: Escreva IPs (IPv4), separados por vírgula; * vale qualquer número
+# tr: Escribe IP (IPv4), separadas por coma; * vale cualquier número
+t-d89411d7 = Escribe IP (IPv4), separadas por coma; * vale cualquier número
+
+# pt: Escreva o endereço do servidor, por exemplo server.slsknet.org:2242
+# tr: Escribe la dirección del servidor, por ejemplo server.slsknet.org:2242
+t-01a1177e = Escribe la dirección del servidor, por ejemplo server.slsknet.org:2242
+
+# pt: Escreva um IP deste computador (ou deixe vazio)
+# tr: Escribe una IP de este equipo (o déjalo vacío)
+t-8e64c273 = Escribe una IP de este equipo (o déjalo vacío)
+
+# pt: Escreva uma porta ou uma faixa entre 1024 e 65535, por exemplo 2234-2239
+# tr: Escribe un puerto o un rango entre 1024 y 65535, por ejemplo 2234-2239
+t-c34212e2 = Escribe un puerto o un rango entre 1024 y 65535, por ejemplo 2234-2239
+
+# pt: Ex.: *.cue, Thumbs.db, Rascunhos\\
+# tr: Ej.: *.cue, Thumbs.db, Borradores\\
+t-35e47e68 = Ej.: *.cue, Thumbs.db, Borradores\
+
+# pt: Ex.: 198.51.100.*
+# tr: Ej.: 198.51.100.*
+t-9c12bebf = Ej.: 198.51.100.*
+
+# pt: Ex.: 203.0.113.7
+# tr: Ej.: 203.0.113.7
+t-d3a291af = Ej.: 203.0.113.7
+
+# pt: Ex.: 2234-2239
+# tr: Ej.: 2234-2239
+t-4d5f0b1a = Ej.: 2234-2239
+
+# pt: Ex.: Estou longe, respondo depois
+# tr: Ej.: Estoy fuera, respondo luego
+t-c4d1c703 = Ej.: Estoy fuera, respondo luego
+
+# pt: Imagem do perfil
+# tr: Imagen del perfil
+t-23e7102c = Imagen del perfil
+
+# pt: Motivo mostrado a quem está banido
+# tr: Motivo que se muestra a quien está bloqueado
+t-32f356de = Motivo que se muestra a quien está bloqueado
+
+# pt: Motivo mostrado a quem está num país bloqueado
+# tr: Motivo que se muestra a quien está en un país bloqueado
+t-53e5e3f3 = Motivo que se muestra a quien está en un país bloqueado
+
+# pt: Não deu para ler a imagem: {e}
+# tr: No se pudo leer la imagen: {e}
+t-bb5c8fcd = No se pudo leer la imagen: { $e }
+
+# pt: Pasta do que mandam para você
+# tr: Carpeta de lo que te envían
+t-5e9a6045 = Carpeta de lo que te envían
+
+# pt: Pasta dos arquivos pela metade
+# tr: Carpeta de los archivos a medias
+t-fc8f8b2c = Carpeta de los archivos a medias
+
+# pt: Quem é você, o que coleciona…
+# tr: Quién eres, qué coleccionas…
+t-8df10133 = Quién eres, qué coleccionas…
+
+# pt: Vazio: automático
+# tr: Vacío: automático
+t-c3a91c4f = Vacío: automático
+
+# pt: jazz, coltrane, vinil
+# tr: jazz, coltrane, vinilo
+t-ab4a9092 = jazz, coltrane, vinilo
+
+# pt: {nome} está ignorado: mensagens e buscas dele somem
+# tr: {nome} está ignorado: sus mensajes y búsquedas desaparecen
+t-fe846a23 = { $nome } está ignorado: sus mensajes y búsquedas desaparecen
+
+# pt: {nome} não baixa mais de você
+# tr: {nome} ya no descarga de ti
+t-8119ec50 = { $nome } ya no descarga de ti
+
+# pt: {nome} não está mais ignorado
+# tr: {nome} ya no está ignorado
+t-86476e36 = { $nome } ya no está ignorado
+
+# pt: {nome} pode baixar de novo
+# tr: {nome} puede descargar de nuevo
+t-a42de8ee = { $nome } puede descargar de nuevo
+
+# pt: 0 h
+# tr: 0 h
+t-ada3d32f = 0 h
+
+# pt: 1 h
+# tr: 1 h
+t-3f5aa514 = 1 h
+
+# pt: 10 GB
+# tr: 10 GB
+t-85c0aa89 = 10 GB
+
+# pt: 15 min
+# tr: 15 min
+t-f7ce4dcb = 15 min
+
+# pt: 150 KiB/s
+# tr: 150 KiB/s
+t-7a765bb5 = 150 KiB/s
+
+# pt: 18 h
+# tr: 18 h
+t-e29b4be4 = 18 h
+
+# pt: 2 GB
+# tr: 2 GB
+t-899e590e = 2 GB
+
+# pt: 2 MiB/s
+# tr: 2 MiB/s
+t-79a593cf = 2 MiB/s
+
+# pt: 25 KiB/s
+# tr: 25 KiB/s
+t-45f15bf0 = 25 KiB/s
+
+# pt: 30 min
+# tr: 30 min
+t-e1cd9076 = 30 min
+
+# pt: 5 min
+# tr: 5 min
+t-af91da8c = 5 min
+
+# pt: 50 GB
+# tr: 50 GB
+t-62c6f705 = 50 GB
+
+# pt: 50 KiB/s
+# tr: 50 KiB/s
+t-bdf292f0 = 50 KiB/s
+
+# pt: 500 KiB/s
+# tr: 500 KiB/s
+t-328f6ee0 = 500 KiB/s
+
+# pt: 500 MB
+# tr: 500 MB
+t-9980b9df = 500 MB
+
+# pt: Aceitar arquivos mandados
+# tr: Aceptar archivos enviados
+t-538fa569 = Aceptar archivos enviados
+
+# pt: Aceitar convites para salas privadas
+# tr: Aceptar invitaciones a salas privadas
+t-b84ef7f7 = Aceptar invitaciones a salas privadas
+
+# pt: Agora sairia: {a0}
+# tr: Ahora saldría: {a0}
+t-6ebe4c6d = Ahora saldría: { $a0 }
+
+# pt: Alguém pediu um arquivo seu
+# tr: Alguien pidió un archivo tuyo
+t-c2790066 = Alguien pidió un archivo tuyo
+
+# pt: Além do seu nome, estas palavras destacam a mensagem e avisam
+# tr: Además de tu nombre, estas palabras resaltan el mensaje y avisan
+t-720e0f58 = Además de tu nombre, estas palabras resaltan el mensaje y avisan
+
+# pt: Amigos
+# tr: Amigos
+t-0862836d = Amigos
+
+# pt: Amigos sem limite de velocidade
+# tr: Amigos sin límite de velocidad
+t-f30cbda1 = Amigos sin límite de velocidad
+
+# pt: Ao terminar um arquivo
+# tr: Al terminar un archivo
+t-fbe13036 = Al terminar un archivo
+
+# pt: Ao terminar uma pasta
+# tr: Al terminar una carpeta
+t-51a283cb = Al terminar una carpeta
+
+# pt: Aparece para quem abre o seu perfil. Enter ou sair do campo grava
+# tr: Se muestra a quien abre tu perfil. Enter o salir del campo lo guarda
+t-f4fff26d = Se muestra a quien abre tu perfil. Enter o salir del campo lo guarda
+
+# pt: Aparecem quando a busca está vazia
+# tr: Aparecen cuando la búsqueda está vacía
+t-3f3e7c79 = Aparecen cuando la búsqueda está vacía
+
+# pt: Arquivo baixado
+# tr: Archivo descargado
+t-18035256 = Archivo descargado
+
+# pt: Arquivos de fora dessa turma são recusados
+# tr: Los archivos de fuera de ese grupo se rechazan
+t-5cf60df8 = Los archivos de fuera de ese grupo se rechazan
+
+# pt: Arquivos novos aparecem para os outros sem você pedir
+# tr: Los archivos nuevos aparecen para los demás sin que lo pidas
+t-76c2a1b0 = Los archivos nuevos aparecen para los demás sin que lo pidas
+
+# pt: Arquivos que o dono só libera para amigos dele aparecem com um cadeado
+# tr: Los archivos que el dueño solo comparte con sus amigos aparecen con un candado
+t-b1744393 = Los archivos que el dueño solo comparte con sus amigos aparecen con un candado
+
+# pt: Arquivos que outras pessoas mandam para você
+# tr: Archivos que otras personas te envían
+t-5471f7cd = Archivos que otras personas te envían
+
+# pt: As que estavam abertas voltam no próximo login
+# tr: Las que estaban abiertas vuelven en el próximo inicio de sesión
+t-e4a51c95 = Las que estaban abiertas vuelven en el próximo inicio de sesión
+
+# pt: Ausente
+# tr: Ausente
+t-cb238758 = Ausente
+
+# pt: Ausente porque ficou parado; volta sozinho quando você mexer no app
+# tr: Ausente porque estuvo inactivo; vuelve solo cuando uses la app
+t-c7cd717c = Ausente porque estuvo inactivo; vuelve solo cuando uses la app
+
+# pt: Banda para novas vagas
+# tr: Ancho de banda para nuevos espacios
+t-f45fad58 = Ancho de banda para nuevos espacios
+
+# pt: Banido: não baixa de você
+# tr: Bloqueado: no descarga de ti
+t-5d3e47c2 = Bloqueado: no descarga de ti
+
+# pt: Banir
+# tr: Bloquear
+t-92d7eb7d = Bloquear
+
+# pt: Bloquear alguém
+# tr: Bloquear a alguien
+t-2b065b3e = Bloquear a alguien
+
+# pt: Bloquear países
+# tr: Bloquear países
+t-132bde82 = Bloquear países
+
+# pt: Busca
+# tr: Búsqueda
+t-316f413d = Búsqueda
+
+# pt: Buscas curtas demais
+# tr: Búsquedas demasiado cortas
+t-5e701d21 = Búsquedas demasiado cortas
+
+# pt: Buscas dos outros com menos letras que isto são ignoradas
+# tr: Las búsquedas de otros con menos letras que esto se ignoran
+t-82ea86ec = Las búsquedas de otros con menos letras que esto se ignoran
+
+# pt: Cada arquivo que termina
+# tr: Cada archivo que termina
+t-13e6c824 = Cada archivo que termina
+
+# pt: Cada download e envio terminado vira uma linha em transferencias.log
+# tr: Cada descarga y envío terminado se convierte en una línea en transferencias.log
+t-ed650a36 = Cada descarga y envío terminado se convierte en una línea en transferencias.log
+
+# pt: Confiáveis
+# tr: De confianza
+t-a2372d8b = De confianza
+
+# pt: Contagem
+# tr: Conteo
+t-30d91d1b = Conteo
+
+# pt: Contando desde que o Soulseek foi ligado aqui
+# tr: Contando desde que se activó Soulseek aquí
+t-bd77ea8f = Contando desde que se activó Soulseek aquí
+
+# pt: Conversas
+# tr: Conversaciones
+t-d2f7cdc5 = Conversaciones
+
+# pt: Códigos ISO de duas letras, separados por vírgula
+# tr: Códigos ISO de dos letras, separados por coma
+t-db2a844e = Códigos ISO de dos letras, separados por coma
+
+# pt: De quantos começaram, e o tamanho
+# tr: De cuántos empezaron, y el tamaño
+t-b24322e0 = De cuántos empezaron, y el tamaño
+
+# pt: Deixar de ignorar
+# tr: Dejar de ignorar
+t-f55dea07 = Dejar de ignorar
+
+# pt: Depois de um tempo sem mexer no Audiophile
+# tr: Después de un tiempo sin tocar Audiophile
+t-ab2e7392 = Después de un tiempo sin tocar Audiophile
+
+# pt: Depois disso, os que chegam são descartados
+# tr: Después de eso, los que lleguen se descartan
+t-71988370 = Después de eso, los que lleguen se descartan
+
+# pt: Desbanir
+# tr: Desbloquear
+t-dab86653 = Desbloquear
+
+# pt: Descrição
+# tr: Descripción
+t-caf53706 = Descripción
+
+# pt: Desligado, cada pessoa recebe um arquivo por vez, em rodízio (mais justo)
+# tr: Desactivado, cada persona recibe un archivo por vez, en rotación (más justo)
+t-4ea8a2e3 = Desactivado, cada persona recibe un archivo por vez, en rotación (más justo)
+
+# pt: Desligado, convites são recusados sem aviso
+# tr: Desactivado, las invitaciones se rechazan sin aviso
+t-d023da14 = Desactivado, las invitaciones se rechazan sin aviso
+
+# pt: Dizer o motivo a quem está banido
+# tr: Decir el motivo a quien está bloqueado
+t-18169970 = Decir el motivo a quien está bloqueado
+
+# pt: Downloads concluídos
+# tr: Descargas completadas
+t-4df69c76 = Descargas completadas
+
+# pt: Downloads no limite alternativo
+# tr: Descargas con el límite alternativo
+t-abd817a8 = Descargas con el límite alternativo
+
+# pt: Em inglês chega a mais gente
+# tr: En inglés llega a más gente
+t-468a7fd3 = En inglés llega a más gente
+
+# pt: Em vez de um número fixo, abre vagas enquanto o envio total estiver abaixo do valor
+# tr: En lugar de un número fijo, abre espacios mientras el envío total esté por debajo del valor
+t-cf71fd43 = En lugar de un número fijo, abre espacios mientras el envío total esté por debajo del valor
+
+# pt: Endereço e porta. Vale na próxima conexão
+# tr: Dirección y puerto. Se aplica en la próxima conexión
+t-3f73580c = Dirección y puerto. Se aplica en la próxima conexión
+
+# pt: Envio total abaixo disto abre mais uma vaga
+# tr: Un envío total por debajo de esto abre un espacio más
+t-1a5bddd3 = Un envío total por debajo de esto abre un espacio más
+
+# pt: Envios concluídos
+# tr: Envíos completados
+t-cf9ba9b1 = Envíos completados
+
+# pt: Envios no limite alternativo
+# tr: Envíos con el límite alternativo
+t-409b4773 = Envíos con el límite alternativo
+
+# pt: Esconder
+# tr: Ocultar
+t-90fbea62 = Ocultar
+
+# pt: Escreva /np numa conversa. $t título, $a artista, $b álbum, $y ano, $l duração
+# tr: Escribe /np en un chat. $t título, $a artista, $b álbum, $y año, $l duración
+t-cb31a5d2 = Escribe /np en un chat. $t título, $a artista, $b álbum, $y año, $l duración
+
+# pt: Explicar o bloqueio por país
+# tr: Explicar el bloqueo por país
+t-5144e4bf = Explicar el bloqueo por país
+
+# pt: Ficar ausente sozinho
+# tr: Ponerse ausente automáticamente
+t-1960b5e3 = Ponerse ausente automáticamente
+
+# pt: Fila em ordem de chegada
+# tr: Cola por orden de llegada
+t-b9b046c0 = Cola por orden de llegada
+
+# pt: Fila por pessoa: arquivos
+# tr: Cola por persona: archivos
+t-e0404bd1 = Cola por persona: archivos
+
+# pt: Fila por pessoa: tamanho
+# tr: Cola por persona: tamaño
+t-9194478f = Cola por persona: tamaño
+
+# pt: Fora dessa turma, os pedidos são recusados com um aviso
+# tr: Fuera de ese grupo, las solicitudes se rechazan con un aviso
+t-5270c870 = Fuera de ese grupo, las solicitudes se rechazan con un aviso
+
+# pt: Gravar (Enter)
+# tr: Guardar (Enter)
+t-64da1301 = Guardar (Enter)
+
+# pt: Guardar as buscas recentes
+# tr: Guardar las búsquedas recientes
+t-03f16e45 = Guardar las búsquedas recientes
+
+# pt: Guardar as conversas privadas
+# tr: Guardar los chats privados
+t-7404324b = Guardar los chats privados
+
+# pt: Guardar as salas
+# tr: Guardar las salas
+t-4e3bc08f = Guardar las salas
+
+# pt: Histórico ao abrir uma conversa
+# tr: Historial al abrir un chat
+t-9a43d676 = Historial al abrir un chat
+
+# pt: Histórico ao abrir uma sala
+# tr: Historial al abrir una sala
+t-095d8890 = Historial al abrir una sala
+
+# pt: Hora da leitura
+# tr: Hora de lectura
+t-37fd1b20 = Hora de lectura
+
+# pt: IP local
+# tr: IP local
+t-59f1621f = IP local
+
+# pt: IPs bloqueados
+# tr: IP bloqueadas
+t-766af978 = IP bloqueadas
+
+# pt: IPs ignorados
+# tr: IP ignoradas
+t-fe484529 = IP ignoradas
+
+# pt: Ignorado: mensagens e buscas somem
+# tr: Ignorado: los mensajes y búsquedas desaparecen
+t-116b2d1c = Ignorado: los mensajes y búsquedas desaparecen
+
+# pt: Ignorar
+# tr: Ignorar
+t-39810ce7 = Ignorar
+
+# pt: Ignorar some com mensagens e buscas da pessoa; banir impede que ela baixe de você
+# tr: Ignorar oculta los mensajes y búsquedas de la persona; bloquear le impide descargar de ti
+t-7ea04914 = Ignorar oculta los mensajes y búsquedas de la persona; bloquear le impide descargar de ti
+
+# pt: Imagem
+# tr: Imagen
+t-25ec69d5 = Imagen
+
+# pt: KiB/s, somando todos os downloads
+# tr: KiB/s, sumando todas las descargas
+t-71a10e7a = KiB/s, sumando todas las descargas
+
+# pt: KiB/s, somando todos os envios
+# tr: KiB/s, sumando todos los envíos
+t-7424dadd = KiB/s, sumando todos los envíos
+
+# pt: Ler as pastas todo dia
+# tr: Leer las carpetas cada día
+t-2329f1e6 = Leer las carpetas cada día
+
+# pt: Limite por envio
+# tr: Límite por envío
+t-17756815 = Límite por envío
+
+# pt: Linhas lidas do arquivo
+# tr: Líneas leídas del archivo
+t-81d2a6f1 = Líneas leídas del archivo
+
+# pt: Mandada uma vez para cada pessoa que escrever enquanto você está ausente (vazio: nenhuma)
+# tr: Se envía una vez a cada persona que escriba mientras estás ausente (vacío: ninguno)
+t-8bf8535c = Se envía una vez a cada persona que escriba mientras estás ausente (vacío: ninguno)
+
+# pt: Mandado a quem tenta baixar
+# tr: Se envía a quien intenta descargar
+t-4bed3671 = Se envía a quien intenta descargar
+
+# pt: Mensagem privada
+# tr: Mensaje privado
+t-33b0d6d1 = Mensaje privado
+
+# pt: Mensagens e buscas destes IPs não chegam
+# tr: Los mensajes y búsquedas de estas IP no llegan
+t-9842d302 = Los mensajes y búsquedas de estas IP no llegan
+
+# pt: Mesmo com o aviso de mensagem desligado
+# tr: Aunque el aviso de mensaje esté desactivado
+t-8fe87518 = Aunque el aviso de mensaje esté desactivado
+
+# pt: Mostrar resultados privados
+# tr: Mostrar resultados privados
+t-fd3e6e93 = Mostrar resultados privados
+
+# pt: Motivo
+# tr: Motivo
+t-8a089ae5 = Motivo
+
+# pt: Motivo do bloqueio por país
+# tr: Motivo del bloqueo por país
+t-93e49f1b = Motivo del bloqueo por país
+
+# pt: Máximo de arquivos por resposta a uma busca dos outros
+# tr: Máximo de archivos por respuesta a una búsqueda de otros
+t-6342f190 = Máximo de archivos por respuesta a una búsqueda de otros
+
+# pt: Nenhum padrão ainda: ligue os filtros em Downloads e escreva os padrões
+# tr: Aún no hay patrones: activa los filtros en Descargas y escribe los patrones
+t-9d321dec = Aún no hay patrones: activa los filtros en Descargas y escribe los patrones
+
+# pt: Nenhuma conexão com estes IPs
+# tr: Ninguna conexión con estas IP
+t-d29cd4e6 = Ninguna conexión con estas IP
+
+# pt: Nenhuma. PNG, JPG, GIF ou WebP de até 4 MB
+# tr: Ninguna. PNG, JPG, GIF o WebP de hasta 4 MB
+t-b3b4e3e0 = Ninguna. PNG, JPG, GIF o WebP de hasta 4 MB
+
+# pt: Ninguém
+# tr: Nadie
+t-5f16dcb5 = Nadie
+
+# pt: No horário do computador
+# tr: En la hora del equipo
+t-7e3129d6 = En la hora del equipo
+
+# pt: Num arquivo por pessoa, na pasta de dados (o formato do Nicotine+)
+# tr: En un archivo por persona, en la carpeta de datos (el formato de Nicotine+)
+t-bff69567 = En un archivo por persona, en la carpeta de datos (el formato de Nicotine+)
+
+# pt: Num arquivo por sala
+# tr: En un archivo por sala
+t-03001780 = En un archivo por sala
+
+# pt: Não baixar certos arquivos
+# tr: No descargar ciertos archivos
+t-7e7358ff = No descargar ciertos archivos
+
+# pt: Não compartilhar
+# tr: No compartir
+t-169febec = No compartir
+
+# pt: O limite de envio não vale para eles
+# tr: El límite de envío no vale para ellos
+t-645b84d6 = El límite de envío no vale para ellos
+
+# pt: O limite vale para cada envio, não para a soma deles
+# tr: El límite vale para cada envío, no para la suma de ellos
+t-13888167 = El límite vale para cada envío, no para la suma de ellos
+
+# pt: O mesmo, com $ sendo a pasta
+# tr: Lo mismo, con $ siendo la carpeta
+t-edb64a21 = Lo mismo, con $ siendo la carpeta
+
+# pt: O total que uma pessoa pode deixar esperando
+# tr: El total que una persona puede dejar en espera
+t-4d60094b = El total que una persona puede dejar en espera
+
+# pt: Onde os downloads ficam enquanto não terminam
+# tr: Dónde quedan las descargas mientras no terminan
+t-66fd9d6d = Dónde quedan las descargas mientras no terminan
+
+# pt: Opções avançadas
+# tr: Opciones avanzadas
+t-6cec3dc3 = Opciones avanzadas
+
+# pt: Os avisos abaixo tocam um sino com o Soulseek ou a Comunidade na frente e a música parada
+# tr: Los avisos de abajo suenan con una campana con Soulseek o la Comunidad al frente y la música parada
+t-36b08b4a = Los avisos de abajo suenan con una campana con Soulseek o la Comunidad al frente y la música parada
+
+# pt: Os outros veem que você saiu; mensagens recebem a resposta automática
+# tr: Los demás ven que te fuiste; los mensajes reciben la respuesta automática
+t-2951e1aa = Los demás ven que te fuiste; los mensajes reciben la respuesta automática
+
+# pt: Ou uma palavra vigiada
+# tr: O una palabra vigilada
+t-c169e4cc = O una palabra vigilada
+
+# pt: Outros podem mandar arquivos direto para a pasta de recebidos
+# tr: Otros pueden enviar archivos directamente a la carpeta de recibidos
+t-523ea5d3 = Otros pueden enviar archivos directamente a la carpeta de recibidos
+
+# pt: Padrões
+# tr: Patrones
+t-55542a28 = Patrones
+
+# pt: Padrões do filtro de download
+# tr: Patrones del filtro de descarga
+t-8f1f7d8c = Patrones del filtro de descarga
+
+# pt: Palavras vigiadas
+# tr: Palabras vigiladas
+t-c02b26d7 = Palabras vigiladas
+
+# pt: Para quem tem mais de uma rede (VPN, cabo e Wi-Fi). Vazio: o Windows escolhe
+# tr: Para quien tiene más de una red (VPN, cable y Wi-Fi). Vacío: Windows elige
+t-48487750 = Para quien tiene más de una red (VPN, cable y Wi-Fi). Vacío: Windows elige
+
+# pt: Pasta baixada
+# tr: Carpeta descargada
+t-eb585d1c = Carpeta descargada
+
+# pt: Pasta dos incompletos
+# tr: Carpeta de incompletos
+t-e8b6d1a1 = Carpeta de incompletos
+
+# pt: Pasta dos recebidos
+# tr: Carpeta de recibidos
+t-cf91974c = Carpeta de recibidos
+
+# pt: Pastas inteiras chegam sem o que casar com os padrões abaixo
+# tr: Las carpetas enteras llegan sin lo que coincida con los patrones de abajo
+t-dc5f17b6 = Las carpetas enteras llegan sin lo que coincida con los patrones de abajo
+
+# pt: Países
+# tr: Países
+t-fee89a43 = Países
+
+# pt: Pedidos acima disto são recusados (amigos não têm limite)
+# tr: Las solicitudes por encima de esto se rechazan (los amigos no tienen límite)
+t-bbddcabc = Las solicitudes por encima de esto se rechazan (los amigos no tienen límite)
+
+# pt: Perfil
+# tr: Perfil
+t-f48bbe83 = Perfil
+
+# pt: Pessoas bloqueadas
+# tr: Personas bloqueadas
+t-70f98b86 = Personas bloqueadas
+
+# pt: Pode ser muita coisa em salas cheias
+# tr: Puede ser mucho en salas llenas
+t-3f3e07a1 = Puede ser mucho en salas llenas
+
+# pt: Portas de escuta
+# tr: Puertos de escucha
+t-1af63008 = Puertos de escucha
+
+# pt: Quando a janela não está na frente; clicar na notificação abre a conversa
+# tr: Cuando la ventana no está al frente; al hacer clic en la notificación se abre el chat
+t-da9f8dab = Cuando la ventana no está al frente; al hacer clic en la notificación se abre el chat
+
+# pt: Quando a pasta inteira termina
+# tr: Cuando termina la carpeta entera
+t-5c38e567 = Cuando termina la carpeta entera
+
+# pt: Quando você não está olhando a conversa
+# tr: Cuando no estás mirando el chat
+t-6a711b46 = Cuando no estás mirando el chat
+
+# pt: Quem está num país bloqueado recebe o motivo abaixo
+# tr: Quien está en un país bloqueado recibe el motivo de abajo
+t-766b079c = Quien está en un país bloqueado recibe el motivo de abajo
+
+# pt: Quem pode baixar de você
+# tr: Quién puede descargar de ti
+t-27429782 = Quién puede descargar de ti
+
+# pt: Quem pode mandar
+# tr: Quién puede enviar
+t-4f3cc06c = Quién puede enviar
+
+# pt: Quem se conecta de um país da lista é tratado como banido (pelo IP)
+# tr: Quien se conecta desde un país de la lista se trata como bloqueado (por IP)
+t-364e9665 = Quien se conecta desde un país de la lista se trata como bloqueado (por IP)
+
+# pt: Reabrir as conversas privadas
+# tr: Reabrir los chats privados
+t-54e90602 = Reabrir los chats privados
+
+# pt: Rede, pastas internas, listas de IPs e limites alternativos. Quase ninguém precisa mexer aqui.
+# tr: Red, carpetas internas, listas de IP y límites alternativos. Casi nadie necesita tocar esto.
+t-aba9c9df = Red, carpetas internas, listas de IP y límites alternativos. Casi nadie necesita tocar esto.
+
+# pt: Registrar transferências
+# tr: Registrar transferencias
+t-3e81d474 = Registrar transferencias
+
+# pt: Resposta automática
+# tr: Respuesta automática
+t-a46cca7f = Respuesta automática
+
+# pt: Resultados guardados por busca
+# tr: Resultados guardados por búsqueda
+t-266285ba = Resultados guardados por búsqueda
+
+# pt: Resultados novos para um item guardado
+# tr: Resultados nuevos para un elemento guardado
+t-1d9c300e = Resultados nuevos para un elemento guardado
+
+# pt: Resultados que você manda
+# tr: Resultados que envías
+t-e809f478 = Resultados que envías
+
+# pt: Roda este programa; $ vira o caminho do arquivo. Sem shell: só o programa e os argumentos
+# tr: Ejecuta este programa; $ se convierte en la ruta del archivo. Sin shell: solo el programa y los argumentos
+t-a6d4c5e2 = Ejecuta este programa; $ se convierte en la ruta del archivo. Sin shell: solo el programa y los argumentos
+
+# pt: Senão, o pedido só é recusado
+# tr: Si no, la solicitud solo se rechaza
+t-7d2e9f91 = Si no, la solicitud solo se rechaza
+
+# pt: Separadas por vírgula; palavra inteira, sem diferença de maiúsculas
+# tr: Separadas por coma; palabra completa, sin distinguir mayúsculas
+t-a693d298 = Separadas por coma; palabra completa, sin distinguir mayúsculas
+
+# pt: Separados por vírgula; * casa qualquer coisa
+# tr: Separados por coma; * coincide con cualquier cosa
+t-d7f55ee7 = Separados por coma; * coincide con cualquier cosa
+
+# pt: Servidor
+# tr: Servidor
+t-d97bf521 = Servidor
+
+# pt: Seu nome numa mensagem privada
+# tr: Tu nombre en un mensaje privado
+t-e88739d8 = Tu nombre en un mensaje privado
+
+# pt: Seu nome numa sala
+# tr: Tu nombre en una sala
+t-6bae180f = Tu nombre en una sala
+
+# pt: Som nos avisos
+# tr: Sonido en los avisos
+t-0ee51557 = Sonido en los avisos
+
+# pt: Só saem as músicas e o que acompanha o disco (letras, capas, encarte, .cue, .log). Aqui, os nomes que também ficam de fora; * e ? valem qualquer coisa, terminado em \\ é pasta. Vale na próxima leitura das pastas
+# tr: Solo se comparte la música y lo que acompaña al disco (letras, portadas, libreto, .cue, .log). Nombres que se dejan fuera; * y ? valen para cualquier cosa, terminado en \\ es carpeta. Se aplica en la próxima lectura de las carpetas
+t-949c1c12 = Solo se comparte la música y lo que acompaña al disco (letras, portadas, libreto, .cue, .log). Nombres que se dejan fuera; * y ? valen para cualquier cosa, terminado en \ es carpeta. Se aplica en la próxima lectura de las carpetas
+
+# pt: Também no Windows
+# tr: También en Windows
+t-cf692d1a = También en Windows
+
+# pt: Tirar a imagem
+# tr: Quitar la imagen
+t-0249de84 = Quitar la imagen
+
+# pt: Tocando agora (/np)
+# tr: Reproduciendo ahora (/np)
+t-2e565f85 = Reproduciendo ahora (/np)
+
+# pt: Toda mensagem de sala
+# tr: Todo mensaje de sala
+t-2a78b290 = Todo mensaje de sala
+
+# pt: Troca os limites de velocidade pelos de baixo, por exemplo enquanto você joga
+# tr: Cambia los límites de velocidad por los de abajo, por ejemplo mientras juegas
+t-6c13be5d = Cambia los límites de velocidad por los de abajo, por ejemplo mientras juegas
+
+# pt: Um envio novo entrou na fila
+# tr: Un envío nuevo entró en la cola
+t-34026df8 = Un envío nuevo entró en la cola
+
+# pt: Uma porta ou uma faixa; a primeira livre é usada. Vale na próxima conexão
+# tr: Un puerto o un rango; se usa el primero libre. Se aplica en la próxima conexión
+t-32aa4c0b = Un puerto o un rango; se usa el primero libre. Se aplica en la próxima conexión
+
+# pt: Usar o limite alternativo
+# tr: Usar el límite alternativo
+t-5f0f85f2 = Usar el límite alternativo
+
+# pt: Vagas pela banda
+# tr: Espacios por ancho de banda
+t-e2633ac5 = Espacios por ancho de banda
+
+# pt: Vazia. Guarde uma busca com a estrela para ela rodar sozinha
+# tr: Vacía. Guarda una búsqueda con la estrella para que se ejecute sola
+t-2416e2c3 = Vacía. Guarda una búsqueda con la estrella para que se ejecute sola
+
+# pt: Vigiar palavras
+# tr: Vigilar palabras
+t-d41753a5 = Vigilar palabras
+
+# pt: Wishlist encontrou algo
+# tr: La wishlist encontró algo
+t-2ddd5114 = La wishlist encontró algo
+
+# pt: Zeradas {a0}
+# tr: Puestos a cero {a0}
+t-dd91910a = Puestos a cero { $a0 }
+
+# pt: de {a0} · {a1}
+# tr: of {a0} · {a1}
+t-b05f42e6 = of { $a0 } · { $a1 }
+
+# pt: ignorar banir
+# tr: ignorar bloquear
+t-774603bd = ignorar bloquear
+
+# pt: item
+# tr: elemento
+t-9f3833e6 = elemento
+
+# pt: itens
+# tr: elementos
+t-3276e860 = elementos
+
+# pt: {a0}, um buscado a cada {intervalo} min
+# tr: {a0}, uno buscado cada {intervalo} min
+t-fd3014bf = { $a0 }, uno buscado cada { $intervalo } min
+
+# pt: {a0}; o intervalo chega do servidor ao conectar
+# tr: {a0}; el intervalo llega del servidor al conectar
+t-c95c6b26 = { $a0 }; el intervalo llega del servidor al conectar
+
+# pt: {ligados} de {a0} valendo; clique para ligar ou desligar sem apagar
+# tr: {ligados} de {a0} activos; haz clic para activar o desactivar sin borrar
+t-c207ea4e = { $ligados } de { $a0 } activos; haz clic para activar o desactivar sin borrar
+
+# pt: {nome} sumiu do disco; ninguém vê imagem até você escolher outra
+# tr: {nome} desapareció del disco; nadie ve una imagen hasta que elijas otra
+t-c8ce2986 = { $nome } desapareció del disco; nadie ve una imagen hasta que elijas otra
+
+# pt: {nome} · mandada a quem abre o seu perfil
+# tr: {nome} · enviada a quien abre tu perfil
+t-e4e34df8 = { $nome } · enviada a quien abre tu perfil
 
 # pt: "lado b"
 # tr: "cara B"
@@ -13380,10 +14504,6 @@ t-b1bd2cad = Archivos
 # pt: Arquivos compartilhados
 # tr: Archivos compartidos
 t-c72906fb = Archivos compartidos
-
-# pt: Ausente
-# tr: Ausente
-t-cb238758 = Ausente
 
 # pt: BUSCAS RECENTES
 # tr: BÚSQUEDAS RECIENTES
@@ -13509,10 +14629,6 @@ t-a20b526e = Comprobando el espectro…
 # tr: Revisar la red
 t-1eb5bf12 = Revisar la red
 
-# pt: Confiáveis
-# tr: De confianza
-t-a2372d8b = De confianza
-
 # pt: Conta
 # tr: Cuenta
 t-011c7b44 = Cuenta
@@ -13537,13 +14653,13 @@ t-72546ccf = Crear cuenta
 # tr: Crear cuenta en Soulseek
 t-6159a515 = Crear cuenta en Soulseek
 
-# pt: Deixar de ignorar
-# tr: Dejar de ignorar
-t-f55dea07 = Dejar de ignorar
+# pt: Desconectado
+# tr: Desconectado
+t-5f4bc3ab = Desconectado
 
-# pt: Desbanir
-# tr: Desbloquear
-t-dab86653 = Desbloquear
+# pt: Downloads
+# tr: Descargas
+t-539307de = Descargas
 
 # pt: Entra no Soulseek sozinho quando o Audiophile abre
 # tr: Inicia sesión en Soulseek solo cuando Audiophile se abre
@@ -13560,6 +14676,10 @@ t-605bc389 = Iniciar sesión en Soulseek
 # pt: Entre no Soulseek
 # tr: Inicia sesión en Soulseek
 t-61dd763d = Inicia sesión en Soulseek
+
+# pt: Envios
+# tr: Envíos
+t-54073c91 = Envíos
 
 # pt: Envios ao mesmo tempo
 # tr: Envíos simultáneos
@@ -13628,6 +14748,10 @@ t-effff663 = Guardar en la wishlist: se busca sola cada cierto tiempo
 # pt: Guarde o que você procura e não acha: o app busca sozinho e avisa quando aparecer. A estrela numa busca aberta também guarda.
 # tr: Guarda lo que buscas y no encuentras: la app busca sola y avisa cuando aparezca. La estrella en una búsqueda abierta también lo guarda.
 t-6cf9cfdf = Guarda lo que buscas y no encuentras: la app busca sola y avisa cuando aparezca. La estrella en una búsqueda abierta también lo guarda.
+
+# pt: Ignorado
+# tr: Ignorado
+t-2dfb5fda = Ignorado
 
 # pt: Ignorado e banido
 # tr: Ignorado y bloqueado
@@ -13781,6 +14905,10 @@ t-3b05b741 = Los demás encuentran tus archivos cuando buscan
 # tr: Dejar de compartir
 t-d0cc202e = Dejar de compartir
 
+# pt: Pasta dos downloads
+# tr: Carpeta de descargas
+t-d3ee09e7 = Carpeta de descargas
+
 # pt: Pasta restrita: o usuário só libera para amigos; o pedido pode ser recusado.
 # tr: Carpeta restringida: el usuario solo la comparte con amigos; la solicitud puede ser rechazada.
 t-d645488f = Carpeta restringida: el usuario solo la comparte con amigos; la solicitud puede ser rechazada.
@@ -13792,6 +14920,10 @@ t-338941d5 = Carpeta sin archivos
 # pt: Pausadas: as suas buscas voltaram vazias depois de terem achado coisas, sinal de que o servidor está segurando as buscas desta conta. Elas voltam sozinhas quando uma busca sua achar algo.
 # tr: Pausadas: tus búsquedas volvieron vacías después de haber encontrado cosas, señal de que el servidor está reteniendo las búsquedas de esta cuenta. Se reanudan solas cuando una de tus búsquedas encuentre algo.
 t-44e15860 = Pausadas: tus búsquedas volvieron vacías después de haber encontrado cosas, señal de que el servidor está reteniendo las búsquedas de esta cuenta. Se reanudan solas cuando una de tus búsquedas encuentre algo.
+
+# pt: Pausado
+# tr: Pausado
+t-a865c690 = Pausado
 
 # pt: Pausar tudo
 # tr: Pausar todo
@@ -14113,693 +15245,453 @@ t-d19e3902 = { $fila } en la cola
 # tr: {texto} · ausente
 t-c123bd1f = { $texto } · ausente
 
-# pt: 0 h
-# tr: 0 h
-t-ada3d32f = 0 h
-
-# pt: 1 h
-# tr: 1 h
-t-3f5aa514 = 1 h
-
-# pt: 10 GB
-# tr: 10 GB
-t-85c0aa89 = 10 GB
-
-# pt: 15 min
-# tr: 15 min
-t-f7ce4dcb = 15 min
-
-# pt: 150 KiB/s
-# tr: 150 KiB/s
-t-7a765bb5 = 150 KiB/s
-
-# pt: 18 h
-# tr: 18 h
-t-e29b4be4 = 18 h
-
-# pt: 2 GB
-# tr: 2 GB
-t-899e590e = 2 GB
-
-# pt: 2 MiB/s
-# tr: 2 MiB/s
-t-79a593cf = 2 MiB/s
-
-# pt: 25 KiB/s
-# tr: 25 KiB/s
-t-45f15bf0 = 25 KiB/s
-
-# pt: 30 min
-# tr: 30 min
-t-e1cd9076 = 30 min
-
-# pt: 5 min
-# tr: 5 min
-t-af91da8c = 5 min
-
-# pt: 50 GB
-# tr: 50 GB
-t-62c6f705 = 50 GB
-
-# pt: 50 KiB/s
-# tr: 50 KiB/s
-t-bdf292f0 = 50 KiB/s
-
-# pt: 500 KiB/s
-# tr: 500 KiB/s
-t-328f6ee0 = 500 KiB/s
-
-# pt: 500 MB
-# tr: 500 MB
-t-9980b9df = 500 MB
-
-# pt: Aceitar arquivos mandados
-# tr: Aceptar archivos enviados
-t-538fa569 = Aceptar archivos enviados
-
-# pt: Aceitar convites para salas privadas
-# tr: Aceptar invitaciones a salas privadas
-t-b84ef7f7 = Aceptar invitaciones a salas privadas
-
-# pt: Agora sairia: {a0}
-# tr: Ahora saldría: {a0}
-t-6ebe4c6d = Ahora saldría: { $a0 }
-
-# pt: Alguém pediu um arquivo seu
-# tr: Alguien pidió un archivo tuyo
-t-c2790066 = Alguien pidió un archivo tuyo
-
-# pt: Além do seu nome, estas palavras destacam a mensagem e avisam
-# tr: Además de tu nombre, estas palabras resaltan el mensaje y avisan
-t-720e0f58 = Además de tu nombre, estas palabras resaltan el mensaje y avisan
-
-# pt: Amigos sem limite de velocidade
-# tr: Amigos sin límite de velocidad
-t-f30cbda1 = Amigos sin límite de velocidad
-
-# pt: Ao terminar um arquivo
-# tr: Al terminar un archivo
-t-fbe13036 = Al terminar un archivo
-
-# pt: Ao terminar uma pasta
-# tr: Al terminar una carpeta
-t-51a283cb = Al terminar una carpeta
-
-# pt: Aparece para quem abre o seu perfil. Enter ou sair do campo grava
-# tr: Se muestra a quien abre tu perfil. Enter o salir del campo lo guarda
-t-f4fff26d = Se muestra a quien abre tu perfil. Enter o salir del campo lo guarda
-
-# pt: Aparecem quando a busca está vazia
-# tr: Aparecen cuando la búsqueda está vacía
-t-3f3e7c79 = Aparecen cuando la búsqueda está vacía
-
-# pt: Arquivo baixado
-# tr: Archivo descargado
-t-18035256 = Archivo descargado
-
-# pt: Arquivos de fora dessa turma são recusados
-# tr: Los archivos de fuera de ese grupo se rechazan
-t-5cf60df8 = Los archivos de fuera de ese grupo se rechazan
-
-# pt: Arquivos novos aparecem para os outros sem você pedir
-# tr: Los archivos nuevos aparecen para los demás sin que lo pidas
-t-76c2a1b0 = Los archivos nuevos aparecen para los demás sin que lo pidas
-
-# pt: Arquivos que o dono só libera para amigos dele aparecem com um cadeado
-# tr: Los archivos que el dueño solo comparte con sus amigos aparecen con un candado
-t-b1744393 = Los archivos que el dueño solo comparte con sus amigos aparecen con un candado
-
-# pt: Arquivos que outras pessoas mandam para você
-# tr: Archivos que otras personas te envían
-t-5471f7cd = Archivos que otras personas te envían
-
-# pt: As que estavam abertas voltam no próximo login
-# tr: Las que estaban abiertas vuelven en el próximo inicio de sesión
-t-e4a51c95 = Las que estaban abiertas vuelven en el próximo inicio de sesión
-
-# pt: Ausente porque ficou parado; volta sozinho quando você mexer no app
-# tr: Ausente porque estuvo inactivo; vuelve solo cuando uses la app
-t-c7cd717c = Ausente porque estuvo inactivo; vuelve solo cuando uses la app
-
-# pt: Banda para novas vagas
-# tr: Ancho de banda para nuevos espacios
-t-f45fad58 = Ancho de banda para nuevos espacios
-
-# pt: Banido: não baixa de você
-# tr: Bloqueado: no descarga de ti
-t-5d3e47c2 = Bloqueado: no descarga de ti
-
-# pt: Banir
-# tr: Bloquear
-t-92d7eb7d = Bloquear
-
-# pt: Bloquear alguém
-# tr: Bloquear a alguien
-t-2b065b3e = Bloquear a alguien
-
-# pt: Bloquear países
-# tr: Bloquear países
-t-132bde82 = Bloquear países
-
-# pt: Busca
-# tr: Búsqueda
-t-316f413d = Búsqueda
-
-# pt: Buscas curtas demais
-# tr: Búsquedas demasiado cortas
-t-5e701d21 = Búsquedas demasiado cortas
-
-# pt: Buscas dos outros com menos letras que isto são ignoradas
-# tr: Las búsquedas de otros con menos letras que esto se ignoran
-t-82ea86ec = Las búsquedas de otros con menos letras que esto se ignoran
-
-# pt: Cada arquivo que termina
-# tr: Cada archivo que termina
-t-13e6c824 = Cada archivo que termina
-
-# pt: Cada download e envio terminado vira uma linha em transferencias.log
-# tr: Cada descarga y envío terminado se convierte en una línea en transferencias.log
-t-ed650a36 = Cada descarga y envío terminado se convierte en una línea en transferencias.log
-
-# pt: Contagem
-# tr: Conteo
-t-30d91d1b = Conteo
-
-# pt: Contando desde que o Soulseek foi ligado aqui
-# tr: Contando desde que se activó Soulseek aquí
-t-bd77ea8f = Contando desde que se activó Soulseek aquí
-
-# pt: Códigos ISO de duas letras, separados por vírgula
-# tr: Códigos ISO de dos letras, separados por coma
-t-db2a844e = Códigos ISO de dos letras, separados por coma
-
-# pt: De quantos começaram, e o tamanho
-# tr: De cuántos empezaron, y el tamaño
-t-b24322e0 = De cuántos empezaron, y el tamaño
-
-# pt: Depois de um tempo sem mexer no Audiophile
-# tr: Después de un tiempo sin tocar Audiophile
-t-ab2e7392 = Después de un tiempo sin tocar Audiophile
-
-# pt: Depois disso, os que chegam são descartados
-# tr: Después de eso, los que lleguen se descartan
-t-71988370 = Después de eso, los que lleguen se descartan
-
-# pt: Descrição
-# tr: Descripción
-t-caf53706 = Descripción
-
-# pt: Desligado, cada pessoa recebe um arquivo por vez, em rodízio (mais justo)
-# tr: Desactivado, cada persona recibe un archivo por vez, en rotación (más justo)
-t-4ea8a2e3 = Desactivado, cada persona recibe un archivo por vez, en rotación (más justo)
-
-# pt: Desligado, convites são recusados sem aviso
-# tr: Desactivado, las invitaciones se rechazan sin aviso
-t-d023da14 = Desactivado, las invitaciones se rechazan sin aviso
-
-# pt: Dizer o motivo a quem está banido
-# tr: Decir el motivo a quien está bloqueado
-t-18169970 = Decir el motivo a quien está bloqueado
-
-# pt: Downloads concluídos
-# tr: Descargas completadas
-t-4df69c76 = Descargas completadas
-
-# pt: Downloads no limite alternativo
-# tr: Descargas con el límite alternativo
-t-abd817a8 = Descargas con el límite alternativo
-
-# pt: Em inglês chega a mais gente
-# tr: En inglés llega a más gente
-t-468a7fd3 = En inglés llega a más gente
-
-# pt: Em vez de um número fixo, abre vagas enquanto o envio total estiver abaixo do valor
-# tr: En lugar de un número fijo, abre espacios mientras el envío total esté por debajo del valor
-t-cf71fd43 = En lugar de un número fijo, abre espacios mientras el envío total esté por debajo del valor
-
-# pt: Endereço e porta. Vale na próxima conexão
-# tr: Dirección y puerto. Se aplica en la próxima conexión
-t-3f73580c = Dirección y puerto. Se aplica en la próxima conexión
-
-# pt: Envio total abaixo disto abre mais uma vaga
-# tr: Un envío total por debajo de esto abre un espacio más
-t-1a5bddd3 = Un envío total por debajo de esto abre un espacio más
-
-# pt: Envios concluídos
-# tr: Envíos completados
-t-cf9ba9b1 = Envíos completados
-
-# pt: Envios no limite alternativo
-# tr: Envíos con el límite alternativo
-t-409b4773 = Envíos con el límite alternativo
-
-# pt: Esconder
-# tr: Ocultar
-t-90fbea62 = Ocultar
-
-# pt: Escreva /np numa conversa. $t título, $a artista, $b álbum, $y ano, $l duração
-# tr: Escribe /np en un chat. $t título, $a artista, $b álbum, $y año, $l duración
-t-cb31a5d2 = Escribe /np en un chat. $t título, $a artista, $b álbum, $y año, $l duración
-
-# pt: Explicar o bloqueio por país
-# tr: Explicar el bloqueo por país
-t-5144e4bf = Explicar el bloqueo por país
-
-# pt: Ficar ausente sozinho
-# tr: Ponerse ausente automáticamente
-t-1960b5e3 = Ponerse ausente automáticamente
-
-# pt: Fila em ordem de chegada
-# tr: Cola por orden de llegada
-t-b9b046c0 = Cola por orden de llegada
-
-# pt: Fila por pessoa: arquivos
-# tr: Cola por persona: archivos
-t-e0404bd1 = Cola por persona: archivos
-
-# pt: Fila por pessoa: tamanho
-# tr: Cola por persona: tamaño
-t-9194478f = Cola por persona: tamaño
-
-# pt: Fora dessa turma, os pedidos são recusados com um aviso
-# tr: Fuera de ese grupo, las solicitudes se rechazan con un aviso
-t-5270c870 = Fuera de ese grupo, las solicitudes se rechazan con un aviso
-
-# pt: Gravar (Enter)
-# tr: Guardar (Enter)
-t-64da1301 = Guardar (Enter)
-
-# pt: Guardar as buscas recentes
-# tr: Guardar las búsquedas recientes
-t-03f16e45 = Guardar las búsquedas recientes
-
-# pt: Guardar as conversas privadas
-# tr: Guardar los chats privados
-t-7404324b = Guardar los chats privados
-
-# pt: Guardar as salas
-# tr: Guardar las salas
-t-4e3bc08f = Guardar las salas
-
-# pt: Histórico ao abrir uma conversa
-# tr: Historial al abrir un chat
-t-9a43d676 = Historial al abrir un chat
-
-# pt: Histórico ao abrir uma sala
-# tr: Historial al abrir una sala
-t-095d8890 = Historial al abrir una sala
-
-# pt: Hora da leitura
-# tr: Hora de lectura
-t-37fd1b20 = Hora de lectura
-
-# pt: IP local
-# tr: IP local
-t-59f1621f = IP local
-
-# pt: IPs bloqueados
-# tr: IP bloqueadas
-t-766af978 = IP bloqueadas
-
-# pt: IPs ignorados
-# tr: IP ignoradas
-t-fe484529 = IP ignoradas
-
-# pt: Ignorado: mensagens e buscas somem
-# tr: Ignorado: los mensajes y búsquedas desaparecen
-t-116b2d1c = Ignorado: los mensajes y búsquedas desaparecen
-
-# pt: Ignorar
-# tr: Ignorar
-t-39810ce7 = Ignorar
-
-# pt: Ignorar some com mensagens e buscas da pessoa; banir impede que ela baixe de você
-# tr: Ignorar oculta los mensajes y búsquedas de la persona; bloquear le impide descargar de ti
-t-7ea04914 = Ignorar oculta los mensajes y búsquedas de la persona; bloquear le impide descargar de ti
-
-# pt: Imagem
-# tr: Imagen
-t-25ec69d5 = Imagen
-
-# pt: KiB/s, somando todos os downloads
-# tr: KiB/s, sumando todas las descargas
-t-71a10e7a = KiB/s, sumando todas las descargas
-
-# pt: KiB/s, somando todos os envios
-# tr: KiB/s, sumando todos los envíos
-t-7424dadd = KiB/s, sumando todos los envíos
-
-# pt: Ler as pastas todo dia
-# tr: Leer las carpetas cada día
-t-2329f1e6 = Leer las carpetas cada día
-
-# pt: Limite por envio
-# tr: Límite por envío
-t-17756815 = Límite por envío
-
-# pt: Linhas lidas do arquivo
-# tr: Líneas leídas del archivo
-t-81d2a6f1 = Líneas leídas del archivo
-
-# pt: Mandada uma vez para cada pessoa que escrever enquanto você está ausente (vazio: nenhuma)
-# tr: Se envía una vez a cada persona que escriba mientras estás ausente (vacío: ninguno)
-t-8bf8535c = Se envía una vez a cada persona que escriba mientras estás ausente (vacío: ninguno)
-
-# pt: Mandado a quem tenta baixar
-# tr: Se envía a quien intenta descargar
-t-4bed3671 = Se envía a quien intenta descargar
-
-# pt: Mensagem privada
-# tr: Mensaje privado
-t-33b0d6d1 = Mensaje privado
-
-# pt: Mensagens e buscas destes IPs não chegam
-# tr: Los mensajes y búsquedas de estas IP no llegan
-t-9842d302 = Los mensajes y búsquedas de estas IP no llegan
-
-# pt: Mesmo com o aviso de mensagem desligado
-# tr: Aunque el aviso de mensaje esté desactivado
-t-8fe87518 = Aunque el aviso de mensaje esté desactivado
-
-# pt: Mostrar resultados privados
-# tr: Mostrar resultados privados
-t-fd3e6e93 = Mostrar resultados privados
-
-# pt: Motivo
-# tr: Motivo
-t-8a089ae5 = Motivo
-
-# pt: Motivo do bloqueio por país
-# tr: Motivo del bloqueo por país
-t-93e49f1b = Motivo del bloqueo por país
-
-# pt: Máximo de arquivos por resposta a uma busca dos outros
-# tr: Máximo de archivos por respuesta a una búsqueda de otros
-t-6342f190 = Máximo de archivos por respuesta a una búsqueda de otros
-
-# pt: Nenhum padrão ainda: ligue os filtros em Downloads e escreva os padrões
-# tr: Aún no hay patrones: activa los filtros en Descargas y escribe los patrones
-t-9d321dec = Aún no hay patrones: activa los filtros en Descargas y escribe los patrones
-
-# pt: Nenhuma conexão com estes IPs
-# tr: Ninguna conexión con estas IP
-t-d29cd4e6 = Ninguna conexión con estas IP
-
-# pt: Nenhuma. PNG, JPG, GIF ou WebP de até 4 MB
-# tr: Ninguna. PNG, JPG, GIF o WebP de hasta 4 MB
-t-b3b4e3e0 = Ninguna. PNG, JPG, GIF o WebP de hasta 4 MB
-
-# pt: Ninguém
-# tr: Nadie
-t-5f16dcb5 = Nadie
-
-# pt: No horário do computador
-# tr: En la hora del equipo
-t-7e3129d6 = En la hora del equipo
-
-# pt: Num arquivo por pessoa, na pasta de dados (o formato do Nicotine+)
-# tr: En un archivo por persona, en la carpeta de datos (el formato de Nicotine+)
-t-bff69567 = En un archivo por persona, en la carpeta de datos (el formato de Nicotine+)
-
-# pt: Num arquivo por sala
-# tr: En un archivo por sala
-t-03001780 = En un archivo por sala
-
-# pt: Não baixar certos arquivos
-# tr: No descargar ciertos archivos
-t-7e7358ff = No descargar ciertos archivos
-
-# pt: Não compartilhar
-# tr: No compartir
-t-169febec = No compartir
-
-# pt: O limite de envio não vale para eles
-# tr: El límite de envío no vale para ellos
-t-645b84d6 = El límite de envío no vale para ellos
-
-# pt: O limite vale para cada envio, não para a soma deles
-# tr: El límite vale para cada envío, no para la suma de ellos
-t-13888167 = El límite vale para cada envío, no para la suma de ellos
-
-# pt: O mesmo, com $ sendo a pasta
-# tr: Lo mismo, con $ siendo la carpeta
-t-edb64a21 = Lo mismo, con $ siendo la carpeta
-
-# pt: O total que uma pessoa pode deixar esperando
-# tr: El total que una persona puede dejar en espera
-t-4d60094b = El total que una persona puede dejar en espera
-
-# pt: Onde os downloads ficam enquanto não terminam
-# tr: Dónde quedan las descargas mientras no terminan
-t-66fd9d6d = Dónde quedan las descargas mientras no terminan
-
-# pt: Opções avançadas
-# tr: Opciones avanzadas
-t-6cec3dc3 = Opciones avanzadas
-
-# pt: Os avisos abaixo tocam um sino com o Soulseek ou a Comunidade na frente e a música parada
-# tr: Los avisos de abajo suenan con una campana con Soulseek o la Comunidad al frente y la música parada
-t-36b08b4a = Los avisos de abajo suenan con una campana con Soulseek o la Comunidad al frente y la música parada
-
-# pt: Os outros veem que você saiu; mensagens recebem a resposta automática
-# tr: Los demás ven que te fuiste; los mensajes reciben la respuesta automática
-t-2951e1aa = Los demás ven que te fuiste; los mensajes reciben la respuesta automática
-
-# pt: Ou uma palavra vigiada
-# tr: O una palabra vigilada
-t-c169e4cc = O una palabra vigilada
-
-# pt: Outros podem mandar arquivos direto para a pasta de recebidos
-# tr: Otros pueden enviar archivos directamente a la carpeta de recibidos
-t-523ea5d3 = Otros pueden enviar archivos directamente a la carpeta de recibidos
-
-# pt: Padrões
-# tr: Patrones
-t-55542a28 = Patrones
-
-# pt: Padrões do filtro de download
-# tr: Patrones del filtro de descarga
-t-8f1f7d8c = Patrones del filtro de descarga
-
-# pt: Palavras vigiadas
-# tr: Palabras vigiladas
-t-c02b26d7 = Palabras vigiladas
-
-# pt: Para quem tem mais de uma rede (VPN, cabo e Wi-Fi). Vazio: o Windows escolhe
-# tr: Para quien tiene más de una red (VPN, cable y Wi-Fi). Vacío: Windows elige
-t-48487750 = Para quien tiene más de una red (VPN, cable y Wi-Fi). Vacío: Windows elige
-
-# pt: Pasta dos incompletos
-# tr: Carpeta de incompletos
-t-e8b6d1a1 = Carpeta de incompletos
-
-# pt: Pasta dos recebidos
-# tr: Carpeta de recibidos
-t-cf91974c = Carpeta de recibidos
-
-# pt: Pastas inteiras chegam sem o que casar com os padrões abaixo
-# tr: Las carpetas enteras llegan sin lo que coincida con los patrones de abajo
-t-dc5f17b6 = Las carpetas enteras llegan sin lo que coincida con los patrones de abajo
-
-# pt: Países
-# tr: Países
-t-fee89a43 = Países
-
-# pt: Pedidos acima disto são recusados (amigos não têm limite)
-# tr: Las solicitudes por encima de esto se rechazan (los amigos no tienen límite)
-t-bbddcabc = Las solicitudes por encima de esto se rechazan (los amigos no tienen límite)
-
-# pt: Perfil
-# tr: Perfil
-t-f48bbe83 = Perfil
-
-# pt: Pessoas bloqueadas
-# tr: Personas bloqueadas
-t-70f98b86 = Personas bloqueadas
-
-# pt: Pode ser muita coisa em salas cheias
-# tr: Puede ser mucho en salas llenas
-t-3f3e07a1 = Puede ser mucho en salas llenas
-
-# pt: Portas de escuta
-# tr: Puertos de escucha
-t-1af63008 = Puertos de escucha
-
-# pt: Quando a janela não está na frente; clicar na notificação abre a conversa
-# tr: Cuando la ventana no está al frente; al hacer clic en la notificación se abre el chat
-t-da9f8dab = Cuando la ventana no está al frente; al hacer clic en la notificación se abre el chat
-
-# pt: Quando a pasta inteira termina
-# tr: Cuando termina la carpeta entera
-t-5c38e567 = Cuando termina la carpeta entera
-
-# pt: Quando você não está olhando a conversa
-# tr: Cuando no estás mirando el chat
-t-6a711b46 = Cuando no estás mirando el chat
-
-# pt: Quem está num país bloqueado recebe o motivo abaixo
-# tr: Quien está en un país bloqueado recibe el motivo de abajo
-t-766b079c = Quien está en un país bloqueado recibe el motivo de abajo
-
-# pt: Quem pode baixar de você
-# tr: Quién puede descargar de ti
-t-27429782 = Quién puede descargar de ti
-
-# pt: Quem pode mandar
-# tr: Quién puede enviar
-t-4f3cc06c = Quién puede enviar
-
-# pt: Quem se conecta de um país da lista é tratado como banido (pelo IP)
-# tr: Quien se conecta desde un país de la lista se trata como bloqueado (por IP)
-t-364e9665 = Quien se conecta desde un país de la lista se trata como bloqueado (por IP)
-
-# pt: Reabrir as conversas privadas
-# tr: Reabrir los chats privados
-t-54e90602 = Reabrir los chats privados
-
-# pt: Rede, pastas internas, listas de IPs e limites alternativos. Quase ninguém precisa mexer aqui.
-# tr: Red, carpetas internas, listas de IP y límites alternativos. Casi nadie necesita tocar esto.
-t-aba9c9df = Red, carpetas internas, listas de IP y límites alternativos. Casi nadie necesita tocar esto.
-
-# pt: Registrar transferências
-# tr: Registrar transferencias
-t-3e81d474 = Registrar transferencias
-
-# pt: Resposta automática
-# tr: Respuesta automática
-t-a46cca7f = Respuesta automática
-
-# pt: Resultados guardados por busca
-# tr: Resultados guardados por búsqueda
-t-266285ba = Resultados guardados por búsqueda
-
-# pt: Resultados novos para um item guardado
-# tr: Resultados nuevos para un elemento guardado
-t-1d9c300e = Resultados nuevos para un elemento guardado
-
-# pt: Resultados que você manda
-# tr: Resultados que envías
-t-e809f478 = Resultados que envías
-
-# pt: Roda este programa; $ vira o caminho do arquivo. Sem shell: só o programa e os argumentos
-# tr: Ejecuta este programa; $ se convierte en la ruta del archivo. Sin shell: solo el programa y los argumentos
-t-a6d4c5e2 = Ejecuta este programa; $ se convierte en la ruta del archivo. Sin shell: solo el programa y los argumentos
-
-# pt: Senão, o pedido só é recusado
-# tr: Si no, la solicitud solo se rechaza
-t-7d2e9f91 = Si no, la solicitud solo se rechaza
-
-# pt: Separadas por vírgula; palavra inteira, sem diferença de maiúsculas
-# tr: Separadas por coma; palabra completa, sin distinguir mayúsculas
-t-a693d298 = Separadas por coma; palabra completa, sin distinguir mayúsculas
-
-# pt: Separados por vírgula; * casa qualquer coisa
-# tr: Separados por coma; * coincide con cualquier cosa
-t-d7f55ee7 = Separados por coma; * coincide con cualquier cosa
-
-# pt: Servidor
-# tr: Servidor
-t-d97bf521 = Servidor
-
-# pt: Seu nome numa mensagem privada
-# tr: Tu nombre en un mensaje privado
-t-e88739d8 = Tu nombre en un mensaje privado
-
-# pt: Seu nome numa sala
-# tr: Tu nombre en una sala
-t-6bae180f = Tu nombre en una sala
-
-# pt: Som nos avisos
-# tr: Sonido en los avisos
-t-0ee51557 = Sonido en los avisos
-
-# pt: Só saem as músicas e o que acompanha o disco (letras, capas, encarte, .cue, .log). Aqui, os nomes que também ficam de fora; * e ? valem qualquer coisa, terminado em \\ é pasta. Vale na próxima leitura das pastas
-# tr: Solo se comparte la música y lo que acompaña al disco (letras, portadas, libreto, .cue, .log). Nombres que se dejan fuera; * y ? valen para cualquier cosa, terminado en \\ es carpeta. Se aplica en la próxima lectura de las carpetas
-t-949c1c12 = Solo se comparte la música y lo que acompaña al disco (letras, portadas, libreto, .cue, .log). Nombres que se dejan fuera; * y ? valen para cualquier cosa, terminado en \ es carpeta. Se aplica en la próxima lectura de las carpetas
-
-# pt: Também no Windows
-# tr: También en Windows
-t-cf692d1a = También en Windows
-
-# pt: Tirar a imagem
-# tr: Quitar la imagen
-t-0249de84 = Quitar la imagen
-
-# pt: Tocando agora (/np)
-# tr: Reproduciendo ahora (/np)
-t-2e565f85 = Reproduciendo ahora (/np)
-
-# pt: Toda mensagem de sala
-# tr: Todo mensaje de sala
-t-2a78b290 = Todo mensaje de sala
-
-# pt: Troca os limites de velocidade pelos de baixo, por exemplo enquanto você joga
-# tr: Cambia los límites de velocidad por los de abajo, por ejemplo mientras juegas
-t-6c13be5d = Cambia los límites de velocidad por los de abajo, por ejemplo mientras juegas
-
-# pt: Um envio novo entrou na fila
-# tr: Un envío nuevo entró en la cola
-t-34026df8 = Un envío nuevo entró en la cola
-
-# pt: Uma porta ou uma faixa; a primeira livre é usada. Vale na próxima conexão
-# tr: Un puerto o un rango; se usa el primero libre. Se aplica en la próxima conexión
-t-32aa4c0b = Un puerto o un rango; se usa el primero libre. Se aplica en la próxima conexión
-
-# pt: Usar o limite alternativo
-# tr: Usar el límite alternativo
-t-5f0f85f2 = Usar el límite alternativo
-
-# pt: Vagas pela banda
-# tr: Espacios por ancho de banda
-t-e2633ac5 = Espacios por ancho de banda
-
-# pt: Vazia. Guarde uma busca com a estrela para ela rodar sozinha
-# tr: Vacía. Guarda una búsqueda con la estrella para que se ejecute sola
-t-2416e2c3 = Vacía. Guarda una búsqueda con la estrella para que se ejecute sola
-
-# pt: Vigiar palavras
-# tr: Vigilar palabras
-t-d41753a5 = Vigilar palabras
-
-# pt: Zeradas {a0}
-# tr: Puestos a cero {a0}
-t-dd91910a = Puestos a cero { $a0 }
-
-# pt: de {a0} · {a1}
-# tr: of {a0} · {a1}
-t-b05f42e6 = of { $a0 } · { $a1 }
-
-# pt: ignorar banir
-# tr: ignorar bloquear
-t-774603bd = ignorar bloquear
-
-# pt: item
-# tr: elemento
-t-9f3833e6 = elemento
-
-# pt: itens
-# tr: elementos
-t-3276e860 = elementos
-
-# pt: {a0}, um buscado a cada {intervalo} min
-# tr: {a0}, uno buscado cada {intervalo} min
-t-fd3014bf = { $a0 }, uno buscado cada { $intervalo } min
-
-# pt: {a0}; o intervalo chega do servidor ao conectar
-# tr: {a0}; el intervalo llega del servidor al conectar
-t-c95c6b26 = { $a0 }; el intervalo llega del servidor al conectar
-
-# pt: {ligados} de {a0} valendo; clique para ligar ou desligar sem apagar
-# tr: {ligados} de {a0} activos; haz clic para activar o desactivar sin borrar
-t-c207ea4e = { $ligados } de { $a0 } activos; haz clic para activar o desactivar sin borrar
-
-# pt: {nome} sumiu do disco; ninguém vê imagem até você escolher outra
-# tr: {nome} desapareció del disco; nadie ve una imagen hasta que elijas otra
-t-c8ce2986 = { $nome } desapareció del disco; nadie ve una imagen hasta que elijas otra
-
-# pt: {nome} · mandada a quem abre o seu perfil
-# tr: {nome} · enviada a quien abre tu perfil
-t-e4e34df8 = { $nome } · enviada a quien abre tu perfil
+# pt:  · faltam {a0}
+# tr:  · faltan {a0}
+t-1dc2fe6a = {""} · faltan { $a0 }
+
+# pt: 01 Abertura.flac
+# tr: 01 Apertura.flac
+t-172ab6e0 = 01 Apertura.flac
+
+# pt: 02 Céu de Inverno.flac
+# tr: 02 Cielo de invierno.flac
+t-4b7e8ad9 = 02 Cielo de invierno.flac
+
+# pt: 03 Ruas Molhadas.flac
+# tr: 03 Calles mojadas.flac
+t-85465486 = 03 Calles mojadas.flac
+
+# pt: 04 Distância.flac
+# tr: 04 Distancia.flac
+t-a2112d3d = 04 Distancia.flac
+
+# pt: 05 Farol.flac
+# tr: 05 Faro.flac
+t-8d5d7ab4 = 05 Faro.flac
+
+# pt: Algo no espectro não parece sem perda
+# tr: Algo en el espectro no parece sin pérdida
+t-b67df90a = Algo en el espectro no parece sin pérdida
+
+# pt: Artista, álbum, faixa…
+# tr: Artista, álbum, pista…
+t-a8693280 = Artista, álbum, pista…
+
+# pt: As buscas voltaram a achar resultados. As automáticas seguem.
+# tr: Las búsquedas volvieron a encontrar resultados. Las automáticas siguen.
+t-a0d3fbf0 = Las búsquedas volvieron a encontrar resultados. Las automáticas siguen.
+
+# pt: As portas do Soulseek estão ocupadas, e o {programa} está aberto. Feche-o e conecte de novo, ou troque a faixa de portas nas configurações.
+# tr: Los puertos de Soulseek están ocupados y {programa} está abierto. Ciérralo y vuelve a conectarte, o cambia el rango de puertos en los ajustes.
+t-508a9411 = Los puertos de Soulseek están ocupados y { $programa } está abierto. Ciérralo y vuelve a conectarte, o cambia el rango de puertos en los ajustes.
+
+# pt: BR
+# tr: BR
+t-2edd7375 = BR
+
+# pt: Baixado: {nome}
+# tr: Descargado: {nome}
+t-600a42b0 = Descargado: { $nome }
+
+# pt: Baixando {nome} de {usuario}
+# tr: Descargando {nome} de {usuario}
+t-1b5a71f3 = Descargando { $nome } de { $usuario }
+
+# pt: Baixando {nome} de {u}
+# tr: Descargando {nome} de {u}
+t-173dc0d2 = Descargando { $nome } de { $u }
+
+# pt: Bitrate
+# tr: Bitrate
+t-478b4312 = Bitrate
+
+# pt: Busca testada: a rede do Soulseek está respondendo ✓
+# tr: Búsqueda probada: la red de Soulseek está respondiendo ✓
+t-310730a4 = Búsqueda probada: la red de Soulseek está respondiendo ✓
+
+# pt: Buscas novas começam sem filtros
+# tr: Las búsquedas nuevas empiezan sin filtros
+t-dc3efa23 = Las búsquedas nuevas empiezan sin filtros
+
+# pt: Caiu ({motivo}); tenta de novo em {segundos} s
+# tr: Se cayó ({motivo}); se reintenta en {segundos} s
+t-86c8b1e9 = Se cayó ({ $motivo }); se reintenta en { $segundos } s
+
+# pt: Coleção em FLAC, quase tudo rip próprio de CD. Peça com calma; tenho 3 vagas.
+# tr: Colección en FLAC, casi todo rip propio de CD. Pide con calma; tengo 3 espacios.
+t-dd774180 = Colección en FLAC, casi todo rip propio de CD. Pide con calma; tengo 3 espacios.
+
+# pt: Com
+# tr: Con
+t-54186a7e = Con
+
+# pt: Compartilhada
+# tr: Compartida
+t-7e44145e = Compartida
+
+# pt: Compartilhar no Soulseek
+# tr: Compartir en Soulseek
+t-339d5883 = Compartir en Soulseek
+
+# pt: Concluído · {a0}
+# tr: Completada · {a0}
+t-79854d1c = Completada · { $a0 }
+
+# pt: Concluído · {a0} · média {a1}
+# tr: Completada · {a0} · media {a1}
+t-24e79194 = Completada · { $a0 } · media { $a1 }
+
+# pt: Conectado ao Soulseek como {usuario}
+# tr: Conectado a Soulseek como {usuario}
+t-556dff8e = Conectado a Soulseek como { $usuario }
+
+# pt: Conectando…
+# tr: Conectando…
+t-c432606d = Conectando…
+
+# pt: Conecte ao Soulseek para buscar.
+# tr: Conéctate a Soulseek para buscar.
+t-73b4d741 = Conéctate a Soulseek para buscar.
+
+# pt: Conferindo a conta {usuario}…
+# tr: Verificando la cuenta {usuario}…
+t-b1fc4f48 = Verificando la cuenta { $usuario }…
+
+# pt: Conta ativa na rede ✓
+# tr: Cuenta activa en la red ✓
+t-737f1167 = Cuenta activa en la red ✓
+
+# pt: Corte em {a0}: pode ter vindo de um MP3 ou AAC
+# tr: Corte en {a0}: puede venir de un MP3 o AAC
+t-dfe6199e = Corte en { $a0 }: puede venir de un MP3 o AAC
+
+# pt: Corte em {a0}: é um arquivo com perdas convertido para FLAC
+# tr: Corte en {a0}: es un archivo con pérdida convertido a FLAC
+t-7d430469 = Corte en { $a0 }: es un archivo con pérdida convertido a FLAC
+
+# pt: Curto ou silencioso demais para julgar
+# tr: Demasiado corto o silencioso para juzgar
+t-e6edaeb2 = Demasiado corto o silencioso para juzgar
+
+# pt: Digite um pouco mais para buscar.
+# tr: Escribe un poco más para buscar.
+t-c0b93589 = Escribe un poco más para buscar.
+
+# pt: Download concluído
+# tr: Descarga completada
+t-cf1d1440 = Descarga completada
+
+# pt: Escreva o nome do usuário no campo ao lado.
+# tr: Escribe el nombre del usuario en el campo de al lado.
+t-37bdea2f = Escribe el nombre del usuario en el campo de al lado.
+
+# pt: Esse nome já tem dono: escolha outro, ou digite a senha dessa conta
+# tr: Este nombre ya tiene dueño: elige otro o escribe la contraseña de esa cuenta
+t-ff934879 = Este nombre ya tiene dueño: elige otro o escribe la contraseña de esa cuenta
+
+# pt: Estes filtros valem para toda busca nova
+# tr: Estos filtros valen para toda búsqueda nueva
+t-68c5d5fb = Estos filtros valen para toda búsqueda nueva
+
+# pt: FLAC falso
+# tr: FLAC falso
+t-57958162 = FLAC falso
+
+# pt: FLAC falso: {nome}. {a0}
+# tr: FLAC falso: {nome}. {a0}
+t-5a7aa602 = FLAC falso: { $nome }. { $a0 }
+
+# pt: GB
+# tr: GB
+t-5cd0efec = GB
+
+# pt: Música
+# tr: Música
+t-1cbe5f71 = Música
+
+# pt: Música\\Banda Exemplo
+# tr: Música\\Banda Ejemplo
+t-e48efbd3 = Música\Banda Ejemplo
+
+# pt: Música\\Banda Exemplo\\2019 - Disco Exemplo
+# tr: Música\\Banda Ejemplo\\2019 - Disco Ejemplo
+t-5d7ad198 = Música\Banda Ejemplo\2019 - Disco Ejemplo
+
+# pt: Música\\Banda Exemplo\\2019 - Disco Exemplo\\
+# tr: Música\\Banda Ejemplo\\2019 - Disco Ejemplo\\
+t-ec58378c = Música\Banda Ejemplo\2019 - Disco Ejemplo\
+
+# pt: Música\\Banda Exemplo\\2019 - Disco Exemplo\\{f}
+# tr: Música\\Banda Ejemplo\\2019 - Disco Ejemplo\\{f}
+t-e58fb75c = Música\Banda Ejemplo\2019 - Disco Ejemplo\{ $f }
+
+# pt: Música\\Banda Exemplo\\2021 - Segundo Disco
+# tr: Música\\Banda Ejemplo\\2021 - Segundo Disco
+t-e350e9c8 = Música\Banda Ejemplo\2021 - Segundo Disco
+
+# pt: Música\\Outra Banda\\Single
+# tr: Música\\Otra Banda\\Sencillo
+t-e9f0341a = Música\Otra Banda\Sencillo
+
+# pt: Na fila · {l}º lugar
+# tr: En cola · lugar n.º {l}
+t-3c3de0bc = En cola · lugar n.º { $l }
+
+# pt: Na fila: {a0}
+# tr: En cola: {a0}
+t-5932965f = En cola: { $a0 }
+
+# pt: Nenhuma porta livre para o Soulseek: {erro}
+# tr: Ningún puerto libre para Soulseek: {erro}
+t-689321f7 = Ningún puerto libre para Soulseek: { $erro }
+
+# pt: Nome do usuário
+# tr: Nombre de usuario
+t-a7c25718 = Nombre de usuario
+
+# pt: Nome inválido: só letras e números, até 30
+# tr: Nombre no válido: solo letras y números, hasta 30
+t-c75569e9 = Nombre no válido: solo letras y números, hasta 30
+
+# pt: Não deu para baixar {nome}: {motivo}
+# tr: No se pudo descargar {nome}: {motivo}
+t-9dac836c = No se pudo descargar { $nome }: { $motivo }
+
+# pt: Não deu para gravar a configuração do Soulseek: {e}
+# tr: No se pudo guardar la configuración de Soulseek: {e}
+t-f581205c = No se pudo guardar la configuración de Soulseek: { $e }
+
+# pt: Não deu para ligar o Soulseek: {e}
+# tr: No se pudo activar Soulseek: {e}
+t-45f3acd2 = No se pudo activar Soulseek: { $e }
+
+# pt: O Soulseek parou de responder às suas buscas. Pausei as buscas automáticas para a conta não piorar.
+# tr: Soulseek dejó de responder a tus búsquedas. Pausé las búsquedas automáticas para que la cuenta no empeore.
+t-993be8a4 = Soulseek dejó de responder a tus búsquedas. Pausé las búsquedas automáticas para que la cuenta no empeore.
+
+# pt: O espectro vai até o fim, como num FLAC de verdade
+# tr: El espectro llega hasta arriba, como en un FLAC de verdad
+t-0aebd5a9 = El espectro llega hasta arriba, como en un FLAC de verdad
+
+# pt: O nome de usuário tem até 30 letras, sem espaço nas pontas.
+# tr: El nombre de usuario tiene hasta 30 caracteres, sin espacios en los extremos.
+t-444024d0 = El nombre de usuario tiene hasta 30 caracteres, sin espacios en los extremos.
+
+# pt: O que procurar sempre (ex.: miles davis kind of blue)
+# tr: Qué buscar siempre (ej.: miles davis kind of blue)
+t-6d21d0a7 = Qué buscar siempre (ej.: miles davis kind of blue)
+
+# pt: O servidor aceitou a entrada, mas não confirmou a conta: as buscas podem voltar vazias.
+# tr: El servidor aceptó la entrada, pero no confirmó la cuenta: las búsquedas podrían volver vacías.
+t-ff18263a = El servidor aceptó la entrada, pero no confirmó la cuenta: las búsquedas podrían volver vacías.
+
+# pt: O servidor não confirmou a conta {usuario}: saia e entre de novo, ou escolha outro nome
+# tr: El servidor no confirmó la cuenta {usuario}: cierra sesión y vuelve a entrar, o elige otro nombre
+t-1d5b146e = El servidor no confirmó la cuenta { $usuario }: cierra sesión y vuelve a entrar, o elige otro nombre
+
+# pt: O servidor não respondeu: tentando de novo em {segundos} s
+# tr: El servidor no respondió: reintentando en {segundos} s
+t-ad2812df = El servidor no respondió: reintentando en { $segundos } s
+
+# pt: Pasta baixada: {nome}
+# tr: Carpeta descargada: {nome}
+t-dc30dd5d = Carpeta descargada: { $nome }
+
+# pt: País
+# tr: País
+t-ed0bd6b3 = País
+
+# pt: Pedindo a pasta {nome} a {u}…
+# tr: Pidiendo a {u} la carpeta {nome}…
+t-e958656d = Pidiendo a { $u } la carpeta { $nome }…
+
+# pt: Pedindo…
+# tr: Pidiendo…
+t-15bb44fc = Pidiendo…
+
+# pt: Preencha o usuário e a senha.
+# tr: Rellena el usuario y la contraseña.
+t-fdbab0f8 = Rellena el usuario y la contraseña.
+
+# pt: Raridades
+# tr: Rarezas
+t-ebe80162 = Rarezas
+
+# pt: Recusado: {a0}
+# tr: Rechazado: {a0}
+t-5dada1f0 = Rechazado: { $a0 }
+
+# pt: Saiu do Soulseek. A senha foi apagada deste computador.
+# tr: Cerraste sesión en Soulseek. La contraseña se borró de este equipo.
+t-53738e0f = Cerraste sesión en Soulseek. La contraseña se borró de este equipo.
+
+# pt: Sem laudo
+# tr: Sin informe
+t-62b9902b = Sin informe
+
+# pt: Sem perda real
+# tr: Realmente sin pérdida
+t-7d257bfc = Realmente sin pérdida
+
+# pt: Sem porta livre: {erro}
+# tr: Sin puerto libre: {erro}
+t-7858b89a = Sin puerto libre: { $erro }
+
+# pt: Sua conta do Soulseek entrou em outro lugar, e o {programa} está aberto neste computador. Feche-o e conecte de novo: cada conta fica em um programa por vez.
+# tr: Tu cuenta de Soulseek entró en otro lugar y {programa} está abierto en este equipo. Ciérralo y vuelve a conectarte: cada cuenta solo puede estar en un programa a la vez.
+t-f22f5f71 = Tu cuenta de Soulseek entró en otro lugar y { $programa } está abierto en este equipo. Ciérralo y vuelve a conectarte: cada cuenta solo puede estar en un programa a la vez.
+
+# pt: Sua conta do Soulseek entrou em outro programa ou computador, e esta sessão saiu: cada conta fica em um lugar por vez.
+# tr: Tu cuenta de Soulseek entró desde otro programa o equipo, y esta sesión se cerró: cada cuenta solo puede estar en un lugar a la vez.
+t-370c5caf = Tu cuenta de Soulseek entró desde otro programa o equipo, y esta sesión se cerró: cada cuenta solo puede estar en un lugar a la vez.
+
+# pt: Sua conta entrou em outro lugar
+# tr: Tu cuenta inició sesión en otro lugar
+t-d249a57a = Tu cuenta inició sesión en otro lugar
+
+# pt: Suspeito
+# tr: Sospechoso
+t-91cd0459 = Sospechoso
+
+# pt: Tamanho
+# tr: Tamaño
+t-5c6c5bbb = Tamaño
+
+# pt: Tipo
+# tr: Tipo
+t-d9d80e9f = Tipo
+
+# pt: Usuários
+# tr: Usuarios
+t-e13a8873 = Usuarios
+
+# pt: Wishlist: {quanto} para “{termo}”
+# tr: Wishlist: {quanto} para “{termo}”
+t-0d426660 = Wishlist: { $quanto } para “{ $termo }”
+
+# pt: banda exemplo disco exemplo
+# tr: banda ejemplo disco ejemplo
+t-e8e022ff = banda ejemplo disco ejemplo
+
+# pt: ex.: >20m <=50m
+# tr: ej.: >20m <=50m
+t-e9e81876 = ej.: >20m <=50m
+
+# pt: ex.: >2:00
+# tr: ej.: >2:00
+t-cbcef7ae = ej.: >2:00
+
+# pt: ex.: >=320
+# tr: ej.: >=320
+t-bed095f8 = ej.: >=320
+
+# pt: ex.: XX !YY
+# tr: ej.: XX !YY
+t-bb9393dd = ej.: XX !YY
+
+# pt: ex.: flac !mp3
+# tr: ej.: flac !mp3
+t-bad26ebd = ej.: flac !mp3
+
+# pt: ex.: live|karaoke
+# tr: ej.: live|karaoke
+t-2a72fd8c = ej.: live|karaoke
+
+# pt: ex.: remaster|deluxe
+# tr: ej.: remaster|deluxe
+t-38ab3882 = ej.: remaster|deluxe
+
+# pt: miles davis kind of blue flac
+# tr: miles davis kind of blue flac
+t-b6e59ae3 = miles davis kind of blue flac
+
+# pt: mp3\\Banda Exemplo\\Disco Exemplo\\{a0}
+# tr: mp3\\Banda Ejemplo\\Disco Ejemplo\\{a0}
+t-eefbe684 = mp3\Banda Ejemplo\Disco Ejemplo\{ $a0 }
+
+# pt: nara leão 1964
+# tr: nara leão 1964
+t-bdb3d34d = nara leão 1964
+
+# pt: resultado novo
+# tr: resultado nuevo
+t-e42bb1aa = resultado nuevo
+
+# pt: resultados novos
+# tr: resultados nuevos
+t-fd576a6a = resultados nuevos
+
+# pt: servidor cheio
+# tr: servidor lleno
+t-4d50ceef = servidor lleno
+
+# pt: servidor só para contas registradas
+# tr: servidor solo para cuentas registradas
+t-8325bced = servidor solo para cuentas registradas
+
+# pt: share\\Banda Exemplo - Disco Exemplo (2019) [FLAC]\\{f}
+# tr: share\\Banda Ejemplo - Disco Ejemplo (2019) [FLAC]\\{f}
+t-12a0b530 = share\Banda Ejemplo - Disco Ejemplo (2019) [FLAC]\{ $f }
+
+# pt: trilha sonora
+# tr: banda sonora
+t-816f2df3 = banda sonora
+
+# pt: trilha sonora exemplo
+# tr: banda sonora ejemplo
+t-0a7b4f4b = banda sonora ejemplo
+
+# pt: versão do cliente recusada
+# tr: versión del cliente rechazada
+t-5b7c05d1 = versión del cliente rechazada
+
+# pt: {a0} de {a1} · {a2}{eta}
+# tr: {a0} de {a1} · {a2}{eta}
+t-befdda79 = { $a0 } de { $a1 } · { $a2 }{ $eta }
+
+# pt: {a0} pediu um arquivo seu
+# tr: {a0} pidió un archivo tuyo
+t-bf7e4685 = { $a0 } pidió un archivo tuyo
+
+# pt: {base}01 Abertura.flac
+# tr: {base}01 Apertura.flac
+t-93e4769f = { $base }01 Apertura.flac
+
+# pt: {base}02 Céu de Inverno.flac
+# tr: {base}02 Cielo de invierno.flac
+t-098c2fe0 = { $base }02 Cielo de invierno.flac
+
+# pt: {base}03 Ruas Molhadas.flac
+# tr: {base}03 Calles mojadas.flac
+t-b4775f0f = { $base }03 Calles mojadas.flac
+
+# pt: {nome}: {a0} na fila
+# tr: {nome}: {a0} en la cola
+t-4a118f0a = { $nome }: { $a0 } en la cola
+
+# pt: {quanto} para “{termo}”
+# tr: {quanto} para “{termo}”
+t-33cf890b = { $quanto } para “{ $termo }”
+
+# pt: {usuario} · Conta ativa na rede ✓
+# tr: {usuario} · Cuenta activa en la red ✓
+t-3ec99abc = { $usuario } · Cuenta activa en la red ✓
+
+# pt: É um arquivo com perdas convertido para FLAC
+# tr: Es un archivo con pérdida convertido a FLAC
+t-6668391b = Es un archivo con pérdida convertido a FLAC
+
+# pt: “{termo}” entrou na wishlist: buscado sozinho de tempos em tempos
+# tr: “{termo}” entró en la wishlist: se busca solo cada cierto tiempo
+t-a4f8b54e = “{ $termo }” entró en la wishlist: se busca solo cada cierto tiempo
+
+# pt: “{termo}” já está na wishlist
+# tr: “{termo}” ya está en la wishlist
+t-de0c7d63 = “{ $termo }” ya está en la wishlist
+
+# pt: “{t}” saiu da wishlist
+# tr: “{t}” salió de la wishlist
+t-18cfbf06 = “{ $t }” salió de la wishlist
 
 # pt: Aberta
 # tr: Abierta
@@ -14913,6 +15805,10 @@ t-d8a5df75 = Cerrar chat
 # tr: Me gusta
 t-046b3d01 = Me gusta
 
+# pt: Interesses
+# tr: Intereses
+t-71481092 = Intereses
+
 # pt: Mandar (Enter)
 # tr: Enviar (Enter)
 t-233c16e3 = Enviar (Enter)
@@ -14920,6 +15816,14 @@ t-233c16e3 = Enviar (Enter)
 # pt: Mande a primeira mensagem.
 # tr: Envía el primer mensaje.
 t-a1e934d9 = Envía el primer mensaje.
+
+# pt: Mensagem  (/me age, /np anuncia a faixa)
+# tr: Mensaje  (/me actúa, /np anuncia la pista)
+t-0da0bbed = Mensaje  (/me actúa, /np anuncia la pista)
+
+# pt: Mensagem para a sala  (/me age, /np anuncia a faixa, /ticker deixa recado)
+# tr: Mensaje para la sala  (/me actúa, /np anuncia la pista, /ticker deja un recado)
+t-f59b9eab = Mensaje para la sala  (/me actúa, /np anuncia la pista, /ticker deja un recado)
 
 # pt: Nenhum amigo ainda
 # tr: Aún no hay amigos
@@ -15016,6 +15920,10 @@ t-f85d730b = Círculos de charla por género, escena o tema; crea el tuyo.
 # pt: Sair da sala
 # tr: Salir de la sala
 t-bcf2d29c = Salir de la sala
+
+# pt: Salas
+# tr: Salas
+t-26dc721b = Salas
 
 # pt: Salas aparecem ao conectar
 # tr: Las salas aparecen al conectar
@@ -15116,6 +16024,198 @@ t-35f2f839 = { $online } de { $a0 } conectados
 # pt: {salas} · {conversas} · {online} de {amigos} conectados
 # tr: {salas} · {conversas} · {online} de {amigos} conectados
 t-9837bebc = { $salas } · { $conversas } · { $online } de { $amigos } conectados
+
+# pt: A sala {sala} é privada de outra pessoa
+# tr: La sala {sala} es privada de otra persona
+t-331301e0 = La sala { $sala } es privada de otra persona
+
+# pt: Artista, gênero, assunto…
+# tr: Artista, género, tema…
+t-5177378c = Artista, género, tema…
+
+# pt: Conecte ao Soulseek para entrar numa sala
+# tr: Conéctate a Soulseek para entrar en una sala
+t-1594a8d9 = Conéctate a Soulseek para entrar en una sala
+
+# pt: Conecte ao Soulseek para mandar mensagens
+# tr: Conéctate a Soulseek para enviar mensajes
+t-2d6a277d = Conéctate a Soulseek para enviar mensajes
+
+# pt: Conversar com…
+# tr: Chatear con…
+t-53194bc1 = Chatear con…
+
+# pt: Convidar alguém
+# tr: Invitar a alguien
+t-4babac89 = Invitar a alguien
+
+# pt: Nada tocando agora para anunciar
+# tr: No suena nada ahora para anunciar
+t-dacfb542 = No suena nada ahora para anunciar
+
+# pt: Nome da sala
+# tr: Nombre de la sala
+t-c636396a = Nombre de la sala
+
+# pt: Nome de quem adicionar
+# tr: Nombre de a quién añadir
+t-4de48f8f = Nombre de a quién añadir
+
+# pt: Nota sobre o amigo
+# tr: Nota sobre el amigo
+t-91c22922 = Nota sobre el amigo
+
+# pt: O modelo do /np ficou vazio para esta faixa
+# tr: La plantilla de /np quedó vacía para esta pista
+t-c76e5a87 = La plantilla de /np quedó vacía para esta pista
+
+# pt: Procurar sala
+# tr: Buscar sala
+t-afb128bc = Buscar sala
+
+# pt: Recado deixado na sala
+# tr: Recado dejado en la sala
+t-10cecd29 = Recado dejado en la sala
+
+# pt: Recado tirado
+# tr: Recado quitado
+t-2b7b8a38 = Recado quitado
+
+# pt: Você foi aceito na sala privada {sala}
+# tr: Te aceptaron en la sala privada {sala}
+t-dde4dde1 = Te aceptaron en la sala privada { $sala }
+
+# pt: Você perdeu o acesso a esta sala
+# tr: Perdiste el acceso a esta sala
+t-e10fcdcf = Perdiste el acceso a esta sala
+
+# pt: agora há pouco
+# tr: hace un momento
+t-8e86ff7d = hace un momento
+
+# pt: alguém tem a remasterização de 2020 do Kind of Blue?
+# tr: ¿alguien tiene la remasterización de 2020 de Kind of Blue?
+t-24bfdf52 = ¿alguien tiene la remasterización de 2020 de Kind of Blue?
+
+# pt: bossa nova
+# tr: bossa nova
+t-2b18510f = bossa nova
+
+# pt: cool jazz
+# tr: cool jazz
+t-5aa56721 = cool jazz
+
+# pt: entrou no Soulseek
+# tr: entró en Soulseek
+t-ccc97bde = entró en Soulseek
+
+# pt: eu tenho a de 2020, pode pegar na pasta Jazz
+# tr: yo tengo la de 2020, puedes tomarla de la carpeta Jazz
+t-84d7a3cd = yo tengo la de 2020, puedes tomarla de la carpeta Jazz
+
+# pt: free jazz
+# tr: free jazz
+t-a394ca6c = free jazz
+
+# pt: hard bop
+# tr: hard bop
+t-1fbc9a85 = hard bop
+
+# pt: há {a0} dias
+# tr: hace {a0} días
+t-5f2ff6fd = hace { $a0 } días
+
+# pt: há {a0} h
+# tr: hace {a0} h
+t-91d41252 = hace { $a0 } h
+
+# pt: há {a0} min
+# tr: hace {a0} min
+t-4d7dfb1a = hace { $a0 } min
+
+# pt: john coltrane
+# tr: john coltrane
+t-6909cdda = john coltrane
+
+# pt: modal jazz
+# tr: modal jazz
+t-15a36eb3 = modal jazz
+
+# pt: ontem
+# tr: ayer
+t-6638dff2 = ayer
+
+# pt: ouvindo A Love Supreme
+# tr: escuchando A Love Supreme
+t-f8df35d7 = escuchando A Love Supreme
+
+# pt: saiu do Soulseek
+# tr: salió de Soulseek
+t-1ee79713 = salió de Soulseek
+
+# pt: samba de raiz
+# tr: samba de raiz
+t-622e9aba = samba de raiz
+
+# pt: soul jazz
+# tr: soul jazz
+t-094cc733 = soul jazz
+
+# pt: tenho a de 1997, em FLAC 24/96
+# tr: tengo la de 1997, en FLAC 24/96
+t-624dcc2b = tengo la de 1997, en FLAC 24/96
+
+# pt: toca na banda do bairro
+# tr: toca en la banda del barrio
+t-1934a67d = toca en la banda del barrio
+
+# pt: trilhas sonoras
+# tr: bandas sonoras
+t-228ffc2f = bandas sonoras
+
+# pt: troca discos de jazz; tem o box do Coltrane
+# tr: intercambia discos de jazz; tiene el box de Coltrane
+t-f8711bd3 = intercambia discos de jazz; tiene el box de Coltrane
+
+# pt: valeu, ouvinte_exemplo! já está na fila
+# tr: ¡gracias, ouvinte_exemplo! ya está en la cola
+t-718d4edd = ¡gracias, ouvinte_exemplo! ya está en la cola
+
+# pt: {nome} entrou
+# tr: {nome} entró
+t-47ccfc73 = { $nome } entró
+
+# pt: {nome} entrou nos amigos
+# tr: {nome} se unió a tus amigos
+t-99bc89bd = { $nome } se unió a tus amigos
+
+# pt: {nome} já é amigo
+# tr: {nome} ya es amigo
+t-f866668b = { $nome } ya es amigo
+
+# pt: {nome} saiu dos amigos
+# tr: {nome} salió de tus amigos
+t-eb444e4e = { $nome } salió de tus amigos
+
+# pt: {usuario} citou você em {sala}
+# tr: {usuario} te mencionó en {sala}
+t-69a42ca3 = { $usuario } te mencionó en { $sala }
+
+# pt: {usuario} saiu
+# tr: {usuario} salió
+t-ea45d0b5 = { $usuario } salió
+
+# pt: {u} foi convidado para {sala}
+# tr: {u} fue invitado a {sala}
+t-20d10d42 = { $u } fue invitado a { $sala }
+
+# pt: {u} ganhou acesso à sala
+# tr: {u} obtuvo acceso a la sala
+t-cf10bf66 = { $u } obtuvo acceso a la sala
+
+# pt: {u} perdeu o acesso à sala
+# tr: {u} perdió el acceso a la sala
+t-8724036a = { $u } perdió el acceso a la sala
 
 # pt: A Esteira achou mais de uma versão
 # tr: La Cinta encontró más de una versión
@@ -15513,17 +16613,69 @@ t-d82b3002 = Es opcional. Pide tu historial a Spotify: llega por correo en unos 
 # tr: Es un sitio gratuito de código abierto hecho por otras personas. Inicias sesión en la página de Spotify, y Audiophile no ve tu contraseña.
 t-127df904 = Es un sitio gratuito de código abierto hecho por otras personas. Inicias sesión en la página de Spotify, y Audiophile no ve tu contraseña.
 
+# pt: Baixar {n}?
+# tr: ¿Descargar {n}?
+t-9451f10f = ¿Descargar { $n }?
+
+# pt: Cada dúvida fica com a primeira parecida da sua coleção. Dá para desfazer depois.
+# tr: Cada duda se queda con la primera parecida de tu colección. Puedes deshacerlo después.
+t-0d6da09c = Cada duda se queda con la primera parecida de tu colección. Puedes deshacerlo después.
+
+# pt: De volta às dúvidas
+# tr: De nuevo en las dudas
+t-d415e490 = De nuevo en las dudas
+
+# pt: Nenhuma das parecidas serve, e todas entram na fila de baixar. Dá para desfazer depois.
+# tr: Ninguna de las parecidas sirve, y todas entran en la cola de descarga. Puedes deshacerlo después.
+t-257217d8 = Ninguna de las parecidas sirve, y todas entran en la cola de descarga. Puedes deshacerlo después.
+
+# pt: Não consegui trazer do Spotify: {e}
+# tr: No pude traer de Spotify: {e}
+t-762b1e47 = No pude traer de Spotify: { $e }
+
+# pt: Não consegui trazer do YouTube: {e}
+# tr: No pude traer de YouTube: {e}
+t-23c38e9a = No pude traer de YouTube: { $e }
+
+# pt: Não reconheci este arquivo. Serve o .zip ou um .csv do Exportify, ou o .zip que o Spotify manda.
+# tr: No reconozco este archivo. Sirve el .zip o un .csv de Exportify, o el .zip que envía Spotify.
+t-f0d4c503 = No reconozco este archivo. Sirve el .zip o un .csv de Exportify, o el .zip que envía Spotify.
+
+# pt: Pronto: o que você marcou já está aqui.
+# tr: Listo: lo que marcaste ya está aquí.
+t-0e1d78cf = Listo: lo que marcaste ya está aquí.
+
+# pt: dúvida
+# tr: duda
+t-d490698c = duda
+
+# pt: dúvidas
+# tr: dudas
+t-9e56dc6d = dudas
+
+# pt: o arquivo é grande demais
+# tr: el archivo es demasiado grande
+t-a69ec6bd = el archivo es demasiado grande
+
+# pt: {a0} resolvidas de uma vez
+# tr: {a0} resueltas de una vez
+t-6b48778d = { $a0 } resueltas de una vez
+
+# pt: “{nome}” ficou de fora
+# tr: “{nome}” quedó fuera
+t-dccb54d2 = “{ $nome }” quedó fuera
+
+# pt: “{nome}” vai para a fila de baixar
+# tr: “{nome}” va a la cola de descarga
+t-e63114c0 = “{ $nome }” va a la cola de descarga
+
+# pt: “{nome}”: ficou com a da sua coleção
+# tr: “{nome}”: se quedó con la de tu colección
+t-9ad13813 = “{ $nome }”: se quedó con la de tu colección
+
 # pt: A fila está vazia
 # tr: La cola está vacía
 t-dd7d8f01 = La cola está vacía
-
-# pt: Achar versão melhor
-# tr: Encontrar una versión mejor
-t-7864ef04 = Encontrar una versión mejor
-
-# pt: Achar versão melhor dos {a0} álbuns
-# tr: Encontrar una versión mejor de los {a0} álbumes
-t-fa507163 = Encontrar una versión mejor de los { $a0 } álbumes
 
 # pt: CONTINUA
 # tr: CONTINÚA
@@ -15541,18 +16693,6 @@ t-ff75b175 = Haz clic derecho en una pista o álbum para ponerlo aquí.
 # tr: Con procesamiento
 t-ea5ee7b7 = Con procesamiento
 
-# pt: Comparar as letras dos plugins
-# tr: Comparar las letras de los plugins
-t-82268aa5 = Comparar las letras de los plugins
-
-# pt: Conferir no Verificador
-# tr: Comprobar en el Verificador
-t-bbc55d88 = Comprobar en el Verificador
-
-# pt: Desfazer a troca
-# tr: Deshacer el cambio
-t-2448b32b = Deshacer el cambio
-
 # pt: EM PAUSA
 # tr: EN PAUSA
 t-13b1f591 = EN PAUSA
@@ -15565,49 +16705,9 @@ t-ef85bdde = Mezclar este bloque
 # tr: Elige algo en la colección, en la búsqueda (Ctrl K) o deja que la app elija.
 t-ab759434 = Elige algo en la colección, en la búsqueda (Ctrl K) o deja que la app elija.
 
-# pt: Esta faixa não tem letra.
-# tr: Esta pista no tiene letra.
-t-bce221d6 = Esta pista no tiene letra.
-
 # pt: Fila · {a0}
 # tr: Cola · {a0}
 t-a54af4ad = Cola · { $a0 }
-
-# pt: Gravar a letra no arquivo
-# tr: Grabar la letra en el archivo
-t-8fcadf41 = Grabar la letra en el archivo
-
-# pt: Instrumental
-# tr: Instrumental
-t-19bad85d = Instrumental
-
-# pt: Mais opções
-# tr: Más opciones
-t-e0a98dcc = Más opciones
-
-# pt: O LRCLIB não tem esta. Procure nos seus plugins (Você › Plugins, aba Letras) ou ponha um .lrc com o mesmo nome ao lado da música.
-# tr: LRCLIB no tiene esta. Busca en tus plugins (Tú › Plugins, pestaña Letras) o pon un .lrc con el mismo nombre junto a la canción.
-t-1e96111b = LRCLIB no tiene esta. Busca en tus plugins (Tú › Plugins, pestaña Letras) o pon un .lrc con el mismo nombre junto a la canción.
-
-# pt: Onde mais está
-# tr: Dónde más está
-t-807644f3 = Dónde más está
-
-# pt: Perguntando ao LRCLIB, um acervo aberto de letras sincronizadas.
-# tr: Preguntando a LRCLIB, un archivo abierto de letras sincronizadas.
-t-13b9406d = Preguntando a LRCLIB, un archivo abierto de letras sincronizadas.
-
-# pt: Ponha um arquivo .lrc com o mesmo nome ao lado da música e ela aparece aqui, sincronizada.
-# tr: Pon un archivo .lrc con el mismo nombre junto a la canción y aparecerá aquí, sincronizada.
-t-db1e05a1 = Pon un archivo .lrc con el mismo nombre junto a la canción y aparecerá aquí, sincronizada.
-
-# pt: Procurar a letra de novo
-# tr: Buscar la letra de nuevo
-t-f482308b = Buscar la letra de nuevo
-
-# pt: Procurar uma letra melhor
-# tr: Buscar una letra mejor
-t-821dac8f = Buscar una letra mejor
 
 # pt: Repetir só este bloco
 # tr: Repetir solo este bloque
@@ -15629,14 +16729,6 @@ t-500b0e08 = Quitar de la cola
 # tr: Quitar el bloque de la cola
 t-87570bdc = Quitar el bloque de la cola
 
-# pt: Ver o espectro
-# tr: Ver el espectro
-t-390a2152 = Ver el espectro
-
-# pt: Voltar à linha atual
-# tr: Volver a la línea actual
-t-667efd8d = Volver a la línea actual
-
 # pt: palavra por palavra
 # tr: palabra por palabra
 t-8c5e106e = palabra por palabra
@@ -15645,61 +16737,77 @@ t-8c5e106e = palabra por palabra
 # tr: sin tiempos
 t-8851f3c0 = sin tiempos
 
-# pt: {a0} · {a1} faixas
-# tr: {a0} · {a1} pistas
-t-16d0da4f = { $a0 } · { $a1 } pistas
+# pt: sincronizada
+# tr: sincronizada
+t-36dd2766 = sincronizada
 
 # pt: {a0} · {bits}{khz} kHz
 # tr: {a0} · {bits}{khz} kHz
 t-c0a33ad1 = { $a0 } · { $bits }{ $khz } kHz
 
-# pt: Álbuns que faltam de {a}
-# tr: Álbumes que faltan de {a}
-t-73b4dd29 = Álbumes que faltan de { $a }
+# pt: Esta faixa não tem letra.
+# tr: Esta pista no tiene letra.
+t-bce221d6 = Esta pista no tiene letra.
 
-# pt: Ajuda
-# tr: Ayuda
-t-304ee1f6 = Ayuda
+# pt: Instrumental
+# tr: Instrumental
+t-19bad85d = Instrumental
 
-# pt: Amigos e conversas do Soulseek (Ctrl 0)
-# tr: Amigos y chats de Soulseek (Ctrl 0)
-t-e317e658 = Amigos y chats de Soulseek (Ctrl 0)
+# pt: O LRCLIB não tem esta. Procure nos seus plugins (Você › Plugins, aba Letras) ou ponha um .lrc com o mesmo nome ao lado da música.
+# tr: LRCLIB no tiene esta. Busca en tus plugins (Tú › Plugins, pestaña Letras) o pon un .lrc con el mismo nombre junto a la canción.
+t-1e96111b = LRCLIB no tiene esta. Busca en tus plugins (Tú › Plugins, pestaña Letras) o pon un .lrc con el mismo nombre junto a la canción.
 
-# pt: Configurações (Ctrl ,)
-# tr: Configuración (Ctrl ,)
-t-b895928b = Configuración (Ctrl ,)
+# pt: Perguntando ao LRCLIB, um acervo aberto de letras sincronizadas.
+# tr: Preguntando a LRCLIB, un archivo abierto de letras sincronizadas.
+t-13b9406d = Preguntando a LRCLIB, un archivo abierto de letras sincronizadas.
 
-# pt: Estatísticas: o que você mais ouviu
-# tr: Estadísticas: lo que más escuchaste
-t-42285192 = Estadísticas: lo que más escuchaste
+# pt: Ponha um arquivo .lrc com o mesmo nome ao lado da música e ela aparece aqui, sincronizada.
+# tr: Pon un archivo .lrc con el mismo nombre junto a la canción y aparecerá aquí, sincronizada.
+t-db1e05a1 = Pon un archivo .lrc con el mismo nombre junto a la canción y aparecerá aquí, sincronizada.
 
-# pt: Fechar (Ctrl W)
-# tr: Cerrar (Ctrl W)
-t-b360458f = Cerrar (Ctrl W)
+# pt: Voltar à linha atual
+# tr: Volver a la línea actual
+t-667efd8d = Volver a la línea actual
 
-# pt: Feedback: relatar um problema ou sugerir
-# tr: Comentarios: reportar un problema o sugerir
-t-92de8eee = Comentarios: reportar un problema o sugerir
+# pt: A SEGUIR
+# tr: A CONTINUACIÓN
+t-b2c11b9b = A CONTINUACIÓN
 
-# pt: Mais abas
-# tr: Más pestañas
-t-4609f34e = Más pestañas
+# pt: De volta à fila
+# tr: De vuelta a la cola
+t-70a2d7f7 = De vuelta a la cola
 
-# pt: Notificações (Ctrl N)
-# tr: Notificaciones (Ctrl N)
-t-127903c8 = Notificaciones (Ctrl N)
+# pt: JÁ TOCOU
+# tr: YA SONÓ
+t-332cbfb7 = YA SONÓ
 
-# pt: Você: ferramentas, Tutorial e Feedback
-# tr: Tú: herramientas, Tutorial y Feedback
-t-8c9d9b10 = Tú: herramientas, Tutorial y Feedback
+# pt: Postas na fila
+# tr: Puestas en la cola
+t-6220a706 = Puestas en la cola
 
-# pt: Voltar (Alt ←)
-# tr: Atrás (Alt ←)
-t-8a7aa373 = Atrás (Alt ←)
+# pt: TOCANDO DE
+# tr: REPRODUCIENDO DESDE
+t-b4c0421e = REPRODUCIENDO DESDE
 
-# pt: {rotulo} (Ctrl {a0})
-# tr: {rotulo} (Ctrl {a0})
-t-f6193259 = { $rotulo } (Ctrl { $a0 })
+# pt: faixa toca
+# tr: pista suena
+t-bc818afd = pista suena
+
+# pt: faixas tocam
+# tr: pistas suenan
+t-bec38de5 = pistas suenan
+
+# pt: {n} {a0} de "{nome}" fora da fila
+# tr: {n} {a0} de "{nome}" fuera de la cola
+t-60b6190f = { $n } { $a0 } de "{ $nome }" fuera de la cola
+
+# pt: {n} {a0} no fim da fila
+# tr: {n} {a0} al final de la cola
+t-26175fea = { $n } { $a0 } al final de la cola
+
+# pt: “{nome}” fora da fila
+# tr: “{nome}” quitada de la cola
+t-e3f73788 = “{ $nome }” quitada de la cola
 
 # pt:  · fora da rodada: {q}
 # tr:  · fuera de la ronda: {q}
@@ -15793,6 +16901,10 @@ t-3d55bbba = PC inactivo: tras { $n } min sin uso, solo enchufado.
 # tr: Pausada
 t-b665dc9a = Pausada
 
+# pt: Por linha
+# tr: Por línea
+t-f871e9f2 = Por línea
+
 # pt: Quando uma verificação achar algo melhor, aparece aqui para você decidir.
 # tr: Cuando una verificación encuentre algo mejor, aparecerá aquí para que decidas.
 t-3a3bbc15 = Cuando una verificación encuentre algo mejor, aparecerá aquí para que decidas.
@@ -15804,10 +16916,6 @@ t-494e6525 = Respeta el ritmo de los plugins y espera su turno cuando el pipelin
 # pt: Sem perda ganha de com perda; depois mais bits e taxa; depois o mesmo master. A antiga vai para _substituidos e a troca pode ser desfeita.
 # tr: Sin pérdida gana a con pérdida; después más bits y tasa; después el mismo master. La antigua va a _substituidos y el cambio se puede deshacer.
 t-759b53ca = Sin pérdida gana a con pérdida; después más bits y tasa; después el mismo master. La antigua va a _substituidos y el cambio se puede deshacer.
-
-# pt: Simples
-# tr: Simple
-t-0e010f84 = Simple
 
 # pt: Só sugerir
 # tr: Solo sugerir
@@ -15904,6 +17012,74 @@ t-652bb0e3 = Es instrumental
 # pt: Última: {quando} · {a0} · {a1} versões, {a2} com dados, {a3} letras · {a4} instrumentais ok
 # tr: Última: {quando} · {a0} · {a1} versiones, {a2} con datos, {a3} letras · {a4} instrumentales ok
 t-95a6ee6c = Última: { $quando } · { $a0 } · { $a1 } versiones, { $a2 } con datos, { $a3 } letras · { $a4 } instrumentales ok
+
+# pt: Desmarcada: a próxima verificação procura a letra
+# tr: Desmarcada: la próxima verificación busca la letra
+t-aeb803a7 = Desmarcada: la próxima verificación busca la letra
+
+# pt: Marcada como instrumental: sem letra está ok
+# tr: Marcada como instrumental: sin letra está bien
+t-7a75db77 = Marcada como instrumental: sin letra está bien
+
+# pt: Não vou sugerir isto de novo
+# tr: No volveré a sugerir esto
+t-dbacb059 = No volveré a sugerir esto
+
+# pt: Verificação cancelada: {n} resultado(s)
+# tr: Verificación cancelada: {n} resultado(s)
+t-b9243392 = Verificación cancelada: { $n } resultado(s)
+
+# pt: Verificação concluída: nada a melhorar
+# tr: Verificación completada: nada que mejorar
+t-e6796faf = Verificación completada: nada que mejorar
+
+# pt: {n} aceito(s)
+# tr: {n} aceptado(s)
+t-75ee6082 = { $n } aceptado(s)
+
+# pt: {n} aceito(s), {f} não: {e}
+# tr: {n} aceptado(s), {f} no: {e}
+t-cab0d37c = { $n } aceptado(s), { $f } no: { $e }
+
+# pt: {n} recusa(s) esquecida(s)
+# tr: {n} rechazo(s) olvidado(s)
+t-f229f796 = { $n } rechazo(s) olvidado(s)
+
+# pt: {n} resultado(s) ignorado(s)
+# tr: {n} resultado(s) ignorado(s)
+t-1fca34b3 = { $n } resultado(s) ignorado(s)
+
+# pt: {n} resultado(s) não voltam mais
+# tr: {n} resultado(s) no volverán
+t-65f35d7a = { $n } resultado(s) no volverán
+
+# pt: A esteira não respondeu; tente de novo
+# tr: La Cinta no respondió; inténtalo de nuevo
+t-a057f85d = La Cinta no respondió; inténtalo de nuevo
+
+# pt: Arquivo danificado
+# tr: Archivo dañado
+t-85dc69e2 = Archivo dañado
+
+# pt: Já pedido à esteira: acompanhe na tela Esteira
+# tr: Ya pedido a la Cinta: síguelo en la pantalla Cinta
+t-5f7d0da0 = Ya pedido a la Cinta: síguelo en la pantalla Cinta
+
+# pt: Lista copiada: {a0}
+# tr: Lista copiada: {a0}
+t-fa9d666e = Lista copiada: { $a0 }
+
+# pt: Não há plugin de baixar ligado, e o Soulseek não está conectado
+# tr: No hay ningún plugin de descarga activado y Soulseek no está conectado
+t-f560d72f = No hay ningún plugin de descarga activado y Soulseek no está conectado
+
+# pt: Procurando versão sem perdas de {a0}: a antiga só sai quando a nova chegar e passar na verificação (acompanhe na tela Esteira)
+# tr: Buscando una versión realmente sin pérdida de {a0}: la antigua solo se va cuando la nueva llega y pasa la verificación (síguelo en la pantalla Cinta)
+t-213d6c56 = Buscando una versión realmente sin pérdida de { $a0 }: la antigua solo se va cuando la nueva llega y pasa la verificación (síguelo en la pantalla Cinta)
+
+# pt: Procurando versão sem perdas de {a0}: a nova entra na coleção, e o seu arquivo fica onde está
+# tr: Buscando una versión sin pérdida de {a0}: la nueva entra en la colección y tu archivo se queda donde está
+t-81add93e = Buscando una versión sin pérdida de { $a0 }: la nueva entra en la colección y tu archivo se queda donde está
 
 # pt: Arquivo íntegro
 # tr: Archivo íntegro
@@ -16025,6 +17201,10 @@ t-c92f1b24 = Ningún sospechoso
 # tr: No se pudo dibujar el espectro: {e}
 t-ce5ddd57 = No se pudo dibujar el espectro: { $e }
 
+# pt: Não há músicas sem perda na coleção para conferir
+# tr: No hay música sin pérdida en la colección para comprobar
+t-fd5ae2ef = No hay música sin pérdida en la colección para comprobar
+
 # pt: O que entrar na coleção daqui em diante é conferido quando o PC está folgado
 # tr: Lo que entre a la colección de ahora en adelante se verifica cuando el PC esté libre
 t-81a9a8c6 = Lo que entre a la colección de ahora en adelante se verifica cuando el PC esté libre
@@ -16101,1146 +17281,6 @@ t-f205acbd = { $a0 } de { $a1 } comprobados
 # tr: {n} con problemas
 t-fd8458cc = { $n } con problemas
 
-# pt: Barras
-# tr: Barras
-t-108ef358 = Barras
-
-# pt: Chamas
-# tr: Llamas
-t-53e30470 = Llamas
-
-# pt: Linhas
-# tr: Líneas
-t-761ac970 = Líneas
-
-# pt: Visualizador · {a0} (clique troca)
-# tr: Visualizador · {a0} (clic para cambiar)
-t-db6a89b7 = Visualizador · { $a0 } (clic para cambiar)
-
-# pt: A coleção está vazia
-# tr: La colección está vacía
-t-bff13d9d = La colección está vacía
-
-# pt: Achei uma letra (sem tempos)
-# tr: Encontré una letra (sin tiempos)
-t-9a6ab870 = Encontré una letra (sin tiempos)
-
-# pt: Achei uma letra sincronizada
-# tr: Encontré una letra sincronizada
-t-50a754e7 = Encontré una letra sincronizada
-
-# pt: Coleção exportada: {a0}
-# tr: Colección exportada: {a0}
-t-5cef719a = Colección exportada: { $a0 }
-
-# pt: Desfeito: está como antes
-# tr: Deshecho: está como antes
-t-bf6e6215 = Deshecho: está como antes
-
-# pt: Esta faixa já tem letra sincronizada
-# tr: Esta pista ya tiene letra sincronizada
-t-9252cb58 = Esta pista ya tiene letra sincronizada
-
-# pt: Ficar com a sugerida em {a0}?
-# tr: ¿Quedarse con la sugerida para {a0}?
-t-98c1bc44 = ¿Quedarse con la sugerida para { $a0 }?
-
-# pt: Ficar com as sugeridas
-# tr: Quedarse con las sugeridas
-t-c056db7e = Quedarse con las sugeridas
-
-# pt: Letra gravada no arquivo
-# tr: Letra grabada en el archivo
-t-a21a888f = Letra grabada en el archivo
-
-# pt: Nenhuma letra melhor nos plugins nem no LRCLIB
-# tr: Ninguna letra mejor en los plugins ni en LRCLIB
-t-673e466d = Ninguna letra mejor en los plugins ni en LRCLIB
-
-# pt: Não deu para desfazer tudo: {e}
-# tr: No se pudo deshacer todo: {e}
-t-732ae1d5 = No se pudo deshacer todo: { $e }
-
-# pt: Não deu para guardar: {e}
-# tr: No se pudo guardar: {e}
-t-7335f9fb = No se pudo guardar: { $e }
-
-# pt: Não há letra baixada para esta faixa
-# tr: No hay letra descargada para esta pista
-t-de535dca = No hay letra descargada para esta pista
-
-# pt: O grupo voltou para a lista
-# tr: El grupo volvió a la lista
-t-3703cb28 = El grupo volvió a la lista
-
-# pt: Procurando a letra…
-# tr: Buscando la letra…
-t-47deaabd = Buscando la letra…
-
-# pt: Procurando uma letra melhor…
-# tr: Buscando una letra mejor…
-t-32f05c5c = Buscando una letra mejor…
-
-# pt: ficou a versão {a0}, {a1} na lixeira do app
-# tr: se queda la versión {a0}, {a1} en la papelera de la app
-t-101f4543 = se queda la versión { $a0 }, { $a1 } en la papelera de la app
-
-# pt: guardado como “não são repetidas”
-# tr: guardado como “no son repetidas”
-t-1336fc19 = guardado como “no son repetidas”
-
-# pt: {a0} ({a1}) vão para a lixeira do app, que se esvazia em 30 dias. Notas, amei e playlists passam para a que fica. Dá para desfazer tudo de uma vez.
-# tr: {a0} ({a1}) van a la papelera de la app, que se vacía en 30 días. Notas, me gusta y playlists pasan a la que se queda. Puedes deshacer todo de una vez.
-t-ffeb1c01 = { $a0 } ({ $a1 }) van a la papelera de la app, que se vacía en 30 días. Notas, me gusta y playlists pasan a la que se queda. Puedes deshacer todo de una vez.
-
-# pt: {a0} resolvidas, {a1} continuam na lista. {e}
-# tr: {a0} resueltas, {a1} siguen en la lista. {e}
-t-9a393143 = { $a0 } resueltas, { $a1 } siguen en la lista. { $e }
-
-# pt: {a0} resolvidas, {a1} na lixeira do app
-# tr: {a0} resueltas, {a1} en la papelera de la app
-t-c09bf3ff = { $a0 } resueltas, { $a1 } en la papelera de la app
-
-# pt: {titulo}: nada foi tirado, {e}
-# tr: {titulo}: no se quitó nada, {e}
-t-9d653f32 = { $titulo }: no se quitó nada, { $e }
-
-# pt: {titulo}: não aparece mais como repetida
-# tr: {titulo}: ya no aparece como repetida
-t-7301ab8a = { $titulo }: ya no aparece como repetida
-
-# pt: Conversão cancelada. O que já foi convertido fica na pasta
-# tr: Conversión cancelada. Lo que ya se convirtió se queda en la carpeta
-t-2926151e = Conversión cancelada. Lo que ya se convirtió se queda en la carpeta
-
-# pt: A chave e o segredo têm 32 letras e números cada. Copie os dois da página da API.
-# tr: La clave y el secreto tienen 32 letras y números cada uno. Copia los dos de la página de la API.
-t-6b1e62a9 = La clave y el secreto tienen 32 letras y números cada uno. Copia los dos de la página de la API.
-
-# pt: Chave da API (32 letras e números)
-# tr: Clave de la API (32 letras y números)
-t-d46d8182 = Clave de la API (32 letras y números)
-
-# pt: Cole o token inteiro (fica em listenbrainz.org/settings).
-# tr: Pega el token completo (está en listenbrainz.org/settings).
-t-94e9ede1 = Pega el token completo (está en listenbrainz.org/settings).
-
-# pt: Conectado ao Last.fm como {u}
-# tr: Conectado a Last.fm como {u}
-t-a53d6861 = Conectado a Last.fm como { $u }
-
-# pt: Conectado ao ListenBrainz como {u}
-# tr: Conectado a ListenBrainz como {u}
-t-8dab037d = Conectado a ListenBrainz como { $u }
-
-# pt: Conferindo o token…
-# tr: Comprobando el token…
-t-4b3109ca = Comprobando el token…
-
-# pt: Discord ligado: aparece no perfil quando algo tocar
-# tr: Discord activado: aparece en tu perfil cuando algo suene
-t-79422e3b = Discord activado: aparece en tu perfil cuando algo suene
-
-# pt: Falando com o Last.fm…
-# tr: Hablando con Last.fm…
-t-0624c577 = Hablando con Last.fm…
-
-# pt: Ficha de {nome} salva
-# tr: Manifiesto de {nome} guardado
-t-ac137605 = Manifiesto de { $nome } guardado
-
-# pt: ID do aplicativo (só números)
-# tr: ID de la aplicación (solo números)
-t-f2761a92 = ID de la aplicación (solo números)
-
-# pt: Nome de usuário
-# tr: Nombre de usuario
-t-7b53efa6 = Nombre de usuario
-
-# pt: O ID do aplicativo tem de 17 a 20 números (Developer Portal → General Information).
-# tr: El ID de la aplicación tiene de 17 a 20 números (Developer Portal → General Information).
-t-c99d61dc = El ID de la aplicación tiene de 17 a 20 números (Developer Portal → General Information).
-
-# pt: O tempo para autorizar acabou. Clique em Continuar para tentar de novo.
-# tr: Se acabó el tiempo para autorizar. Haz clic en Continuar para intentarlo de nuevo.
-t-315dc12c = Se acabó el tiempo para autorizar. Haz clic en Continuar para intentarlo de nuevo.
-
-# pt: Saiu do Last.fm. As escutas não vão mais para lá.
-# tr: Cerraste sesión en Last.fm. Las escuchas ya no van allí.
-t-bb952003 = Cerraste sesión en Last.fm. Las escuchas ya no van allí.
-
-# pt: Saiu do ListenBrainz. As escutas não vão mais para lá.
-# tr: Cerraste sesión en ListenBrainz. Las escuchas ya no van allí.
-t-951b1011 = Cerraste sesión en ListenBrainz. Las escuchas ya no van allí.
-
-# pt: Segredo compartilhado
-# tr: Secreto compartido
-t-3c7ff569 = Secreto compartido
-
-# pt: Senha
-# tr: Contraseña
-t-9bb5410e = Contraseña
-
-# pt: Token do usuário
-# tr: Token del usuario
-t-a58687e6 = Token del usuario
-
-# pt: <toast launch="{a0}"><visual><binding template="ToastGeneric"><text>{a1}</text><text>{a2}</text></binding></visual><audio silent="true"/></toast>
-# tr: <toast launch="{a0}"><visual><binding template="ToastGeneric"><text>{a1}</text><text>{a2}</text></binding></visual><audio silent="true"/></toast>
-t-3baab1f0 = <toast launch="{ $a0 }"><visual><binding template="ToastGeneric"><text>{ $a1 }</text><text>{ $a2 }</text></binding></visual><audio silent="true"/></toast>
-
-# pt: Mostrar o Audiophile
-# tr: Mostrar Audiophile
-t-302e4028 = Mostrar Audiophile
-
-# pt: Sair
-# tr: Salir
-t-2a2f64e6 = Salir
-
-# pt: não vale no modo portátil
-# tr: no disponible en modo portátil
-t-faaf3b86 = no disponible en modo portátil
-
-# pt: {texto} (não entendi)
-# tr: {texto} (no entendido)
-t-4282dd30 = { $texto } (no entendido)
-
-# pt: $a - $t
-# tr: $a - $t
-t-d96972f7 = $a - $t
-
-# pt: *.exe, *.msi, desktop.ini
-# tr: *.exe, *.msi, desktop.ini
-t-f15d32e6 = {""}*.exe, *.msi, desktop.ini
-
-# pt: A imagem passa de 4 MB; escolha uma menor.
-# tr: La imagen supera los 4 MB; elige una más pequeña.
-t-286143e0 = La imagen supera los 4 MB; elige una más pequeña.
-
-# pt: A pasta não pode ficar vazia
-# tr: La carpeta no puede quedar vacía
-t-9c3b57e4 = La carpeta no puede quedar vacía
-
-# pt: A porta do servidor vai de 1 a 65535
-# tr: El puerto del servidor va de 1 a 65535
-t-299cd028 = El puerto del servidor va de 1 a 65535
-
-# pt: Comando ($ é a pasta)
-# tr: Comando ($ es la carpeta)
-t-1cdd5777 = Comando ($ es la carpeta)
-
-# pt: Comando ($ é o arquivo)
-# tr: Comando ($ es el archivo)
-t-ff2482f1 = Comando ($ es el archivo)
-
-# pt: Códigos de duas letras: XX, YY
-# tr: Códigos de dos letras: XX, YY
-t-e20e7d8d = Códigos de dos letras: XX, YY
-
-# pt: Escreva IPs (IPv4), separados por vírgula; * vale qualquer número
-# tr: Escribe IP (IPv4), separadas por coma; * vale cualquier número
-t-d89411d7 = Escribe IP (IPv4), separadas por coma; * vale cualquier número
-
-# pt: Escreva o endereço do servidor, por exemplo server.slsknet.org:2242
-# tr: Escribe la dirección del servidor, por ejemplo server.slsknet.org:2242
-t-01a1177e = Escribe la dirección del servidor, por ejemplo server.slsknet.org:2242
-
-# pt: Escreva um IP deste computador (ou deixe vazio)
-# tr: Escribe una IP de este equipo (o déjalo vacío)
-t-8e64c273 = Escribe una IP de este equipo (o déjalo vacío)
-
-# pt: Escreva uma porta ou uma faixa entre 1024 e 65535, por exemplo 2234-2239
-# tr: Escribe un puerto o un rango entre 1024 y 65535, por ejemplo 2234-2239
-t-c34212e2 = Escribe un puerto o un rango entre 1024 y 65535, por ejemplo 2234-2239
-
-# pt: Ex.: *.cue, Thumbs.db, Rascunhos\\
-# tr: Ej.: *.cue, Thumbs.db, Borradores\\
-t-35e47e68 = Ej.: *.cue, Thumbs.db, Borradores\
-
-# pt: Ex.: 198.51.100.*
-# tr: Ej.: 198.51.100.*
-t-9c12bebf = Ej.: 198.51.100.*
-
-# pt: Ex.: 203.0.113.7
-# tr: Ej.: 203.0.113.7
-t-d3a291af = Ej.: 203.0.113.7
-
-# pt: Ex.: 2234-2239
-# tr: Ej.: 2234-2239
-t-4d5f0b1a = Ej.: 2234-2239
-
-# pt: Ex.: Estou longe, respondo depois
-# tr: Ej.: Estoy fuera, respondo luego
-t-c4d1c703 = Ej.: Estoy fuera, respondo luego
-
-# pt: Imagem do perfil
-# tr: Imagen del perfil
-t-23e7102c = Imagen del perfil
-
-# pt: Motivo mostrado a quem está banido
-# tr: Motivo que se muestra a quien está bloqueado
-t-32f356de = Motivo que se muestra a quien está bloqueado
-
-# pt: Motivo mostrado a quem está num país bloqueado
-# tr: Motivo que se muestra a quien está en un país bloqueado
-t-53e5e3f3 = Motivo que se muestra a quien está en un país bloqueado
-
-# pt: Não deu para ler a imagem: {e}
-# tr: No se pudo leer la imagen: {e}
-t-bb5c8fcd = No se pudo leer la imagen: { $e }
-
-# pt: Pasta do que mandam para você
-# tr: Carpeta de lo que te envían
-t-5e9a6045 = Carpeta de lo que te envían
-
-# pt: Pasta dos arquivos pela metade
-# tr: Carpeta de los archivos a medias
-t-fc8f8b2c = Carpeta de los archivos a medias
-
-# pt: Quem é você, o que coleciona…
-# tr: Quién eres, qué coleccionas…
-t-8df10133 = Quién eres, qué coleccionas…
-
-# pt: Vazio: automático
-# tr: Vacío: automático
-t-c3a91c4f = Vacío: automático
-
-# pt: jazz, coltrane, vinil
-# tr: jazz, coltrane, vinilo
-t-ab4a9092 = jazz, coltrane, vinilo
-
-# pt: {nome} está ignorado: mensagens e buscas dele somem
-# tr: {nome} está ignorado: sus mensajes y búsquedas desaparecen
-t-fe846a23 = { $nome } está ignorado: sus mensajes y búsquedas desaparecen
-
-# pt: {nome} não baixa mais de você
-# tr: {nome} ya no descarga de ti
-t-8119ec50 = { $nome } ya no descarga de ti
-
-# pt: {nome} não está mais ignorado
-# tr: {nome} ya no está ignorado
-t-86476e36 = { $nome } ya no está ignorado
-
-# pt: {nome} pode baixar de novo
-# tr: {nome} puede descargar de nuevo
-t-a42de8ee = { $nome } puede descargar de nuevo
-
-# pt:  · faltam {a0}
-# tr:  · faltan {a0}
-t-1dc2fe6a = {""} · faltan { $a0 }
-
-# pt: 01 Abertura.flac
-# tr: 01 Apertura.flac
-t-172ab6e0 = 01 Apertura.flac
-
-# pt: 02 Céu de Inverno.flac
-# tr: 02 Cielo de invierno.flac
-t-4b7e8ad9 = 02 Cielo de invierno.flac
-
-# pt: 03 Ruas Molhadas.flac
-# tr: 03 Calles mojadas.flac
-t-85465486 = 03 Calles mojadas.flac
-
-# pt: 04 Distância.flac
-# tr: 04 Distancia.flac
-t-a2112d3d = 04 Distancia.flac
-
-# pt: 05 Farol.flac
-# tr: 05 Faro.flac
-t-8d5d7ab4 = 05 Faro.flac
-
-# pt: Algo no espectro não parece sem perda
-# tr: Algo en el espectro no parece sin pérdida
-t-b67df90a = Algo en el espectro no parece sin pérdida
-
-# pt: Artista, álbum, faixa…
-# tr: Artista, álbum, pista…
-t-a8693280 = Artista, álbum, pista…
-
-# pt: As buscas voltaram a achar resultados. As automáticas seguem.
-# tr: Las búsquedas volvieron a encontrar resultados. Las automáticas siguen.
-t-a0d3fbf0 = Las búsquedas volvieron a encontrar resultados. Las automáticas siguen.
-
-# pt: As portas do Soulseek estão ocupadas, e o {programa} está aberto. Feche-o e conecte de novo, ou troque a faixa de portas nas configurações.
-# tr: Los puertos de Soulseek están ocupados y {programa} está abierto. Ciérralo y vuelve a conectarte, o cambia el rango de puertos en los ajustes.
-t-508a9411 = Los puertos de Soulseek están ocupados y { $programa } está abierto. Ciérralo y vuelve a conectarte, o cambia el rango de puertos en los ajustes.
-
-# pt: BR
-# tr: BR
-t-2edd7375 = BR
-
-# pt: Baixado: {nome}
-# tr: Descargado: {nome}
-t-600a42b0 = Descargado: { $nome }
-
-# pt: Baixando {nome} de {usuario}
-# tr: Descargando {nome} de {usuario}
-t-1b5a71f3 = Descargando { $nome } de { $usuario }
-
-# pt: Baixando {nome} de {u}
-# tr: Descargando {nome} de {u}
-t-173dc0d2 = Descargando { $nome } de { $u }
-
-# pt: Bitrate
-# tr: Bitrate
-t-478b4312 = Bitrate
-
-# pt: Busca testada: a rede do Soulseek está respondendo ✓
-# tr: Búsqueda probada: la red de Soulseek está respondiendo ✓
-t-310730a4 = Búsqueda probada: la red de Soulseek está respondiendo ✓
-
-# pt: Buscas novas começam sem filtros
-# tr: Las búsquedas nuevas empiezan sin filtros
-t-dc3efa23 = Las búsquedas nuevas empiezan sin filtros
-
-# pt: Caiu ({motivo}); tenta de novo em {segundos} s
-# tr: Se cayó ({motivo}); se reintenta en {segundos} s
-t-86c8b1e9 = Se cayó ({ $motivo }); se reintenta en { $segundos } s
-
-# pt: Coleção em FLAC, quase tudo rip próprio de CD. Peça com calma; tenho 3 vagas.
-# tr: Colección en FLAC, casi todo rip propio de CD. Pide con calma; tengo 3 espacios.
-t-dd774180 = Colección en FLAC, casi todo rip propio de CD. Pide con calma; tengo 3 espacios.
-
-# pt: Com
-# tr: Con
-t-54186a7e = Con
-
-# pt: Compartilhada
-# tr: Compartida
-t-7e44145e = Compartida
-
-# pt: Compartilhar no Soulseek
-# tr: Compartir en Soulseek
-t-339d5883 = Compartir en Soulseek
-
-# pt: Concluído · {a0}
-# tr: Completada · {a0}
-t-79854d1c = Completada · { $a0 }
-
-# pt: Concluído · {a0} · média {a1}
-# tr: Completada · {a0} · media {a1}
-t-24e79194 = Completada · { $a0 } · media { $a1 }
-
-# pt: Conectado ao Soulseek como {usuario}
-# tr: Conectado a Soulseek como {usuario}
-t-556dff8e = Conectado a Soulseek como { $usuario }
-
-# pt: Conectando…
-# tr: Conectando…
-t-c432606d = Conectando…
-
-# pt: Conecte ao Soulseek para buscar.
-# tr: Conéctate a Soulseek para buscar.
-t-73b4d741 = Conéctate a Soulseek para buscar.
-
-# pt: Conferindo a conta {usuario}…
-# tr: Verificando la cuenta {usuario}…
-t-b1fc4f48 = Verificando la cuenta { $usuario }…
-
-# pt: Conta ativa na rede ✓
-# tr: Cuenta activa en la red ✓
-t-737f1167 = Cuenta activa en la red ✓
-
-# pt: Corte em {a0}: pode ter vindo de um MP3 ou AAC
-# tr: Corte en {a0}: puede venir de un MP3 o AAC
-t-dfe6199e = Corte en { $a0 }: puede venir de un MP3 o AAC
-
-# pt: Corte em {a0}: é um arquivo com perdas convertido para FLAC
-# tr: Corte en {a0}: es un archivo con pérdida convertido a FLAC
-t-7d430469 = Corte en { $a0 }: es un archivo con pérdida convertido a FLAC
-
-# pt: Curto ou silencioso demais para julgar
-# tr: Demasiado corto o silencioso para juzgar
-t-e6edaeb2 = Demasiado corto o silencioso para juzgar
-
-# pt: Desconectado
-# tr: Desconectado
-t-5f4bc3ab = Desconectado
-
-# pt: Digite um pouco mais para buscar.
-# tr: Escribe un poco más para buscar.
-t-c0b93589 = Escribe un poco más para buscar.
-
-# pt: Download concluído
-# tr: Descarga completada
-t-cf1d1440 = Descarga completada
-
-# pt: Downloads
-# tr: Descargas
-t-539307de = Descargas
-
-# pt: Envios
-# tr: Envíos
-t-54073c91 = Envíos
-
-# pt: Escreva o nome do usuário no campo ao lado.
-# tr: Escribe el nombre del usuario en el campo de al lado.
-t-37bdea2f = Escribe el nombre del usuario en el campo de al lado.
-
-# pt: Esse nome já tem dono: escolha outro, ou digite a senha dessa conta
-# tr: Este nombre ya tiene dueño: elige otro o escribe la contraseña de esa cuenta
-t-ff934879 = Este nombre ya tiene dueño: elige otro o escribe la contraseña de esa cuenta
-
-# pt: Estes filtros valem para toda busca nova
-# tr: Estos filtros valen para toda búsqueda nueva
-t-68c5d5fb = Estos filtros valen para toda búsqueda nueva
-
-# pt: FLAC falso
-# tr: FLAC falso
-t-57958162 = FLAC falso
-
-# pt: FLAC falso: {nome}. {a0}
-# tr: FLAC falso: {nome}. {a0}
-t-5a7aa602 = FLAC falso: { $nome }. { $a0 }
-
-# pt: GB
-# tr: GB
-t-5cd0efec = GB
-
-# pt: MB
-# tr: MB
-t-44dfd4ae = MB
-
-# pt: Música
-# tr: Música
-t-1cbe5f71 = Música
-
-# pt: Música\\Banda Exemplo
-# tr: Música\\Banda Ejemplo
-t-e48efbd3 = Música\Banda Ejemplo
-
-# pt: Música\\Banda Exemplo\\2019 - Disco Exemplo
-# tr: Música\\Banda Ejemplo\\2019 - Disco Ejemplo
-t-5d7ad198 = Música\Banda Ejemplo\2019 - Disco Ejemplo
-
-# pt: Música\\Banda Exemplo\\2019 - Disco Exemplo\\
-# tr: Música\\Banda Ejemplo\\2019 - Disco Ejemplo\\
-t-ec58378c = Música\Banda Ejemplo\2019 - Disco Ejemplo\
-
-# pt: Música\\Banda Exemplo\\2019 - Disco Exemplo\\{f}
-# tr: Música\\Banda Ejemplo\\2019 - Disco Ejemplo\\{f}
-t-e58fb75c = Música\Banda Ejemplo\2019 - Disco Ejemplo\{ $f }
-
-# pt: Música\\Banda Exemplo\\2021 - Segundo Disco
-# tr: Música\\Banda Ejemplo\\2021 - Segundo Disco
-t-e350e9c8 = Música\Banda Ejemplo\2021 - Segundo Disco
-
-# pt: Música\\Outra Banda\\Single
-# tr: Música\\Otra Banda\\Sencillo
-t-e9f0341a = Música\Otra Banda\Sencillo
-
-# pt: Na fila do outro lado
-# tr: En la cola del otro lado
-t-39b95506 = En la cola del otro lado
-
-# pt: Na fila · {l}º lugar
-# tr: En cola · lugar n.º {l}
-t-3c3de0bc = En cola · lugar n.º { $l }
-
-# pt: Na fila: {a0}
-# tr: En cola: {a0}
-t-5932965f = En cola: { $a0 }
-
-# pt: Nenhuma porta livre para o Soulseek: {erro}
-# tr: Ningún puerto libre para Soulseek: {erro}
-t-689321f7 = Ningún puerto libre para Soulseek: { $erro }
-
-# pt: Nome do usuário
-# tr: Nombre de usuario
-t-a7c25718 = Nombre de usuario
-
-# pt: Nome inválido: só letras e números, até 30
-# tr: Nombre no válido: solo letras y números, hasta 30
-t-c75569e9 = Nombre no válido: solo letras y números, hasta 30
-
-# pt: Não deu para baixar {nome}: {motivo}
-# tr: No se pudo descargar {nome}: {motivo}
-t-9dac836c = No se pudo descargar { $nome }: { $motivo }
-
-# pt: Não deu para gravar a configuração do Soulseek: {e}
-# tr: No se pudo guardar la configuración de Soulseek: {e}
-t-f581205c = No se pudo guardar la configuración de Soulseek: { $e }
-
-# pt: Não deu para ligar o Soulseek: {e}
-# tr: No se pudo activar Soulseek: {e}
-t-45f3acd2 = No se pudo activar Soulseek: { $e }
-
-# pt: O Soulseek parou de responder às suas buscas. Pausei as buscas automáticas para a conta não piorar.
-# tr: Soulseek dejó de responder a tus búsquedas. Pausé las búsquedas automáticas para que la cuenta no empeore.
-t-993be8a4 = Soulseek dejó de responder a tus búsquedas. Pausé las búsquedas automáticas para que la cuenta no empeore.
-
-# pt: O espectro vai até o fim, como num FLAC de verdade
-# tr: El espectro llega hasta arriba, como en un FLAC de verdad
-t-0aebd5a9 = El espectro llega hasta arriba, como en un FLAC de verdad
-
-# pt: O nome de usuário tem até 30 letras, sem espaço nas pontas.
-# tr: El nombre de usuario tiene hasta 30 caracteres, sin espacios en los extremos.
-t-444024d0 = El nombre de usuario tiene hasta 30 caracteres, sin espacios en los extremos.
-
-# pt: O que procurar sempre (ex.: miles davis kind of blue)
-# tr: Qué buscar siempre (ej.: miles davis kind of blue)
-t-6d21d0a7 = Qué buscar siempre (ej.: miles davis kind of blue)
-
-# pt: O servidor aceitou a entrada, mas não confirmou a conta: as buscas podem voltar vazias.
-# tr: El servidor aceptó la entrada, pero no confirmó la cuenta: las búsquedas podrían volver vacías.
-t-ff18263a = El servidor aceptó la entrada, pero no confirmó la cuenta: las búsquedas podrían volver vacías.
-
-# pt: O servidor não confirmou a conta {usuario}: saia e entre de novo, ou escolha outro nome
-# tr: El servidor no confirmó la cuenta {usuario}: cierra sesión y vuelve a entrar, o elige otro nombre
-t-1d5b146e = El servidor no confirmó la cuenta { $usuario }: cierra sesión y vuelve a entrar, o elige otro nombre
-
-# pt: O servidor não respondeu: tentando de novo em {segundos} s
-# tr: El servidor no respondió: reintentando en {segundos} s
-t-ad2812df = El servidor no respondió: reintentando en { $segundos } s
-
-# pt: Pasta baixada
-# tr: Carpeta descargada
-t-eb585d1c = Carpeta descargada
-
-# pt: Pasta baixada: {nome}
-# tr: Carpeta descargada: {nome}
-t-dc30dd5d = Carpeta descargada: { $nome }
-
-# pt: Pasta dos downloads
-# tr: Carpeta de descargas
-t-d3ee09e7 = Carpeta de descargas
-
-# pt: Pausado
-# tr: Pausado
-t-a865c690 = Pausado
-
-# pt: País
-# tr: País
-t-ed0bd6b3 = País
-
-# pt: Pedindo a pasta {nome} a {u}…
-# tr: Pidiendo a {u} la carpeta {nome}…
-t-e958656d = Pidiendo a { $u } la carpeta { $nome }…
-
-# pt: Pedindo…
-# tr: Pidiendo…
-t-15bb44fc = Pidiendo…
-
-# pt: Preencha o usuário e a senha.
-# tr: Rellena el usuario y la contraseña.
-t-fdbab0f8 = Rellena el usuario y la contraseña.
-
-# pt: Raridades
-# tr: Rarezas
-t-ebe80162 = Rarezas
-
-# pt: Recusado: {a0}
-# tr: Rechazado: {a0}
-t-5dada1f0 = Rechazado: { $a0 }
-
-# pt: Saiu do Soulseek. A senha foi apagada deste computador.
-# tr: Cerraste sesión en Soulseek. La contraseña se borró de este equipo.
-t-53738e0f = Cerraste sesión en Soulseek. La contraseña se borró de este equipo.
-
-# pt: Sem
-# tr: Sin
-t-1fb19078 = Sin
-
-# pt: Sem laudo
-# tr: Sin informe
-t-62b9902b = Sin informe
-
-# pt: Sem perda real
-# tr: Realmente sin pérdida
-t-7d257bfc = Realmente sin pérdida
-
-# pt: Sem porta livre: {erro}
-# tr: Sin puerto libre: {erro}
-t-7858b89a = Sin puerto libre: { $erro }
-
-# pt: Sua conta do Soulseek entrou em outro lugar, e o {programa} está aberto neste computador. Feche-o e conecte de novo: cada conta fica em um programa por vez.
-# tr: Tu cuenta de Soulseek entró en otro lugar y {programa} está abierto en este equipo. Ciérralo y vuelve a conectarte: cada cuenta solo puede estar en un programa a la vez.
-t-f22f5f71 = Tu cuenta de Soulseek entró en otro lugar y { $programa } está abierto en este equipo. Ciérralo y vuelve a conectarte: cada cuenta solo puede estar en un programa a la vez.
-
-# pt: Sua conta do Soulseek entrou em outro programa ou computador, e esta sessão saiu: cada conta fica em um lugar por vez.
-# tr: Tu cuenta de Soulseek entró desde otro programa o equipo, y esta sesión se cerró: cada cuenta solo puede estar en un lugar a la vez.
-t-370c5caf = Tu cuenta de Soulseek entró desde otro programa o equipo, y esta sesión se cerró: cada cuenta solo puede estar en un lugar a la vez.
-
-# pt: Sua conta entrou em outro lugar
-# tr: Tu cuenta inició sesión en otro lugar
-t-d249a57a = Tu cuenta inició sesión en otro lugar
-
-# pt: Suspeito
-# tr: Sospechoso
-t-91cd0459 = Sospechoso
-
-# pt: Tamanho
-# tr: Tamaño
-t-5c6c5bbb = Tamaño
-
-# pt: Tipo
-# tr: Tipo
-t-d9d80e9f = Tipo
-
-# pt: Usuários
-# tr: Usuarios
-t-e13a8873 = Usuarios
-
-# pt: Wishlist encontrou algo
-# tr: La wishlist encontró algo
-t-2ddd5114 = La wishlist encontró algo
-
-# pt: Wishlist: {quanto} para “{termo}”
-# tr: Wishlist: {quanto} para “{termo}”
-t-0d426660 = Wishlist: { $quanto } para “{ $termo }”
-
-# pt: banda exemplo disco exemplo
-# tr: banda ejemplo disco ejemplo
-t-e8e022ff = banda ejemplo disco ejemplo
-
-# pt: ex.: >20m <=50m
-# tr: ej.: >20m <=50m
-t-e9e81876 = ej.: >20m <=50m
-
-# pt: ex.: >2:00
-# tr: ej.: >2:00
-t-cbcef7ae = ej.: >2:00
-
-# pt: ex.: >=320
-# tr: ej.: >=320
-t-bed095f8 = ej.: >=320
-
-# pt: ex.: XX !YY
-# tr: ej.: XX !YY
-t-bb9393dd = ej.: XX !YY
-
-# pt: ex.: flac !mp3
-# tr: ej.: flac !mp3
-t-bad26ebd = ej.: flac !mp3
-
-# pt: ex.: live|karaoke
-# tr: ej.: live|karaoke
-t-2a72fd8c = ej.: live|karaoke
-
-# pt: ex.: remaster|deluxe
-# tr: ej.: remaster|deluxe
-t-38ab3882 = ej.: remaster|deluxe
-
-# pt: miles davis kind of blue flac
-# tr: miles davis kind of blue flac
-t-b6e59ae3 = miles davis kind of blue flac
-
-# pt: mp3\\Banda Exemplo\\Disco Exemplo\\{a0}
-# tr: mp3\\Banda Ejemplo\\Disco Ejemplo\\{a0}
-t-eefbe684 = mp3\Banda Ejemplo\Disco Ejemplo\{ $a0 }
-
-# pt: nara leão 1964
-# tr: nara leão 1964
-t-bdb3d34d = nara leão 1964
-
-# pt: resultado novo
-# tr: resultado nuevo
-t-e42bb1aa = resultado nuevo
-
-# pt: resultados novos
-# tr: resultados nuevos
-t-fd576a6a = resultados nuevos
-
-# pt: servidor cheio
-# tr: servidor lleno
-t-4d50ceef = servidor lleno
-
-# pt: servidor só para contas registradas
-# tr: servidor solo para cuentas registradas
-t-8325bced = servidor solo para cuentas registradas
-
-# pt: share\\Banda Exemplo - Disco Exemplo (2019) [FLAC]\\{f}
-# tr: share\\Banda Ejemplo - Disco Ejemplo (2019) [FLAC]\\{f}
-t-12a0b530 = share\Banda Ejemplo - Disco Ejemplo (2019) [FLAC]\{ $f }
-
-# pt: trilha sonora
-# tr: banda sonora
-t-816f2df3 = banda sonora
-
-# pt: trilha sonora exemplo
-# tr: banda sonora ejemplo
-t-0a7b4f4b = banda sonora ejemplo
-
-# pt: versão do cliente recusada
-# tr: versión del cliente rechazada
-t-5b7c05d1 = versión del cliente rechazada
-
-# pt: {a0} de {a1} · {a2}{eta}
-# tr: {a0} de {a1} · {a2}{eta}
-t-befdda79 = { $a0 } de { $a1 } · { $a2 }{ $eta }
-
-# pt: {a0} pediu um arquivo seu
-# tr: {a0} pidió un archivo tuyo
-t-bf7e4685 = { $a0 } pidió un archivo tuyo
-
-# pt: {base}01 Abertura.flac
-# tr: {base}01 Apertura.flac
-t-93e4769f = { $base }01 Apertura.flac
-
-# pt: {base}02 Céu de Inverno.flac
-# tr: {base}02 Cielo de invierno.flac
-t-098c2fe0 = { $base }02 Cielo de invierno.flac
-
-# pt: {base}03 Ruas Molhadas.flac
-# tr: {base}03 Calles mojadas.flac
-t-b4775f0f = { $base }03 Calles mojadas.flac
-
-# pt: {nome}: {a0} na fila
-# tr: {nome}: {a0} en la cola
-t-4a118f0a = { $nome }: { $a0 } en la cola
-
-# pt: {quanto} para “{termo}”
-# tr: {quanto} para “{termo}”
-t-33cf890b = { $quanto } para “{ $termo }”
-
-# pt: {usuario} · Conta ativa na rede ✓
-# tr: {usuario} · Cuenta activa en la red ✓
-t-3ec99abc = { $usuario } · Cuenta activa en la red ✓
-
-# pt: É um arquivo com perdas convertido para FLAC
-# tr: Es un archivo con pérdida convertido a FLAC
-t-6668391b = Es un archivo con pérdida convertido a FLAC
-
-# pt: “{termo}” entrou na wishlist: buscado sozinho de tempos em tempos
-# tr: “{termo}” entró en la wishlist: se busca solo cada cierto tiempo
-t-a4f8b54e = “{ $termo }” entró en la wishlist: se busca solo cada cierto tiempo
-
-# pt: “{termo}” já está na wishlist
-# tr: “{termo}” ya está en la wishlist
-t-de0c7d63 = “{ $termo }” ya está en la wishlist
-
-# pt: “{t}” saiu da wishlist
-# tr: “{t}” salió de la wishlist
-t-18cfbf06 = “{ $t }” salió de la wishlist
-
-# pt: A sala {sala} é privada de outra pessoa
-# tr: La sala {sala} es privada de otra persona
-t-331301e0 = La sala { $sala } es privada de otra persona
-
-# pt: Amigos
-# tr: Amigos
-t-0862836d = Amigos
-
-# pt: Artista, gênero, assunto…
-# tr: Artista, género, tema…
-t-5177378c = Artista, género, tema…
-
-# pt: Conecte ao Soulseek para entrar numa sala
-# tr: Conéctate a Soulseek para entrar en una sala
-t-1594a8d9 = Conéctate a Soulseek para entrar en una sala
-
-# pt: Conecte ao Soulseek para mandar mensagens
-# tr: Conéctate a Soulseek para enviar mensajes
-t-2d6a277d = Conéctate a Soulseek para enviar mensajes
-
-# pt: Conversar com…
-# tr: Chatear con…
-t-53194bc1 = Chatear con…
-
-# pt: Conversas
-# tr: Conversaciones
-t-d2f7cdc5 = Conversaciones
-
-# pt: Convidar alguém
-# tr: Invitar a alguien
-t-4babac89 = Invitar a alguien
-
-# pt: Interesses
-# tr: Intereses
-t-71481092 = Intereses
-
-# pt: Mensagem  (/me age, /np anuncia a faixa)
-# tr: Mensaje  (/me actúa, /np anuncia la pista)
-t-0da0bbed = Mensaje  (/me actúa, /np anuncia la pista)
-
-# pt: Mensagem para a sala  (/me age, /np anuncia a faixa, /ticker deixa recado)
-# tr: Mensaje para la sala  (/me actúa, /np anuncia la pista, /ticker deja un recado)
-t-f59b9eab = Mensaje para la sala  (/me actúa, /np anuncia la pista, /ticker deja un recado)
-
-# pt: Nada tocando agora para anunciar
-# tr: No suena nada ahora para anunciar
-t-dacfb542 = No suena nada ahora para anunciar
-
-# pt: Nome da sala
-# tr: Nombre de la sala
-t-c636396a = Nombre de la sala
-
-# pt: Nome de quem adicionar
-# tr: Nombre de a quién añadir
-t-4de48f8f = Nombre de a quién añadir
-
-# pt: Nota sobre o amigo
-# tr: Nota sobre el amigo
-t-91c22922 = Nota sobre el amigo
-
-# pt: O modelo do /np ficou vazio para esta faixa
-# tr: La plantilla de /np quedó vacía para esta pista
-t-c76e5a87 = La plantilla de /np quedó vacía para esta pista
-
-# pt: Procurar sala
-# tr: Buscar sala
-t-afb128bc = Buscar sala
-
-# pt: Recado deixado na sala
-# tr: Recado dejado en la sala
-t-10cecd29 = Recado dejado en la sala
-
-# pt: Recado tirado
-# tr: Recado quitado
-t-2b7b8a38 = Recado quitado
-
-# pt: Salas
-# tr: Salas
-t-26dc721b = Salas
-
-# pt: Você foi aceito na sala privada {sala}
-# tr: Te aceptaron en la sala privada {sala}
-t-dde4dde1 = Te aceptaron en la sala privada { $sala }
-
-# pt: Você perdeu o acesso a esta sala
-# tr: Perdiste el acceso a esta sala
-t-e10fcdcf = Perdiste el acceso a esta sala
-
-# pt: agora há pouco
-# tr: hace un momento
-t-8e86ff7d = hace un momento
-
-# pt: alguém tem a remasterização de 2020 do Kind of Blue?
-# tr: ¿alguien tiene la remasterización de 2020 de Kind of Blue?
-t-24bfdf52 = ¿alguien tiene la remasterización de 2020 de Kind of Blue?
-
-# pt: bossa nova
-# tr: bossa nova
-t-2b18510f = bossa nova
-
-# pt: cool jazz
-# tr: cool jazz
-t-5aa56721 = cool jazz
-
-# pt: entrou no Soulseek
-# tr: entró en Soulseek
-t-ccc97bde = entró en Soulseek
-
-# pt: eu tenho a de 2020, pode pegar na pasta Jazz
-# tr: yo tengo la de 2020, puedes tomarla de la carpeta Jazz
-t-84d7a3cd = yo tengo la de 2020, puedes tomarla de la carpeta Jazz
-
-# pt: free jazz
-# tr: free jazz
-t-a394ca6c = free jazz
-
-# pt: hard bop
-# tr: hard bop
-t-1fbc9a85 = hard bop
-
-# pt: há {a0} dias
-# tr: hace {a0} días
-t-5f2ff6fd = hace { $a0 } días
-
-# pt: há {a0} h
-# tr: hace {a0} h
-t-91d41252 = hace { $a0 } h
-
-# pt: há {a0} min
-# tr: hace {a0} min
-t-4d7dfb1a = hace { $a0 } min
-
-# pt: john coltrane
-# tr: john coltrane
-t-6909cdda = john coltrane
-
-# pt: modal jazz
-# tr: modal jazz
-t-15a36eb3 = modal jazz
-
-# pt: ontem
-# tr: ayer
-t-6638dff2 = ayer
-
-# pt: ouvindo A Love Supreme
-# tr: escuchando A Love Supreme
-t-f8df35d7 = escuchando A Love Supreme
-
-# pt: saiu do Soulseek
-# tr: salió de Soulseek
-t-1ee79713 = salió de Soulseek
-
-# pt: samba de raiz
-# tr: samba de raiz
-t-622e9aba = samba de raiz
-
-# pt: soul jazz
-# tr: soul jazz
-t-094cc733 = soul jazz
-
-# pt: tenho a de 1997, em FLAC 24/96
-# tr: tengo la de 1997, en FLAC 24/96
-t-624dcc2b = tengo la de 1997, en FLAC 24/96
-
-# pt: toca na banda do bairro
-# tr: toca en la banda del barrio
-t-1934a67d = toca en la banda del barrio
-
-# pt: trilhas sonoras
-# tr: bandas sonoras
-t-228ffc2f = bandas sonoras
-
-# pt: troca discos de jazz; tem o box do Coltrane
-# tr: intercambia discos de jazz; tiene el box de Coltrane
-t-f8711bd3 = intercambia discos de jazz; tiene el box de Coltrane
-
-# pt: valeu, ouvinte_exemplo! já está na fila
-# tr: ¡gracias, ouvinte_exemplo! ya está en la cola
-t-718d4edd = ¡gracias, ouvinte_exemplo! ya está en la cola
-
-# pt: {nome} entrou
-# tr: {nome} entró
-t-47ccfc73 = { $nome } entró
-
-# pt: {nome} entrou nos amigos
-# tr: {nome} se unió a tus amigos
-t-99bc89bd = { $nome } se unió a tus amigos
-
-# pt: {nome} já é amigo
-# tr: {nome} ya es amigo
-t-f866668b = { $nome } ya es amigo
-
-# pt: {nome} saiu dos amigos
-# tr: {nome} salió de tus amigos
-t-eb444e4e = { $nome } salió de tus amigos
-
-# pt: {usuario} citou você em {sala}
-# tr: {usuario} te mencionó en {sala}
-t-69a42ca3 = { $usuario } te mencionó en { $sala }
-
-# pt: {usuario} saiu
-# tr: {usuario} salió
-t-ea45d0b5 = { $usuario } salió
-
-# pt: {u} foi convidado para {sala}
-# tr: {u} fue invitado a {sala}
-t-20d10d42 = { $u } fue invitado a { $sala }
-
-# pt: {u} ganhou acesso à sala
-# tr: {u} obtuvo acceso a la sala
-t-cf10bf66 = { $u } obtuvo acceso a la sala
-
-# pt: {u} perdeu o acesso à sala
-# tr: {u} perdió el acceso a la sala
-t-8724036a = { $u } perdió el acceso a la sala
-
-# pt: atenção
-# tr: atención
-t-abed719c = atención
-
-# pt: Baixar {n}?
-# tr: ¿Descargar {n}?
-t-9451f10f = ¿Descargar { $n }?
-
-# pt: Cada dúvida fica com a primeira parecida da sua coleção. Dá para desfazer depois.
-# tr: Cada duda se queda con la primera parecida de tu colección. Puedes deshacerlo después.
-t-0d6da09c = Cada duda se queda con la primera parecida de tu colección. Puedes deshacerlo después.
-
-# pt: De volta às dúvidas
-# tr: De nuevo en las dudas
-t-d415e490 = De nuevo en las dudas
-
-# pt: Nenhuma das parecidas serve, e todas entram na fila de baixar. Dá para desfazer depois.
-# tr: Ninguna de las parecidas sirve, y todas entran en la cola de descarga. Puedes deshacerlo después.
-t-257217d8 = Ninguna de las parecidas sirve, y todas entran en la cola de descarga. Puedes deshacerlo después.
-
-# pt: Não consegui trazer do Spotify: {e}
-# tr: No pude traer de Spotify: {e}
-t-762b1e47 = No pude traer de Spotify: { $e }
-
-# pt: Não consegui trazer do YouTube: {e}
-# tr: No pude traer de YouTube: {e}
-t-23c38e9a = No pude traer de YouTube: { $e }
-
-# pt: Não reconheci este arquivo. Serve o .zip ou um .csv do Exportify, ou o .zip que o Spotify manda.
-# tr: No reconozco este archivo. Sirve el .zip o un .csv de Exportify, o el .zip que envía Spotify.
-t-f0d4c503 = No reconozco este archivo. Sirve el .zip o un .csv de Exportify, o el .zip que envía Spotify.
-
-# pt: Pronto: o que você marcou já está aqui.
-# tr: Listo: lo que marcaste ya está aquí.
-t-0e1d78cf = Listo: lo que marcaste ya está aquí.
-
-# pt: dúvida
-# tr: duda
-t-d490698c = duda
-
-# pt: dúvidas
-# tr: dudas
-t-9e56dc6d = dudas
-
-# pt: o arquivo é grande demais
-# tr: el archivo es demasiado grande
-t-a69ec6bd = el archivo es demasiado grande
-
-# pt: {a0} resolvidas de uma vez
-# tr: {a0} resueltas de una vez
-t-6b48778d = { $a0 } resueltas de una vez
-
-# pt: “{nome}” ficou de fora
-# tr: “{nome}” quedó fuera
-t-dccb54d2 = “{ $nome }” quedó fuera
-
-# pt: “{nome}” vai para a fila de baixar
-# tr: “{nome}” va a la cola de descarga
-t-e63114c0 = “{ $nome }” va a la cola de descarga
-
-# pt: “{nome}”: ficou com a da sua coleção
-# tr: “{nome}”: se quedó con la de tu colección
-t-9ad13813 = “{ $nome }”: se quedó con la de tu colección
-
-# pt: O tokens.toml do pacote de tema não carregou ({e}); usando o padrão.
-# tr: El tokens.toml del paquete de tema no se cargó ({e}); se usa el predeterminado.
-t-f936d01c = El tokens.toml del paquete de tema no se cargó ({ $e }); se usa el predeterminado.
-
-# pt: Desmarcada: a próxima verificação procura a letra
-# tr: Desmarcada: la próxima verificación busca la letra
-t-aeb803a7 = Desmarcada: la próxima verificación busca la letra
-
-# pt: Ignorado
-# tr: Ignorado
-t-2dfb5fda = Ignorado
-
-# pt: Marcada como instrumental: sem letra está ok
-# tr: Marcada como instrumental: sin letra está bien
-t-7a75db77 = Marcada como instrumental: sin letra está bien
-
-# pt: Não vou sugerir isto de novo
-# tr: No volveré a sugerir esto
-t-dbacb059 = No volveré a sugerir esto
-
-# pt: Verificação cancelada: {n} resultado(s)
-# tr: Verificación cancelada: {n} resultado(s)
-t-b9243392 = Verificación cancelada: { $n } resultado(s)
-
-# pt: Verificação concluída: nada a melhorar
-# tr: Verificación completada: nada que mejorar
-t-e6796faf = Verificación completada: nada que mejorar
-
-# pt: {n} aceito(s)
-# tr: {n} aceptado(s)
-t-75ee6082 = { $n } aceptado(s)
-
-# pt: {n} aceito(s), {f} não: {e}
-# tr: {n} aceptado(s), {f} no: {e}
-t-cab0d37c = { $n } aceptado(s), { $f } no: { $e }
-
-# pt: {n} recusa(s) esquecida(s)
-# tr: {n} rechazo(s) olvidado(s)
-t-f229f796 = { $n } rechazo(s) olvidado(s)
-
-# pt: {n} resultado(s) ignorado(s)
-# tr: {n} resultado(s) ignorado(s)
-t-1fca34b3 = { $n } resultado(s) ignorado(s)
-
-# pt: {n} resultado(s) não voltam mais
-# tr: {n} resultado(s) no volverán
-t-65f35d7a = { $n } resultado(s) no volverán
-
 # pt: Conferidas {a0}: todas sem perda de verdade
 # tr: Comprobadas {a0}: todas realmente sin pérdida
 t-581998d4 = Comprobadas { $a0 }: todas realmente sin pérdida
@@ -17257,10 +17297,6 @@ t-42cd2d0b = Ahí no hay archivos de música
 # tr: No avisa de nuevo: {a0}
 t-063ded86 = No avisa de nuevo: { $a0 }
 
-# pt: Não há músicas sem perda na coleção para conferir
-# tr: No hay música sin pérdida en la colección para comprobar
-t-fd5ae2ef = No hay música sin pérdida en la colección para comprobar
-
 # pt: Peguei os primeiros {a0} arquivos: é o limite de uma vez
 # tr: Tomé los primeros {a0} archivos: es el límite de una vez
 t-9841c7c7 = Tomé los primeros { $a0 } archivos: es el límite de una vez
@@ -17268,3 +17304,7 @@ t-9841c7c7 = Tomé los primeros { $a0 } archivos: es el límite de una vez
 # pt: Verificador: {a0} · {a1} com problema
 # tr: Verificador: {a0} · {a1} con problemas
 t-6ff51e5c = Verificador: { $a0 } · { $a1 } con problemas
+
+# pt: O tokens.toml do pacote de tema não carregou ({e}); usando o padrão.
+# tr: El tokens.toml del paquete de tema no se cargó ({e}); se usa el predeterminado.
+t-f936d01c = El tokens.toml del paquete de tema no se cargó ({ $e }); se usa el predeterminado.

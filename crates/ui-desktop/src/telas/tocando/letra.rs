@@ -63,6 +63,7 @@ impl Casca {
                         // nem no arquivo nem ao lado: a baixada, ou um pedido ao LRCLIB
                         lida => lida.or_else(|| me.letra_do_banco_ou_pedir(&caminho)),
                     };
+                    let lida = lida.map(|(l, o)| (me.palavras_ou_pedir(&caminho, l), o));
                     me.letra.atual = Some((caminho, lida.map(Rc::new)));
                     cx.notify();
                 }
@@ -106,15 +107,35 @@ impl Casca {
         if a.titulo.is_empty() || a.artistas.trim_matches(';').is_empty() {
             return None;
         }
-        self.motor
-            .pedir(engine::fundo::Pedido::Letra(core_store::servicos::FaixaSemLetra {
-                caminho: a.caminho.clone(),
-                titulo: a.titulo.clone(),
-                artistas: a.artistas.clone(),
-                album: a.album.clone(),
-                duracao_ms: a.duracao_ms,
-            }));
+        self.motor.pedir(engine::fundo::Pedido::Letra(para_procurar(a)));
         self.letra.pedida = Some((caminho.to_owned(), std::time::Instant::now()));
         None
+    }
+
+    /// A letra por linha com o tempo das palavras que o app guardou, ou um pedido dele ao LRCLIB: a letra já aparece, e
+    /// as palavras entram quando chegarem.
+    fn palavras_ou_pedir(&self, caminho: &str, mut l: Letra) -> Letra {
+        if l.sincronizada()
+            && !l.rica()
+            && !self.motor.com_palavras(caminho, &mut l)
+            && self.motor.palavras_devidas(caminho)
+            && let Some(a) = self.atual.as_ref().filter(|a| a.caminho == caminho)
+            && !a.titulo.is_empty()
+            && !a.artistas.trim_matches(';').is_empty()
+        {
+            self.motor.pedir(engine::fundo::Pedido::Palavras(para_procurar(a)));
+        }
+        l
+    }
+}
+
+/// O que a procura precisa saber da faixa que toca.
+fn para_procurar(a: &core_store::ParaTocar) -> core_store::servicos::FaixaSemLetra {
+    core_store::servicos::FaixaSemLetra {
+        caminho: a.caminho.clone(),
+        titulo: a.titulo.clone(),
+        artistas: a.artistas.clone(),
+        album: a.album.clone(),
+        duracao_ms: a.duracao_ms,
     }
 }

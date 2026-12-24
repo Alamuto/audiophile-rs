@@ -26,6 +26,8 @@ pub enum Pedido {
     Letra(FaixaSemLetra),
     /// Procura mesmo que já haja uma guardada. A de antes só sai se vier outra.
     LetraDeNovo(FaixaSemLetra),
+    /// O tempo das palavras para a letra por linha que a faixa já tem.
+    Palavras(FaixaSemLetra),
     Artista(String),
     /// Entraram ou mudaram músicas: há o que procurar.
     ColecaoMudou,
@@ -33,8 +35,10 @@ pub enum Pedido {
     Acordar,
 }
 
-/// Tentativas sem resultado voltam depois de 30 dias.
-const DE_NOVO: i64 = 30 * 24 * 3600;
+use crate::letras::DE_NOVO_S as DE_NOVO;
+
+/// O tempo das palavras de quem já tem letra é o menos urgente: uma faixa por vez, com esta folga.
+const FOLGA_PALAVRAS: Duration = Duration::from_secs(20);
 
 /// "pt" e "pt-BR" são o mesmo idioma para o resumo da Wikipédia.
 fn mesmo_idioma(a: &str, b: &str) -> bool {
@@ -62,12 +66,7 @@ pub(crate) fn iniciar(motor: Motor, rx: Receiver<Pedido>) {
         .expect("linha de execução dos downloads");
 }
 
-fn agora_s() -> i64 {
-    std::time::SystemTime::now()
-        .duration_since(std::time::UNIX_EPOCH)
-        .map(|d| d.as_secs() as i64)
-        .unwrap_or(0)
-}
+use crate::letras::agora_s;
 
 /// Nome de arquivo estável para a foto de um artista.
 pub fn arquivo_do_artista(chave: &str) -> String {
@@ -86,6 +85,8 @@ pub use core_model::chaves::artista as chave_do_artista;
 struct Fundo {
     motor: Motor,
     letras: VecDeque<FaixaSemLetra>,
+    /// letras por linha que podem ganhar o tempo das palavras
+    palavras: VecDeque<FaixaSemLetra>,
     lancamentos: VecDeque<String>,
     artistas: VecDeque<String>,
     /// álbuns cuja capa as faixas não decidem
@@ -105,6 +106,8 @@ struct Fundo {
 
 enum Resultado {
     Feito,
+    /// Feito, e o próximo pode esperar.
+    SemPressa,
     Nada,
     SemRede(ErroRede),
 }
@@ -117,6 +120,7 @@ impl Fundo {
         Self {
             motor,
             letras: VecDeque::new(),
+            palavras: VecDeque::new(),
             lancamentos: VecDeque::new(),
             artistas: VecDeque::new(),
             discos: VecDeque::new(),
@@ -145,6 +149,7 @@ impl Fundo {
             } else {
                 match self.um_passo() {
                     Resultado::Feito => Duration::ZERO,
+                    Resultado::SemPressa => FOLGA_PALAVRAS,
                     Resultado::Nada => {
                         self.vazio_ate = Some(Instant::now() + Duration::from_secs(15 * 60));
                         Duration::from_secs(60)
@@ -209,6 +214,11 @@ impl Fundo {
                     self.motor.avisar(Event::LyricsFound { path: f.caminho });
                 }
             }
+            Pedido::Palavras(f) if c.baixar_letras => {
+                if let Err(e) = self.motor.procurar_palavras(&f, false) {
+                    debug!(erro = %e, "o tempo das palavras da faixa tocando");
+                }
+            }
             Pedido::Artista(nome) if c.imagens_de_artistas => {
                 let _ = self.artista(&nome);
             }
@@ -247,15 +257,7 @@ impl Fundo {
             };
             match r {
                 Some(Resultado::SemRede(ErroRede::Status(cod, t))) => {
-                    let passo = self.pausa_servico[servico]
-                        .map_or(Duration::from_secs(60), |(_, p)| (p * 2).min(Duration::from_secs(3600)));
-                    warn!(
-                        servico = if servico == LRCLIB { "LRCLIB" } else { "MusicBrainz" },
-                        status = cod,
-                        espera_s = passo.as_secs(),
-                        "serviço recusando; os outros continuam"
-                    );
-                    self.pausa_servico[servico] = Some((Instant::now() + passo, passo));
+                    self.recusou(servico, cod);
                     return Resultado::SemRede(ErroRede::Status(cod, t));
                 }
                 Some(r) => {
@@ -276,7 +278,56 @@ impl Fundo {
             // a fila não acabou: só está esperando um serviço
             return Resultado::SemRede(ErroRede::Status(0, String::new()));
         }
+        if c.baixar_letras {
+            return self.proximas_palavras();
+        }
         Resultado::Nada
+    }
+
+    /// O serviço recusou: descansa dele, cada vez mais.
+    fn recusou(&mut self, servico: usize, cod: u16) {
+        let passo = self.pausa_servico[servico]
+            .map_or(Duration::from_secs(60), |(_, p)| (p * 2).min(Duration::from_secs(3600)));
+        warn!(
+            servico = if servico == LRCLIB { "LRCLIB" } else { "MusicBrainz" },
+            status = cod,
+            espera_s = passo.as_secs(),
+            "serviço recusando; os outros continuam"
+        );
+        self.pausa_servico[servico] = Some((Instant::now() + passo, passo));
+    }
+
+    /// Com o resto em dia: o tempo das palavras das letras por linha, das mais tocadas para as menos.
+    fn proximas_palavras(&mut self) -> Resultado {
+        if self.palavras.is_empty() {
+            let v = self
+                .motor
+                .com_banco(|b| b.faixas_sem_palavras(agora_s() - DE_NOVO, 200))
+                .unwrap_or_default();
+            self.palavras = v.into();
+        }
+        let Some(f) = self.palavras.pop_front() else {
+            return Resultado::Nada;
+        };
+        use crate::letras::Resultado as R;
+        match self.motor.procurar_palavras(&f, false) {
+            // sem letra por linha, ou já com as palavras: nada saiu do computador
+            Ok(R::JaTinha) => Resultado::Feito,
+            Ok(R::Nada)
+                if !self
+                    .motor
+                    .letra_da_faixa(&f.caminho)
+                    .is_some_and(|l| l.0.sincronizada()) =>
+            {
+                Resultado::Feito
+            }
+            Ok(_) => Resultado::SemPressa,
+            Err(ErroRede::Status(cod, t)) => {
+                self.recusou(LRCLIB, cod);
+                Resultado::SemRede(ErroRede::Status(cod, t))
+            }
+            Err(e) => Resultado::SemRede(e),
+        }
     }
 
     fn proxima_letra(&mut self) -> Option<Resultado> {
@@ -308,6 +359,7 @@ impl Fundo {
         match core_meta::lrclib::buscar(&f.artistas, &f.titulo, &f.album, dur) {
             Ok(achada) => {
                 let mut l = achada.unwrap_or_default();
+                let (palavras, depois) = (l.palavras.take(), l.palavras_depois);
                 // o LRCLIB não tem: os plugins de letra da pessoa tentam
                 if l.vazia()
                     && !l.instrumental
@@ -334,6 +386,9 @@ impl Fundo {
                     || !matches!(self.motor.com_banco(|b| b.letra_online(&f.caminho)), Ok(Some(v)) if v.achou);
                 if guardar {
                     let _ = self.motor.com_banco(|b| b.gravar_letra_online(&f.caminho, &g));
+                    if g.sincronizada.is_some() {
+                        self.motor.guardar_palavras(&f.caminho, palavras, depois);
+                    }
                 }
                 if achou {
                     debug!(faixa = %f.caminho, "letra baixada");

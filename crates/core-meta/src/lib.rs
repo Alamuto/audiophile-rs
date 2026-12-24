@@ -9,6 +9,7 @@ pub mod discord;
 pub mod http;
 pub mod imagens;
 pub mod lastfm;
+pub mod letra_palavras;
 pub mod letras;
 pub mod links;
 pub mod listenbrainz;

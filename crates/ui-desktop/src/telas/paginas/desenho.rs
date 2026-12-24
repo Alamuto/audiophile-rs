@@ -868,11 +868,16 @@ impl Casca {
             core_meta::letras::Origem::Lrclib => tr!("Letra: LRCLIB"),
             _ => tr!("Letra: do arquivo"),
         };
+        let tipo_da_letra = match letra {
+            Letra::Simples(_) => tr!("Simples"),
+            _ if letra.rica() => tr!("Palavra por palavra"),
+            _ => tr!("Sincronizada"),
+        };
         d.child(
             tipo(div(), t().tipo.caption)
                 .mt(px(18.0))
                 .text_color(v.tenue())
-                .child(fonte),
+                .child(format!("{fonte} · {tipo_da_letra}")),
         )
     }
 

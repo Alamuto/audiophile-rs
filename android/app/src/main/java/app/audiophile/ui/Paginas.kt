@@ -272,7 +272,7 @@ fun TelaFaixa(c: Colecao, i: Int, nav: Navegacao, pad: PaddingValues) {
                         if (t.isBlank()) Spacer(Modifier.height(Tokens.x3))
                         else Texto(t, Tokens.tipoHeadline, modifier = Modifier.padding(horizontal = Tokens.x4, vertical = 3.dp))
                     }
-                    item(key = "origem") { Texto(trf("Letra: {origem}", "origem" to l.origem), Tokens.tipoCaption, cores.textFaint, modifier = Modifier.padding(Tokens.x4)) }
+                    item(key = "origem") { Texto(trf("Letra: {origem}", "origem" to origemDaLetra(l)), Tokens.tipoCaption, cores.textFaint, modifier = Modifier.padding(Tokens.x4)) }
                 }
             }
             1 -> {

@@ -108,6 +108,8 @@ fn passar_uso(tx: &Transaction, de: &str, para: &str) -> Res<bool> {
         .execute([de, para])?;
     tx.prepare_cached("UPDATE OR IGNORE letras_online SET caminho = ?2 WHERE caminho = ?1")?
         .execute([de, para])?;
+    tx.prepare_cached("UPDATE OR IGNORE letras_palavras SET caminho = ?2 WHERE caminho = ?1")?
+        .execute([de, para])?;
     Ok(amou && !ja_amada)
 }
 

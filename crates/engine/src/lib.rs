@@ -678,6 +678,29 @@ impl Motor {
         self.com_banco(|b| b.letra_online(caminho)).ok().flatten()
     }
 
+    /// A letra da faixa, sem rede: o `.lrc` ao lado vence, depois as tags (a simples delas perde para uma
+    /// sincronizada guardada), depois a baixada. Com o tempo das palavras, se o app o tem.
+    pub fn letra_da_faixa(&self, caminho: &str) -> Option<(core_meta::letras::Letra, core_meta::letras::Origem)> {
+        use core_meta::letras::{Letra, Origem, interpretar, ler};
+        let lida = ler(Path::new(caminho));
+        let guardada = |g: core_store::servicos::LetraGuardada| {
+            let sinc = g.sincronizada.as_deref().and_then(interpretar);
+            sinc.or_else(|| Some(Letra::Simples(g.simples?.lines().map(str::to_owned).collect())))
+                .map(|l| (l, Origem::Lrclib))
+        };
+        let mut l = match lida {
+            Some((l, Origem::Tags)) if !l.sincronizada() => self
+                .letra_online(caminho)
+                .and_then(guardada)
+                .filter(|g| g.0.sincronizada())
+                .or(Some((l, Origem::Tags))),
+            None => self.letra_online(caminho).and_then(guardada),
+            lida => lida,
+        }?;
+        self.com_palavras(caminho, &mut l.0);
+        Some(l)
+    }
+
     pub fn registrar_pulo(&self, caminho: &str) -> Res<()> {
         self.banco().contar_pulo(caminho)?;
         Ok(())

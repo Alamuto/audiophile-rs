@@ -60,6 +60,8 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.boundsInWindow
+import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.unit.IntOffset
@@ -406,14 +408,6 @@ private fun EtiquetaClara(texto: String, destaque: Boolean) {
     }
 }
 
-/** A linha atual da letra: a última que já começou. */
-private fun linhaAtual(l: LetraInfo, ms: Long): Int {
-    if (!l.sincronizada) return -1
-    var k = -1
-    for ((n, x) in l.linhas.withIndex()) if (x.inicioMs.toLong() <= ms) k = n else break
-    return k
-}
-
 /** A letra num cartão da cor da capa, rolando sozinha com a música; tocar abre a letra inteira. */
 @Composable
 private fun CartaoLetra(l: LetraInfo, fundo: Color) {
@@ -421,8 +415,11 @@ private fun CartaoLetra(l: LetraInfo, fundo: Color) {
     val atual by remember(l) { derivedStateOf { linhaAtual(l, t.posMs + 300) } }
     val lista = rememberLazyListState()
     LaunchedEffect(atual) { if (atual >= 0) lista.animateScrollToItem((atual - 1).coerceAtLeast(0)) }
+    // o cartão existe mesmo rolado para fora da tela, ou atrás da letra inteira: aí não acende nada
+    var naTela by remember { mutableStateOf(false) }
     Column(
         Modifier.fillMaxWidth()
+            .onGloballyPositioned { naTela = it.boundsInWindow().height > 0f }
             .clip(RoundedCornerShape(Tokens.raioCard))
             .background(lerpEscuro(fundo))
             .toque(0.98f, tr("Abrir a letra")) { Ui.letra = true }
@@ -431,18 +428,12 @@ private fun CartaoLetra(l: LetraInfo, fundo: Color) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Texto(tr("Letra"), Tokens.tipoHeadline, Color.White)
             Spacer(Modifier.weight(1f))
-            Texto(if (l.sincronizada) trf("sincronizada · {origem}", "origem" to l.origem) else l.origem, Tokens.tipoMicro, Color.White.copy(alpha = 0.6f))
+            Texto(origemDaLetra(l), Tokens.tipoMicro, Color.White.copy(alpha = 0.6f))
         }
         Spacer(Modifier.height(Tokens.x3))
         LazyColumn(Modifier.fillMaxWidth().height(232.dp), lista, userScrollEnabled = false) {
-            itemsIndexed(l.linhas) { n, x ->
-                Texto(
-                    x.texto.ifBlank { "♪" },
-                    Tokens.tipoHeadline,
-                    if (!l.sincronizada || n <= atual) Color.White else Color.White.copy(alpha = 0.45f),
-                    linhas = 3,
-                    modifier = Modifier.padding(vertical = 4.dp),
-                )
+            items(l.linhas.size) { n ->
+                LinhaDaLetra(l, n, atual, Tokens.tipoHeadline, 3, naTela && !Ui.letra, Modifier.padding(vertical = 4.dp))
             }
         }
     }
@@ -539,12 +530,13 @@ private fun LetraCheia(l: LetraInfo, fundo: Color) {
             }
             LazyColumn(Modifier.weight(1f).fillMaxWidth(), lista, contentPadding = PaddingValues(horizontal = Tokens.x6, vertical = Tokens.x4)) {
                 itemsIndexed(l.linhas) { n, x ->
-                    val passou = !l.sincronizada || n <= atual
-                    Texto(
-                        x.texto.ifBlank { "♪" },
+                    LinhaDaLetra(
+                        l,
+                        n,
+                        atual,
                         Tokens.tipoTitle2,
-                        if (passou) Color.White else Color.White.copy(alpha = 0.45f),
-                        linhas = 4,
+                        Int.MAX_VALUE,
+                        aVista = true,
                         modifier =
                             Modifier.padding(vertical = 6.dp).then(
                                 if (l.sincronizada) Modifier.toque(0.98f, tr("Pular para esta linha")) {

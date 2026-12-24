@@ -6,9 +6,10 @@ decisões de cada um, em [arquivo/AFAZERES-1.x.md](arquivo/AFAZERES-1.x.md). A v
 ## Plano depois da 2.5.1
 
 1. **As reformas grandes que faltam**, uma por vez: falta a regra única (a das travas saiu na 2.5.1; a divisão da interface está no `main`, [INTERFACE.md](INTERFACE.md)). Publicar só com o sim do usuário.
-2. **Letra palavra por palavra** (escolhido em 23/12/2026), depois das reformas: buscar sozinho a letra com o tempo de
-   cada palavra e preferi-la à sincronizada por linha, no PC e no celular. O app já lê LRC rico e TTML e já pinta por
-   palavra no PC; falta a fonte (o LRCLIB é usado por linha).
+2. **Letra palavra por palavra**: feita no `main` (24/12/2026), falta publicar. O app acha o tempo de cada palavra no
+   LRCLIB (ao tocar, no menu da faixa, em "Procurar letras" e em segundo plano) e o guarda à parte da letra, que não é
+   trocada; no celular também. Numa amostra de 30 músicas, 16 têm. Perguntas em
+   `testes\relatorios\perguntas\letra-palavra.md`.
 3. **Provar no aparelho e na rede de verdade** (lista abaixo).
 4. **Planejar as outras plataformas** (Linux, macOS, iOS), depois da passada de dívida técnica.
 5. **Resto da R10** (paridade com o SoulSync, sem vídeo): [R10.md](R10.md). O Bemo foi cortado do projeto em 23/12/2026.
@@ -20,6 +21,7 @@ decisões de cada um, em [arquivo/AFAZERES-1.x.md](arquivo/AFAZERES-1.x.md). A v
 - **Tutorial:** uma pessoa nova fazer os passos na rede de verdade.
 - **Soulseek:** a busca de teste depois de entrar contra o servidor real; o log da conta que parou de achar.
 - **Toque e acessibilidade no PC:** uma tela de toque (com a troca entre dedo e mouse), o teclado na tela e um leitor de tela.
+- **Letra palavra por palavra:** no celular real, com músicas da pessoa (o tempo das palavras bate com a voz?).
 - **Sino:** avisos vindos da Esteira, do Soulseek e do celular de verdade.
 - **Plugins:** o navegador dos plugins com um navegador de verdade e downloads reais.
 

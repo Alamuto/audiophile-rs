@@ -152,7 +152,7 @@ fun TelaConfiguracoes(nav: Navegacao, pad: PaddingValues, grupo: String? = null)
             Interruptor(
                 Icones.micVocal,
                 tr("Buscar letras na internet"),
-                tr("Quando a faixa não tem letra, procura no LRCLIB (vão só artista, título, álbum e duração) e guarda no app"),
+                tr("Procura no LRCLIB a letra que falta e o tempo de cada palavra (vão só artista, título, álbum e duração) e guarda no app"),
                 p.letrasOnline,
             ) { p.letrasOnline = it }
         }

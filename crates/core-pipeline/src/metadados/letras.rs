@@ -106,7 +106,14 @@ pub type Buscar<'a> = &'a dyn Fn(&InfoFaixa) -> Option<String>;
 pub fn buscar_no_lrclib(i: &InfoFaixa) -> Option<String> {
     let dur = i.duracao.round() as u32;
     match core_meta::lrclib::buscar(&i.artista, &i.titulo, &i.album, dur) {
-        Ok(Some(l)) => Some(l.sincronizada.filter(|t| sincronizada(t)).unwrap_or_default()),
+        Ok(Some(l)) => {
+            let lrc = l.sincronizada.filter(|t| sincronizada(t)).unwrap_or_default();
+            // o tempo das palavras vai junto no `.lrc`, e chega ao celular com a música
+            Some(match l.palavras {
+                Some(p) if !lrc.is_empty() => core_meta::letra_palavras::no_lrc(&lrc, &p),
+                _ => lrc,
+            })
+        }
         Ok(None) => Some(String::new()),
         Err(e) if e.passageiro() => None,
         Err(_) => Some(String::new()),

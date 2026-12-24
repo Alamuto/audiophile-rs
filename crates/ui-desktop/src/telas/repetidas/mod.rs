@@ -1063,11 +1063,19 @@ impl Casca {
         cx.spawn(async move |this, cx| {
             let r = cx
                 .background_executor()
-                .spawn(async move { motor.melhorar_letra(&pedido, &std::sync::atomic::AtomicBool::new(false)) })
+                .spawn(async move { motor.melhorar_letra(&pedido, true, &std::sync::atomic::AtomicBool::new(false)) })
                 .await;
             let _ = this.update(cx, |me, cx| {
                 use engine::letras::Resultado;
                 match r {
+                    Ok(Resultado::Palavras) => me.avisar_com_desfazer(
+                        tr!("A letra agora acende palavra por palavra"),
+                        Acao::LetraPorLinha(vec![c.clone()]),
+                    ),
+                    Ok(Resultado::Sugerida) => me.avisar(
+                        tr!("Achei o tempo das palavras, mas ele muda a hora das linhas: confira em Verificações"),
+                        false,
+                    ),
                     Ok(Resultado::Sincronizada) => me.avisar(tr!("Achei uma letra sincronizada"), false),
                     Ok(Resultado::Simples) => me.avisar(tr!("Achei uma letra (sem tempos)"), false),
                     Ok(Resultado::JaTinha) => me.avisar(tr!("Esta faixa já tem letra sincronizada"), false),

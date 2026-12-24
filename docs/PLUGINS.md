@@ -21,7 +21,9 @@ A tela Verificações pergunta SOMENTE aos plugins (nunca ao Soulseek nem às fo
 - **Dados e metadados**: os `metadata`, como sempre, numa cópia; o app compara campo a campo e só grava o que a pessoa
   aceitar.
 - **Letras**: os `lyrics`. Para dizer que a faixa é instrumental (sem letra, e isso está certo), o plugin grava um
-  `.lrc` ou `.txt` só com `[instrumental]` (ou `instrumental`, ou `[au:instrumental]`).
+  `.lrc` ou `.txt` só com `[instrumental]` (ou `instrumental`, ou `[au:instrumental]`). Um `.lrc` com o tempo de cada
+  palavra (`[00:12.30]<00:12.30>uma <00:12.80>linha`) ganha do por linha. Aqui também aparece, como sugestão, o tempo de
+  palavras que o app achou no LRCLIB por outro caminho e que mudaria a hora das linhas.
 
 Como as verificações chamam os plugins: cada plugin tem a sua fila, no máximo 2 chamadas juntas e 1,2 s entre o
 começo de duas; no total, até 4 juntas, sempre deixando uma vaga da mesa para os downloads da pessoa. Um erro com

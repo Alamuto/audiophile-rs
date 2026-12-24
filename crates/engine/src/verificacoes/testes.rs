@@ -335,3 +335,142 @@ fn um_flac_falso_ganha_ate_de_um_mp3_melhor() {
     assert!(!falso.nivel().sem_perdas);
     assert_eq!(falso.nivel().kbps, 128);
 }
+
+const MINHA: &str = "[00:01.00]O barco foi\n[00:05.00]volta já\n";
+
+/// O tempo das palavras de [`MINHA`], com as linhas começando `atraso` ms depois.
+fn palavras_da_minha(atraso: u64) -> String {
+    use core_meta::letras::{Letra, Palavra, interpretar};
+    let Some(Letra::Sincronizada(minha)) = interpretar(MINHA) else {
+        panic!()
+    };
+    let mut novas = minha.clone();
+    for (l, ps) in novas.iter_mut().zip([
+        &[("O ", 0), ("barco ", 300), ("foi", 900)][..],
+        &[("volta ", 0), ("já", 400)][..],
+    ]) {
+        l.inicio_ms += atraso;
+        l.palavras = ps
+            .iter()
+            .map(|(t, d)| Palavra {
+                inicio_ms: l.inicio_ms + d,
+                texto: (*t).into(),
+            })
+            .collect();
+    }
+    core_meta::letra_palavras::escrever(&minha, &novas)
+}
+
+fn da_faixa(f: &Faixa) -> core_store::servicos::FaixaSemLetra {
+    core_store::servicos::FaixaSemLetra {
+        caminho: f.caminho.clone(),
+        titulo: f.titulo.clone(),
+        artistas: format!(";{};", f.artista),
+        album: f.album.clone(),
+        duracao_ms: f.duracao_ms,
+    }
+}
+
+fn linhas_de(p: &Palco, f: &Faixa) -> Vec<core_meta::letras::Linha> {
+    match p.motor.letra_da_faixa(&f.caminho) {
+        Some((core_meta::letras::Letra::Sincronizada(v), _)) => v,
+        x => panic!("{x:?}"),
+    }
+}
+
+/// O tempo das palavras entra sem trocar a letra da pessoa (o `.lrc` fica igual, byte a byte), e dá para desfazer.
+#[test]
+fn as_palavras_entram_sem_trocar_a_letra() {
+    use core_meta::lrclib::Palavras;
+    let p = palco("palavras");
+    let f = &p.faixas[0];
+    let lrc = Path::new(&f.caminho).with_extension("lrc");
+    std::fs::write(&lrc, MINHA).unwrap();
+    assert!(p.motor.palavras_devidas(&f.caminho));
+    let certas = || Some(Palavras::Certas(palavras_da_minha(0)));
+    let r = p.motor.receber_palavras(&da_faixa(f), &linhas_de(&p, f), certas());
+    assert_eq!(r, crate::letras::Resultado::Palavras);
+    let l = linhas_de(&p, f);
+    assert_eq!(l[0].palavras[1].inicio_ms, 1300);
+    assert_eq!((l[0].texto.as_str(), l[0].inicio_ms), ("O barco foi", 1000));
+    assert_eq!(std::fs::read_to_string(&lrc).unwrap(), MINHA);
+    assert!(
+        p.motor.letra_online(&f.caminho).is_none(),
+        "a letra dela não foi trocada"
+    );
+    // já tem: não procura outra vez (sem rede no teste, um pedido daria erro)
+    let nada = AtomicBool::new(false);
+    let r = p.motor.melhorar_letra(&da_faixa(f), false, &nada).unwrap();
+    assert_eq!(r, crate::letras::Resultado::JaTinha);
+
+    // desfazer: por linha de novo, e o app não volta a procurar sozinho
+    p.motor.letra_por_linha(std::slice::from_ref(&f.caminho));
+    assert!(linhas_de(&p, f).iter().all(|l| l.palavras.is_empty()));
+    assert!(!p.motor.palavras_devidas(&f.caminho));
+
+    // outra letra no lugar: o tempo guardado da de antes não serve para ela
+    p.motor.receber_palavras(&da_faixa(f), &linhas_de(&p, f), certas());
+    std::fs::write(&lrc, "[00:01.00]Outra letra\n[00:05.00]daqui\n").unwrap();
+    assert!(linhas_de(&p, f).iter().all(|l| l.palavras.is_empty()));
+}
+
+/// O tempo que mudaria a hora das linhas só é sugerido: fica em Verificações, a rodada dos plugins não o tira, e só
+/// vale depois de a pessoa aceitar.
+#[test]
+fn o_tempo_que_muda_as_linhas_e_so_sugestao() {
+    use core_meta::lrclib::Palavras;
+    let p = palco("palavras-sugeridas");
+    let f = &p.faixas[0];
+    std::fs::write(Path::new(&f.caminho).with_extension("lrc"), MINHA).unwrap();
+    let mudam = || Some(Palavras::MudamLinhas(palavras_da_minha(1500)));
+    let r = p.motor.receber_palavras(&da_faixa(f), &linhas_de(&p, f), mudam());
+    assert_eq!(r, crate::letras::Resultado::Sugerida);
+    assert_eq!(linhas_de(&p, f)[0].inicio_ms, 1000, "nada muda sem a pessoa");
+    let id = id_de(Tipo::Letras, &f.caminho);
+    p.motor.verificar(&Progresso::default());
+    let pend = p.motor.verificacoes().pendentes.into_iter().find(|x| x.id == id);
+    let Some(Achado::Letra { texto, antes: 2, .. }) = pend.map(|x| x.achado) else {
+        panic!("a sugestão sumiu")
+    };
+    // a 2.5.1 lê este arquivo e guardaria `texto` como letra: é um `.lrc` inteiro
+    assert!(core_meta::letras::interpretar(&texto).is_some_and(|l| l.rica()));
+
+    p.motor.verificacao_aceitar(&id, &Parte::Tudo).unwrap();
+    let l = linhas_de(&p, f);
+    assert_eq!((l[0].inicio_ms, l[0].palavras[2].inicio_ms), (2500, 3400));
+    p.motor.letra_por_linha(std::slice::from_ref(&f.caminho));
+    assert_eq!(linhas_de(&p, f)[0].inicio_ms, 1000);
+
+    // "nunca mais" vale também para esta sugestão
+    p.motor.receber_palavras(&da_faixa(f), &linhas_de(&p, f), mudam());
+    p.motor.verificacao_nunca(std::slice::from_ref(&id));
+    let r = p.motor.receber_palavras(&da_faixa(f), &linhas_de(&p, f), mudam());
+    assert_eq!(r, crate::letras::Resultado::Nada);
+    assert!(!p.motor.verificacoes().pendentes.iter().any(|x| x.id == id));
+}
+
+/// Letra nova com as palavras: as duas ficam guardadas, e a letra é a mesma que a 2.5.1 guardaria.
+#[test]
+fn letra_nova_chega_com_as_palavras() {
+    let p = palco("palavras-nova");
+    let f = &p.faixas[1];
+    let g = LetraGuardada {
+        sincronizada: Some(MINHA.into()),
+        achou: true,
+        quando: agora(),
+        ..Default::default()
+    };
+    p.motor.com_banco(|b| b.gravar_letra_online(&f.caminho, &g)).unwrap();
+    p.motor.guardar_palavras(&f.caminho, Some(palavras_da_minha(0)), false);
+    assert_eq!(linhas_de(&p, f)[0].palavras.len(), 3);
+    assert_eq!(p.motor.letra_online(&f.caminho).unwrap(), g);
+    // a procura em massa não volta a esta, mas olha as que não têm letra
+    let v = p
+        .motor
+        .com_banco(|b| b.faixas_para_letras(false, agora() - 10))
+        .unwrap();
+    assert_eq!(v.len(), 2);
+    // com a busca desligada, nada é procurado
+    p.motor.mudar_config(|c| c.servicos.baixar_letras = false).unwrap();
+    assert!(!p.motor.palavras_devidas(&p.faixas[2].caminho));
+}

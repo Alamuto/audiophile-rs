@@ -1669,6 +1669,8 @@ dependencies = [
  "i18n",
  "lofty",
  "md-5",
+ "serde",
+ "serde-saphyr",
  "serde_json",
  "thiserror 2.0.21",
  "tracing",

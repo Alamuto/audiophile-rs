@@ -368,6 +368,8 @@ pub enum Acao {
     LetraDeNovo(String),
     /// Procura uma letra melhor (sincronizada > simples) para a faixa.
     LetraMelhor(String),
+    /// Tira o tempo das palavras que o app achou para estas faixas; a letra é a mesma.
+    LetraPorLinha(Vec<String>),
     LetraNoArquivo(String),
     Estatisticas(crate::telas::estatisticas::AcaoEstatisticas),
     Guia(crate::telas::guia::AcaoGuia),
@@ -1115,6 +1117,10 @@ impl Casca {
             }
             Acao::LetraDeNovo(c) => self.letra_de_novo(c, cx),
             Acao::LetraMelhor(c) => self.letra_melhor(c, cx),
+            Acao::LetraPorLinha(v) => {
+                self.motor.letra_por_linha(v);
+                self.avisar(tr!("De volta ao tempo por linha"), false);
+            }
             Acao::LetraNoArquivo(c) => self.letra_no_arquivo(c, cx),
             Acao::Downloads(a) => self.executar_downloads(a, window, cx),
             Acao::Nomes(a) => self.executar_nomes(a, window, cx),

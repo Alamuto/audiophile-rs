@@ -16,6 +16,27 @@ pub struct LetraGuardada {
     pub quando: i64,
 }
 
+/// O que se sabe do tempo das palavras da letra de uma faixa.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[repr(i64)]
+pub enum EstadoPalavras {
+    /// o serviço respondeu que não tem
+    NaoTem = 0,
+    Tem = 1,
+    /// a faixa não tinha letra por linha: não havia o que procurar
+    SemLinhas = 2,
+    /// a pessoa voltou ao tempo por linha: não procura mais sozinho
+    Recusada = 3,
+}
+
+/// O tempo de cada palavra, à parte da letra (que não muda).
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct PalavrasGuardadas {
+    pub palavras: String,
+    pub estado: EstadoPalavras,
+    pub quando: i64,
+}
+
 /// Faixa à espera de letra.
 #[derive(Debug, Clone, PartialEq)]
 pub struct FaixaSemLetra {
@@ -127,7 +148,67 @@ impl Banco {
             .optional()?)
     }
 
+    pub fn palavras_da_letra(&self, caminho: &str) -> Res<Option<PalavrasGuardadas>> {
+        Ok(self
+            .conn
+            .query_row(
+                "SELECT palavras, estado, quando FROM letras_palavras WHERE caminho = ?1",
+                [caminho],
+                |r| {
+                    Ok(PalavrasGuardadas {
+                        palavras: r.get(0)?,
+                        estado: match r.get::<_, i64>(1)? {
+                            1 => EstadoPalavras::Tem,
+                            2 => EstadoPalavras::SemLinhas,
+                            3 => EstadoPalavras::Recusada,
+                            _ => EstadoPalavras::NaoTem,
+                        },
+                        quando: r.get(2)?,
+                    })
+                },
+            )
+            .optional()?)
+    }
+
+    pub fn gravar_palavras(&self, caminho: &str, p: &PalavrasGuardadas) -> Res<()> {
+        self.conn.execute(
+            "INSERT OR REPLACE INTO letras_palavras (caminho, palavras, estado, quando) VALUES (?1, ?2, ?3, ?4)",
+            params![caminho, p.palavras, p.estado as i64, p.quando],
+        )?;
+        Ok(())
+    }
+
+    /// As faixas de que não se sabe o tempo das palavras (nem se procurou desde `antes_de`). As mais tocadas primeiro.
+    pub fn faixas_sem_palavras(&self, antes_de: i64, limite: usize) -> Res<Vec<FaixaSemLetra>> {
+        let mut st = self.conn.prepare(
+            "SELECT f.caminho, f.titulo, f.artistas, f.album, f.duracao_ms FROM faixas f
+             LEFT JOIN letras_palavras p ON p.caminho = f.caminho
+             LEFT JOIN letras_online l ON l.caminho = f.caminho
+             WHERE f.titulo <> '' AND f.artistas <> '' AND COALESCE(l.instrumental, 0) = 0
+               AND (p.caminho IS NULL OR (p.estado IN (0, 2) AND p.quando < ?1))
+             ORDER BY f.tocada_vezes DESC, f.id
+             LIMIT ?2",
+        )?;
+        let v = st
+            .query_map(params![antes_de, limite as i64], |r| {
+                Ok(FaixaSemLetra {
+                    caminho: r.get(0)?,
+                    titulo: r.get(1)?,
+                    artistas: r.get(2)?,
+                    album: r.get(3)?,
+                    duracao_ms: r.get::<_, i64>(4)? as u64,
+                })
+            })?
+            .collect::<Result<Vec<_>, _>>()?;
+        Ok(v)
+    }
+
+    /// Guarda a letra. O tempo das palavras da de antes sai junto (a recusa da pessoa fica).
     pub fn gravar_letra_online(&self, caminho: &str, l: &LetraGuardada) -> Res<()> {
+        self.conn.execute(
+            "DELETE FROM letras_palavras WHERE caminho = ?1 AND estado <> 3",
+            [caminho],
+        )?;
         self.conn.execute(
             "INSERT OR REPLACE INTO letras_online (caminho, sincronizada, simples, instrumental, achou, quando)
              VALUES (?1, ?2, ?3, ?4, ?5, ?6)",
@@ -168,20 +249,23 @@ impl Banco {
         Ok(v)
     }
 
-    /// Para a procura de letras em massa: as faixas sem letra sincronizada guardada (nem resposta de
-    /// instrumental). `so_sem_letra`: só as que não têm letra nenhuma (nem nas tags, nem guardada). Se o
+    /// Para a procura de letras em massa: as faixas sem letra sincronizada guardada, ou sem o tempo das palavras
+    /// (nem resposta de instrumental). `antes_de`: a procura das palavras sem resultado mais velha que isso vale de
+    /// novo. `so_sem_letra`: só as que não têm letra nenhuma (nem nas tags, nem guardada). Se o
     /// arquivo já tem uma sincronizada (`.lrc` ou tags), quem chama confere. As mais tocadas primeiro.
-    pub fn faixas_para_letras(&self, so_sem_letra: bool) -> Res<Vec<FaixaSemLetra>> {
+    pub fn faixas_para_letras(&self, so_sem_letra: bool, antes_de: i64) -> Res<Vec<FaixaSemLetra>> {
         let mut st = self.conn.prepare(
             "SELECT f.caminho, f.titulo, f.artistas, f.album, f.duracao_ms FROM faixas f
              LEFT JOIN letras_online l ON l.caminho = f.caminho
-             WHERE f.titulo <> '' AND f.artistas <> ''
-               AND COALESCE(l.sincronizada, '') = '' AND COALESCE(l.instrumental, 0) = 0
+             LEFT JOIN letras_palavras p ON p.caminho = f.caminho
+             WHERE f.titulo <> '' AND f.artistas <> '' AND COALESCE(l.instrumental, 0) = 0
+               AND (COALESCE(l.sincronizada, '') = '' OR p.caminho IS NULL
+                    OR (p.estado IN (0, 2) AND p.quando < ?2))
                AND (?1 = 0 OR (f.tem_letra = 0 AND COALESCE(l.achou, 0) = 0))
              ORDER BY f.tocada_vezes DESC, f.id",
         )?;
         let v = st
-            .query_map(params![i64::from(so_sem_letra)], |r| {
+            .query_map(params![i64::from(so_sem_letra), antes_de], |r| {
                 Ok(FaixaSemLetra {
                     caminho: r.get(0)?,
                     titulo: r.get(1)?,
@@ -542,6 +626,25 @@ mod testes {
         };
         b.gravar_letra_online("a.flac", &l).unwrap();
         assert_eq!(b.letra_online("a.flac").unwrap().unwrap(), l);
+
+        // o tempo das palavras fica à parte e sai quando a letra muda; a recusa da pessoa fica
+        assert!(b.palavras_da_letra("a.flac").unwrap().is_none());
+        let p = |estado| PalavrasGuardadas {
+            palavras: "100:1+0".into(),
+            estado,
+            quando: 10,
+        };
+        b.gravar_palavras("a.flac", &p(EstadoPalavras::Tem)).unwrap();
+        assert_eq!(b.palavras_da_letra("a.flac").unwrap().unwrap(), p(EstadoPalavras::Tem));
+        assert_eq!(b.letra_online("a.flac").unwrap().unwrap(), l, "a letra não muda");
+        b.gravar_letra_online("a.flac", &l).unwrap();
+        assert!(b.palavras_da_letra("a.flac").unwrap().is_none());
+        b.gravar_palavras("a.flac", &p(EstadoPalavras::Recusada)).unwrap();
+        b.gravar_letra_online("a.flac", &l).unwrap();
+        assert_eq!(
+            b.palavras_da_letra("a.flac").unwrap().unwrap().estado,
+            EstadoPalavras::Recusada
+        );
 
         let a = ArtistaInfo {
             chave: "bjork".into(),

@@ -1172,6 +1172,10 @@ t-96ef1290 = Det kan ta några minuter i en stor samling. Antal spelningar och �
 # tr: Efter år
 t-4da6b58e = Efter år
 
+# pt: Procura no LRCLIB a letra que falta e o tempo de cada palavra (vão só artista, título, álbum e duração) e guarda no app
+# tr: Söker på LRCLIB efter saknad låttext och tiden för varje ord (bara artist, titel, album och längd skickas) och sparar det i appen
+t-d25a46a2 = Söker på LRCLIB efter saknad låttext och tiden för varje ord (bara artist, titel, album och längd skickas) och sparar det i appen
+
 # pt: Procurando música nova
 # tr: Söker efter ny musik
 t-665c8a5c = Söker efter ny musik
@@ -1187,10 +1191,6 @@ t-80d77b97 = Sök efter musik nu
 # pt: Pular de faixa pausado continua pausado
 # tr: Att hoppa mellan låtar medan den är pausad håller den pausad
 t-c2d5a4ee = Att hoppa mellan låtar medan den är pausad håller den pausad
-
-# pt: Quando a faixa não tem letra, procura no LRCLIB (vão só artista, título, álbum e duração) e guarda no app
-# tr: När låten saknar text söker den på LRCLIB (bara artist, titel, album och längd skickas) och sparar den i appen
-t-6835052f = När låten saknar text söker den på LRCLIB (bara artist, titel, album och längd skickas) och sparar den i appen
 
 # pt: Relê as etiquetas de todos os arquivos
 # tr: Läser om taggarna i alla filer
@@ -1548,6 +1548,14 @@ t-f16ab502 = Utan kameran går det inte att läsa QR-koden
 # tr: Använd ”Klistra in länken” på fliken PC, eller tillåt kameran i Androids inställningar.
 t-514178fd = Använd ”Klistra in länken” på fliken PC, eller tillåt kameran i Androids inställningar.
 
+# pt: palavra por palavra · {origem}
+# tr: ord för ord · {origem}
+t-2049fe5e = ord för ord · { $origem }
+
+# pt: sincronizada · {origem}
+# tr: synkad · {origem}
+t-b7fb14c6 = synkad · { $origem }
+
 # pt: A seguir
 # tr: Näst på tur
 t-1477df1b = Näst på tur
@@ -1651,10 +1659,6 @@ t-5b77d39a = från datorn, via reläservern
 # pt: guardada no celular
 # tr: sparad i telefonen
 t-8cba5d03 = sparad i telefonen
-
-# pt: sincronizada · {origem}
-# tr: synkad · {origem}
-t-b7fb14c6 = synkad · { $origem }
 
 # pt: A música passa cifrada por um servidor de apoio, a até 96 kbps. Baixar em massa espera o caminho direto.
 # tr: Musiken går krypterad via en hjälpserver, med upp till 96 kbps. Massnedladdningar väntar på den direkta vägen.
@@ -4420,205 +4424,21 @@ t-17cdc99a = Det gick inte att skapa listan Älskade: { $e }
 # tr: Importera från YouTube
 t-2b6085f9 = Importera från YouTube
 
-# pt:  · até {a0}
-# tr:  · upp till {a0}
-t-777806b4 = {""} · upp till { $a0 }
+# pt: Claro
+# tr: Ljust
+t-44fba952 = Ljust
 
-# pt:  · tira o que não toca há {a0} meses
-# tr:  · tar bort det som inte spelats på {a0} månader
-t-48bbdc74 = {""} · tar bort det som inte spelats på { $a0 } månader
+# pt: Escuro
+# tr: Mörkt
+t-5b6b1b22 = Mörkt
 
-# pt: A escolha do que vai para ele some junto, e isto não dá para desfazer. Para voltar, só pareando de novo.
-# tr: Valet av vad som ska gå dit går också förlorat, och det här går inte att ångra. För att få tillbaka den måste du para ihop igen.
-t-0b924664 = Valet av vad som ska gå dit går också förlorat, och det här går inte att ångra. För att få tillbaka den måste du para ihop igen.
+# pt: Preto
+# tr: Svart
+t-da699cdb = Svart
 
-# pt: A escolha mudou no celular enquanto você editava. Juntei as duas: confira e salve de novo.
-# tr: Valet ändrades i telefonen medan du redigerade. Jag slog ihop båda: kontrollera och spara igen.
-t-098b65cd = Valet ändrades i telefonen medan du redigerade. Jag slog ihop båda: kontrollera och spara igen.
-
-# pt: Arctic Monkeys
-# tr: Arctic Monkeys
-t-b4eb7757 = Arctic Monkeys
-
-# pt: Björk
-# tr: Björk
-t-e23e0d0b = Björk
-
-# pt: Conexão com o celular ligada: leia o QR no app do celular
-# tr: Telefonanslutning på: läs QR-koden i telefonappen
-t-c2744de9 = Telefonanslutning på: läs QR-koden i telefonappen
-
-# pt: Conexão desligada: o celular não toca nem pede nada ao PC até você ligar de novo
-# tr: Anslutningen är av: telefonen kan varken spela upp eller begära något från datorn förrän du slår på den igen
-t-0bfeb5ab = Anslutningen är av: telefonen kan varken spela upp eller begära något från datorn förrän du slår på den igen
-
-# pt: Código novo: o QR anterior parou de valer
-# tr: Ny kod: den förra QR-koden gäller inte längre
-t-bd594bdf = Ny kod: den förra QR-koden gäller inte längre
-
-# pt: Domingo
-# tr: Söndag
-t-1a02da56 = Söndag
-
-# pt: Esquecer
-# tr: Glöm
-t-b824faf4 = Glöm
-
-# pt: Esquecer {nome}?
-# tr: Glöm {nome}?
-t-4dc752d8 = Glöm { $nome }?
-
-# pt: Favoritas
-# tr: Favoriter
-t-64233396 = Favoriter
-
-# pt: Legião Urbana
-# tr: Legião Urbana
-t-e41a4a8c = Legião Urbana
-
-# pt: Link do convite copiado
-# tr: Inbjudningslänken kopierades
-t-78a9edfd = Inbjudningslänken kopierades
-
-# pt: Massive Attack
-# tr: Massive Attack
-t-b9e763ff = Massive Attack
-
-# pt: Nada
-# tr: Ingen
-t-3fcaf847 = Ingen
-
-# pt: Não deu: {e}
-# tr: Det gick inte: {e}
-t-adf02ca3 = Det gick inte: { $e }
-
-# pt: Não gravei a configuração: {e}
-# tr: Det gick inte att spara inställningarna: {e}
-t-b229f889 = Det gick inte att spara inställningarna: { $e }
-
-# pt: Não gravei: {e}
-# tr: Det gick inte att spara: {e}
-t-c5bd4075 = Det gick inte att spara: { $e }
-
-# pt: O canal não ligou: {e}
-# tr: Kanalen startade inte: {e}
-t-4862fb5b = Kanalen startade inte: { $e }
-
-# pt: O que sai do aparelho mudou agora há pouco. Salve de novo para conferir.
-# tr: Det som lämnar enheten ändrades nyss. Spara igen för att kontrollera.
-t-bd5ae6d1 = Det som lämnar enheten ändrades nyss. Spara igen för att kontrollera.
-
-# pt: Para correr
-# tr: För löpning
-t-bc4e0e38 = För löpning
-
-# pt: Portishead
-# tr: Portishead
-t-5b8dc864 = Portishead
-
-# pt: Radiohead
-# tr: Radiohead
-t-7ef2c446 = Radiohead
-
-# pt: Titãs
-# tr: Titãs
-t-784caf2d = Titãs
-
-# pt: Tudo o que a Esteira preparou
-# tr: Allt som Pipelinen har förberett
-t-c8f3c1a9 = Allt som Pipelinen har förberett
-
-# pt: aparelho
-# tr: enhet
-t-4754c577 = enhet
-
-# pt: aparelho revogado
-# tr: enhet återkallad
-t-17f1017e = enhet återkallad
-
-# pt: aparelhos
-# tr: enheter
-t-4e72254c = enheter
-
-# pt: aparelhos revogados
-# tr: enheter återkallade
-t-ac165424 = enheter återkallade
-
-# pt: artista
-# tr: artist
-t-7e24d0ad = artist
-
-# pt: artistas
-# tr: artister
-t-71f4cd7a = artister
-
-# pt: as {a0} músicas mais ouvidas
-# tr: de {a0} mest spelade låtarna
-t-3f485674 = de { $a0 } mest spelade låtarna
-
-# pt: as “Amei”
-# tr: dina “Älskade”
-t-d40e0f08 = dina “Älskade”
-
-# pt: música
-# tr: låt
-t-f702a791 = låt
-
-# pt: músicas
-# tr: låtar
-t-bb2e48c6 = låtar
-
-# pt: o aparelho
-# tr: enheten
-t-ec723b58 = enheten
-
-# pt: os pedidos do celular
-# tr: önskemålen från telefonen
-t-d7a2fd50 = önskemålen från telefonen
-
-# pt: os {a0} álbuns mais tocados
-# tr: de {a0} mest spelade albumen
-t-4271e4eb = de { $a0 } mest spelade albumen
-
-# pt: playlist
-# tr: spellista
-t-ab7dbb6b = spellista
-
-# pt: playlists
-# tr: spellistor
-t-0eed86c8 = spellistor
-
-# pt: {a0} e {ultimo}
-# tr: {a0} och {ultimo}
-t-2c047b51 = { $a0 } och { $ultimo }
-
-# pt: {a0} fora da lista
-# tr: {a0} borttagen från listan
-t-f7397cbc = { $a0 } borttagen från listan
-
-# pt: {a0} permitido
-# tr: {a0} tillåten
-t-21ef7855 = { $a0 } tillåten
-
-# pt: {a0} quer parear: abra Aparelhos (Ctrl D) para permitir
-# tr: {a0} vill para ihop: öppna Enheter (Ctrl D) för att tillåta
-t-585182ff = { $a0 } vill para ihop: öppna Enheter (Ctrl D) för att tillåta
-
-# pt: {a0} recusado
-# tr: {a0} nekad
-t-96b458fa = { $a0 } nekad
-
-# pt: {a0} revogado: a conexão caiu e nada mais passa
-# tr: {a0} återkallad: anslutningen bröts och inget går igenom längre
-t-e2dcff5b = { $a0 } återkallad: anslutningen bröts och inget går igenom längre
-
-# pt: álbum
-# tr: album
-t-e50ea0c1 = album
-
-# pt: álbuns
-# tr: album
-t-580055a1 = album
+# pt: Sistema
+# tr: System
+t-af21b997 = System
 
 # pt: A coleção está vazia. Baixe alguma música ou escolha a pasta da coleção em Configurações › Coleção.
 # tr: Samlingen är tom. Ladda ner någon musik eller välj samlingsmappen under Inställningar › Samling.
@@ -4628,45 +4448,17 @@ t-22ee8b29 = Samlingen är tom. Ladda ner någon musik eller välj samlingsmappe
 # tr: Enheter
 t-f7b280ec = Enheter
 
-# pt: Aparência
-# tr: Utseende
-t-76aa042f = Utseende
-
 # pt: Artistas
 # tr: Artister
 t-c1be1e9a = Artister
-
-# pt: Atalhos do teclado
-# tr: Tangentbordsgenvägar
-t-3ec93328 = Tangentbordsgenvägar
 
 # pt: Buscar
 # tr: Sök
 t-2123cf5d = Sök
 
-# pt: Buscar ações, telas e faixas…
-# tr: Sök åtgärder, skärmar och låtar…
-t-7e966ed2 = Sök åtgärder, skärmar och låtar…
-
-# pt: Buscar neste artista
-# tr: Sök hos den här artisten
-t-237f7e8e = Sök hos den här artisten
-
-# pt: Claro
-# tr: Ljust
-t-44fba952 = Ljust
-
 # pt: Comunidade
 # tr: Community
 t-a649e898 = Community
-
-# pt: Conectar ao Last.fm
-# tr: Anslut till Last.fm
-t-5c9acc5d = Anslut till Last.fm
-
-# pt: Conectar ao ListenBrainz
-# tr: Anslut till ListenBrainz
-t-a1b10c4b = Anslut till ListenBrainz
 
 # pt: Configurações
 # tr: Inställningar
@@ -4676,17 +4468,9 @@ t-049df215 = Inställningar
 # tr: Kopierat: klistra in där du vill dela
 t-93ec326e = Kopierat: klistra in där du vill dela
 
-# pt: Cor da capa no app
-# tr: Omslagets färg i appen
-t-34886ab3 = Omslagets färg i appen
-
 # pt: Ctrl ,
 # tr: Ctrl ,
 t-01abd100 = Ctrl ,
-
-# pt: Ctrl /
-# tr: Ctrl /
-t-04abd5b9 = Ctrl /
 
 # pt: Ctrl 0
 # tr: Ctrl 0
@@ -4744,53 +4528,17 @@ t-67ac7192 = Ctrl J
 # tr: Ctrl N
 t-63ac6b46 = Ctrl N
 
-# pt: Ctrl R
-# tr: Ctrl R
-t-7fac975a = Ctrl R
-
-# pt: Ctrl S
-# tr: Ctrl S
-t-80ac98ed = Ctrl S
-
-# pt: Ctrl ←
-# tr: Ctrl ←
-t-adfa0b5c = Ctrl ←
-
-# pt: Ctrl →
-# tr: Ctrl →
-t-affa0e82 = Ctrl →
+# pt: De volta ao tempo por linha
+# tr: Tillbaka till tid per rad
+t-0844deee = Tillbaka till tid per rad
 
 # pt: Descobrir
 # tr: Upptäck
 t-748cee5a = Upptäck
 
-# pt: Desligar
-# tr: Stäng av
-t-864f1af6 = Stäng av
-
-# pt: Desligar o aleatório
-# tr: Stäng av blandning
-t-1ae7ecce = Stäng av blandning
-
-# pt: Discord: mostrar o que está tocando
-# tr: Discord: visa vad som spelas
-t-d952f29b = Discord: visa vad som spelas
-
-# pt: Discord: parar de mostrar
-# tr: Discord: sluta visa
-t-f6d1dbfe = Discord: sluta visa
-
 # pt: Embaralhando a coleção
 # tr: Blandar samlingen
 t-d1207594 = Blandar samlingen
-
-# pt: Escuro
-# tr: Mörkt
-t-5b6b1b22 = Mörkt
-
-# pt: Espaço
-# tr: Mellanslag
-t-2f737ead = Mellanslag
 
 # pt: Estatísticas
 # tr: Statistik
@@ -4800,121 +4548,33 @@ t-3ddc1dd5 = Statistik
 # tr: Pipeline
 t-4afa2974 = Pipeline
 
-# pt: Faixa anterior
-# tr: Föregående låt
-t-ca8f6ea8 = Föregående låt
-
 # pt: Faixas
 # tr: Låtar
 t-b27d2c19 = Låtar
-
-# pt: Fazer backup das estrelas e do “amei”
-# tr: Säkerhetskopiera betyg och älskade
-t-711fd66f = Säkerhetskopiera betyg och älskade
 
 # pt: Feedback
 # tr: Feedback
 t-3055fe22 = Feedback
 
-# pt: Filtrar
-# tr: Filtrera
-t-942015e5 = Filtrera
-
-# pt: Filtrar artistas
-# tr: Filtrera artister
-t-cbf37c48 = Filtrera artister
-
-# pt: Filtrar faixas
-# tr: Filtrera låtar
-t-158cb773 = Filtrera låtar
-
-# pt: Filtrar gêneros
-# tr: Filtrera genrer
-t-5bbaa3c0 = Filtrera genrer
-
-# pt: Filtrar álbuns
-# tr: Filtrera album
-t-d03bed5f = Filtrera album
-
 # pt: Gêneros
 # tr: Genrer
 t-b62bdb1a = Genrer
-
-# pt: Importar playlist
-# tr: Importera spellista
-t-37c4b2cb = Importera spellista
 
 # pt: Início
 # tr: Hem
 t-22a5c71f = Hem
 
-# pt: Ir para
-# tr: Gå till
-t-a3eabd50 = Gå till
-
-# pt: LRCLIB
-# tr: LRCLIB
-t-58173947 = LRCLIB
-
-# pt: Last.fm, ListenBrainz, Discord, downloads, Windows
-# tr: Last.fm, ListenBrainz, Discord, nedladdningar, Windows
-t-e9a26c25 = Last.fm, ListenBrainz, Discord, nedladdningar, Windows
-
-# pt: Ligar
-# tr: Slå på
-t-8ebba5cc = Slå på
-
-# pt: Ligar o aleatório
-# tr: Slå på blandning
-t-9d1f4b44 = Slå på blandning
-
-# pt: M3U8, XSPF, CSV, JSON, TXT
-# tr: M3U8, XSPF, CSV, JSON, TXT
-t-07ff8921 = M3U8, XSPF, CSV, JSON, TXT
-
-# pt: Manter a taxa entre faixas
-# tr: Behåll samplingsfrekvensen mellan låtar
-t-e77d5b55 = Behåll samplingsfrekvensen mellan låtar
-
 # pt: Modo compartilhado: o Windows mistura o som dos apps.
 # tr: Delat läge: Windows blandar ljudet från alla appar.
 t-e9783ae6 = Delat läge: Windows blandar ljudet från alla appar.
-
-# pt: Modo exclusivo (bit-perfect)
-# tr: Exklusivt läge (bit-perfect)
-t-bb099b5c = Exklusivt läge (bit-perfect)
 
 # pt: Modo exclusivo: o app fala direto com a placa. Os sons da interface ficam mudos.
 # tr: Exklusivt läge: appen pratar direkt med ljudkortet. Gränssnittsljuden är avstängda.
 t-1f0a0c7d = Exklusivt läge: appen pratar direkt med ljudkortet. Gränssnittsljuden är avstängda.
 
-# pt: Mudar a repetição
-# tr: Ändra upprepning
-t-366bff27 = Ändra upprepning
-
-# pt: Nada tocando agora.
-# tr: Inget spelas just nu.
-t-43475c93 = Inget spelas just nu.
-
-# pt: Nome
-# tr: Namn
-t-20569a90 = Namn
-
 # pt: Notificações
 # tr: Aviseringar
 t-48b74a06 = Aviseringar
-
-# pt: Nova lista inteligente
-# tr: Ny smart lista
-t-d27d80fc = Ny smart lista
-
-# pt: Nova pasta de playlists
-# tr: Ny spellistemapp
-t-40c4b200 = Ny spellistemapp
-
-# pt: Nova playlist
-# tr: Ny spellista
-t-338a3033 = Ny spellista
 
 # pt: Não achei o arquivo de “{nome}”. Ele foi movido ou apagado?
 # tr: Hittar inte filen för “{nome}”. Har den flyttats eller raderats?
@@ -4932,21 +4592,9 @@ t-5ee9411c = Det går inte att spela upp den här låten.
 # tr: Det går inte att spela upp “{nome}”. Filen kan vara skadad.
 t-bbd8367c = Det går inte att spela upp “{ $nome }”. Filen kan vara skadad.
 
-# pt: O que você quer ouvir?
-# tr: Vad vill du lyssna på?
-t-ffd0e2a7 = Vad vill du lyssna på?
-
-# pt: Ouvir o som “{a0}”
-# tr: Lyssna på ljudet ”{a0}”
-t-a250a1b8 = Lyssna på ljudet ”{ $a0 }”
-
 # pt: Pastas
 # tr: Mappar
 t-308b9ee5 = Mappar
-
-# pt: Pausar
-# tr: Pausa
-t-dc1d8f69 = Pausa
 
 # pt: Playlists
 # tr: Spellistor
@@ -4956,89 +4604,17 @@ t-3c235368 = Spellistor
 # tr: Tillägg
 t-847d7bcb = Tillägg
 
-# pt: Postas na fila
-# tr: Lagda i kön
-t-6220a706 = Lagda i kön
-
-# pt: Preto
-# tr: Svart
-t-da699cdb = Svart
-
-# pt: Próxima faixa
-# tr: Nästa låt
-t-48ec29c7 = Nästa låt
-
-# pt: Recentes
-# tr: Senaste
-t-84b09776 = Senaste
-
-# pt: Reduzir movimento
-# tr: Minska rörelse
-t-dc7ce27e = Minska rörelse
-
 # pt: Repetidas
 # tr: Dubbletter
 t-834ed084 = Dubbletter
-
-# pt: Restaurar backup das estrelas e do “amei”
-# tr: Återställ säkerhetskopian av betyg och älskade
-t-86c96e2c = Återställ säkerhetskopian av betyg och älskade
-
-# pt: Sair do Last.fm
-# tr: Logga ut från Last.fm
-t-9a0ac19c = Logga ut från Last.fm
-
-# pt: Sair do ListenBrainz
-# tr: Logga ut från ListenBrainz
-t-e2a67d98 = Logga ut från ListenBrainz
-
-# pt: Saída de áudio
-# tr: Ljudutgång
-t-e0b92ea2 = Ljudutgång
-
-# pt: Serviços
-# tr: Tjänster
-t-d2f263e4 = Tjänster
-
-# pt: Serviços e integração
-# tr: Tjänster och integration
-t-39622b10 = Tjänster och integration
-
-# pt: Sistema
-# tr: System
-t-af21b997 = System
-
-# pt: Sons
-# tr: Ljud
-t-7d8b39b8 = Ljud
-
-# pt: Sons da interface
-# tr: Gränssnittsljud
-t-6d702168 = Gränssnittsljud
 
 # pt: Soulseek
 # tr: Soulseek
 t-31bf1546 = Soulseek
 
-# pt: Tema: {a0}
-# tr: Theme: {a0}
-t-e5bce5e9 = Theme: { $a0 }
-
 # pt: Tocando agora
 # tr: Spelas nu
 t-2c924b6f = Spelas nu
-
-# pt: Tocar
-# tr: Spela
-t-ef09ca9a = Spela
-
-# pt: Tocar a coleção no aleatório
-# tr: Blanda samlingen
-t-5a237e65 = Blanda samlingen
-
-# pt: Tocar a seguir
-# tr: Spela härnäst
-t-02a263b4 = Spela härnäst
 
 # pt: Trazer do Spotify
 # tr: Importera från Spotify
@@ -5052,1713 +4628,81 @@ t-862a694f = Guide
 # tr: Kontroller
 t-cbf8ea2e = Kontroller
 
-# pt: Wikipédia e Wikimedia Commons
-# tr: Wikipedia och Wikimedia Commons
-t-25b0411e = Wikipedia och Wikimedia Commons
-
-# pt: agora: a fila toda
-# tr: nu: hela kön
-t-bc2d4f6c = nu: hela kön
-
-# pt: agora: desligada
-# tr: nu: av
-t-c08f315b = nu: av
-
-# pt: agora: uma faixa
-# tr: nu: en låt
-t-f34f409d = nu: en låt
-
-# pt: em uso
-# tr: används
-t-c9f42892 = används
-
-# pt: faixa
-# tr: låt
-t-d14c07b0 = låt
-
-# pt: faixa toca
-# tr: låt spelas
-t-bc818afd = låt spelas
-
-# pt: faixas
-# tr: låtar
-t-3db037f9 = låtar
-
-# pt: faixas tocam
-# tr: låtar spelas
-t-bec38de5 = låtar spelas
-
-# pt: regras que se atualizam sozinhas
-# tr: regler som uppdaterar sig själva
-t-471b85a5 = regler som uppdaterar sig själva
-
-# pt: salva um JSON
-# tr: sparar en JSON
-t-75315cf2 = sparar en JSON
-
-# pt: scrobbling aberto
-# tr: öppen scrobbling
-t-c159071d = öppen scrobbling
-
-# pt: scrobbling e “amei”
-# tr: scrobbling och älskade
-t-0a49dee2 = scrobbling och älskade
-
-# pt: {a0} faixas
-# tr: {a0} låtar
-t-5c4caf66 = { $a0 } låtar
-
-# pt: {a0} fotos e resumos de artistas
-# tr: {a0} artistfoton och biografier
-t-93f32872 = { $a0 } artistfoton och biografier
-
-# pt: {a0} o download de letras
-# tr: {a0} nedladdning av texter
-t-3e7047f9 = { $a0 } nedladdning av texter
-
-# pt: {a0} o ícone na área de notificação
-# tr: {a0} ikonen i aviseringsfältet
-t-0ac3c4fc = { $a0 } ikonen i aviseringsfältet
-
-# pt: {n} {a0} no fim da fila
-# tr: {n} {a0} i slutet av kön
-t-26175fea = { $n } { $a0 } i slutet av kön
-
 # pt: Álbuns
 # tr: Album
 t-e5ac3781 = Album
 
-# pt: “{nome}” fora da fila
-# tr: ”{nome}” borttagen från kön
-t-e3f73788 = ”{ $nome }” borttagen från kön
+# pt: 4 faixas
+# tr: 4 låtar
+t-303330a5 = 4 låtar
+
+# pt: Ao Vivo
+# tr: Live
+t-71a67031 = Live
+
+# pt: Artista da Bancada
+# tr: Testbänkens artist
+t-ff1a69ce = Testbänkens artist
+
+# pt: Duas Gravações
+# tr: Två inspelningar
+t-79d7a97d = Två inspelningar
+
+# pt: Dummy
+# tr: Dummy
+t-5e27297b = Dummy
+
+# pt: Estúdio
+# tr: Studio
+t-9279ba8a = Studio
+
+# pt: Instalar todos
+# tr: Installera alla
+t-bc3778c2 = Installera alla
+
+# pt: Instalar {n} plugins?
+# tr: Installera {n} tillägg?
+t-d1a9d4f0 = Installera { $n } tillägg?
+
+# pt: Legião Urbana - Tempo Perdido
+# tr: Legião Urbana - Tempo Perdido
+t-3352a3a5 = Legião Urbana - Tempo Perdido
+
+# pt: Mais de um minuto
+# tr: Över en minut
+t-c05f1c5a = Över en minut
+
+# pt: Os Paralamas do Sucesso - Lanterna dos Afogados
+# tr: Os Paralamas do Sucesso - Lanterna dos Afogados
+t-6b6dcaad = Os Paralamas do Sucesso - Lanterna dos Afogados
+
+# pt: Para a estrada
+# tr: För vägen
+t-fa45ff46 = För vägen
+
+# pt: Portishead
+# tr: Portishead
+t-5b8dc864 = Portishead
+
+# pt: Rock nacional
+# tr: Brasiliansk rock
+t-57d1e131 = Brasiliansk rock
+
+# pt: Third
+# tr: Third
+t-1230b6de = Third
+
+# pt: Titãs - Epitáfio
+# tr: Titãs - Epitáfio
+t-1c969a74 = Titãs - Epitáfio
+
+# pt: achei aquela prensagem japonesa que você procurava
+# tr: hittade den där japanska pressningen du letade efter
+t-07ce1c1e = hittade den där japanska pressningen du letade efter
 
 # pt: Sincronizada
 # tr: Synkad
 t-31adee86 = Synkad
-
-# pt: Adicionar à fila
-# tr: Lägg till i kön
-t-aab47f86 = Lägg till i kön
-
-# pt: Adicionar à playlist
-# tr: Lägg till i spellista
-t-4a204bfa = Lägg till i spellista
-
-# pt: Amar
-# tr: Älska
-t-c6a923ac = Älska
-
-# pt: Baixar no celular
-# tr: Hämta till telefonen
-t-5b02bc87 = Hämta till telefonen
-
-# pt: Certo, menos disso nesta rádio
-# tr: Uppfattat, mindre av det i den här radion
-t-543a58c5 = Uppfattat, mindre av det i den här radion
-
-# pt: Começar rádio
-# tr: Starta radio
-t-bc684766 = Starta radio
-
-# pt: Compartilhar
-# tr: Dela
-t-7de96f2d = Dela
-
-# pt: Créditos
-# tr: Medverkande
-t-cc59aabb = Medverkande
-
-# pt: Desligar a rádio
-# tr: Stäng av radion
-t-cc8c99f9 = Stäng av radion
-
-# pt: Ir para o artista
-# tr: Gå till artisten
-t-4e35cdc3 = Gå till artisten
-
-# pt: Ir para o álbum
-# tr: Gå till albumet
-t-3c3e3b3b = Gå till albumet
-
-# pt: Miniplayer
-# tr: Minispelare
-t-a89a1cd3 = Minispelare
-
-# pt: Mostrar a faixa de novo
-# tr: Visa låten igen
-t-640619ee = Visa låten igen
-
-# pt: Mostrar na pasta
-# tr: Visa i mappen
-t-bc2c2bfb = Visa i mappen
-
-# pt: Não achei faixas parecidas na biblioteca
-# tr: Hittade inga liknande låtar i biblioteket
-t-e67ef9c3 = Hittade inga liknande låtar i biblioteket
-
-# pt: Não curti (pular e evitar)
-# tr: Inte för mig (hoppa över och undvik)
-t-afcf874e = Inte för mig (hoppa över och undvik)
-
-# pt: Ocultar faixa
-# tr: Dölj låt
-t-4b40092a = Dölj låt
-
-# pt: Rádio de {a0}
-# tr: {a0}-radio
-t-01d1b0f9 = { $a0 }-radio
-
-# pt: Rádio desligada; a fila fica como está
-# tr: Radion är av; kön förblir som den är
-t-2bfac52e = Radion är av; kön förblir som den är
-
-# pt: Salva em Salvos
-# tr: Sparad i Sparade
-t-a4f78c40 = Sparad i Sparade
-
-# pt: Salvar
-# tr: Spara
-t-488bf894 = Spara
-
-# pt: Tirar do Amei
-# tr: Ta bort från Älskade
-t-296a9208 = Ta bort från Älskade
-
-# pt: Toque uma faixa da biblioteca para começar uma rádio
-# tr: Spela en låt från biblioteket för att starta en radio
-t-9adf481e = Spela en låt från biblioteket för att starta en radio
-
-# pt: {a0}: {n} faixas a seguir
-# tr: {a0}: {n} låtar härnäst
-t-1cab335a = { $a0 }: { $n } låtar härnäst
-
-# pt: Fixado na Biblioteca
-# tr: Fäst i Bibliotek
-t-2d069d91 = Fäst i Bibliotek
-
-# pt: Anos {a0}
-# tr: {a0}-talet
-t-9f3d16ef = { $a0 }-talet
-
-# pt: Catálogo
-# tr: Katalog
-t-8f98eb48 = Katalog
-
-# pt: Chegou agora
-# tr: Nyss tillagt
-t-ab1087c2 = Nyss tillagt
-
-# pt: Esquecidas
-# tr: Bortglömda
-t-ea41f20e = Bortglömda
-
-# pt: Na coleção e nunca tocados
-# tr: I samlingen och aldrig spelade
-t-6fc00579 = I samlingen och aldrig spelade
-
-# pt: Nunca tocadas
-# tr: Aldrig spelade
-t-09ebbf6d = Aldrig spelade
-
-# pt: Os álbuns que entraram por último na coleção
-# tr: Albumen som senast kom in i samlingen
-t-05d97ecc = Albumen som senast kom in i samlingen
-
-# pt: Pelo ano do álbum, os mais ouvidos primeiro
-# tr: Efter albumets år, mest lyssnade först
-t-7cae010e = Efter albumets år, mest lyssnade först
-
-# pt: Tudo
-# tr: Allt
-t-14da8447 = Allt
-
-# pt: Você ouvia, mas faz mais de seis meses que não toca
-# tr: Du brukade lyssna, men den har inte spelats på över sex månader
-t-e36ee1d7 = Du brukade lyssna, men den har inte spelats på över sex månader
-
-# pt: Aviso quando sair disco novo de {nome}
-# tr: Du får veta när {nome} släpper något nytt
-t-a62f1404 = Du får veta när { $nome } släpper något nytt
-
-# pt: Copie o link de uma música ou de um álbum e tente de novo
-# tr: Kopiera länken till en låt eller ett album och försök igen
-t-2d471a7d = Kopiera länken till en låt eller ett album och försök igen
-
-# pt: Lendo a playlist…
-# tr: Läser spellistan…
-t-c9845b64 = Läser spellistan…
-
-# pt: Link recebido: vendo que música é
-# tr: Länk mottagen: tar reda på vilken musik det är
-t-e21f9ed5 = Länk mottagen: tar reda på vilken musik det är
-
-# pt: Não consegui ler esta playlist: {e}
-# tr: Jag kunde inte läsa den här spellistan: {e}
-t-047339fc = Jag kunde inte läsa den här spellistan: { $e }
-
-# pt: Não deu para gravar: {e}
-# tr: Det gick inte att spara: {e}
-t-7dc8589a = Det gick inte att spara: { $e }
-
-# pt: Pedindo as músicas da playlist
-# tr: Begär spellistans låtar
-t-190a10d0 = Begär spellistans låtar
-
-# pt: Pedindo as {a0} músicas da playlist
-# tr: Begär spellistans {a0} låtar
-t-58dd8b0d = Begär spellistans { $a0 } låtar
-
-# pt: disco novo
-# tr: ny skiva
-t-d7c957f7 = ny skiva
-
-# pt: discos novos
-# tr: nya skivor
-t-bc93d8cf = nya skivor
-
-# pt: {a0} de quem você acompanha: veja em Buscar
-# tr: {a0} från artister du följer: se Sök
-t-e6df3fa6 = { $a0 } från artister du följer: se Sök
-
-# pt: “{titulo}” pedido: a esteira busca e baixa
-# tr: ”{titulo}” begärd: pipelinen söker och hämtar
-t-017d1198 = ”{ $titulo }” begärd: pipelinen söker och hämtar
-
-# pt: A esteira está desligada
-# tr: Pipelinen är av
-t-aec9aa37 = Pipelinen är av
-
-# pt: A esteira não respondeu; tente de novo
-# tr: Pipelinen svarade inte; försök igen
-t-a057f85d = Pipelinen svarade inte; försök igen
-
-# pt: Arquivo danificado
-# tr: Skadad fil
-t-85dc69e2 = Skadad fil
-
-# pt: Já pedido à esteira: acompanhe na tela Esteira
-# tr: Redan begärd från pipelinen: följ det i Pipeline-vyn
-t-5f7d0da0 = Redan begärd från pipelinen: följ det i Pipeline-vyn
-
-# pt: Lista copiada: {a0}
-# tr: Listan kopierad: {a0}
-t-fa9d666e = Listan kopierad: { $a0 }
-
-# pt: Não há plugin de baixar ligado, e o Soulseek não está conectado
-# tr: Inget nedladdningstillägg är på och Soulseek är inte anslutet
-t-f560d72f = Inget nedladdningstillägg är på och Soulseek är inte anslutet
-
-# pt: Procurando versão sem perdas de {a0}: a antiga só sai quando a nova chegar e passar na verificação (acompanhe na tela Esteira)
-# tr: Letar efter en verkligt förlustfri version av {a0}: den gamla tas bort först när den nya kommit och klarat kontrollen (följ det i Pipeline-vyn)
-t-213d6c56 = Letar efter en verkligt förlustfri version av { $a0 }: den gamla tas bort först när den nya kommit och klarat kontrollen (följ det i Pipeline-vyn)
-
-# pt: Procurando versão sem perdas de {a0}: a nova entra na coleção, e o seu arquivo fica onde está
-# tr: Vi letar efter en förlustfri version av {a0}: den nya hamnar i samlingen, och din fil ligger kvar där den är
-t-81add93e = Vi letar efter en förlustfri version av { $a0 }: den nya hamnar i samlingen, och din fil ligger kvar där den är
-
-# pt: arquivo
-# tr: fil
-t-0fe3622c = fil
-
-# pt: arquivos
-# tr: filer
-t-61f3db8d = filer
-
-# pt: {falta}: abrindo a busca do Soulseek para você escolher
-# tr: {falta}: öppnar Soulseek-sökningen så att du kan välja
-t-038cef45 = { $falta }: öppnar Soulseek-sökningen så att du kan välja
-
-# pt: : 1 filtro, exato
-# tr: : 1 filter, exakt
-t-e20f4b8d = : 1 filter, exakt
-
-# pt: : {n} filtros, exatos
-# tr: : {n} filter, exakta
-t-babec5f8 = : { $n } filter, exakta
-
-# pt: ; 1 filtro que não é pico nem prateleira ficou de fora
-# tr: ; 1 filter som varken är topp eller hylla utelämnades
-t-aa33be30 = ; 1 filter som varken är topp eller hylla utelämnades
-
-# pt: ; as 10 bandas ficam a ±{a0_f} dB do perfil
-# tr: ; de 10 banden håller sig inom ±{a0_f} dB från profilen
-t-974a7e45 = ; de 10 banden håller sig inom ±{ $a0_f } dB från profilen
-
-# pt: ; {n} filtros que não são pico nem prateleira ficaram de fora
-# tr: ; {n} filter som varken är toppar eller hyllor utelämnades
-t-61da73fd = ; { $n } filter som varken är toppar eller hyllor utelämnades
-
-# pt: A área de transferência está vazia. Copie o texto do ParametricEQ ou do GraphicEQ do AutoEQ.
-# tr: Urklippet är tomt. Kopiera texten för ParametricEQ eller GraphicEQ från AutoEQ.
-t-18e91240 = Urklippet är tomt. Kopiera texten för ParametricEQ eller GraphicEQ från AutoEQ.
-
-# pt: Abrir arquivo do AutoEQ…
-# tr: Öppna AutoEQ-fil…
-t-e19e01ea = Öppna AutoEQ-fil…
-
-# pt: Acessibilidade
-# tr: Tillgänglighet
-t-87e1635f = Tillgänglighet
-
-# pt: Acústico
-# tr: Akustisk
-t-1a71ebec = Akustisk
-
-# pt: Adicionar à coleção
-# tr: Lägg till i samlingen
-t-e069843a = Lägg till i samlingen
-
-# pt: Agora é uma pasta só: {p}. Nenhum arquivo saiu do lugar.
-# tr: Nu är det bara en mapp: {p}. Inga filer har flyttats.
-t-c4dbbc7a = Nu är det bara en mapp: { $p }. Inga filer har flyttats.
-
-# pt: Alt+
-# tr: Alt+
-t-b2f68f75 = Alt+
-
-# pt: Anterior
-# tr: Föregående
-t-7f5df705 = Föregående
-
-# pt: As pastas voltaram a ser como antes.
-# tr: Mapparna är tillbaka som de var.
-t-85c74add = Mapparna är tillbaka som de var.
-
-# pt: As próximas estrelas vão também para os arquivos (FLAC, Ogg, MP3, WAV). As antigas ficam só no banco.
-# tr: Nya betyg skrivs också in i filerna (FLAC, Ogg, MP3, WAV). Gamla finns bara i databasen.
-t-c921754a = Nya betyg skrivs också in i filerna (FLAC, Ogg, MP3, WAV). Gamla finns bara i databasen.
-
-# pt: Aumentar o volume
-# tr: Höj volymen
-t-b0b4dcf9 = Höj volymen
-
-# pt: AutoEQ de “{nome}” aplicado
-# tr: AutoEQ för ”{nome}” tillämpad
-t-40367b46 = AutoEQ för ”{ $nome }” tillämpad
-
-# pt: AutoEQ · {nome}
-# tr: AutoEQ · {nome}
-t-b3995e56 = AutoEQ · { $nome }
-
-# pt: Automático
-# tr: Automatisk
-t-aabe9118 = Automatisk
-
-# pt: Avançado
-# tr: Avancerat
-t-1fd4f743 = Avancerat
-
-# pt: Azul
-# tr: Blå
-t-cba84f3b = Blå
-
-# pt: Baixo
-# tr: Ned
-t-bb9b5cbe = Ned
-
-# pt: Ciano
-# tr: Cyan
-t-76eb05bf = Cyan
-
-# pt: Cima
-# tr: Upp
-t-745543ff = Upp
-
-# pt: Clássica
-# tr: Klassisk
-t-29b7e0ff = Klassisk
-
-# pt: Colar perfil do AutoEQ
-# tr: Klistra in AutoEQ-profil
-t-db5bf952 = Klistra in AutoEQ-profil
-
-# pt: Coleção
-# tr: Samling
-t-c27d48d9 = Samling
-
-# pt: Coleção atualizada: {n} novas, {m} alteradas, {x} saíram.
-# tr: Samlingen uppdaterad: {n} nya, {m} ändrade, {x} borttagna.
-t-59db8794 = Samlingen uppdaterad: { $n } nya, { $m } ändrade, { $x } borttagna.
-
-# pt: Coleção em dia: nada mudou nas pastas.
-# tr: Samlingen är uppdaterad: inget ändrades i mapparna.
-t-0bce394d = Samlingen är uppdaterad: inget ändrades i mapparna.
-
-# pt: Conexão, pareamento, nome do PC e o que não vai
-# tr: Anslutning, parkoppling, datorns namn och vad som inte skickas
-t-45fe5ef8 = Anslutning, parkoppling, datorns namn och vad som inte skickas
-
-# pt: Conta, rede, pastas, transferências, conversas e avisos
-# tr: Konto, nätverk, mappar, överföringar, chattar och aviseringar
-t-80035e58 = Konto, nätverk, mappar, överföringar, chattar och aviseringar
-
-# pt: Contas e downloads em segundo plano
-# tr: Konton och nedladdningar i bakgrunden
-t-5c493904 = Konton och nedladdningar i bakgrunden
-
-# pt: Ctrl+
-# tr: Ctrl+
-t-0d8b9c7d = Ctrl+
-
-# pt: Delete
-# tr: Delete
-t-5797ea6a = Delete
-
-# pt: Diminuir o volume
-# tr: Sänk volymen
-t-09dfa333 = Sänk volymen
-
-# pt: Direita
-# tr: Höger
-t-4e4a67ed = Höger
-
-# pt: Do sistema ({a0})
-# tr: Från systemet ({a0})
-t-56912e0e = Från systemet ({ $a0 })
-
-# pt: Dopamine, Nicotine+, Audiophile antigo: simular, trazer e desfazer
-# tr: Dopamine, Nicotine+, gamla Audiophile: simulera, hämta och ångra
-t-a56762b2 = Dopamine, Nicotine+, gamla Audiophile: simulera, hämta och ångra
-
-# pt: Eletrônica
-# tr: Elektronisk
-t-8e203127 = Elektronisk
-
-# pt: End
-# tr: End
-t-cf93764a = End
-
-# pt: Endereço das atualizações
-# tr: Adress för uppdateringar
-t-7c23cdea = Adress för uppdateringar
-
-# pt: Escreva alguma coisa.
-# tr: Skriv något.
-t-2fdeb596 = Skriv något.
-
-# pt: Esquerda
-# tr: Vänster
-t-000d480b = Vänster
-
-# pt: Essa pasta já está na coleção (ou dentro de uma que está).
-# tr: Den mappen finns redan i samlingen (eller i en som finns).
-t-7ffb25c1 = Den mappen finns redan i samlingen (eller i en som finns).
-
-# pt: Essa pasta não serve: ela guarda também as suas coisas, e o Soulseek compartilharia todo áudio que houver nela, até as suas gravações. Escolha uma pasta só de música, ou crie uma nova.
-# tr: Den här mappen duger inte: den innehåller även dina egna saker, och Soulseek skulle dela allt ljud i den, till och med dina inspelningar. Välj en mapp med enbart musik, eller skapa en ny.
-t-e78703b4 = Den här mappen duger inte: den innehåller även dina egna saker, och Soulseek skulle dela allt ljud i den, till och med dina inspelningar. Välj en mapp med enbart musik, eller skapa en ny.
-
-# pt: Grande
-# tr: Stor
-t-975dcea8 = Stor
-
-# pt: Home
-# tr: Home
-t-52f50eae = Home
-
-# pt: Importar
-# tr: Importera
-t-faa80647 = Importera
-
-# pt: Insert
-# tr: Insert
-t-0f317948 = Insert
-
-# pt: Já está na lista.
-# tr: Finns redan i listan.
-t-a96d12ed = Finns redan i listan.
-
-# pt: Laranja
-# tr: Orange
-t-4f91b7be = Orange
-
-# pt: Letras, dados, links e downloads por programas à parte
-# tr: Låttexter, data, länkar och nedladdningar via separata program
-t-b0ebe61a = Låttexter, data, länkar och nedladdningar via separata program
-
-# pt: Ligado
-# tr: På
-t-7488843b = På
-
-# pt: Maior
-# tr: Större
-t-90114a6b = Större
-
-# pt: Mais agudos
-# tr: Mer diskant
-t-e84354ea = Mer diskant
-
-# pt: Mais graves
-# tr: Mer bas
-t-b12e543b = Mer bas
-
-# pt: Menor
-# tr: Mindre
-t-677ca93a = Mindre
-
-# pt: Menos agudos
-# tr: Mindre diskant
-t-c508ada0 = Mindre diskant
-
-# pt: Menos graves
-# tr: Mindre bas
-t-3fbd3c75 = Mindre bas
-
-# pt: Migração
-# tr: Migrering
-t-f90fe392 = Migrering
-
-# pt: No máximo {n} filtros
-# tr: Högst {n} filter
-t-cf514d49 = Högst { $n } filter
-
-# pt: Nome do PC nos aparelhos
-# tr: PC:ns namn på enheterna
-t-d5ff3539 = PC:ns namn på enheterna
-
-# pt: Nome que nunca se separa
-# tr: Namn som aldrig delas upp
-t-65ae70ca = Namn som aldrig delas upp
-
-# pt: Normal
-# tr: Normal
-t-58de2772 = Normal
-
-# pt: Novo separador de artistas
-# tr: Ny artistavgränsare
-t-17e36570 = Ny artistavgränsare
-
-# pt: Nunca
-# tr: Aldrig
-t-d8464a9a = Aldrig
-
-# pt: Não consegui abrir o arquivo: {e}
-# tr: Det gick inte att öppna filen: {e}
-t-c490d0fe = Det gick inte att öppna filen: { $e }
-
-# pt: Não deu para atualizar a coleção: {e}
-# tr: Det gick inte att uppdatera samlingen: {e}
-t-b95474a5 = Det gick inte att uppdatera samlingen: { $e }
-
-# pt: Não deu para criar o pacote: {e}
-# tr: Det gick inte att skapa paketet: {e}
-t-3317e9dd = Det gick inte att skapa paketet: { $e }
-
-# pt: Não deu para gerar o pacote: {e}
-# tr: Kunde inte skapa paketet: {e}
-t-361abe6b = Kunde inte skapa paketet: { $e }
-
-# pt: Não deu para ler o perfil: {e}.
-# tr: Det gick inte att läsa profilen: {e}.
-t-697d9acd = Det gick inte att läsa profilen: { $e }.
-
-# pt: Não deu para recomeçar o app: {e}
-# tr: Det gick inte att starta om appen: {e}
-t-861a66a3 = Det gick inte att starta om appen: { $e }
-
-# pt: O Windows não deixa gravar nessa pasta: dá para ouvir o que está nela, mas o que você baixar não vai chegar. Prefira outra.
-# tr: Windows tillåter inte att man skriver till den här mappen: du kan lyssna på det som finns där, men det du laddar ner kommer inte fram. Välj en annan.
-t-d0b93886 = Windows tillåter inte att man skriver till den här mappen: du kan lyssna på det som finns där, men det du laddar ner kommer inte fram. Välj en annan.
-
-# pt: O Windows não ligou o IPv6
-# tr: Windows slog inte på IPv6
-t-3d1f28ba = Windows slog inte på IPv6
-
-# pt: O do Windows
-# tr: Som i Windows
-t-9d1df9e2 = Som i Windows
-
-# pt: O endereço precisa começar com https://
-# tr: Adressen måste börja med https://
-t-482c0ec8 = Adressen måste börja med https://
-
-# pt: O nome da pasta em Para o celular (Podcasts) ou o caminho (Rock/Antigos)
-# tr: Mappnamnet under Till telefonen (Podcasts) eller sökvägen (Rock/Antigos)
-t-0b400676 = Mappnamnet under Till telefonen (Podcasts) eller sökvägen (Rock/Antigos)
-
-# pt: O nome inteiro, como aparece: Simon & Garfunkel
-# tr: Hela namnet, som det visas: Simon & Garfunkel
-t-ed5d4e4b = Hela namnet, som det visas: Simon & Garfunkel
-
-# pt: O nome novo vale quando o canal religar
-# tr: Det nya namnet gäller när kanalen startar om
-t-6e7eb9ed = Det nya namnet gäller när kanalen startar om
-
-# pt: O que aparece enquanto toca, letras e estrelas
-# tr: Vad som visas medan det spelas, texter och betyg
-t-dc763a07 = Vad som visas medan det spelas, texter och betyg
-
-# pt: Opacidade
-# tr: Opacitet
-t-2f40c651 = Opacitet
-
-# pt: Pacote criado. Edite o tokens.toml e salve: o app aplica na hora.
-# tr: Paketet skapades. Redigera tokens.toml och spara: appen tillämpar det direkt.
-t-dbd8d1e0 = Paketet skapades. Redigera tokens.toml och spara: appen tillämpar det direkt.
-
-# pt: Pacote de diagnóstico pronto
-# tr: Diagnostikpaketet är klart
-t-31f96f95 = Diagnostikpaketet är klart
-
-# pt: Padrão do Audiophile
-# tr: Audiophiles standard
-t-ec391d36 = Audiophiles standard
-
-# pt: Padrão do Windows
-# tr: Windows standard
-t-64235f8d = Windows standard
-
-# pt: PageDown
-# tr: PageDown
-t-c13511be = PageDown
-
-# pt: PageUp
-# tr: PageUp
-t-3e3d06ab = PageUp
-
-# pt: Palavra ignorada ao ordenar
-# tr: Ord som ignoreras vid sortering
-t-800dd4f0 = Ord som ignoreras vid sortering
-
-# pt: Pasta da coleção
-# tr: Samlingsmapp
-t-3da4a715 = Samlingsmapp
-
-# pt: Pasta que não vai aos aparelhos
-# tr: Mapp som inte skickas till enheterna
-t-43e3e89c = Mapp som inte skickas till enheterna
-
-# pt: Pastas, artistas e telas
-# tr: Mappar, artister och skärmar
-t-463e9480 = Mappar, artister och skärmar
-
-# pt: Pastas, conferência, conversão, metadados e curadoria
-# tr: Mappar, kontroll, konvertering, metadata och kurering
-t-fec31eac = Mappar, kontroll, konvertering, metadata och kurering
-
-# pt: Plano
-# tr: Platt
-t-a4c58c67 = Platt
-
-# pt: Por exemplo: feat.  ·  ft.  ·  &  ·  ;  (com espaços em volta, se precisar)
-# tr: Till exempel: feat.  ·  ft.  ·  &  ·  ;  (med mellanslag runt, vid behov)
-t-a38598b2 = Till exempel: feat.  ·  ft.  ·  &  ·  ;  (med mellanslag runt, vid behov)
-
-# pt: Pré-amplificação
-# tr: Förstärkning
-t-f8ead167 = Förstärkning
-
-# pt: Próxima
-# tr: Nästa
-t-15b7d664 = Nästa
-
-# pt: Registros, dados e desempenho
-# tr: Loggar, data och prestanda
-t-49f3af11 = Loggar, data och prestanda
-
-# pt: Relay próprio
-# tr: Egen relay
-t-a19dc6c4 = Egen relay
-
-# pt: Reprodução
-# tr: Uppspelning
-t-240131ad = Uppspelning
-
-# pt: Rosa
-# tr: Pink
-t-946e6a72 = Pink
-
-# pt: Saída, transições, volume igual e equalizador
-# tr: Utgång, övergångar, jämn volym och equalizer
-t-4a19dac9 = Utgång, övergångar, jämn volym och equalizer
-
-# pt: Sempre
-# tr: Alltid
-t-d1b5c8e1 = Alltid
-
-# pt: Shift+
-# tr: Shift+
-t-f08e8d24 = Shift+
-
-# pt: Tamanho da letra
-# tr: Textstorlek för låttext
-t-881ba71a = Textstorlek för låttext
-
-# pt: Tema, cor e tamanho
-# tr: Tema, färg och storlek
-t-e0d02eeb = Tema, färg och storlek
-
-# pt: Tocar ou pausar
-# tr: Spela eller pausa
-t-7ccc577a = Spela eller pausa
-
-# pt: Toque, texto, contraste, foco e movimento
-# tr: Pekning, text, kontrast, fokus och rörelse
-t-d8ac5c84 = Pekning, text, kontrast, fokus och rörelse
-
-# pt: Transição entre faixas
-# tr: Övergång mellan låtar
-t-62c23a03 = Övergång mellan låtar
-
-# pt: Uma fonte do pacote de tema não carregou; usando a Figtree.
-# tr: Ett typsnitt i temapaketet kunde inte läsas in; använder Figtree.
-t-b5a4f7e6 = Ett typsnitt i temapaketet kunde inte läsas in; använder Figtree.
-
-# pt: Uma palavra: The, Los, Os…
-# tr: Ett ord: The, Los, Os…
-t-00793552 = Ett ord: The, Los, Os…
-
-# pt: Use Ctrl, Alt ou Win junto com uma letra, número, seta, F1–F24 ou Espaço.
-# tr: Använd Ctrl, Alt eller Win tillsammans med en bokstav, siffra, piltangent, F1–F24 eller Mellanslag.
-t-60300397 = Använd Ctrl, Alt eller Win tillsammans med en bokstav, siffra, piltangent, F1–F24 eller Mellanslag.
-
-# pt: Vazio usa o nome do computador
-# tr: Tomt använder datorns namn
-t-e53dafd0 = Tomt använder datorns namn
-
-# pt: Verde
-# tr: Grön
-t-7860b2f5 = Grön
-
-# pt: Vermelho
-# tr: Röd
-t-d7c012b9 = Röd
-
-# pt: Violeta
-# tr: Violett
-t-a140c209 = Violett
-
-# pt: Voz
-# tr: Sång
-t-e4abf598 = Sång
-
-# pt: Win+
-# tr: Win+
-t-c9419096 = Win+
-
-# pt: Windows, bandeja, atalhos, instalação e atualizações
-# tr: Windows, systemfält, genvägar, installation och uppdateringar
-t-8e4fbfc6 = Windows, systemfält, genvägar, installation och uppdateringar
-
-# pt: https://api.github.com/repos/DONO/REPO/releases · vazio desliga
-# tr: https://api.github.com/repos/OWNER/REPO/releases · tomt stänger av
-t-2097353e = https://api.github.com/repos/OWNER/REPO/releases · tomt stänger av
-
-# pt: https://relay.exemplo.org · vazio usa os públicos
-# tr: https://relay.example.org · tomt använder de offentliga
-t-78f93f15 = https://relay.example.org · tomt använder de offentliga
-
-# pt: perfil colado
-# tr: inklistrad profil
-t-93a9d3bd = inklistrad profil
-
-# pt: {a0} (com erro)
-# tr: {a0} (med fel)
-t-a541ada4 = { $a0 } (med fel)
-
-# pt: {a0} (padrão agora)
-# tr: {a0} (nu standard)
-t-50f07135 = { $a0 } (nu standard)
-
-# pt: {a0} saiu da coleção. Os arquivos continuam no disco.
-# tr: {a0} lämnade samlingen. Filerna finns kvar på disken.
-t-1b128116 = { $a0 } lämnade samlingen. Filerna finns kvar på disken.
-
-# pt: {a0} · a revisar
-# tr: {a0} · ej granskad
-t-06c28170 = { $a0 } · ej granskad
-
-# pt: {s} já é “{a0}”.
-# tr: {s} är redan ”{a0}”.
-t-072ce554 = { $s } är redan ”{ $a0 }”.
-
-# pt: Fim do feed: escolha outro gênero para continuar
-# tr: Slutet på flödet: välj en annan genre för att fortsätta
-t-37d7b70d = Slutet på flödet: välj en annan genre för att fortsätta
-
-# pt: Não deu para criar a lista Salvos: {e}
-# tr: Det gick inte att skapa listan Sparade: {e}
-t-65a603f6 = Det gick inte att skapa listan Sparade: { $e }
-
-# pt: Salvos
-# tr: Sparade
-t-497cef9d = Sparade
-
-# pt: Tirada dos Salvos
-# tr: Borttagen från Sparade
-t-f049878a = Borttagen från Sparade
-
-# pt: Boa noite: pausado pelo timer
-# tr: God natt: pausad av timern
-t-c8cff4a0 = God natt: pausad av timern
-
-# pt: Desligar o timer
-# tr: Stäng av timern
-t-0d78d972 = Stäng av timern
-
-# pt: Nada tocando
-# tr: Inget spelas
-t-c781f24b = Inget spelas
-
-# pt: No fim da faixa
-# tr: I slutet av låten
-t-df722f2a = I slutet av låten
-
-# pt: Pausa em {m} minutos
-# tr: Pausar om {m} minuter
-t-6fe34ae5 = Pausar om { $m } minuter
-
-# pt: Pausa no fim da faixa
-# tr: Pausar i slutet av låten
-t-a6de34d4 = Pausar i slutet av låten
-
-# pt: Timer desligado
-# tr: Timern är av
-t-ba497d8c = Timern är av
-
-# pt: Timer para dormir
-# tr: Insomningstimer
-t-a30ecdff = Insomningstimer
-
-# pt: Timer para dormir · {r}
-# tr: Insomningstimer · {r}
-t-c69baeaa = Insomningstimer · { $r }
-
-# pt: no fim da faixa
-# tr: i slutet av låten
-t-07a0dc8a = i slutet av låten
-
-# pt: {m} minutos
-# tr: {m} minuter
-t-98d6cd07 = { $m } minuter
-
-# pt: A fila começa às {a0}. Deixe o app aberto.
-# tr: Kön startar kl. {a0}. Låt appen vara öppen.
-t-62428cee = Kön startar kl. { $a0 }. Låt appen vara öppen.
-
-# pt: Copiado: {a0}
-# tr: Kopierat: {a0}
-t-d9ab3b57 = Kopierat: { $a0 }
-
-# pt: Downloads terminados
-# tr: Nedladdningar klara
-t-f2431784 = Nedladdningar klara
-
-# pt: Downloads terminados: {a0}
-# tr: Nedladdningar klara: {a0}
-t-79e41349 = Nedladdningar klara: { $a0 }
-
-# pt: Escreva a hora assim: 22:30
-# tr: Skriv tiden så här: 22:30
-t-4956c19b = Skriv tiden så här: 22:30
-
-# pt: Fechando o Audiophile
-# tr: Stänger Audiophile
-t-0989b0ce = Stänger Audiophile
-
-# pt: Fechar agora
-# tr: Stäng nu
-t-42608a20 = Stäng nu
-
-# pt: O app ficou aberto porque algo não baixou: {a0}
-# tr: Appen förblev öppen eftersom något inte laddades ner: {a0}
-t-3f6762bb = Appen förblev öppen eftersom något inte laddades ner: { $a0 }
-
-# pt: Os downloads começaram
-# tr: Nedladdningarna har börjat
-t-b46d0185 = Nedladdningarna har börjat
-
-# pt: Os downloads terminaram. O app fecha em 30 segundos, como você pediu.
-# tr: Nedladdningarna är klara. Appen stängs om 30 sekunder, som du bad om.
-t-c01a1200 = Nedladdningarna är klara. Appen stängs om 30 sekunder, som du bad om.
-
-# pt: Só restam {a0} no disco dos downloads
-# tr: Bara {a0} kvar på nedladdningsdisken
-t-2a1452b7 = Bara { $a0 } kvar på nedladdningsdisken
-
-# pt: baixado
-# tr: nedladdad
-t-3104be15 = nedladdad
-
-# pt: baixados
-# tr: nedladdade
-t-9077ba92 = nedladdade
-
-# pt: download que falhou
-# tr: misslyckad nedladdning
-t-f0441325 = misslyckad nedladdning
-
-# pt: downloads que falharam
-# tr: misslyckade nedladdningar
-t-dd18b399 = misslyckade nedladdningar
-
-# pt: falharam
-# tr: misslyckades
-t-c3256195 = misslyckades
-
-# pt: {a0} · {a1}
-# tr: {a0} · {a1}
-t-63a69cd1 = { $a0 } · { $a1 }
-
-# pt: Abrir
-# tr: Öppna
-t-5a216c13 = Öppna
-
-# pt: Capa salva
-# tr: Omslaget sparat
-t-33d2eb63 = Omslaget sparat
-
-# pt: Data
-# tr: Datum
-t-3f5279c5 = Datum
-
-# pt: Estes arquivos não guardam informações que dê para editar
-# tr: De här filerna sparar ingen information som går att redigera
-t-09aac542 = De här filerna sparar ingen information som går att redigera
-
-# pt: Gravado em {a0}
-# tr: Sparat i {a0}
-t-33790b36 = Sparat i { $a0 }
-
-# pt: Já estava assim: nada foi gravado
-# tr: Var redan så: inget skrevs
-t-271da448 = Var redan så: inget skrevs
-
-# pt: Nada encontrado
-# tr: Inget hittades
-t-386b1912 = Inget hittades
-
-# pt: Número da faixa
-# tr: Spårnummer
-t-6841be6b = Spårnummer
-
-# pt: Número do disco
-# tr: Skivnummer
-t-ce9536f4 = Skivnummer
-
-# pt: Use uma imagem JPEG ou PNG de até 20 MB
-# tr: Använd en JPEG- eller PNG-bild på högst 20 MB
-t-df3f0f03 = Använd en JPEG- eller PNG-bild på högst 20 MB
-
-# pt: Vários valores
-# tr: Flera värden
-t-568094c4 = Flera värden
-
-# pt: {a0} arquivos não puderam ser gravados. O primeiro: {um}
-# tr: {a0} filer kunde inte skrivas. Den första: {um}
-t-04b4cc86 = { $a0 } filer kunde inte skrivas. Den första: { $um }
-
-# pt: A busca falhou: {e}
-# tr: Sökningen misslyckades: {e}
-t-04a15f7c = Sökningen misslyckades: { $e }
-
-# pt: A esteira não ligou: {e}
-# tr: Pipelinen startade inte: {e}
-t-bfc9e9f5 = Pipelinen startade inte: { $e }
-
-# pt: Andando
-# tr: Pågår
-t-90c43e00 = Pågår
-
-# pt: Cada um volta ao começo: primeiro o site do link e os seus plugins, depois o Soulseek. Com muitos pedidos, pode levar horas.
-# tr: Var och en börjar om från början: först länkens webbplats och dina tillägg, sedan Soulseek. Med många begäranden kan det ta timmar.
-t-d64e07ff = Var och en börjar om från början: först länkens webbplats och dina tillägg, sedan Soulseek. Med många begäranden kan det ta timmar.
-
-# pt: Cancelar todos
-# tr: Avbryt alla
-t-1d9e0395 = Avbryt alla
-
-# pt: Cancelar {n} pedidos?
-# tr: Avbryta {n} begäranden?
-t-69bca98f = Avbryta { $n } begäranden?
-
-# pt: Coleção da esteira
-# tr: Pipelinens samling
-t-47d407bf = Pipelinens samling
-
-# pt: Completando {a0}: a esteira busca o álbum e baixa só as faixas que faltam (acompanhe na tela Esteira)
-# tr: Kompletterar {a0}: pipelinen söker efter albumet och laddar bara ner spåren som saknas (följ det i Pipeline-vyn)
-t-8a0b088b = Kompletterar { $a0 }: pipelinen söker efter albumet och laddar bara ner spåren som saknas (följ det i Pipeline-vyn)
-
-# pt: Completar a discografia
-# tr: Komplettera diskografin
-t-634b1eb9 = Komplettera diskografin
-
-# pt: Completar a discografia de {a}
-# tr: Komplettera {a}s diskografi
-t-79aedfff = Komplettera { $a }s diskografi
-
-# pt: Completar o álbum
-# tr: Komplettera albumet
-t-f1bc6a0f = Komplettera albumet
-
-# pt: Completar os {a0} álbuns
-# tr: Komplettera de {a0} albumen
-t-f4302faf = Komplettera de { $a0 } albumen
-
-# pt: Conecte ao Soulseek para buscar
-# tr: Anslut till Soulseek för att söka
-t-b8479875 = Anslut till Soulseek för att söka
-
-# pt: Curadoria rodando
-# tr: Kurering pågår
-t-29bd7910 = Kurering pågår
-
-# pt: Escolha a pasta da coleção para ligar a esteira
-# tr: Välj samlingens mapp för att slå på pipelinen
-t-407d1880 = Välj samlingens mapp för att slå på pipelinen
-
-# pt: Esperando você
-# tr: Väntar på dig
-t-a7f6b7eb = Väntar på dig
-
-# pt: Gravando {n} revisão(ões) de metadados
-# tr: Sparar {n} metadatagranskning(ar)
-t-36d7861b = Sparar { $n } metadatagranskning(ar)
-
-# pt: Ligue a esteira para buscar
-# tr: Slå på pipelinen för att söka
-t-962a33cb = Slå på pipelinen för att söka
-
-# pt: Na coleção
-# tr: I samlingen
-t-698e4f26 = I samlingen
-
-# pt: Não achei o audiophile.exe ao lado do app para rodar o perfil
-# tr: Hittade inte audiophile.exe bredvid appen för att köra profilen
-t-64f5b4f2 = Hittade inte audiophile.exe bredvid appen för att köra profilen
-
-# pt: Não gravou a configuração: {e}
-# tr: Det gick inte att spara inställningarna: {e}
-t-c467f777 = Det gick inte att spara inställningarna: { $e }
-
-# pt: O Soulseek não está conectado
-# tr: Soulseek är inte anslutet
-t-b5f3f334 = Soulseek är inte anslutet
-
-# pt: O perfil “{nome}” não rodou: {e}
-# tr: Profilen ”{nome}” kördes inte: {e}
-t-0212dc0f = Profilen ”{ $nome }” kördes inte: { $e }
-
-# pt: Pasta Para o celular
-# tr: Mappen Till telefonen
-t-2cd76465 = Mappen Till telefonen
-
-# pt: Pasta da saída extra (ex.: o arquivo em MP3)
-# tr: Mapp för extra utdata (t.ex. MP3-filerna)
-t-9e2431ec = Mapp för extra utdata (t.ex. MP3-filerna)
-
-# pt: Pasta de recebidos
-# tr: Mapp för mottagna
-t-541e1169 = Mapp för mottagna
-
-# pt: Perfil “{nome}” concluído
-# tr: Profilen ”{nome}” är klar
-t-68166102 = Profilen ”{ $nome }” är klar
-
-# pt: Perfil “{nome}” rodando
-# tr: Profilen ”{nome}” körs
-t-604ce550 = Profilen ”{ $nome }” körs
-
-# pt: Perfil “{nome}” terminou com problemas (código {a0}); detalhes: audiophile converter --profile
-# tr: Profilen ”{nome}” avslutades med problem (kod {a0}); detaljer: audiophile converter --profile
-t-ae07f08a = Profilen ”{ $nome }” avslutades med problem (kod { $a0 }); detaljer: audiophile converter --profile
-
-# pt: Procurando versão melhor de {a0}: acompanhe na tela Esteira
-# tr: Letar efter en bättre version av {a0}: följ det i Pipeline-vyn
-t-b3a4e580 = Letar efter en bättre version av { $a0 }: följ det i Pipeline-vyn
-
-# pt: Procurar de novo {n} pedidos?
-# tr: Söka igen efter {n} begäranden?
-t-db29b31f = Söka igen efter { $n } begäranden?
-
-# pt: Procurar versão melhor
-# tr: Sök efter en bättre version
-t-e4c99093 = Sök efter en bättre version
-
-# pt: Procurar versão melhor de tudo
-# tr: Sök efter en bättre version av allt
-t-8b816a84 = Sök efter en bättre version av allt
-
-# pt: Remoção confirmada: as cópias do celular vão para a lixeira
-# tr: Borttagning bekräftad: telefonkopiorna går till papperskorgen
-t-a569ff40 = Borttagning bekräftad: telefonkopiorna går till papperskorgen
-
-# pt: Rever todos
-# tr: Granska alla
-t-8f48f994 = Granska alla
-
-# pt: Revisões descartadas: os arquivos ficam como estão
-# tr: Granskningarna förkastades: filerna förblir som de är
-t-6750deae = Granskningarna förkastades: filerna förblir som de är
-
-# pt: Saída tirada da lista. Os arquivos continuam na pasta
-# tr: Utdata borttagen från listan. Filerna ligger kvar i mappen
-t-237fa683 = Utdata borttagen från listan. Filerna ligger kvar i mappen
-
-# pt: Só os que esperam você. A wishlist, a quarentena e a sua coleção ficam como estão.
-# tr: Bara de som väntar på dig. Önskelistan, karantänen och din samling lämnas som de är.
-t-868c64c8 = Bara de som väntar på dig. Önskelistan, karantänen och din samling lämnas som de är.
-
-# pt: Todos
-# tr: Alla
-t-f5e31faa = Alla
-
-# pt: Vai para a wishlist: a esteira tenta de novo de tempos em tempos
-# tr: Går till wishlist: pipelinen försöker igen då och då
-t-f6679fc1 = Går till wishlist: pipelinen försöker igen då och då
-
-# pt: {falta}: ligue a esteira e conecte ao Soulseek
-# tr: {falta}: slå på pipelinen och anslut till Soulseek
-t-10adb368 = { $falta }: slå på pipelinen och anslut till Soulseek
-
-# pt: A busca ficou girando e não trouxe nada
-# tr: Sökningen snurrade runt och hittade ingenting
-t-24b7139d = Sökningen snurrade runt och hittade ingenting
-
-# pt: Apareceu este erro: {erro}
-# tr: Det här felet dök upp: {erro}
-t-0d504612 = Det här felet dök upp: { $erro }
-
-# pt: Código trocado: os próximos relatos não se ligam aos anteriores.
-# tr: Koden ändrades: dina nästa rapporter kopplas inte till de tidigare.
-t-b6089649 = Koden ändrades: dina nästa rapporter kopplas inte till de tidigare.
-
-# pt: E-mail, só se quiser resposta (opcional)
-# tr: E-post, bara om du vill ha svar (valfritt)
-t-f99d3865 = E-post, bara om du vill ha svar (valfritt)
-
-# pt: Escreva ao menos uma frase para eu entender.
-# tr: Skriv minst en mening så att det blir tydligt.
-t-908cc097 = Skriv minst en mening så att det blir tydligt.
-
-# pt: Escreva do seu jeito
-# tr: Skriv på ditt sätt
-t-a980b525 = Skriv på ditt sätt
-
-# pt: Não deu para abrir a pasta
-# tr: Det gick inte att öppna mappen
-t-7cd22b2c = Det gick inte att öppna mappen
-
-# pt: Não deu para desfazer: {e}
-# tr: Kunde inte ångra: {e}
-t-8660cf8b = Kunde inte ångra: { $e }
-
-# pt: Não mandei: sobrou algo pessoal no relato ({o}). Desligue os dados anônimos e tente de novo.
-# tr: Inte skickat: något personligt finns kvar i rapporten ({o}). Stäng av anonyma data och försök igen.
-t-1bd42cc9 = Inte skickat: något personligt finns kvar i rapporten ({ $o }). Stäng av anonyma data och försök igen.
-
-# pt: O app fechou sozinho da última vez. Estou mandando o relatório anônimo, como você pediu.
-# tr: Appen stängdes av sig själv senast. Jag skickar den anonyma rapporten, som du bad om.
-t-6e60dd6b = Appen stängdes av sig själv senast. Jag skickar den anonyma rapporten, som du bad om.
-
-# pt: O que aconteceu?
-# tr: Vad hände?
-t-914daa67 = Vad hände?
-
-# pt: O que está funcionando e o que atrapalha?
-# tr: Vad fungerar, och vad stör?
-t-b2aebd99 = Vad fungerar, och vad stör?
-
-# pt: O que mais faz falta, vindo do Spotify ou de outro app?
-# tr: Vad saknar du mest om du kommer från Spotify eller någon annan app?
-t-55bb6d97 = Vad saknar du mest om du kommer från Spotify eller någon annan app?
-
-# pt: O que você esperava?
-# tr: Vad förväntade du dig?
-t-8b657a3e = Vad förväntade du dig?
-
-# pt: O que você estava fazendo?
-# tr: Vad höll du på med?
-t-d81df834 = Vad höll du på med?
-
-# pt: O que você queria fazer?
-# tr: Vad ville du göra?
-t-09eb8878 = Vad ville du göra?
-
-# pt: O relato foi recusado. Salve em arquivo e mande do seu jeito.
-# tr: Rapporten avvisades. Spara den i en fil och skicka den på ditt sätt.
-t-76ac0b02 = Rapporten avvisades. Spara den i en fil och skicka den på ditt sätt.
-
-# pt: Opcional
-# tr: Valfritt
-t-94b26e62 = Valfritt
-
-# pt: Ouvir uma playlist sem as faixas ao vivo
-# tr: Lyssna på en spellista utan livespåren
-t-5119cc1e = Lyssna på en spellista utan livespåren
-
-# pt: Por que isso ajudaria?
-# tr: Varför skulle det hjälpa?
-t-b8f0b1c3 = Varför skulle det hjälpa?
-
-# pt: Recebido, obrigado. O número do seu relato é {n}; o andamento aparece em Meus envios.
-# tr: Mottaget, tack. Ditt rapportnummer är {n}; du kan följa läget under Mina rapporter.
-t-c8464b05 = Mottaget, tack. Ditt rapportnummer är { $n }; du kan följa läget under Mina rapporter.
-
-# pt: Relato fora da lista
-# tr: Rapport borttagen från listan
-t-9c0e54ec = Rapport borttagen från listan
-
-# pt: Relato salvo
-# tr: Rapporten sparad
-t-3540c281 = Rapporten sparad
-
-# pt: Sem resposta agora. O relato ficou guardado e sai sozinho quando der.
-# tr: Inget svar just nu. Rapporten är sparad och skickas av sig själv när det går.
-t-3825c3cd = Inget svar just nu. Rapporten är sparad och skickas av sig själv när det går.
-
-# pt: Tinha acabado de entrar na conta e procurei um álbum
-# tr: Jag hade just loggat in och sökte efter ett album
-t-15dadee7 = Jag hade just loggat in och sökte efter ett album
-
-# pt: A SEGUIR
-# tr: NÄSTA
-t-b2c11b9b = NÄSTA
-
-# pt: De volta à fila
-# tr: Tillbaka i kön
-t-70a2d7f7 = Tillbaka i kön
-
-# pt: JÁ TOCOU
-# tr: REDAN SPELAT
-t-332cbfb7 = REDAN SPELAT
-
-# pt: Na fila
-# tr: I kön
-t-2afae2f2 = I kön
-
-# pt: TOCANDO DE
-# tr: SPELAS FRÅN
-t-b4c0421e = SPELAS FRÅN
-
-# pt: {n} {a0} de "{nome}" fora da fila
-# tr: {n} {a0} från "{nome}" togs bort från kön
-t-60b6190f = { $n } { $a0 } från "{ $nome }" togs bort från kön
-
-# pt: "Começar rádio", no menu da música
-# tr: ”Starta radio” i en låts meny
-t-4d45fa77 = ”Starta radio” i en låts meny
-
-# pt: "Começar rádio", no menu de uma música, monta uma fila com as parecidas da sua coleção.
-# tr: ”Starta radio” i en låts meny skapar en kö med liknande låtar från din samling.
-t-dfc0ad41 = ”Starta radio” i en låts meny skapar en kö med liknande låtar från din samling.
-
-# pt: "Completar a discografia", no menu de um artista, mostra os álbuns que faltam e pede os que você quiser.
-# tr: ”Komplettera diskografin” i en artists meny visar saknade album och begär de du vill ha.
-t-855da0be = ”Komplettera diskografin” i en artists meny visar saknade album och begär de du vill ha.
-
-# pt: A coleção inteira do PC aparece no celular e toca na hora, sem baixar antes. Em casa vai o arquivo original; fora, uma versão leve.
-# tr: Hela datorns samling visas i telefonen och spelas direkt, utan att ladda ner först. Hemma får du originalfilen; borta en lätt version.
-t-5d2e827c = Hela datorns samling visas i telefonen och spelas direkt, utan att ladda ner först. Hemma får du originalfilen; borta en lätt version.
-
-# pt: A coleção tem {n}.
-# tr: Samlingen har {n}.
-t-3b2363be = Samlingen har { $n }.
-
-# pt: A pasta da coleção é compartilhada sozinha. No Soulseek, cada um divide o que tem.
-# tr: Samlingsmappen delas automatiskt. På Soulseek delar var och en det de har.
-t-5a8aa9bd = Samlingsmappen delas automatiskt. På Soulseek delar var och en det de har.
-
-# pt: A pasta está vazia. Baixe a primeira música por um plugin ou pelo Soulseek.
-# tr: Mappen är tom. Ladda ner första låten via ett plugin eller Soulseek.
-t-617cf86e = Mappen är tom. Ladda ner första låten via ett plugin eller Soulseek.
-
-# pt: Amei, na sua biblioteca
-# tr: Älskad, i ditt bibliotek
-t-5f646ea1 = Älskad, i ditt bibliotek
-
-# pt: As 200 mais ouvidas e as “Amei” ficam guardadas no celular, em boa qualidade, e tocam até no avião. Para guardar mais, use “Baixar no celular”, no menu de um álbum ou de uma música.
-# tr: De 200 mest spelade och dina ”Gillade” sparas i telefonen, i bra kvalitet, och spelas även på planet. Om du vill spara mer använder du ”Ladda ner till telefonen” i menyn för ett album eller en låt.
-t-fb833f42 = De 200 mest spelade och dina ”Gillade” sparas i telefonen, i bra kvalitet, och spelas även på planet. Om du vill spara mer använder du ”Ladda ner till telefonen” i menyn för ett album eller en låt.
-
-# pt: As mais ouvidas e as “Amei” já ficam no celular
-# tr: De mest spelade och “Älskade” sparas redan i telefonen
-t-e14129e9 = De mest spelade och “Älskade” sparas redan i telefonen
-
-# pt: Assim que houver música na coleção, é só tocar.
-# tr: Så snart det finns musik i samlingen är det bara att spela.
-t-c33c30c9 = Så snart det finns musik i samlingen är det bara att spela.
-
-# pt: Baixando. No Soulseek, ele pode esperar a vez na fila da pessoa.
-# tr: Hämtar. På Soulseek kan den få vänta på sin tur i personens kö.
-t-3e0ebbfe = Hämtar. På Soulseek kan den få vänta på sin tur i personens kö.
-
-# pt: Baixar o app
-# tr: Ladda ner appen
-t-44127798 = Ladda ner appen
-
-# pt: Buscar a sugestão
-# tr: Hämta förslaget
-t-1c12756c = Hämta förslaget
-
-# pt: Buscar uma música
-# tr: Sök efter en låt
-t-f482b982 = Sök efter en låt
-
-# pt: Busque uma música e baixe um resultado. Ela entra na coleção sozinha.
-# tr: Sök efter en låt och ladda ner ett resultat. Den hamnar i samlingen av sig själv.
-t-fa3c10dd = Sök efter en låt och ladda ner ett resultat. Den hamnar i samlingen av sig själv.
-
-# pt: Chegou! A Esteira espera uns 2 minutos e então põe na coleção.
-# tr: Kommit! Pipelinen väntar i cirka 2 minuter och lägger sedan in den i samlingen.
-t-799f8207 = Kommit! Pipelinen väntar i cirka 2 minuter och lägger sedan in den i samlingen.
-
-# pt: Chegou. A Esteira está arrumando.
-# tr: Kommit fram. Pipeline städar upp den.
-t-b0c561df = Kommit fram. Pipeline städar upp den.
-
-# pt: Clique em "Ligar a conexão": o código para o celular aparece em seguida.
-# tr: Klicka på ”Starta anslutningen”: koden till telefonen visas härnäst.
-t-1181ae33 = Klicka på ”Starta anslutningen”: koden till telefonen visas härnäst.
-
-# pt: Com um que baixa músicas, procure na aba Plugins da Busca ou cole um link. O que chega passa pela Esteira, como tudo.
-# tr: Med ett tillägg som hämtar musik söker du under fliken Tillägg i Sök eller klistrar in en länk. Det som kommer in går genom pipelinen, precis som allt annat.
-t-87fbde9f = Med ett tillägg som hämtar musik söker du under fliken Tillägg i Sök eller klistrar in en länk. Det som kommer in går genom pipelinen, precis som allt annat.
-
-# pt: Como achar música nova
-# tr: Så hittar du ny musik
-t-e6abdfa4 = Så hittar du ny musik
-
-# pt: Como escolher um resultado
-# tr: Så väljer du ett resultat
-t-5989d3eb = Så väljer du ett resultat
-
-# pt: Como o Audiophile funciona
-# tr: Så fungerar Audiophile
-t-b24fbfe3 = Så fungerar Audiophile
-
-# pt: Conectar
-# tr: Anslut
-t-b3212762 = Anslut
-
-# pt: Configurações › Reprodução
-# tr: Inställningar › Uppspelning
-t-8dc9156f = Inställningar › Uppspelning
-
-# pt: Confira a sua internet. O app continua tentando sozinho.
-# tr: Kontrollera din internetanslutning. Appen fortsätter att försöka av sig själv.
-t-f138c5cc = Kontrollera din internetanslutning. Appen fortsätter att försöka av sig själv.
-
-# pt: Corrigir a conta
-# tr: Åtgärda kontot
-t-b1a913a0 = Åtgärda kontot
-
-# pt: Descobertas
-# tr: Upptäckter
-t-f63d7c1a = Upptäckter
-
-# pt: Descobrir, só com o que você já tem
-# tr: Upptäck, bara med det du redan har
-t-50246bf9 = Upptäck, bara med det du redan har
-
-# pt: Do Spotify para cá: onde está cada coisa
-# tr: Från Spotify hit: var allt finns
-t-eb651ff1 = Från Spotify hit: var allt finns
-
-# pt: Dê preferência a quem está sem fila: começa na hora. Os outros fazem você esperar a vez.
-# tr: Välj helst någon som inte har kö: det startar direkt. De andra får dig att vänta på din tur.
-t-f629a926 = Välj helst någon som inte har kö: det startar direkt. De andra får dig att vänta på din tur.
-
-# pt: Ela procura o que você pede (site do link, plugins e Soulseek) e, depois do download, trabalha sozinha: confere se o arquivo está inteiro, completa os dados e a capa, e guarda na pasta certa.
-# tr: Den söker efter det du begär (länkens webbplats, plugin och Soulseek) och arbetar själv efter nedladdningen: kontrollerar att filen är hel, kompletterar uppgifterna och omslaget och sparar den i rätt mapp.
-t-f9775371 = Den söker efter det du begär (länkens webbplats, plugin och Soulseek) och arbetar själv efter nedladdningen: kontrollerar att filen är hel, kompletterar uppgifterna och omslaget och sparar den i rätt mapp.
-
-# pt: Em “Diagnóstico da conexão”, no celular, dá para ver por onde a música chega e quanto ela gastou neste mês.
-# tr: Under “Anslutningsdiagnostik” i telefonen ser du vilken väg musiken kommer och hur mycket data den använt den här månaden.
-t-80dfac8e = Under “Anslutningsdiagnostik” i telefonen ser du vilken väg musiken kommer och hur mycket data den använt den här månaden.
-
-# pt: Entrando no Soulseek…
-# tr: Loggar in på Soulseek…
-t-62fab41c = Loggar in på Soulseek…
-
-# pt: Equalizador
-# tr: Equalizer
-t-cfd3613c = Equalizer
-
-# pt: Escolher a pasta
-# tr: Välj mapp
-t-913d3e84 = Välj mapp
-
-# pt: Escolher outra
-# tr: Välj en annan
-t-796759a5 = Välj en annan
-
-# pt: Estatísticas: o ícone de barras no topo da janela
-# tr: Statistik: stapelikonen högst upp i fönstret
-t-43a231b8 = Statistik: stapelikonen högst upp i fönstret
-
-# pt: FLAC guarda o som inteiro e ocupa mais. MP3 de 320 já soa muito bem e baixa mais rápido.
-# tr: FLAC behåller allt ljud och tar mer plats. MP3 i 320 låter redan mycket bra och laddar ner snabbare.
-t-d830bd91 = FLAC behåller allt ljud och tar mer plats. MP3 i 320 låter redan mycket bra och laddar ner snabbare.
-
-# pt: Instalar um plugin
-# tr: Installera ett tillägg
-t-8cb7d3d2 = Installera ett tillägg
-
-# pt: Instale o app no Android e toque em Parear. Ele toca a coleção inteira do PC, sem baixar.
-# tr: Installera appen på Android och tryck på Para ihop. Den spelar hela datorns samling, utan att ladda ner något.
-t-7842e979 = Installera appen på Android och tryck på Para ihop. Den spelar hela datorns samling, utan att ladda ner något.
-
-# pt: Já tocou. A sua coleção inteira fica na barra lateral.
-# tr: Redan spelad. Hela din samling finns i sidofältet.
-t-a0f85654 = Redan spelad. Hela din samling finns i sidofältet.
-
-# pt: Lendo a pasta…
-# tr: Läser mappen…
-t-d7ebe06b = Läser mappen…
-
-# pt: Ler de novo
-# tr: Läs igen
-t-2e9317c5 = Läs igen
-
-# pt: Letra e fila
-# tr: Låttext och kö
-t-32b0f706 = Låttext och kö
-
-# pt: Ligar a Esteira
-# tr: Slå på Pipeline
-t-da75ad7c = Slå på Pipeline
-
-# pt: Ligue a Esteira: é ela que põe na coleção o que você baixar.
-# tr: Slå på Pipelinen: det är den som lägger in det du laddar ner i samlingen.
-t-d143d446 = Slå på Pipelinen: det är den som lägger in det du laddar ner i samlingen.
-
-# pt: Modo offline
-# tr: Offlineläge
-t-abfd344b = Offlineläge
-
-# pt: Músicas curtidas
-# tr: Gillade låtar
-t-87d6fec9 = Gillade låtar
-
-# pt: No Spotify a música fica no servidor deles. Aqui ela é sua: são arquivos no seu computador.
-# tr: På Spotify ligger musiken på deras servrar. Här är den din: filer på din dator.
-t-fcd2c529 = På Spotify ligger musiken på deras servrar. Här är den din: filer på din dator.
-
-# pt: No fim, prepara a cópia que vai para o celular. Se precisar de você, o pedido aparece em "Esperando você".
-# tr: Till sist förbereder den kopian som går till telefonen. Behöver den dig, dyker begäran upp under ”Väntar på dig”.
-t-b6925e21 = Till sist förbereder den kopian som går till telefonen. Behöver den dig, dyker begäran upp under ”Väntar på dig”.
-
-# pt: Não achei a pasta {p}. Conecte o disco e leia de novo, ou escolha outra.
-# tr: Hittade inte mappen {p}. Anslut disken och läs in igen, eller välj en annan.
-t-9d37900f = Hittade inte mappen { $p }. Anslut disken och läs in igen, eller välj en annan.
-
-# pt: Não achou? Tente só o artista, ou só parte do título. Na Wishlist, o app repete a busca por você de tempos em tempos.
-# tr: Hittade du inget? Prova bara artisten, eller en del av titeln. På Wishlist upprepar appen sökningen åt dig då och då.
-t-ddb02b96 = Hittade du inget? Prova bara artisten, eller en del av titeln. På Wishlist upprepar appen sökningen åt dig då och då.
-
-# pt: Não uso celular
-# tr: Jag använder inte mobil
-t-1ce798cb = Jag använder inte mobil
-
-# pt: O Descobrir toca trechos do que você já tem e quase não ouve.
-# tr: Upptäck spelar utdrag ur musik som du redan har men knappt lyssnar på.
-t-a2d0e721 = Upptäck spelar utdrag ur musik som du redan har men knappt lyssnar på.
-
-# pt: O PC precisa estar ligado, com o Audiophile aberto. Enquanto ele estiver aberto, o computador não dorme; a tela pode apagar.
-# tr: Datorn måste vara på, med Audiophile öppet. Så länge det är öppet somnar inte datorn; skärmen får släckas.
-t-1d28b035 = Datorn måste vara på, med Audiophile öppet. Så länge det är öppet somnar inte datorn; skärmen får släckas.
-
-# pt: O PC procura, baixa, arruma e toca. O celular toca a coleção do PC pela rede e guarda as que você mais ouve.
-# tr: Datorn söker, hämtar, ordnar och spelar. Telefonen spelar datorns samling via nätverket och sparar de låtar du spelar mest.
-t-174815b3 = Datorn söker, hämtar, ordnar och spelar. Telefonen spelar datorns samling via nätverket och sparar de låtar du spelar mest.
-
-# pt: O Soulseek está desconectado. Conecte para buscar.
-# tr: Soulseek är frånkopplat. Anslut för att söka.
-t-f9983ef6 = Soulseek är frånkopplat. Anslut för att söka.
-
-# pt: O Soulseek recusou a entrada: {m}
-# tr: Soulseek nekade inloggningen: {m}
-t-63bb9cac = Soulseek nekade inloggningen: { $m }
-
-# pt: O celular acha o PC sozinho, em qualquer rede, sem abrir porta no roteador. O que está baixado toca mesmo sem rede.
-# tr: Telefonen hittar datorn själv, på vilket nätverk som helst, utan att öppna någon port i routern. Det som är nedladdat spelas även utan nätverk.
-t-b8019f4c = Telefonen hittar datorn själv, på vilket nätverk som helst, utan att öppna någon port i routern. Det som är nedladdat spelas även utan nätverk.
-
-# pt: O celular controla o que toca no PC
-# tr: Telefonen styr vad som spelas på datorn
-t-c4207f0d = Telefonen styr vad som spelas på datorn
-
-# pt: O celular fora de casa
-# tr: Telefonen utanför hemmet
-t-fba5769f = Telefonen utanför hemmet
-
-# pt: O nome da sua conta é público. Os outros veem só as músicas que você compartilha e o que acompanha os discos (letras, capas, encarte).
-# tr: Ditt kontonamn är offentligt. Andra ser bara de låtar du delar och det som följer med albumen (texter, omslag, häfte).
-t-c2d43e1b = Ditt kontonamn är offentligt. Andra ser bara de låtar du delar och det som följer med albumen (texter, omslag, häfte).
-
-# pt: O que a Esteira faz
-# tr: Vad Pipeline gör
-t-ec81ed7a = Vad Pipeline gör
-
-# pt: O que faltar fica marcado na playlist, e “Baixar o que falta” pede tudo de uma vez.
-# tr: Det som saknas markeras i spellistan, och “Ladda ner det som saknas” begär allt på en gång.
-t-eff7767a = Det som saknas markeras i spellistan, och “Ladda ner det som saknas” begär allt på en gång.
-
-# pt: O que são os plugins
-# tr: Vad tillägg är
-t-5ef8dcf5 = Vad tillägg är
-
-# pt: O que é o Soulseek
-# tr: Vad är Soulseek
-t-b1149a2f = Vad är Soulseek
-
-# pt: Os botões na barra de baixo
-# tr: Knapparna i det nedre fältet
-t-e7fffd3f = Knapparna i det nedre fältet
-
-# pt: Os plugins procuram em outros lugares. O app não vem com nenhum: instale só os de quem você confia.
-# tr: Plugin söker på andra ställen. Appen levereras inte med några: installera bara de från personer du litar på.
-t-853e3731 = Plugin söker på andra ställen. Appen levereras inte med några: installera bara de från personer du litar på.
-
-# pt: Ouvir no celular sem baixar
-# tr: Lyssna i telefonen utan att ladda ner
-t-dcb892e7 = Lyssna i telefonen utan att ladda ner
-
-# pt: Pareado, o celular toca a coleção inteira do PC, em casa ou fora, sem baixar antes.
-# tr: Ihopparad spelar telefonen hela datorns samling, hemma eller ute, utan att ladda ner först.
-t-bf69f401 = Ihopparad spelar telefonen hela datorns samling, hemma eller ute, utan att ladda ner först.
-
-# pt: Pareado. No celular, toque em qualquer música: ela vem do PC na hora.
-# tr: Ihopparad. Tryck på valfri låt i telefonen: den kommer direkt från datorn.
-t-daceb3e7 = Ihopparad. Tryck på valfri låt i telefonen: den kommer direkt från datorn.
-
-# pt: Parear o celular
-# tr: Para ihop telefonen
-t-562ffa57 = Para ihop telefonen
-
-# pt: Playlists, na barra lateral
-# tr: Spellistor, i sidofältet
-t-1c670dc6 = Spellistor, i sidofältet
-
-# pt: Por isso a mesma busca muda de um dia para o outro, e um download pode esperar a vez ou parar se a pessoa desligar o computador.
-# tr: Därför ändras samma sökning från dag till dag, och en nedladdning kan vänta på sin tur eller stanna om personen stänger av datorn.
-t-c2bc0e3d = Därför ändras samma sökning från dag till dag, och en nedladdning kan vänta på sin tur eller stanna om personen stänger av datorn.
-
-# pt: Quando as duas redes não deixam a ligação direta, a música passa, cifrada, por um servidor de apoio, a até 96 kbps. Aí as baixadas esperam o caminho direto.
-# tr: När de två näten inte tillåter en direkt anslutning går musiken krypterad genom en relayserver, med upp till 96 kbps. Nedladdningarna väntar då på den direkta vägen.
-t-d0a21902 = När de två näten inte tillåter en direkt anslutning går musiken krypterad genom en relayserver, med upp till 96 kbps. Nedladdningarna väntar då på den direkta vägen.
-
-# pt: Retrospectiva
-# tr: Wrapped
-t-02f9a196 = Wrapped
-
-# pt: Rádio da música
-# tr: Låtradio
-t-a7a642a0 = Låtradio
-
-# pt: Seguir artistas
-# tr: Följ artister
-t-9ff8fa1d = Följ artister
-
-# pt: Sem música ainda? Baixe a primeira pelo Soulseek ou por um plugin.
-# tr: Ingen musik än? Ladda ner den första via Soulseek eller ett plugin.
-t-11e1829a = Ingen musik än? Ladda ner den första via Soulseek eller ett plugin.
-
-# pt: Spotify Connect
-# tr: Spotify Connect
-t-c4768193 = Spotify Connect
-
-# pt: São programas pequenos que você instala em Configurações › Plugins. Cada um faz uma coisa: baixar músicas, trazer letras, corrigir informações ou achar links.
-# tr: Det är små program som du installerar under Inställningar › Tillägg. Varje gör en sak: hämtar musik, hämtar texter, rättar uppgifter eller hittar länkar.
-t-0944958b = Det är små program som du installerar under Inställningar › Tillägg. Varje gör en sak: hämtar musik, hämtar texter, rättar uppgifter eller hittar länkar.
-
-# pt: Tentar agora
-# tr: Försök nu
-t-66958387 = Försök nu
-
-# pt: Tocar agora
-# tr: Spela nu
-t-b70ab696 = Spela nu
-
-# pt: Toque a primeira. Depois, é só dar dois cliques em qualquer faixa.
-# tr: Spela den första. Sedan räcker det att dubbelklicka på vilket spår som helst.
-t-8da10541 = Spela den första. Sedan räcker det att dubbelklicka på vilket spår som helst.
-
-# pt: Trocar a pasta
-# tr: Byt mapp
-t-a02ffebe = Byt mapp
-
-# pt: Trocar de conta
-# tr: Byt konto
-t-ba4ccb02 = Byt konto
-
-# pt: Tudo o que você baixa passa por aqui: a Esteira confere, arruma os nomes e põe na coleção.
-# tr: Allt du laddar ner går genom här: Pipelinen kontrollerar det, fixar namnen och lägger det i samlingen.
-t-af8f8d9f = Allt du laddar ner går genom här: Pipelinen kontrollerar det, fixar namnen och lägger det i samlingen.
-
-# pt: Um aparelho está pedindo para entrar. Confira o nome e permita.
-# tr: En enhet vill ansluta. Kontrollera namnet och tillåt den.
-t-371b0bf5 = En enhet vill ansluta. Kontrollera namnet och tillåt den.
-
-# pt: Um pedido parou e precisa de você: veja o motivo na Esteira.
-# tr: En begäran stannade och behöver dig: se orsaken i Pipeline.
-t-70106ac6 = En begäran stannade och behöver dig: se orsaken i Pipeline.
-
-# pt: Usar o Soulseek
-# tr: Använd Soulseek
-t-896ebd7e = Använd Soulseek
-
-# pt: Ver na Esteira
-# tr: Visa i Pipeline
-t-62b50240 = Visa i Pipeline
-
-# pt: Ver os aparelhos
-# tr: Visa enheterna
-t-21418bb7 = Visa enheterna
-
-# pt: Você disse que não usa o celular com o app.
-# tr: Du sa att du inte använder telefonen med appen.
-t-70d188d7 = Du sa att du inte använder telefonen med appen.
-
-# pt: É uma rede em que pessoas trocam as próprias coleções. Não há um catálogo central: cada resultado é um arquivo no computador de alguém.
-# tr: Det är ett nätverk där folk byter ut sina egna samlingar. Det finns ingen central katalog: varje resultat är en fil på någons dator.
-t-14d92885 = Det är ett nätverk där folk byter ut sina egna samlingar. Det finns ingen central katalog: varje resultat är en fil på någons dator.
-
-# pt: “Acompanhar”, no artista do Catálogo, na Busca: avisa quando sai disco novo
-# tr: ”Följ” på en artist i katalogen, i Sök: meddelar när ett nytt album kommer
-t-63237e59 = ”Följ” på en artist i katalogen, i Sök: meddelar när ett nytt album kommer
-
-# pt: Capa trocada. As músicas não foram alteradas.
-# tr: Omslaget ändrat. Dina låtar är inte ändrade.
-t-200c5c0a = Omslaget ändrat. Dina låtar är inte ändrade.
-
-# pt: De volta à escolha automática.
-# tr: Tillbaka till det automatiska valet.
-t-104aad0f = Tillbaka till det automatiska valet.
-
-# pt: Foto trocada.
-# tr: Foto ändrat.
-t-225eb49f = Foto ändrat.
-
-# pt: Esconder do Início
-# tr: Dölj från Hem
-t-4c56ab2b = Dölj från Hem
-
-# pt: Mostrar
-# tr: Visa
-t-9b6f5f33 = Visa
-
-# pt: Personalizar o Início
-# tr: Anpassa Hem
-t-387cc700 = Anpassa Hem
-
-# pt: Pôr no topo
-# tr: Flytta överst
-t-884d8abf = Flytta överst
-
-# pt: Seção adicionada ao Início
-# tr: Sektionen lades till på Hem
-t-e1bb8d03 = Sektionen lades till på Hem
-
-# pt: Tirar do Início
-# tr: Ta bort från Hem
-t-65d59840 = Ta bort från Hem
-
-# pt: Tudo da biblioteca já está no Início
-# tr: Allt från biblioteket finns redan på Hem
-t-287af42b = Allt från biblioteket finns redan på Hem
 
 # pt: Desinstalado, com pendências (feche o app e tente de novo):\n{f}
 # tr: Avinstallerad, med rester kvar (stäng appen och försök igen):\n{f}
@@ -6861,254 +4805,6 @@ t-3676beff = layout.toml har ett fel på rad { $n }; använder standardlayouten.
 # tr: layout.toml har ett fel; använder standardlayouten.
 t-685116b6 = layout.toml har ett fel; använder standardlayouten.
 
-# pt:  (e mais {a0})
-# tr:  (och {a0} till)
-t-c66410a4 = {""} (och { $a0 } till)
-
-# pt:  ({repetidas} já estavam)
-# tr:  ({repetidas} fanns redan)
-t-d96d9a8e = {""} ({ $repetidas } fanns redan)
-
-# pt: 1 faixa
-# tr: 1 låt
-t-ab3e429f = 1 låt
-
-# pt: A pasta está vazia.
-# tr: Mappen är tom.
-t-455934da = Mappen är tom.
-
-# pt: A playlist
-# tr: Spellistan
-t-b2e6f27a = Spellistan
-
-# pt: A playlist e a ordem das suas {a0} somem. As faixas continuam na coleção.
-# tr: Spellistan och ordningen på dess {a0} försvinner. Låtarna finns kvar i samlingen.
-t-74e2ac44 = Spellistan och ordningen på dess { $a0 } försvinner. Låtarna finns kvar i samlingen.
-
-# pt: A regra {a0} está sem valor.
-# tr: Regeln {a0} saknar värde.
-t-c564eaa3 = Regeln { $a0 } saknar värde.
-
-# pt: A regra {a0} precisa de um número.
-# tr: Regeln {a0} behöver ett tal.
-t-65ef327c = Regeln { $a0 } behöver ett tal.
-
-# pt: Apagar
-# tr: Ta bort
-t-554a454b = Ta bort
-
-# pt: Apagar a pasta “{a0}”?
-# tr: Ta bort mappen ”{a0}”?
-t-9ac0dbbc = Ta bort mappen ”{ $a0 }”?
-
-# pt: Apagar “{a0}”?
-# tr: Ta bort ”{a0}”?
-t-5adb03d0 = Ta bort ”{ $a0 }”?
-
-# pt: As regras somem. As faixas continuam na coleção.
-# tr: Reglerna försvinner. Låtarna finns kvar i samlingen.
-t-e3f4d449 = Reglerna försvinner. Låtarna finns kvar i samlingen.
-
-# pt: As {dentro} playlists
-# tr: De {dentro} spellistorna
-t-d69356ca = De { $dentro } spellistorna
-
-# pt: Avaliações restauradas em {a0}
-# tr: Betygen återställdes på {a0}
-t-6c089819 = Betygen återställdes på { $a0 }
-
-# pt: Backup de {a0} salvo
-# tr: Säkerhetskopian av {a0} sparades
-t-6b6826a2 = Säkerhetskopian av { $a0 } sparades
-
-# pt: Criar
-# tr: Skapa
-t-2f804e84 = Skapa
-
-# pt: Dê um nome à lista.
-# tr: Ge listan ett namn.
-t-c4421b87 = Ge listan ett namn.
-
-# pt: Dê um nome.
-# tr: Ge den ett namn.
-t-72293425 = Ge den ett namn.
-
-# pt: Espere a coleção carregar para importar.
-# tr: Vänta tills samlingen har lästs in för att importera.
-t-d4114f19 = Vänta tills samlingen har lästs in för att importera.
-
-# pt: Esta lista casa “qualquer uma” das regras; o filtro não dá para somar. Troque por “todas”.
-# tr: Den här listan matchar ”någon” av reglerna; filtret kan inte läggas till. Byt till ”alla”.
-t-090dbcc9 = Den här listan matchar ”någon” av reglerna; filtret kan inte läggas till. Byt till ”alla”.
-
-# pt: Estrelas salvas no app, mas não no arquivo {nome}{mais}: {motivo}
-# tr: Betygen sparades i appen, men inte i filen {nome}{mais}: {motivo}
-t-96f806af = Betygen sparades i appen, men inte i filen { $nome }{ $mais }: { $motivo }
-
-# pt: Faixas de volta à playlist
-# tr: Spår tillbaka i spellistan
-t-29510b41 = Spår tillbaka i spellistan
-
-# pt: Já estava em “{nome}”
-# tr: Fanns redan i ”{nome}”
-t-0837e035 = Fanns redan i ”{ $nome }”
-
-# pt: Lista inteligente “{nome}” criada
-# tr: Smart lista ”{nome}” skapad
-t-cb066016 = Smart lista ”{ $nome }” skapad
-
-# pt: Lista “{nome}” atualizada
-# tr: Listan ”{nome}” uppdaterad
-t-757f1dbc = Listan ”{ $nome }” uppdaterad
-
-# pt: Movida para {onde}
-# tr: Flyttad till {onde}
-t-d9fa09fb = Flyttad till { $onde }
-
-# pt: Nada para tocar: a playlist está vazia.
-# tr: Inget att spela: spellistan är tom.
-t-c99a7c12 = Inget att spela: spellistan är tom.
-
-# pt: Nenhuma faixa para substituir
-# tr: Inget spår att ersätta
-t-44977a3e = Inget spår att ersätta
-
-# pt: Nome trocado
-# tr: Namnet ändrades
-t-19ffb6ea = Namnet ändrades
-
-# pt: Nova pasta
-# tr: Ny mapp
-t-cb35bfec = Ny mapp
-
-# pt: Nova playlist com {a0}
-# tr: Ny spellista med {a0}
-t-14c4b419 = Ny spellista med { $a0 }
-
-# pt: Não consegui exportar: {e}
-# tr: Det gick inte att exportera: {e}
-t-b9ca261d = Det gick inte att exportera: { $e }
-
-# pt: Não consegui ler as playlists: {e}
-# tr: Det gick inte att läsa spellistorna: {e}
-t-9afd1ad4 = Det gick inte att läsa spellistorna: { $e }
-
-# pt: Não consegui restaurar: {e}
-# tr: Det gick inte att återställa: {e}
-t-52dcbe17 = Det gick inte att återställa: { $e }
-
-# pt: Não consegui salvar as estrelas: {e}
-# tr: Det gick inte att spara betygen: {e}
-t-ef302bbc = Det gick inte att spara betygen: { $e }
-
-# pt: Não consegui salvar o backup: {e}
-# tr: Det gick inte att spara säkerhetskopian: {e}
-t-6cce1902 = Det gick inte att spara säkerhetskopian: { $e }
-
-# pt: Não deu para apagar: {e}
-# tr: Det gick inte att ta bort: {e}
-t-7e82dac3 = Det gick inte att ta bort: { $e }
-
-# pt: Não deu para juntar as playlists: {e}
-# tr: Kunde inte slå ihop spellistorna: {e}
-t-d8b561d4 = Kunde inte slå ihop spellistorna: { $e }
-
-# pt: Não deu para procurar substitutas: {e}
-# tr: Kunde inte söka efter ersättare: {e}
-t-12df6b66 = Kunde inte söka efter ersättare: { $e }
-
-# pt: Não deu para trocar: {e}
-# tr: Kunde inte byta: {e}
-t-0e747f88 = Kunde inte byta: { $e }
-
-# pt: O limite precisa ser maior que zero.
-# tr: Gränsen måste vara större än noll.
-t-b9917fb6 = Gränsen måste vara större än noll.
-
-# pt: Pasta “{nome}” apagada
-# tr: Mappen ”{nome}” togs bort
-t-1680de95 = Mappen ”{ $nome }” togs bort
-
-# pt: Pasta “{nome}” criada
-# tr: Mappen ”{nome}” skapades
-t-ba0a1136 = Mappen ”{ $nome }” skapades
-
-# pt: Playlist “{nome}” apagada
-# tr: Spellistan ”{nome}” togs bort
-t-67203e14 = Spellistan ”{ $nome }” togs bort
-
-# pt: Playlist “{nome}” criada
-# tr: Spellistan ”{nome}” skapades
-t-063be54d = Spellistan ”{ $nome }” skapades
-
-# pt: Playlist “{nome}” criada com {a0}
-# tr: Spellistan ”{nome}” skapades med {a0}
-t-b4e28473 = Spellistan ”{ $nome }” skapades med { $a0 }
-
-# pt: Renomear pasta
-# tr: Byt namn på mappen
-t-ed718521 = Byt namn på mappen
-
-# pt: Renomear playlist
-# tr: Byt namn på spellistan
-t-001f803c = Byt namn på spellistan
-
-# pt: Restaurar
-# tr: Återställ
-t-dea9007a = Återställ
-
-# pt: Troca desfeita: a faixa voltou a ser a que não foi encontrada
-# tr: Byte ångrat: spåret blev igen det som inte hittades
-t-14dee109 = Byte ångrat: spåret blev igen det som inte hittades
-
-# pt: Uma lista inteligente escolhe as faixas pelas regras: não há entrada para trocar.
-# tr: En smart spellista väljer spår efter regler: det finns ingen post att byta.
-t-0b4f7c64 = En smart spellista väljer spår efter regler: det finns ingen post att byta.
-
-# pt: a raiz
-# tr: roten
-t-54b7717e = roten
-
-# pt: {a0} (cópia)
-# tr: {a0} (kopia)
-t-6d56d814 = { $a0 } (kopia)
-
-# pt: {a0} em “{nome}”{extra}
-# tr: {a0} i ”{nome}”{extra}
-t-b93d84fa = { $a0 } i ”{ $nome }”{ $extra }
-
-# pt: {a0} fora da playlist
-# tr: {a0} borttagna från spellistan
-t-16b26f47 = { $a0 } borttagna från spellistan
-
-# pt: {a0} para escolher
-# tr: {a0} att välja på
-t-b7799225 = { $a0 } att välja på
-
-# pt: {a0} repetidas saíram; ficou a mais antiga de cada
-# tr: {a0} dubbletter togs bort; den äldsta av varje behölls
-t-a9a76f23 = { $a0 } dubbletter togs bort; den äldsta av varje behölls
-
-# pt: {a0} sem par
-# tr: {a0} utan match
-t-7caef5be = { $a0 } utan match
-
-# pt: {a0} trocadas por uma cópia da coleção
-# tr: {a0} bytta mot en kopia från samlingen
-t-2c965b5b = { $a0 } bytta mot en kopia från samlingen
-
-# pt: {a0} trocas desfeitas
-# tr: {a0} byten ångrade
-t-af668d46 = { $a0 } byten ångrade
-
-# pt: “{a0}” importada: {a1}
-# tr: ”{a0}” importerades: {a1}
-t-005c9c44 = ”{ $a0 }” importerades: { $a1 }
-
-# pt: “{nome}” criada
-# tr: ”{nome}” skapades
-t-95cd5809 = ”{ $nome }” skapades
-
 # pt: Atualizado da {de} para a {v}
 # tr: Uppdaterad från {de} till {v}
 t-1bfb50c6 = Uppdaterad från { $de } till { $v }
@@ -7133,245 +4829,17 @@ t-32bc289d = Det gick inte att öppna biblioteket.
 # tr: Det gick inte att öppna fönstret.
 t-e73772ac = Det gick inte att öppna fönstret.
 
+# pt: Não deu: {e}
+# tr: Det gick inte: {e}
+t-adf02ca3 = Det gick inte: { $e }
+
 # pt: Perfil devolvido ao ponto de volta ({p}).
 # tr: Profilen återställdes till återställningspunkten ({p}).
 t-6d08036f = Profilen återställdes till återställningspunkten ({ $p }).
 
-# pt: Não consegui abrir o miniplayer: {e}
-# tr: Det gick inte att öppna minispelaren: {e}
-t-45ac1a2d = Det gick inte att öppna minispelaren: { $e }
-
-# pt: Artista e álbum
-# tr: Artist och album
-t-6c8bb28a = Artist och album
-
-# pt: Com o ano
-# tr: Med år
-t-fbb212b3 = Med år
-
-# pt: Como chegou
-# tr: Som den kom
-t-9f50196a = Som den kom
-
-# pt: Disco
-# tr: Skiva
-t-ba204579 = Skiva
-
-# pt: Este modelo tem uma parte que o app não conhece
-# tr: Mönstret har en del som appen inte känner till
-t-9e6207da = Mönstret har en del som appen inte känner till
-
-# pt: Não deu para limpar: {e}
-# tr: Kunde inte rensa: {e}
-t-95e17ace = Kunde inte rensa: { $e }
-
-# pt: O nome do arquivo precisa do título ou do número da faixa
-# tr: Filnamnet behöver titeln eller spårnumret
-t-3763c4f2 = Filnamnet behöver titeln eller spårnumret
-
-# pt: Outra pasta
-# tr: Annan mapp
-t-83c13c8d = Annan mapp
-
-# pt: Só o nome do arquivo
-# tr: Bara filnamnet
-t-ecb0d9b8 = Bara filnamnet
-
-# pt: {a0} liberados
-# tr: {a0} frigjort
-t-02b3a84d = { $a0 } frigjort
-
-# pt: Abrir {onde}
-# tr: Öppna {onde}
-t-b07b7db3 = Öppna { $onde }
-
-# pt: Aplicativo
-# tr: App
-t-1504faeb = App
-
-# pt: Discos novos de quem você acompanha
-# tr: Nya skivor från dem du följer
-t-00f69c8b = Nya skivor från dem du följer
-
-# pt: Downloads que terminaram ou falharam e achados da wishlist
-# tr: Nedladdningar som blev klara eller misslyckades och fynd från wishlist
-t-ceec6a8f = Nedladdningar som blev klara eller misslyckades och fynd från wishlist
-
-# pt: Este pedido não está mais na Esteira
-# tr: Den här begäran finns inte längre i Pipelinen
-t-3a141a8c = Den här begäran finns inte längre i Pipelinen
-
-# pt: Estou cuidando do seu relato
-# tr: Jag tittar på din rapport
-t-0de11bdb = Jag tittar på din rapport
-
-# pt: Hoje
-# tr: Idag
-t-22ee0759 = Idag
-
-# pt: Há {a0} dias
-# tr: För {a0} dagar sedan
-t-272ca9dd = För { $a0 } dagar sedan
-
-# pt: Lançamentos
-# tr: Släpp
-t-15a8c023 = Släpp
-
-# pt: Mensagens
-# tr: Meddelanden
-t-6720b59c = Meddelanden
-
-# pt: Mensagens que chegaram com você em outra tela
-# tr: Meddelanden som kom medan du var på en annan skärm
-t-4d72c2d0 = Meddelanden som kom medan du var på en annan skärm
-
-# pt: Músicas
-# tr: Låtar
-t-41af9026 = Låtar
-
-# pt: Notificação dispensada
-# tr: Aviseringen togs bort
-t-525561af = Aviseringen togs bort
-
-# pt: O que a Esteira trouxe, o que falhou e o que espera você
-# tr: Vad Pipelinen hämtade, vad som misslyckades och vad som väntar på dig
-t-a99d0c49 = Vad Pipelinen hämtade, vad som misslyckades och vad som väntar på dig
-
-# pt: Ontem
-# tr: Igår
-t-0bf5e492 = Igår
-
-# pt: Pareamento, músicas que foram para o celular e problemas
-# tr: Parkoppling, låtar som gick till telefonen och problem
-t-985dd629 = Parkoppling, låtar som gick till telefonen och problem
-
-# pt: Plugins que falharam
-# tr: Tillägg som misslyckades
-t-01539a1e = Tillägg som misslyckades
-
-# pt: Seu relato foi resolvido
-# tr: Din rapport är löst
-t-e89496f0 = Din rapport är löst
-
-# pt: Um relato seu foi recusado
-# tr: En av dina rapporter avslogs
-t-5699ced9 = En av dina rapporter avslogs
-
-# pt: Verificação concluída: {n} resultado(s) para revisar
-# tr: Kontrollen klar: {n} resultat att granska
-t-72e74ebd = Kontrollen klar: { $n } resultat att granska
-
-# pt: Verificações, conversões, FLAC falso e pastas com problema
-# tr: Kontroller, konverteringar, falsk FLAC och mappar med problem
-t-1e6d0f6d = Kontroller, konverteringar, falsk FLAC och mappar med problem
-
-# pt: Versão nova, relatos respondidos e outros erros
-# tr: Ny version, besvarade rapporter och andra fel
-t-4c32fffe = Ny version, besvarade rapporter och andra fel
-
-# pt: Versão {v} disponível
-# tr: Version {v} finns
-t-e0a69c4e = Version { $v } finns
-
-# pt: aparelho quer entrar
-# tr: enhet vill ansluta
-t-bb46dff2 = enhet vill ansluta
-
-# pt: aparelhos querem entrar
-# tr: enheter vill ansluta
-t-8a7b9f7f = enheter vill ansluta
-
-# pt: download falhou
-# tr: nedladdning misslyckades
-t-dc81f46a = nedladdning misslyckades
-
-# pt: download terminou
-# tr: nedladdning klar
-t-f9a3766e = nedladdning klar
-
-# pt: downloads falharam
-# tr: nedladdningar misslyckades
-t-007f74de = nedladdningar misslyckades
-
-# pt: downloads terminaram
-# tr: nedladdningar klara
-t-4eb38612 = nedladdningar klara
-
-# pt: mensagem nova no Soulseek
-# tr: nytt meddelande på Soulseek
-t-dde07ace = nytt meddelande på Soulseek
-
-# pt: mensagens novas no Soulseek
-# tr: nya meddelanden på Soulseek
-t-d02b63e9 = nya meddelanden på Soulseek
-
-# pt: música chegou
-# tr: låt har kommit
-t-6553a198 = låt har kommit
-
-# pt: música foi para o aparelho
-# tr: låt gick till enheten
-t-0b46f9d8 = låt gick till enheten
-
-# pt: música não tocou
-# tr: låt spelades inte
-t-58543e84 = låt spelades inte
-
-# pt: músicas chegaram
-# tr: låtar har kommit
-t-2cd56e08 = låtar har kommit
-
-# pt: músicas foram para o aparelho
-# tr: låtar gick till enheten
-t-021352d4 = låtar gick till enheten
-
-# pt: músicas não tocaram
-# tr: låtar spelades inte
-t-9ad29b74 = låtar spelades inte
-
-# pt: notificação dispensada
-# tr: avisering borttagen
-t-78ec788f = avisering borttagen
-
-# pt: notificações dispensadas
-# tr: aviseringar borttagna
-t-5e0b2a9f = aviseringar borttagna
-
-# pt: pedido espera você
-# tr: begäran väntar på dig
-t-695ae5fb = begäran väntar på dig
-
-# pt: pedido não deu certo
-# tr: begäran lyckades inte
-t-9724221c = begäran lyckades inte
-
-# pt: pedidos esperam você
-# tr: begäranden väntar på dig
-t-25f6afbd = begäranden väntar på dig
-
-# pt: pedidos não deram certo
-# tr: begäranden lyckades inte
-t-6e6ac9e4 = begäranden lyckades inte
-
-# pt: problema na coleção
-# tr: problem i samlingen
-t-72163226 = problem i samlingen
-
-# pt: problemas na coleção
-# tr: problem i samlingen
-t-3a3ec113 = problem i samlingen
-
-# pt: {nomes} e mais {n}
-# tr: {nomes} och {n} till
-t-0270b66e = { $nomes } och { $n } till
-
-# pt: {nome} pareado
-# tr: {nome} parkopplad
-t-def64682 = { $nome } parkopplad
-
-# pt: {titulo} ({n} vezes)
-# tr: {titulo} ({n} gånger)
-t-4658bc0e = { $titulo } ({ $n } gånger)
+# pt: Uma fonte do pacote de tema não carregou; usando a Figtree.
+# tr: Ett typsnitt i temapaketet kunde inte läsas in; använder Figtree.
+t-b5a4f7e6 = Ett typsnitt i temapaketet kunde inte läsas in; använder Figtree.
 
 # pt: Amarelo claro, quente e macio
 # tr: Ljusgult, varmt och mjukt
@@ -7445,273 +4913,157 @@ t-84b4f669 = Bladgrönt och silat ljus
 # tr: Vin
 t-9d9adfab = Vin
 
-# pt: A faixa voltou a aparecer
-# tr: Låten visas igen
-t-e24b8106 = Låten visas igen
-
-# pt: Baixar todas
-# tr: Hämta alla
-t-1d15b55d = Hämta alla
-
-# pt: Baixar {a0} que faltam?
-# tr: Hämta de {a0} som saknas?
-t-de55c11c = Hämta de { $a0 } som saknas?
-
-# pt: Coletâneas
-# tr: Samlingsalbum
-t-f6b31750 = Samlingsalbum
-
-# pt: Elas vão para a esteira, uma de cada vez: primeiro os plugins, depois o Soulseek, com as mesmas regras de qualidade e a mesma pasta de destino. Dá para cancelar no meio.
-# tr: De går till kön en i taget: först plugin-tilläggen, sedan Soulseek, med samma kvalitetsregler och samma målmapp. Det går att avbryta mitt i.
-t-504e3fcd = De går till kön en i taget: först plugin-tilläggen, sedan Soulseek, med samma kvalitetsregler och samma målmapp. Det går att avbryta mitt i.
-
-# pt: Faixa escondida: some das rádios e do Descobrir, e a fila pula ela
-# tr: Dold låt: den försvinner från radio och Upptäck, och kön hoppar över den
-t-4ece94d0 = Dold låt: den försvinner från radio och Upptäck, och kön hoppar över den
-
-# pt: Já estavam em {a0}
-# tr: Fanns redan i {a0}
-t-16f87e65 = Fanns redan i { $a0 }
-
-# pt: Letra
-# tr: Text
-t-3bd9b61b = Text
-
-# pt: Não deu para criar a lista: {e}
-# tr: Det gick inte att skapa listan: {e}
-t-f4d070f4 = Det gick inte att skapa listan: { $e }
-
-# pt: Parecidas
-# tr: Liknande
-t-80f2ed19 = Liknande
-
-# pt: Participações
-# tr: Medverkar på
-t-48b9c806 = Medverkar på
-
-# pt: Singles e EPs
-# tr: Singlar och EP
-t-628fc2e3 = Singlar och EP
-
-# pt: Sobre
-# tr: Om
-t-9ea631c6 = Om
-
-# pt: {a0} em "{PARA_CELULAR}": marque essa playlist na escolha do aparelho para ela ficar guardada no celular
-# tr: {a0} i ”{PARA_CELULAR}”: markera den här spellistan i enhetsvalet så att den sparas i telefonen
-t-757381d2 = { $a0 } i ”{ $PARA_CELULAR }”: markera den här spellistan i enhetsvalet så att den sparas i telefonen
-
-# pt: {a0} em {a1}
-# tr: {a0} i {a1}
-t-e3c3560e = { $a0 } i { $a1 }
-
-# pt: Baixar
-# tr: Hämta
-t-21840a9a = Hämta
-
-# pt: Dados das músicas
-# tr: Låtdata
-t-322232c7 = Låtdata
-
-# pt: Ele baixa músicas dos sites que declara.
-# tr: Det laddar ner musik från sidorna det uppger.
-t-ab6a51e0 = Det laddar ner musik från sidorna det uppger.
-
-# pt: Ele diz em que outros lugares está a música de um link.
-# tr: Det talar om var mer musiken i en länk finns.
-t-0c9589e2 = Det talar om var mer musiken i en länk finns.
-
-# pt: Ele precisa do navegador dos plugins, que você escolhe nesta mesma tela.
-# tr: Det behöver webbläsaren för tillägg, som du väljer på samma skärm.
-t-f7ff214b = Det behöver webbläsaren för tillägg, som du väljer på samma skärm.
-
-# pt: Ele procura dados das músicas.
-# tr: Det söker låtdata.
-t-3bc1d9f5 = Det söker låtdata.
-
-# pt: Ele procura letras.
-# tr: Det söker låttexter.
-t-18b4134c = Det söker låttexter.
-
-# pt: Ficam de fora: {s}
-# tr: Utelämnade: {s}
-t-11ae3bb3 = Utelämnade: { $s }
-
-# pt: Fora do ar agora: {m}
-# tr: Nere just nu: {m}
-t-2cbaca20 = Nere just nu: { $m }
-
-# pt: Funcionando agora
-# tr: Fungerar just nu
-t-40b9c0d9 = Fungerar just nu
-
-# pt: Funcionando agora: {s}
-# tr: Fungerar just nu: {s}
-t-02df449c = Fungerar just nu: { $s }
-
-# pt: Instalar
-# tr: Installera
-t-3f2e391f = Installera
-
-# pt: Instalar todos
-# tr: Installera alla
-t-bc3778c2 = Installera alla
-
-# pt: Instalar {nome}?
-# tr: Installera {nome}?
-t-52d090bf = Installera { $nome }?
-
-# pt: Instalar {n} plugins?
-# tr: Installera {n} tillägg?
-t-d1a9d4f0 = Installera { $n } tillägg?
-
-# pt: Links
-# tr: Länkar
-t-9202088e = Länkar
-
-# pt: Nenhum serviço funcionando agora
-# tr: Ingen tjänst fungerar just nu
-t-f533b240 = Ingen tjänst fungerar just nu
-
-# pt: Novidades: {n}
-# tr: Nytt: {n}
-t-68a679ce = Nytt: { $n }
-
-# pt: Não deu para remover: {e}
-# tr: Kunde inte ta bort: {e}
-t-43647167 = Kunde inte ta bort: { $e }
-
-# pt: O pacote não trazia a ficha (browser.json), então o app montou uma. Programa escolhido: {p}. Depois de instalar, você pode trocar o programa e editar a ficha nesta tela.
-# tr: Paketet innehöll inget manifest (browser.json), så appen skapade ett. Valt program: {p}. Efter installationen kan du byta program och redigera manifestet på den här skärmen.
-t-73d59e81 = Paketet innehöll inget manifest (browser.json), så appen skapade ett. Valt program: { $p }. Efter installationen kan du byta program och redigera manifestet på den här skärmen.
-
-# pt: Os plugins que precisam dele deixam de abrir até você escolher outro.
-# tr: Tillägg som behöver den öppnas inte förrän du väljer en annan.
-t-246b1337 = Tillägg som behöver den öppnas inte förrän du väljer en annan.
-
-# pt: Precisa destes programas instalados: {p}
-# tr: Behöver dessa program installerade: {p}
-t-84e008b4 = Behöver dessa program installerade: { $p }
-
-# pt: Remover
-# tr: Ta bort
-t-66a25ebd = Ta bort
-
-# pt: Remover o navegador dos plugins?
-# tr: Ta bort webbläsaren för tillägg?
-t-037722e8 = Ta bort webbläsaren för tillägg?
-
-# pt: Sites que ele declara: {s}
-# tr: Sidor det uppger: {s}
-t-c8ebb11f = Sidor det uppger: { $s }
-
-# pt: São programas feitos por outras pessoas e rodam no seu computador com as suas permissões: instale só se você confia em quem fez cada um.
-# tr: Det här är program gjorda av andra som körs på din dator med dina behörigheter: installera dem bara om du litar på den som gjort dem.
-t-2d047098 = Det här är program gjorda av andra som körs på din dator med dina behörigheter: installera dem bara om du litar på den som gjort dem.
-
-# pt: Usar este
-# tr: Använd den här
-t-ed3ae28d = Använd den här
-
-# pt: Usar {nome} como navegador dos plugins?
-# tr: Använda {nome} som webbläsare för tillägg?
-t-e57ed2d3 = Använda { $nome } som webbläsare för tillägg?
-
-# pt: Versão {v}. Os plugins que precisam de um navegador passam a abrir este.
-# tr: Version {v}. Tillägg som behöver en webbläsare öppnar den här.
-t-576810c6 = Version { $v }. Tillägg som behöver en webbläsare öppnar den här.
-
-# pt: {nome} agora abre {p}
-# tr: {nome} öppnar nu {p}
-t-3126490e = { $nome } öppnar nu { $p }
-
-# pt: {nome} de volta
-# tr: {nome} är tillbaka
-t-2bb837eb = { $nome } är tillbaka
-
-# pt: {nome} instalado
-# tr: {nome} installerat
-t-792a934b = { $nome } installerat
-
-# pt: {nome} removido
-# tr: {nome} borttagen
-t-104a5843 = { $nome } borttagen
-
-# pt: {n} plugins instalados
-# tr: {n} tillägg installerade
-t-399695a3 = { $n } tillägg installerade
-
-# pt: É um programa e roda no seu computador com as suas permissões: use só se você confia em quem fez.
-# tr: Det är ett program som körs på din dator med dina behörigheter: använd det bara om du litar på den som gjort det.
-t-cb8ca839 = Det är ett program som körs på din dator med dina behörigheter: använd det bara om du litar på den som gjort det.
-
-# pt: É um programa feito por outra pessoa e roda no seu computador com as suas permissões: instale só se você confia em quem fez.
-# tr: Det är ett program gjort av någon annan och det körs på din dator med dina behörigheter: installera det bara om du litar på den som gjort det.
-t-2e99a0b2 = Det är ett program gjort av någon annan och det körs på din dator med dina behörigheter: installera det bara om du litar på den som gjort det.
-
-# pt: Parado: {a0} de {a1} pedidas
-# tr: Pausad: {a0} av {a1} begärda
-t-fb1777cc = Pausad: { $a0 } av { $a1 } begärda
-
-# pt: Pedido cancelado
-# tr: Begäran avbröts
-t-692e5e4c = Begäran avbröts
-
-# pt: {a0} pedidas: a esteira busca e baixa
-# tr: {a0} begärda: kön söker och hämtar
-t-6fecb472 = { $a0 } begärda: kön söker och hämtar
-
-# pt: Desta playlist não sei ler as músicas. Servem as do Spotify e as do YouTube; de outros sites, cole o link de uma música ou de um álbum.
-# tr: Jag kan inte läsa låtarna i den här spellistan. Spotify- och YouTube-spellistor fungerar; för andra sajter, klistra in länken till en låt eller ett album.
-t-fd4a8629 = Jag kan inte läsa låtarna i den här spellistan. Spotify- och YouTube-spellistor fungerar; för andra sajter, klistra in länken till en låt eller ett album.
-
-# pt: Este link é de um álbum ou de uma playlist. Aqui vai o link de uma música só.
-# tr: Den här länken är till ett album eller en spellista. Klistra in länken till en enskild låt här.
-t-67c3eef5 = Den här länken är till ett album eller en spellista. Klistra in länken till en enskild låt här.
-
-# pt: Nome ou link
-# tr: Namn eller länk
-t-528e0e48 = Namn eller länk
-
-# pt: Pedido: acompanhe na Esteira
-# tr: Begärt: följ det i Pipeline
-t-fdea283c = Begärt: följ det i Pipeline
-
-# pt: Abrir Tocando agora
-# tr: Öppna Spelas nu
-t-4739c4e3 = Öppna Spelas nu
-
-# pt: Aleatório (Ctrl S)
-# tr: Blanda (Ctrl S)
-t-50f226a9 = Blanda (Ctrl S)
-
-# pt: Anterior (Ctrl ←)
-# tr: Föregående (Ctrl ←)
-t-f3e832df = Föregående (Ctrl ←)
-
-# pt: Bit-perfect
-# tr: Bit-perfect
-t-b59d2a40 = Bit-perfect
-
-# pt: Começar rádio desta faixa
-# tr: Starta radio från den här låten
-t-c97fd3ae = Starta radio från den här låten
-
-# pt: Compartilhado
-# tr: Delat
-t-78440aec = Delat
-
-# pt: Ctrl K para buscar
-# tr: Ctrl K för att söka
-t-3295ca8b = Ctrl K för att söka
+# pt: Violeta
+# tr: Violett
+t-a140c209 = Violett
 
 # pt: Desfazer
 # tr: Ångra
 t-76ce2857 = Ångra
 
-# pt: Dispositivos
-# tr: Enheter
-t-619d37ef = Enheter
+# pt: Fechar
+# tr: Stäng
+t-7a900460 = Stäng
+
+# pt: Relatar isso
+# tr: Rapportera detta
+t-47b317a0 = Rapportera detta
+
+# pt: Faixas repetidas não entram duas vezes
+# tr: Dubbletter läggs inte till två gånger
+t-bf2cbd00 = Dubbletter läggs inte till två gånger
+
+# pt: Nova playlist
+# tr: Ny spellista
+t-338a3033 = Ny spellista
+
+# pt: Soltar numa playlist
+# tr: Släpp på en spellista
+t-eb21abcf = Släpp på en spellista
+
+# pt: 1 a 9
+# tr: 1 till 9
+t-4001498c = 1 till 9
+
+# pt: Aba anterior
+# tr: Föregående flik
+t-f747b0d3 = Föregående flik
+
+# pt: Abas
+# tr: Flikar
+t-47653806 = Flikar
+
+# pt: Abrir numa aba nova
+# tr: Öppna i en ny flik
+t-8cd294ba = Öppna i en ny flik
+
+# pt: Abrir ou tocar
+# tr: Öppna eller spela upp
+t-a8ff0134 = Öppna eller spela upp
+
+# pt: Aleatório
+# tr: Blanda
+t-160ece5e = Blanda
+
+# pt: Andar pela lista
+# tr: Rör dig genom listan
+t-83c19480 = Rör dig genom listan
+
+# pt: Atalhos do teclado
+# tr: Tangentbordsgenvägar
+t-3ec93328 = Tangentbordsgenvägar
+
+# pt: Capa cheia
+# tr: Helt omslag
+t-44ce9a12 = Helt omslag
+
+# pt: Comparar no Verificador
+# tr: Jämför i Granskaren
+t-aa22acb7 = Jämför i Granskaren
+
+# pt: Ctrl /
+# tr: Ctrl /
+t-04abd5b9 = Ctrl /
+
+# pt: Ctrl 1 2 3
+# tr: Ctrl 1 2 3
+t-42a153d4 = Ctrl 1 2 3
+
+# pt: Ctrl 4 a 8
+# tr: Ctrl 4 till 8
+t-ca1ada9b = Ctrl 4 till 8
+
+# pt: Ctrl A
+# tr: Ctrl A
+t-6eac7c97 = Ctrl A
+
+# pt: Ctrl F
+# tr: Ctrl F
+t-6bac77de = Ctrl F
+
+# pt: Ctrl K
+# tr: Ctrl K
+t-68ac7325 = Ctrl K
+
+# pt: Ctrl L
+# tr: Ctrl L
+t-61ac6820 = Ctrl L
+
+# pt: Ctrl M
+# tr: Ctrl M
+t-62ac69b3 = Ctrl M
+
+# pt: Ctrl Q
+# tr: Ctrl Q
+t-7eac95c7 = Ctrl Q
+
+# pt: Ctrl R
+# tr: Ctrl R
+t-7fac975a = Ctrl R
+
+# pt: Ctrl S
+# tr: Ctrl S
+t-80ac98ed = Ctrl S
+
+# pt: Ctrl Shift T
+# tr: Ctrl Shift T
+t-eff41d04 = Ctrl Shift T
+
+# pt: Ctrl Shift Tab
+# tr: Ctrl Shift Tab
+t-97eb9627 = Ctrl Shift Tab
+
+# pt: Ctrl T
+# tr: Ctrl T
+t-79ac8de8 = Ctrl T
+
+# pt: Ctrl Tab
+# tr: Ctrl Tab
+t-b24b866b = Ctrl Tab
+
+# pt: Ctrl W
+# tr: Ctrl W
+t-7cac92a1 = Ctrl W
+
+# pt: Ctrl Z
+# tr: Ctrl Z
+t-77ac8ac2 = Ctrl Z
+
+# pt: Ctrl clique
+# tr: Ctrl-klick
+t-360e5867 = Ctrl-klick
+
+# pt: Ctrl ←
+# tr: Ctrl ←
+t-adfa0b5c = Ctrl ←
+
+# pt: Ctrl →
+# tr: Ctrl →
+t-affa0e82 = Ctrl →
+
+# pt: Entendi
+# tr: Uppfattat
+t-e077616a = Uppfattat
 
 # pt: Enter
 # tr: Enter
@@ -7721,77 +5073,97 @@ t-aff863ad = Enter
 # tr: Esc
 t-caa03a5e = Esc
 
-# pt: Exclusivo
-# tr: Exklusivt
-t-31bf6e09 = Exklusivt
+# pt: Espaço
+# tr: Mellanslag
+t-2f737ead = Mellanslag
 
-# pt: Fechar
-# tr: Stäng
-t-7a900460 = Stäng
+# pt: Esta lista de atalhos
+# tr: Den här genvägslistan
+t-fa91053a = Den här genvägslistan
 
-# pt: Fila (Ctrl Q)
-# tr: Kö (Ctrl Q)
-t-d7c51d28 = Kö (Ctrl Q)
+# pt: F11
+# tr: F11
+t-ddbd6b0b = F11
 
-# pt: Letra (Ctrl L)
-# tr: Text (Ctrl L)
-t-09eca86d = Text (Ctrl L)
+# pt: Faixa anterior
+# tr: Föregående låt
+t-ca8f6ea8 = Föregående låt
 
-# pt: Letra sem tempos
-# tr: Osynkad text
-t-d6e0b92c = Osynkad text
+# pt: Fechar a aba
+# tr: Stäng fliken
+t-0a497c7d = Stäng fliken
 
-# pt: Mais
-# tr: Mer
-t-3e705b3f = Mer
+# pt: Ficar com a escolhida
+# tr: Behåll den valda
+t-f5a926ca = Behåll den valda
 
-# pt: Nada encontrado para “{q}”
-# tr: Inget hittades för ”{q}”
-t-8d781cc2 = Inget hittades för ”{ $q }”
+# pt: Ficar com uma pelo número
+# tr: Behåll en med dess nummer
+t-1ab9dd1e = Behåll en med dess nummer
 
-# pt: Parar
-# tr: Stoppa
-t-35833fbb = Stoppa
+# pt: Fila
+# tr: Kö
+t-2f183caf = Kö
 
-# pt: Pausar (Espaço)
-# tr: Pausa (Mellanslag)
-t-355a7a68 = Pausa (Mellanslag)
+# pt: Filtrar
+# tr: Filtrera
+t-942015e5 = Filtrera
 
-# pt: Posição na música
-# tr: Position i låten
-t-86a8e278 = Position i låten
+# pt: Início, Soulseek e Busca
+# tr: Start, Soulseek och Sök
+t-f3ebe221 = Start, Soulseek och Sök
 
-# pt: Próxima (Ctrl →)
-# tr: Nästa (Ctrl →)
-t-646426fe = Nästa (Ctrl →)
+# pt: Ir para
+# tr: Gå till
+t-a3eabd50 = Gå till
 
-# pt: Relatar isso
-# tr: Rapportera detta
-t-47b317a0 = Rapportera detta
+# pt: Letra
+# tr: Text
+t-3bd9b61b = Text
 
-# pt: Repetir (Ctrl R)
-# tr: Upprepa (Ctrl R)
-t-7fa43e7c = Upprepa (Ctrl R)
+# pt: Listas
+# tr: Listor
+t-6cf94949 = Listor
 
-# pt: Rádio ligada: clique para desligar
-# tr: Radion är på: klicka för att stänga av
-t-722fab9d = Radion är på: klicka för att stänga av
+# pt: Miniplayer
+# tr: Minispelare
+t-a89a1cd3 = Minispelare
 
-# pt: Sem letra para esta faixa
-# tr: Ingen text för den här låten
-t-72cd83ea = Ingen text för den här låten
+# pt: Não são repetidas
+# tr: Inte dubbletter
+t-5420519b = Inte dubbletter
 
-# pt: Sem som
-# tr: Ljudet av
-t-e98215e5 = Ljudet av
+# pt: Procurar qualquer coisa
+# tr: Sök efter allt
+t-68abffac = Sök efter allt
 
-# pt: Tente parte do título, do artista ou do álbum.
-# tr: Prova en del av titeln, artisten eller albumet.
-t-bd08d8ce = Prova en del av titeln, artisten eller albumet.
+# pt: Próxima aba
+# tr: Nästa flik
+t-abf3094a = Nästa flik
 
-# pt: Tocar (Espaço)
-# tr: Spela (Mellanslag)
-t-0e16276b = Spela (Mellanslag)
+# pt: Próxima faixa
+# tr: Nästa låt
+t-48ec29c7 = Nästa låt
+
+# pt: Pular para a letra
+# tr: Hoppa till bokstaven
+t-b89f53d6 = Hoppa till bokstaven
+
+# pt: Reabrir a aba fechada
+# tr: Öppna den stängda fliken igen
+t-33b22d93 = Öppna den stängda fliken igen
+
+# pt: Repetir
+# tr: Upprepa
+t-2f63872e = Upprepa
+
+# pt: Selecionar tudo
+# tr: Markera allt
+t-b0a57ece = Markera allt
+
+# pt: Tocar ou pausar
+# tr: Spela eller pausa
+t-7ccc577a = Spela eller pausa
 
 # pt: Voltar
 # tr: Tillbaka
@@ -7801,17 +5173,241 @@ t-f730f279 = Tillbaka
 # tr: Volym
 t-74f576af = Volym
 
-# pt: abrir
-# tr: öppna
-t-b465fa73 = öppna
+# pt: Álbuns, Artistas, Gêneros, Faixas, Playlists
+# tr: Album, Artister, Genrer, Spår, Spellistor
+t-f551a090 = Album, Artister, Genrer, Spår, Spellistor
 
-# pt: fechar
-# tr: stäng
-t-4dc93f40 = stäng
+# pt: ↑ ↓
+# tr: ↑ ↓
+t-deac9fe1 = ↑ ↓
 
-# pt: navegar
-# tr: navigera
-t-1bfc58e5 = navigera
+# pt: Cancelar
+# tr: Avbryt
+t-ea3d2b54 = Avbryt
+
+# pt: Achar versão melhor
+# tr: Hitta en bättre version
+t-7864ef04 = Hitta en bättre version
+
+# pt: Achar versão melhor dos {a0} álbuns
+# tr: Hitta en bättre version av de {a0} albumen
+t-fa507163 = Hitta en bättre version av de { $a0 } albumen
+
+# pt: Adicionar à fila
+# tr: Lägg till i kön
+t-aab47f86 = Lägg till i kön
+
+# pt: Adicionar à playlist
+# tr: Lägg till i spellista
+t-4a204bfa = Lägg till i spellista
+
+# pt: Baixar no celular
+# tr: Hämta till telefonen
+t-5b02bc87 = Hämta till telefonen
+
+# pt: Começar rádio
+# tr: Starta radio
+t-bc684766 = Starta radio
+
+# pt: Comparar as letras dos plugins
+# tr: Jämför tilläggens låttexter
+t-82268aa5 = Jämför tilläggens låttexter
+
+# pt: Compartilhar
+# tr: Dela
+t-7de96f2d = Dela
+
+# pt: Completar o álbum
+# tr: Komplettera albumet
+t-f1bc6a0f = Komplettera albumet
+
+# pt: Completar os {a0} álbuns
+# tr: Komplettera de {a0} albumen
+t-f4302faf = Komplettera de { $a0 } albumen
+
+# pt: Conferir no Verificador
+# tr: Kontrollera i Granskaren
+t-bbc55d88 = Kontrollera i Granskaren
+
+# pt: Criar
+# tr: Skapa
+t-2f804e84 = Skapa
+
+# pt: Créditos
+# tr: Medverkande
+t-cc59aabb = Medverkande
+
+# pt: Desfazer a troca
+# tr: Ångra bytet
+t-2448b32b = Ångra bytet
+
+# pt: Editar informações
+# tr: Redigera information
+t-453c2f24 = Redigera information
+
+# pt: Gravar a letra no arquivo
+# tr: Skriv låttexten i filen
+t-8fcadf41 = Skriv låttexten i filen
+
+# pt: Ir para o artista
+# tr: Gå till artisten
+t-4e35cdc3 = Gå till artisten
+
+# pt: Ir para o álbum
+# tr: Gå till albumet
+t-3c3e3b3b = Gå till albumet
+
+# pt: Mais opções
+# tr: Fler alternativ
+t-e0a98dcc = Fler alternativ
+
+# pt: Mostrar a faixa de novo
+# tr: Visa låten igen
+t-640619ee = Visa låten igen
+
+# pt: Mostrar na pasta
+# tr: Visa i mappen
+t-bc2c2bfb = Visa i mappen
+
+# pt: Ocultar faixa
+# tr: Dölj låt
+t-4b40092a = Dölj låt
+
+# pt: Onde mais está
+# tr: Var mer den finns
+t-807644f3 = Var mer den finns
+
+# pt: Procurar a letra de novo
+# tr: Sök låttexten igen
+t-f482308b = Sök låttexten igen
+
+# pt: Procurar uma letra melhor
+# tr: Sök en bättre text
+t-821dac8f = Sök en bättre text
+
+# pt: Salva em Salvos
+# tr: Sparad i Sparade
+t-a4f78c40 = Sparad i Sparade
+
+# pt: Salvar
+# tr: Spara
+t-488bf894 = Spara
+
+# pt: Tirar desta playlist
+# tr: Ta bort från den här spellistan
+t-41b2c31a = Ta bort från den här spellistan
+
+# pt: Tocar a seguir
+# tr: Spela härnäst
+t-02a263b4 = Spela härnäst
+
+# pt: Trocar capa
+# tr: Byt omslag
+t-aff3a515 = Byt omslag
+
+# pt: Trocar foto
+# tr: Byt foto
+t-d6eca054 = Byt foto
+
+# pt: Ver o espectro
+# tr: Visa spektrumet
+t-390a2152 = Visa spektrumet
+
+# pt: Voltar a letra ao tempo por linha
+# tr: Återställ låttexten till tid per rad
+t-44432628 = Återställ låttexten till tid per rad
+
+# pt: {a0} · {a1} faixas
+# tr: {a0} · {a1} låtar
+t-16d0da4f = { $a0 } · { $a1 } låtar
+
+# pt: Álbuns que faltam de {a}
+# tr: Album som saknas av {a}
+t-73b4dd29 = Album som saknas av { $a }
+
+# pt: Ajuda
+# tr: Hjälp
+t-304ee1f6 = Hjälp
+
+# pt: Amigos e conversas do Soulseek (Ctrl 0)
+# tr: Soulseek-vänner och chattar (Ctrl 0)
+t-e317e658 = Soulseek-vänner och chattar (Ctrl 0)
+
+# pt: Configurações (Ctrl ,)
+# tr: Inställningar (Ctrl ,)
+t-b895928b = Inställningar (Ctrl ,)
+
+# pt: Estatísticas: o que você mais ouviu
+# tr: Statistik: det du lyssnat mest på
+t-42285192 = Statistik: det du lyssnat mest på
+
+# pt: Fechar (Ctrl W)
+# tr: Stäng (Ctrl W)
+t-b360458f = Stäng (Ctrl W)
+
+# pt: Feedback: relatar um problema ou sugerir
+# tr: Feedback: rapportera ett problem eller föreslå något
+t-92de8eee = Feedback: rapportera ett problem eller föreslå något
+
+# pt: Mais abas
+# tr: Fler flikar
+t-4609f34e = Fler flikar
+
+# pt: Notificações (Ctrl N)
+# tr: Aviseringar (Ctrl N)
+t-127903c8 = Aviseringar (Ctrl N)
+
+# pt: Você: ferramentas, Tutorial e Feedback
+# tr: Du: verktyg, Guide och Feedback
+t-8c9d9b10 = Du: verktyg, Guide och Feedback
+
+# pt: Voltar (Alt ←)
+# tr: Tillbaka (Alt ←)
+t-8a7aa373 = Tillbaka (Alt ←)
+
+# pt: {rotulo} (Ctrl {a0})
+# tr: {rotulo} (Ctrl {a0})
+t-f6193259 = { $rotulo } (Ctrl { $a0 })
+
+# pt: <toast launch="{a0}"><visual><binding template="ToastGeneric"><text>{a1}</text><text>{a2}</text></binding></visual><audio silent="true"/></toast>
+# tr: <toast launch="{a0}"><visual><binding template="ToastGeneric"><text>{a1}</text><text>{a2}</text></binding></visual><audio silent="true"/></toast>
+t-3baab1f0 = <toast launch="{ $a0 }"><visual><binding template="ToastGeneric"><text>{ $a1 }</text><text>{ $a2 }</text></binding></visual><audio silent="true"/></toast>
+
+# pt: Anterior
+# tr: Föregående
+t-7f5df705 = Föregående
+
+# pt: Mostrar o Audiophile
+# tr: Visa Audiophile
+t-302e4028 = Visa Audiophile
+
+# pt: Pausar
+# tr: Pausa
+t-dc1d8f69 = Pausa
+
+# pt: Próxima
+# tr: Nästa
+t-15b7d664 = Nästa
+
+# pt: Sair
+# tr: Avsluta
+t-2a2f64e6 = Avsluta
+
+# pt: Tocar
+# tr: Spela
+t-ef09ca9a = Spela
+
+# pt: não vale no modo portátil
+# tr: gäller inte i portabelt läge
+t-faaf3b86 = gäller inte i portabelt läge
+
+# pt: {texto} (não entendi)
+# tr: {texto} (förstod inte)
+t-4282dd30 = { $texto } (förstod inte)
+
+# pt: atenção
+# tr: obs
+t-abed719c = obs
 
 # pt: 12 meses
 # tr: 12 månader
@@ -7853,10 +5449,6 @@ t-dbb10b6c = Nedladdat till telefonen
 # tr: Nedladdat till {nome}
 t-989da2cc = Nedladdat till { $nome }
 
-# pt: Cancelar
-# tr: Avbryt
-t-ea3d2b54 = Avbryt
-
 # pt: Conectado agora · {c}
 # tr: Ansluten nu · {c}
 t-c2955ec1 = Ansluten nu · { $c }
@@ -7881,9 +5473,17 @@ t-596718e9 = Kopiera länk
 # tr: Av
 t-f16429f7 = Av
 
+# pt: Desligar
+# tr: Stäng av
+t-864f1af6 = Stäng av
+
 # pt: Elas vieram deste PC e não estão na escolha nova. Continuam no PC, e voltam ao aparelho se você as escolher de novo. O que já era do aparelho não é tocado.
 # tr: De kom från den här PC:n och finns inte i det nya valet. De stannar på PC:n och kommer tillbaka till enheten om du väljer dem igen. Det som redan fanns i enheten rörs inte.
 t-b127e102 = De kom från den här PC:n och finns inte i det nya valet. De stannar på PC:n och kommer tillbaka till enheten om du väljer dem igen. Det som redan fanns i enheten rörs inte.
+
+# pt: Esquecer
+# tr: Glöm
+t-b824faf4 = Glöm
 
 # pt: Esquecer todos
 # tr: Glöm alla
@@ -7908,6 +5508,14 @@ t-5d38f64b = RENSNING
 # pt: Ligada, o celular pareia pelo QR, toca a coleção do PC, pede álbuns, controla o player e guarda as músicas que você escolher. Nenhum aparelho entra sem você permitir, e cada um tem as próprias permissões.
 # tr: När den är på parar telefonen med QR-koden, spelar upp datorns samling, begär album, styr spelaren och sparar de låtar du väljer. Ingen enhet släpps in utan din tillåtelse, och var och en har sina egna behörigheter.
 t-ce790c59 = När den är på parar telefonen med QR-koden, spelar upp datorns samling, begär album, styr spelaren och sparar de låtar du väljer. Ingen enhet släpps in utan din tillåtelse, och var och en har sina egna behörigheter.
+
+# pt: Ligado
+# tr: På
+t-7488843b = På
+
+# pt: Ligar
+# tr: Slå på
+t-8ebba5cc = Slå på
 
 # pt: Ligar a conexão
 # tr: Starta anslutningen
@@ -8025,6 +5633,10 @@ t-28f23b34 = Återkallad: ansluter inte längre
 # tr: Återkalla
 t-b42a4313 = Återkalla
 
+# pt: Sem
+# tr: Utan
+t-1fb19078 = Utan
+
 # pt: Sem a permissão de receber músicas: nada vai para este aparelho.
 # tr: Utan behörighet att ta emot musik: inget går till den här enheten.
 t-5cfbd926 = Utan behörighet att ta emot musik: inget går till den här enheten.
@@ -8049,6 +5661,10 @@ t-73c07f93 = Alla “Älskade”
 # tr: Allt som Pipelinen redan har förberett för telefonen. Med en utrymmesgräns kommer det som är markerat nedan först.
 t-286a6282 = Allt som Pipelinen redan har förberett för telefonen. Med en utrymmesgräns kommer det som är markerat nedan först.
 
+# pt: Tudo o que a Esteira preparou
+# tr: Allt som Pipelinen har förberett
+t-c8f3c1a9 = Allt som Pipelinen har förberett
+
 # pt: Visto {a0}
 # tr: Sedd {a0}
 t-9baf927f = Sedd { $a0 }
@@ -8061,9 +5677,17 @@ t-dbc39e1c = Kommer att lämna { $nome }: { $a0 }
 # tr: enhet tillåten
 t-f30337fc = enhet tillåten
 
+# pt: aparelho revogado
+# tr: enhet återkallad
+t-17f1017e = enhet återkallad
+
 # pt: aparelhos permitidos
 # tr: enheter tillåtna
 t-6c79420c = enheter tillåtna
+
+# pt: aparelhos revogados
+# tr: enheter återkallade
+t-ac165424 = enheter återkallade
 
 # pt: conectado
 # tr: ansluten
@@ -8080,6 +5704,14 @@ t-7abbef95 = och { $a0 } till
 # pt: fora de casa, direto
 # tr: utanför hemmet, direkt
 t-8da42991 = utanför hemmet, direkt
+
+# pt: música
+# tr: låt
+t-f702a791 = låt
+
+# pt: músicas
+# tr: låtar
+t-bb2e48c6 = låtar
 
 # pt: na rede de casa
 # tr: på hemmanätet
@@ -8125,241 +5757,361 @@ t-a766c725 = HELA ALBUM FRÅN SPELLISTOR
 # tr: MEST SPELADE ALBUM
 t-93f8807c = MEST SPELADE ALBUM
 
-# pt: Faixas repetidas não entram duas vezes
-# tr: Dubbletter läggs inte till två gånger
-t-bf2cbd00 = Dubbletter läggs inte till två gånger
+# pt: álbum
+# tr: album
+t-e50ea0c1 = album
 
-# pt: Soltar numa playlist
-# tr: Släpp på en spellista
-t-eb21abcf = Släpp på en spellista
+# pt: álbuns
+# tr: album
+t-580055a1 = album
 
-# pt: 1 a 9
-# tr: 1 till 9
-t-4001498c = 1 till 9
+# pt:  · até {a0}
+# tr:  · upp till {a0}
+t-777806b4 = {""} · upp till { $a0 }
 
-# pt: Aba anterior
-# tr: Föregående flik
-t-f747b0d3 = Föregående flik
+# pt:  · tira o que não toca há {a0} meses
+# tr:  · tar bort det som inte spelats på {a0} månader
+t-48bbdc74 = {""} · tar bort det som inte spelats på { $a0 } månader
 
-# pt: Abas
-# tr: Flikar
-t-47653806 = Flikar
+# pt: A escolha do que vai para ele some junto, e isto não dá para desfazer. Para voltar, só pareando de novo.
+# tr: Valet av vad som ska gå dit går också förlorat, och det här går inte att ångra. För att få tillbaka den måste du para ihop igen.
+t-0b924664 = Valet av vad som ska gå dit går också förlorat, och det här går inte att ångra. För att få tillbaka den måste du para ihop igen.
 
-# pt: Abrir numa aba nova
-# tr: Öppna i en ny flik
-t-8cd294ba = Öppna i en ny flik
+# pt: A escolha mudou no celular enquanto você editava. Juntei as duas: confira e salve de novo.
+# tr: Valet ändrades i telefonen medan du redigerade. Jag slog ihop båda: kontrollera och spara igen.
+t-098b65cd = Valet ändrades i telefonen medan du redigerade. Jag slog ihop båda: kontrollera och spara igen.
 
-# pt: Abrir ou tocar
-# tr: Öppna eller spela upp
-t-a8ff0134 = Öppna eller spela upp
+# pt: Arctic Monkeys
+# tr: Arctic Monkeys
+t-b4eb7757 = Arctic Monkeys
 
-# pt: Aleatório
-# tr: Blanda
-t-160ece5e = Blanda
+# pt: Björk
+# tr: Björk
+t-e23e0d0b = Björk
 
-# pt: Andar pela lista
-# tr: Rör dig genom listan
-t-83c19480 = Rör dig genom listan
+# pt: Conexão com o celular ligada: leia o QR no app do celular
+# tr: Telefonanslutning på: läs QR-koden i telefonappen
+t-c2744de9 = Telefonanslutning på: läs QR-koden i telefonappen
 
-# pt: Capa cheia
-# tr: Helt omslag
-t-44ce9a12 = Helt omslag
+# pt: Conexão desligada: o celular não toca nem pede nada ao PC até você ligar de novo
+# tr: Anslutningen är av: telefonen kan varken spela upp eller begära något från datorn förrän du slår på den igen
+t-0bfeb5ab = Anslutningen är av: telefonen kan varken spela upp eller begära något från datorn förrän du slår på den igen
 
-# pt: Comparar no Verificador
-# tr: Jämför i Granskaren
-t-aa22acb7 = Jämför i Granskaren
+# pt: Código novo: o QR anterior parou de valer
+# tr: Ny kod: den förra QR-koden gäller inte längre
+t-bd594bdf = Ny kod: den förra QR-koden gäller inte längre
 
-# pt: Ctrl 1 2 3
-# tr: Ctrl 1 2 3
-t-42a153d4 = Ctrl 1 2 3
+# pt: Domingo
+# tr: Söndag
+t-1a02da56 = Söndag
 
-# pt: Ctrl 4 a 8
-# tr: Ctrl 4 till 8
-t-ca1ada9b = Ctrl 4 till 8
+# pt: Esquecer {nome}?
+# tr: Glöm {nome}?
+t-4dc752d8 = Glöm { $nome }?
 
-# pt: Ctrl A
-# tr: Ctrl A
-t-6eac7c97 = Ctrl A
+# pt: Favoritas
+# tr: Favoriter
+t-64233396 = Favoriter
 
-# pt: Ctrl F
-# tr: Ctrl F
-t-6bac77de = Ctrl F
+# pt: Legião Urbana
+# tr: Legião Urbana
+t-e41a4a8c = Legião Urbana
 
-# pt: Ctrl K
-# tr: Ctrl K
-t-68ac7325 = Ctrl K
+# pt: Link do convite copiado
+# tr: Inbjudningslänken kopierades
+t-78a9edfd = Inbjudningslänken kopierades
 
-# pt: Ctrl L
-# tr: Ctrl L
-t-61ac6820 = Ctrl L
+# pt: Massive Attack
+# tr: Massive Attack
+t-b9e763ff = Massive Attack
 
-# pt: Ctrl M
-# tr: Ctrl M
-t-62ac69b3 = Ctrl M
+# pt: Nada
+# tr: Ingen
+t-3fcaf847 = Ingen
 
-# pt: Ctrl Q
-# tr: Ctrl Q
-t-7eac95c7 = Ctrl Q
+# pt: Não gravei a configuração: {e}
+# tr: Det gick inte att spara inställningarna: {e}
+t-b229f889 = Det gick inte att spara inställningarna: { $e }
 
-# pt: Ctrl Shift T
-# tr: Ctrl Shift T
-t-eff41d04 = Ctrl Shift T
+# pt: Não gravei: {e}
+# tr: Det gick inte att spara: {e}
+t-c5bd4075 = Det gick inte att spara: { $e }
 
-# pt: Ctrl Shift Tab
-# tr: Ctrl Shift Tab
-t-97eb9627 = Ctrl Shift Tab
+# pt: O canal não ligou: {e}
+# tr: Kanalen startade inte: {e}
+t-4862fb5b = Kanalen startade inte: { $e }
 
-# pt: Ctrl T
-# tr: Ctrl T
-t-79ac8de8 = Ctrl T
+# pt: O que sai do aparelho mudou agora há pouco. Salve de novo para conferir.
+# tr: Det som lämnar enheten ändrades nyss. Spara igen för att kontrollera.
+t-bd5ae6d1 = Det som lämnar enheten ändrades nyss. Spara igen för att kontrollera.
 
-# pt: Ctrl Tab
-# tr: Ctrl Tab
-t-b24b866b = Ctrl Tab
+# pt: Para correr
+# tr: För löpning
+t-bc4e0e38 = För löpning
 
-# pt: Ctrl W
-# tr: Ctrl W
-t-7cac92a1 = Ctrl W
+# pt: Radiohead
+# tr: Radiohead
+t-7ef2c446 = Radiohead
 
-# pt: Ctrl Z
-# tr: Ctrl Z
-t-77ac8ac2 = Ctrl Z
+# pt: Titãs
+# tr: Titãs
+t-784caf2d = Titãs
 
-# pt: Ctrl clique
-# tr: Ctrl-klick
-t-360e5867 = Ctrl-klick
+# pt: aparelho
+# tr: enhet
+t-4754c577 = enhet
 
-# pt: Entendi
-# tr: Uppfattat
-t-e077616a = Uppfattat
+# pt: aparelhos
+# tr: enheter
+t-4e72254c = enheter
 
-# pt: Esta lista de atalhos
-# tr: Den här genvägslistan
-t-fa91053a = Den här genvägslistan
+# pt: artista
+# tr: artist
+t-7e24d0ad = artist
 
-# pt: F11
-# tr: F11
-t-ddbd6b0b = F11
+# pt: artistas
+# tr: artister
+t-71f4cd7a = artister
 
-# pt: Fechar a aba
-# tr: Stäng fliken
-t-0a497c7d = Stäng fliken
+# pt: as {a0} músicas mais ouvidas
+# tr: de {a0} mest spelade låtarna
+t-3f485674 = de { $a0 } mest spelade låtarna
 
-# pt: Ficar com a escolhida
-# tr: Behåll den valda
-t-f5a926ca = Behåll den valda
+# pt: as “Amei”
+# tr: dina “Älskade”
+t-d40e0f08 = dina “Älskade”
 
-# pt: Ficar com uma pelo número
-# tr: Behåll en med dess nummer
-t-1ab9dd1e = Behåll en med dess nummer
+# pt: o aparelho
+# tr: enheten
+t-ec723b58 = enheten
 
-# pt: Fila
-# tr: Kö
-t-2f183caf = Kö
+# pt: os pedidos do celular
+# tr: önskemålen från telefonen
+t-d7a2fd50 = önskemålen från telefonen
 
-# pt: Início, Soulseek e Busca
-# tr: Start, Soulseek och Sök
-t-f3ebe221 = Start, Soulseek och Sök
+# pt: os {a0} álbuns mais tocados
+# tr: de {a0} mest spelade albumen
+t-4271e4eb = de { $a0 } mest spelade albumen
 
-# pt: Listas
-# tr: Listor
-t-6cf94949 = Listor
+# pt: playlist
+# tr: spellista
+t-ab7dbb6b = spellista
 
-# pt: Não são repetidas
-# tr: Inte dubbletter
-t-5420519b = Inte dubbletter
+# pt: playlists
+# tr: spellistor
+t-0eed86c8 = spellistor
 
-# pt: Procurar qualquer coisa
-# tr: Sök efter allt
-t-68abffac = Sök efter allt
+# pt: {a0} e {ultimo}
+# tr: {a0} och {ultimo}
+t-2c047b51 = { $a0 } och { $ultimo }
 
-# pt: Próxima aba
-# tr: Nästa flik
-t-abf3094a = Nästa flik
+# pt: {a0} fora da lista
+# tr: {a0} borttagen från listan
+t-f7397cbc = { $a0 } borttagen från listan
 
-# pt: Pular para a letra
-# tr: Hoppa till bokstaven
-t-b89f53d6 = Hoppa till bokstaven
+# pt: {a0} permitido
+# tr: {a0} tillåten
+t-21ef7855 = { $a0 } tillåten
 
-# pt: Reabrir a aba fechada
-# tr: Öppna den stängda fliken igen
-t-33b22d93 = Öppna den stängda fliken igen
+# pt: {a0} quer parear: abra Aparelhos (Ctrl D) para permitir
+# tr: {a0} vill para ihop: öppna Enheter (Ctrl D) för att tillåta
+t-585182ff = { $a0 } vill para ihop: öppna Enheter (Ctrl D) för att tillåta
 
-# pt: Repetir
-# tr: Upprepa
-t-2f63872e = Upprepa
+# pt: {a0} recusado
+# tr: {a0} nekad
+t-96b458fa = { $a0 } nekad
 
-# pt: Selecionar tudo
-# tr: Markera allt
-t-b0a57ece = Markera allt
+# pt: {a0} revogado: a conexão caiu e nada mais passa
+# tr: {a0} återkallad: anslutningen bröts och inget går igenom längre
+t-e2dcff5b = { $a0 } återkallad: anslutningen bröts och inget går igenom längre
 
-# pt: Álbuns, Artistas, Gêneros, Faixas, Playlists
-# tr: Album, Artister, Genrer, Spår, Spellistor
-t-f551a090 = Album, Artister, Genrer, Spår, Spellistor
+# pt: Abrir Tocando agora
+# tr: Öppna Spelas nu
+t-4739c4e3 = Öppna Spelas nu
 
-# pt: ↑ ↓
-# tr: ↑ ↓
-t-deac9fe1 = ↑ ↓
+# pt: Aleatório (Ctrl S)
+# tr: Blanda (Ctrl S)
+t-50f226a9 = Blanda (Ctrl S)
 
-# pt: Boas-vindas ao Audiophile
-# tr: Välkommen till Audiophile
-t-350315b8 = Välkommen till Audiophile
+# pt: Anterior (Ctrl ←)
+# tr: Föregående (Ctrl ←)
+t-f3e832df = Föregående (Ctrl ←)
 
-# pt: Começar
-# tr: Kom igång
-t-4fbc898c = Kom igång
+# pt: Bit-perfect
+# tr: Bit-perfect
+t-b59d2a40 = Bit-perfect
 
-# pt: Começar a ouvir
-# tr: Börja lyssna
-t-a18b779a = Börja lyssna
+# pt: Começar rádio desta faixa
+# tr: Starta radio från den här låten
+t-c97fd3ae = Starta radio från den här låten
 
-# pt: Continuar
-# tr: Fortsätt
-t-b9c116de = Fortsätt
+# pt: Compartilhado
+# tr: Delat
+t-78440aec = Delat
 
-# pt: Escolha a pasta das suas músicas. Ainda não tem nenhuma? Pule: logo depois, o app ajuda a baixar.
-# tr: Välj mappen med din musik. Har du ingen än? Hoppa över: strax efteråt hjälper appen dig att ladda ner.
-t-591116da = Välj mappen med din musik. Har du ingen än? Hoppa över: strax efteråt hjälper appen dig att ladda ner.
+# pt: Ctrl K para buscar
+# tr: Ctrl K för att söka
+t-3295ca8b = Ctrl K för att söka
 
-# pt: IDIOMA
-# tr: SPRÅK
-t-f14391d6 = SPRÅK
+# pt: Dispositivos
+# tr: Enheter
+t-619d37ef = Enheter
 
-# pt: Nenhuma pasta ainda. Clique para escolher
-# tr: Inga mappar ännu. Klicka för att välja
-t-ed41ea8d = Inga mappar ännu. Klicka för att välja
+# pt: Exclusivo
+# tr: Exklusivt
+t-31bf6e09 = Exklusivt
 
-# pt: Onde está a sua música?
-# tr: Var finns din musik?
-t-b7fa1132 = Var finns din musik?
+# pt: Fila (Ctrl Q)
+# tr: Kö (Ctrl Q)
+t-d7c51d28 = Kö (Ctrl Q)
 
-# pt: Pular
-# tr: Hoppa över
-t-10973eb5 = Hoppa över
+# pt: Letra (Ctrl L)
+# tr: Text (Ctrl L)
+t-09eca86d = Text (Ctrl L)
 
-# pt: Pular por agora
-# tr: Hoppa över för nu
-t-8872148c = Hoppa över för nu
+# pt: Letra sem tempos
+# tr: Osynkad text
+t-d6e0b92c = Osynkad text
 
-# pt: Se o app cair, ele pode me mandar um relatório com os passos até o erro, sem seu nome, suas senhas, seus arquivos nem o que você digitou. Vem desligado. Se você puder ligar, me ajuda muito: a maior parte dos problemas nunca chega até mim, porque ninguém tem tempo de escrever.
-# tr: Om appen kraschar kan den skicka en rapport till mig med stegen fram till felet, utan ditt namn, dina lösenord, dina filer eller det du skrivit. Den är avstängd från början. Om du kan slå på den hjälper det mycket: de flesta problem når aldrig mig, för ingen har tid att skriva.
-t-2b7cd085 = Om appen kraschar kan den skicka en rapport till mig med stegen fram till felet, utan ditt namn, dina lösenord, dina filer eller det du skrivit. Den är avstängd från början. Om du kan slå på den hjälper det mycket: de flesta problem når aldrig mig, för ingen har tid att skriva.
+# pt: Mais
+# tr: Mer
+t-3e705b3f = Mer
 
-# pt: Um pedido
-# tr: En begäran
-t-58ed8214 = En begäran
+# pt: Nada tocando
+# tr: Inget spelas
+t-c781f24b = Inget spelas
 
-# pt: Um player para a sua coleção: o som sai como está no arquivo, as capas dão a cor e nada disputa atenção com a música. São poucos passos, e dá para pular.
-# tr: En spelare för din samling: ljudet kommer ut precis som det är i filen, omslagen styr färgen och inget tävlar med musiken. Det är några få steg, och du kan hoppa över dem.
-t-883da930 = En spelare för din samling: ljudet kommer ut precis som det är i filen, omslagen styr färgen och inget tävlar med musiken. Det är några få steg, och du kan hoppa över dem.
+# pt: Parar
+# tr: Stoppa
+t-35833fbb = Stoppa
 
-# pt: pula as boas-vindas
-# tr: hoppar över välkomsten
-t-523a04b2 = hoppar över välkomsten
+# pt: Pausar (Espaço)
+# tr: Pausa (Mellanslag)
+t-355a7a68 = Pausa (Mellanslag)
 
-# pt: A seguir: {a0} · {a1}
-# tr: Nästa: {a0} · {a1}
-t-3930addd = Nästa: { $a0 } · { $a1 }
+# pt: Posição na música
+# tr: Position i låten
+t-86a8e278 = Position i låten
+
+# pt: Próxima (Ctrl →)
+# tr: Nästa (Ctrl →)
+t-646426fe = Nästa (Ctrl →)
+
+# pt: Repetir (Ctrl R)
+# tr: Upprepa (Ctrl R)
+t-7fa43e7c = Upprepa (Ctrl R)
+
+# pt: Rádio ligada: clique para desligar
+# tr: Radion är på: klicka för att stänga av
+t-722fab9d = Radion är på: klicka för att stänga av
+
+# pt: Sem letra para esta faixa
+# tr: Ingen text för den här låten
+t-72cd83ea = Ingen text för den här låten
+
+# pt: Sem som
+# tr: Ljudet av
+t-e98215e5 = Ljudet av
+
+# pt: Tocar (Espaço)
+# tr: Spela (Mellanslag)
+t-0e16276b = Spela (Mellanslag)
+
+# pt: Boa noite: pausado pelo timer
+# tr: God natt: pausad av timern
+t-c8cff4a0 = God natt: pausad av timern
+
+# pt: Desligar o timer
+# tr: Stäng av timern
+t-0d78d972 = Stäng av timern
+
+# pt: No fim da faixa
+# tr: I slutet av låten
+t-df722f2a = I slutet av låten
+
+# pt: Pausa em {m} minutos
+# tr: Pausar om {m} minuter
+t-6fe34ae5 = Pausar om { $m } minuter
+
+# pt: Pausa no fim da faixa
+# tr: Pausar i slutet av låten
+t-a6de34d4 = Pausar i slutet av låten
+
+# pt: Timer desligado
+# tr: Timern är av
+t-ba497d8c = Timern är av
+
+# pt: Timer para dormir
+# tr: Insomningstimer
+t-a30ecdff = Insomningstimer
+
+# pt: Timer para dormir · {r}
+# tr: Insomningstimer · {r}
+t-c69baeaa = Insomningstimer · { $r }
+
+# pt: no fim da faixa
+# tr: i slutet av låten
+t-07a0dc8a = i slutet av låten
+
+# pt: {m} minutos
+# tr: {m} minuter
+t-98d6cd07 = { $m } minuter
+
+# pt: Amar
+# tr: Älska
+t-c6a923ac = Älska
+
+# pt: Certo, menos disso nesta rádio
+# tr: Uppfattat, mindre av det i den här radion
+t-543a58c5 = Uppfattat, mindre av det i den här radion
+
+# pt: Desligar a rádio
+# tr: Stäng av radion
+t-cc8c99f9 = Stäng av radion
+
+# pt: Não achei faixas parecidas na biblioteca
+# tr: Hittade inga liknande låtar i biblioteket
+t-e67ef9c3 = Hittade inga liknande låtar i biblioteket
+
+# pt: Não curti (pular e evitar)
+# tr: Inte för mig (hoppa över och undvik)
+t-afcf874e = Inte för mig (hoppa över och undvik)
+
+# pt: Rádio de {a0}
+# tr: {a0}-radio
+t-01d1b0f9 = { $a0 }-radio
+
+# pt: Rádio desligada; a fila fica como está
+# tr: Radion är av; kön förblir som den är
+t-2bfac52e = Radion är av; kön förblir som den är
+
+# pt: Tirar do Amei
+# tr: Ta bort från Älskade
+t-296a9208 = Ta bort från Älskade
+
+# pt: Toque uma faixa da biblioteca para começar uma rádio
+# tr: Spela en låt från biblioteket för att starta en radio
+t-9adf481e = Spela en låt från biblioteket för att starta en radio
+
+# pt: {a0}: {n} faixas a seguir
+# tr: {a0}: {n} låtar härnäst
+t-1cab335a = { $a0 }: { $n } låtar härnäst
+
+# pt: Barras
+# tr: Staplar
+t-108ef358 = Staplar
+
+# pt: Chamas
+# tr: Lågor
+t-53e30470 = Lågor
+
+# pt: Linhas
+# tr: Linjer
+t-761ac970 = Linjer
+
+# pt: Visualizador · {a0} (clique troca)
+# tr: Visualiserare · {a0} (klicka för att byta)
+t-db6a89b7 = Visualiserare · { $a0 } (klicka för att byta)
 
 # pt: Abre a tela do Soulseek com esta busca; o que você baixar entra na Esteira.
 # tr: Öppnar Soulseek-skärmen med den här sökningen; det du hämtar hamnar i Pipelinen.
@@ -8409,10 +6161,6 @@ t-d38a5197 = Inget här ännu.
 # tr: Inget i din samling med ”{q}”.
 t-da11e784 = Inget i din samling med ”{ $q }”.
 
-# pt: Nada para descobrir aqui: escolha outro gênero.
-# tr: Inget att upptäcka här: välj en annan genre.
-t-283221fe = Inget att upptäcka här: välj en annan genre.
-
 # pt: Nenhum artista.
 # tr: Inga artister.
 t-c114a818 = Inga artister.
@@ -8437,10 +6185,6 @@ t-8bd66cc9 = Hittade du den inte? Sök på Soulseek
 # tr: Soulseek är frånkopplat: dess skärm öppnas så att du kan logga in och söka.
 t-e579ddc6 = Soulseek är frånkopplat: dess skärm öppnas så att du kan logga in och söka.
 
-# pt: Para você
-# tr: För dig
-t-133cce52 = För dig
-
 # pt: Pedindo, o seu plugin de baixar tenta primeiro. No Soulseek, você escolhe de quem baixar.
 # tr: När du begär något försöker ditt nedladdningstillägg först. På Soulseek väljer du vem du laddar ner från.
 t-1dfc57ea = När du begär något försöker ditt nedladdningstillägg först. På Soulseek väljer du vem du laddar ner från.
@@ -8453,17 +6197,9 @@ t-76fbbaf4 = Begär låten
 # tr: Begär albumet
 t-9d7f8700 = Begär albumet
 
-# pt: Prévias da sua coleção, começando no melhor trecho. O que você menos ouviu vem antes.
-# tr: Förhandslyssningar från din samling, med början på det bästa stället. Det du lyssnat minst på kommer först.
-t-eb5598af = Förhandslyssningar från din samling, med början på det bästa stället. Det du lyssnat minst på kommer först.
-
 # pt: Prévias do que você quase não ouve
 # tr: Förhandslyssningar av det du nästan aldrig lyssnar på
 t-19fb7948 = Förhandslyssningar av det du nästan aldrig lyssnar på
-
-# pt: Salva
-# tr: Sparad
-t-38f6d1ee = Sparad
 
 # pt: Salve no Descobrir
 # tr: Spara i Upptäck
@@ -8473,10 +6209,6 @@ t-78007018 = Spara i Upptäck
 # tr: Ta bort från historiken
 t-bdbe1f99 = Ta bort från historiken
 
-# pt: Tocar inteira
-# tr: Spela hela låten
-t-e50d879c = Spela hela låten
-
 # pt: Ver todo o histórico
 # tr: Visa hela historiken
 t-5986d150 = Visa hela historiken
@@ -8485,9 +6217,49 @@ t-5986d150 = Visa hela historiken
 # tr: Visa alla
 t-90798938 = Visa alla
 
-# pt: ↑ ↓ ou a roda do mouse trocam · S salva · Enter toca inteira · Espaço pausa
-# tr: ↑ ↓ eller mushjulet byter · S sparar · Enter spelar hela låten · Mellanslag pausar
-t-f0b0b60a = ↑ ↓ eller mushjulet byter · S sparar · Enter spelar hela låten · Mellanslag pausar
+# pt: Anos {a0}
+# tr: {a0}-talet
+t-9f3d16ef = { $a0 }-talet
+
+# pt: Catálogo
+# tr: Katalog
+t-8f98eb48 = Katalog
+
+# pt: Chegou agora
+# tr: Nyss tillagt
+t-ab1087c2 = Nyss tillagt
+
+# pt: Esquecidas
+# tr: Bortglömda
+t-ea41f20e = Bortglömda
+
+# pt: Na coleção e nunca tocados
+# tr: I samlingen och aldrig spelade
+t-6fc00579 = I samlingen och aldrig spelade
+
+# pt: Nunca tocadas
+# tr: Aldrig spelade
+t-09ebbf6d = Aldrig spelade
+
+# pt: O que você quer ouvir?
+# tr: Vad vill du lyssna på?
+t-ffd0e2a7 = Vad vill du lyssna på?
+
+# pt: Os álbuns que entraram por último na coleção
+# tr: Albumen som senast kom in i samlingen
+t-05d97ecc = Albumen som senast kom in i samlingen
+
+# pt: Pelo ano do álbum, os mais ouvidos primeiro
+# tr: Efter albumets år, mest lyssnade först
+t-7cae010e = Efter albumets år, mest lyssnade först
+
+# pt: Tudo
+# tr: Allt
+t-14da8447 = Allt
+
+# pt: Você ouvia, mas faz mais de seis meses que não toca
+# tr: Du brukade lyssna, men den har inte spelats på över sex månader
+t-e36ee1d7 = Du brukade lyssna, men den har inte spelats på över sex månader
 
 # pt: Acompanhar: avisa quando sair disco novo
 # tr: Följ: meddelar när en ny skiva släpps
@@ -8592,6 +6364,54 @@ t-6dfbdbce = Du följer
 # pt: Álbuns que faltam
 # tr: Album som saknas
 t-70e7bfb3 = Album som saknas
+
+# pt: Aviso quando sair disco novo de {nome}
+# tr: Du får veta när {nome} släpper något nytt
+t-a62f1404 = Du får veta när { $nome } släpper något nytt
+
+# pt: Copie o link de uma música ou de um álbum e tente de novo
+# tr: Kopiera länken till en låt eller ett album och försök igen
+t-2d471a7d = Kopiera länken till en låt eller ett album och försök igen
+
+# pt: Lendo a playlist…
+# tr: Läser spellistan…
+t-c9845b64 = Läser spellistan…
+
+# pt: Link recebido: vendo que música é
+# tr: Länk mottagen: tar reda på vilken musik det är
+t-e21f9ed5 = Länk mottagen: tar reda på vilken musik det är
+
+# pt: Não consegui ler esta playlist: {e}
+# tr: Jag kunde inte läsa den här spellistan: {e}
+t-047339fc = Jag kunde inte läsa den här spellistan: { $e }
+
+# pt: Não deu para gravar: {e}
+# tr: Det gick inte att spara: {e}
+t-7dc8589a = Det gick inte att spara: { $e }
+
+# pt: Pedindo as músicas da playlist
+# tr: Begär spellistans låtar
+t-190a10d0 = Begär spellistans låtar
+
+# pt: Pedindo as {a0} músicas da playlist
+# tr: Begär spellistans {a0} låtar
+t-58dd8b0d = Begär spellistans { $a0 } låtar
+
+# pt: disco novo
+# tr: ny skiva
+t-d7c957f7 = ny skiva
+
+# pt: discos novos
+# tr: nya skivor
+t-bc93d8cf = nya skivor
+
+# pt: {a0} de quem você acompanha: veja em Buscar
+# tr: {a0} från artister du följer: se Sök
+t-e6df3fa6 = { $a0 } från artister du följer: se Sök
+
+# pt: “{titulo}” pedido: a esteira busca e baixa
+# tr: ”{titulo}” begärd: pipelinen söker och hämtar
+t-017d1198 = ”{ $titulo }” begärd: pipelinen söker och hämtar
 
 # pt: ALEMANHA
 # tr: TYSKLAND
@@ -8845,9 +6665,9 @@ t-851585e5 = Spela mapp
 # tr: Spela {a0}
 t-42bfb2c9 = Spela { $a0 }
 
-# pt: Trocar capa
-# tr: Byt omslag
-t-aff3a515 = Byt omslag
+# pt: Todos
+# tr: Alla
+t-f5e31faa = Alla
 
 # pt: Wikipédia
 # tr: Wikipedia
@@ -8856,6 +6676,14 @@ t-61ef8907 = Wikipedia
 # pt: Wikipédia (em inglês)
 # tr: Wikipedia (på engelska)
 t-23d6e942 = Wikipedia (på engelska)
+
+# pt: faixa
+# tr: låt
+t-d14c07b0 = låt
+
+# pt: faixas
+# tr: låtar
+t-3db037f9 = låtar
 
 # pt: gênero
 # tr: genre
@@ -8913,6 +6741,70 @@ t-21eb0c2d = ÖSTERRIKE
 # tr: INDIEN
 t-f865cbb1 = INDIEN
 
+# pt: 1 estrela ou mais
+# tr: 1 stjärna eller mer
+t-7e90384c = 1 stjärna eller mer
+
+# pt: Alta resolução
+# tr: Hög upplösning
+t-ec50cb86 = Hög upplösning
+
+# pt: Com perdas
+# tr: Med förluster
+t-83be8e63 = Med förluster
+
+# pt: Limpar filtros
+# tr: Rensa filter
+t-8d4b6457 = Rensa filter
+
+# pt: Qualquer nota
+# tr: Valfritt betyg
+t-25d6a591 = Valfritt betyg
+
+# pt: Qualquer qualidade
+# tr: Valfri kvalitet
+t-33b2b191 = Valfri kvalitet
+
+# pt: Sem perdas
+# tr: Förlustfri
+t-78412809 = Förlustfri
+
+# pt: Todos os artistas
+# tr: Alla artister
+t-1d7ad44f = Alla artister
+
+# pt: Todos os gêneros
+# tr: Alla genrer
+t-a44f96a7 = Alla genrer
+
+# pt: Todos os álbuns
+# tr: Alla album
+t-d28470ae = Alla album
+
+# pt: {a0} estrelas ou mais
+# tr: {a0} stjärnor eller mer
+t-6b21e2df = { $a0 } stjärnor eller mer
+
+# pt: Filtrar artistas
+# tr: Filtrera artister
+t-cbf37c48 = Filtrera artister
+
+# pt: Filtrar faixas
+# tr: Filtrera låtar
+t-158cb773 = Filtrera låtar
+
+# pt: Filtrar gêneros
+# tr: Filtrera genrer
+t-5bbaa3c0 = Filtrera genrer
+
+# pt: Filtrar álbuns
+# tr: Filtrera album
+t-d03bed5f = Filtrera album
+
+# pt: Nada tocando agora.
+# tr: Inget spelas just nu.
+t-43475c93 = Inget spelas just nu.
+
 # pt:  (unidade desconectada)
 # tr:  (enheten är frånkopplad)
 t-759e7b26 = {""} (enheten är frånkopplad)
@@ -8924,6 +6816,10 @@ t-a3cc9906 = {""} · ingen SHA-256 publicerad: hämta från sidan
 # pt:  · sem pacote para Windows
 # tr:  · inget paket för Windows
 t-3aed599a = {""} · inget paket för Windows
+
+# pt: 1 faixa
+# tr: 1 låt
+t-ab3e429f = 1 låt
 
 # pt: 12 h
 # tr: 12 h
@@ -8988,6 +6884,10 @@ t-4bec38e2 = Under 80 % säkerhet väntar den på ditt godkännande
 # pt: Abre minimizado ao entrar no Windows
 # tr: Öppnas minimerad när du loggar in i Windows
 t-592b2dd0 = Öppnas minimerad när du loggar in i Windows
+
+# pt: Abrir
+# tr: Öppna
+t-5a216c13 = Öppna
 
 # pt: Abrir a pasta de temas
 # tr: Öppna temamappen
@@ -9257,6 +7157,10 @@ t-54e0044f = Klick visar eller döljer; högerklick, kontrollerna
 # tr: Klicka för att ändra
 t-93d79a3b = Klicka för att ändra
 
+# pt: Coleção
+# tr: Samling
+t-c27d48d9 = Samling
+
 # pt: Colunas da lista de faixas
 # tr: Kolumner i låtlistan
 t-e25f6a17 = Kolumner i låtlistan
@@ -9453,6 +7357,10 @@ t-d8a4330b = Under artisten
 # tr: Hittat: appen kan också kontrollera och konvertera APE, WMA och DSD
 t-fc9d55e3 = Hittat: appen kan också kontrollera och konvertera APE, WMA och DSD
 
+# pt: Endereço das atualizações
+# tr: Adress för uppdateringar
+t-7c23cdea = Adress för uppdateringar
+
 # pt: Enquanto a esteira trabalha, o Windows não suspende
 # tr: Medan pipelinen arbetar går inte Windows i viloläge
 t-02b501eb = Medan pipelinen arbetar går inte Windows i viloläge
@@ -9460,6 +7368,10 @@ t-02b501eb = Medan pipelinen arbetar går inte Windows i viloläge
 # pt: Entre as faixas
 # tr: Mellan låtar
 t-403a53cb = Mellan låtar
+
+# pt: Equalizador
+# tr: Equalizer
+t-cfd3613c = Equalizer
 
 # pt: Erros
 # tr: Fel
@@ -9629,6 +7541,10 @@ t-2fae8c10 = Ta med förhandsutgåvor
 # tr: Installerad på den här PC:n
 t-9ef6b534 = Installerad på den här PC:n
 
+# pt: Instalar
+# tr: Installera
+t-3f2e391f = Installera
+
 # pt: Instalar neste PC
 # tr: Installera på den här PC:n
 t-11ecdb83 = Installera på den här PC:n
@@ -9708,6 +7624,10 @@ t-95f115fb = Lättare att se och greppa
 # pt: Mais quadros deixam o movimento mais liso e gastam um pouco mais de bateria
 # tr: Fler bildrutor ger jämnare rörelse och drar lite mer batteri
 t-b5ea4add = Fler bildrutor ger jämnare rörelse och drar lite mer batteri
+
+# pt: Manter a taxa entre faixas
+# tr: Behåll samplingsfrekvensen mellan låtar
+t-e77d5b55 = Behåll samplingsfrekvensen mellan låtar
 
 # pt: Manter o PC acordado
 # tr: Håll PC:n vaken
@@ -9853,6 +7773,10 @@ t-f6ea0326 = PC:ns namn
 # tr: Namn som har en avgränsare men är en enda artist (Simon & Garfunkel)
 t-c286c4a1 = Namn som har en avgränsare men är en enda artist (Simon & Garfunkel)
 
+# pt: Normal
+# tr: Normal
+t-58de2772 = Normal
+
 # pt: Notas
 # tr: Anteckningar
 t-f7e6fb46 = Anteckningar
@@ -9864,6 +7788,10 @@ t-a3badb0f = Aviseringar från Windows och konversationer
 # pt: Notificações no sino
 # tr: Aviseringar i klockan
 t-1b9b9270 = Aviseringar i klockan
+
+# pt: Nunca
+# tr: Aldrig
+t-d8464a9a = Aldrig
 
 # pt: Nunca deixa o pico passar do máximo, mesmo com a pré-amplificação
 # tr: Låter aldrig toppen gå över maxvärdet, inte ens med förstärkning
@@ -9989,6 +7917,10 @@ t-e857d8d0 = Var de organiserade albumen hamnar
 # tr: Var ljudet spelas
 t-e804dfe4 = Var ljudet spelas
 
+# pt: Opacidade
+# tr: Opacitet
+t-2f40c651 = Opacitet
+
 # pt: Organizar arquivos
 # tr: Organisera filer
 t-080848de = Organisera filer
@@ -10037,6 +7969,14 @@ t-fd527376 = Installerade paket
 # tr: Standard
 t-17aae17b = Standard
 
+# pt: Padrão do Audiophile
+# tr: Audiophiles standard
+t-ec391d36 = Audiophiles standard
+
+# pt: Padrão do Windows
+# tr: Windows standard
+t-64235f8d = Windows standard
+
 # pt: Para barras de tarefas claras
 # tr: För ljusa aktivitetsfält
 t-a4cb64ed = För ljusa aktivitetsfält
@@ -10064,6 +8004,10 @@ t-363c4ff2 = Steg
 # pt: Pasta
 # tr: Mapp
 t-b74a08d4 = Mapp
+
+# pt: Pasta da coleção
+# tr: Samlingsmapp
+t-3da4a715 = Samlingsmapp
 
 # pt: Pasta de dados
 # tr: Datamapp
@@ -10141,6 +8085,10 @@ t-2fe06f61 = Sök nu
 # tr: Sök efter nya versioner vid start
 t-a4657252 = Sök efter nya versioner vid start
 
+# pt: Pré-amplificação
+# tr: Förstärkning
+t-f8ead167 = Förstärkning
+
 # pt: Pré-lançamento {v} disponível
 # tr: Förhandsutgåva {v} finns
 t-1ebec997 = Förhandsutgåva { $v } finns
@@ -10189,9 +8137,17 @@ t-c4056831 = Rekommenderas för APE, WMA och DSD. I en terminal: winget install 
 # tr: Komprimera om det som redan har förluster
 t-f5d89fdf = Komprimera om det som redan har förluster
 
+# pt: Reduzir movimento
+# tr: Minska rörelse
+t-dc7ce27e = Minska rörelse
+
 # pt: Registro
 # tr: Logg
 t-24559ba4 = Logg
+
+# pt: Relay próprio
+# tr: Egen relay
+t-a19dc6c4 = Egen relay
 
 # pt: Relê as pastas: o que entrou, mudou ou saiu
 # tr: Läser om mapparna: det som kom in, ändrades eller försvann
@@ -10249,10 +8205,6 @@ t-4f3047f2 = Ingen adress för uppdateringar
 # tr: Inget glapp när frekvensen ändras; de låtarna är inte längre bit-perfect
 t-bcf5fdfa = Inget glapp när frekvensen ändras; de låtarna är inte längre bit-perfect
 
-# pt: Sem perdas
-# tr: Förlustfri
-t-78412809 = Förlustfri
-
 # pt: Sempre por cima
 # tr: Alltid överst
 t-83f7d062 = Alltid överst
@@ -10281,6 +8233,10 @@ t-9b7c6c61 = Simulering
 # tr: Diskreta pling i Soulseek och Community, bara när musiken är stoppad
 t-03de2592 = Diskreta pling i Soulseek och Community, bara när musiken är stoppad
 
+# pt: Sobre
+# tr: Om
+t-9ea631c6 = Om
+
 # pt: Somada às faixas que têm ReplayGain
 # tr: Läggs till på låtar som har ReplayGain
 t-ecf2458f = Läggs till på låtar som har ReplayGain
@@ -10288,6 +8244,14 @@ t-ecf2458f = Läggs till på låtar som har ReplayGain
 # pt: Some da barra de tarefas e fica só o ícone
 # tr: Försvinner från aktivitetsfältet och bara ikonen blir kvar
 t-2e8a5eae = Försvinner från aktivitetsfältet och bara ikonen blir kvar
+
+# pt: Sons
+# tr: Ljud
+t-7d8b39b8 = Ljud
+
+# pt: Sons da interface
+# tr: Gränssnittsljud
+t-6d702168 = Gränssnittsljud
 
 # pt: Símbolo
 # tr: Symbol
@@ -10324,6 +8288,10 @@ t-e962fbb8 = Gäller bara i omslagsformatet
 # pt: Tamanho da interface
 # tr: Gränssnittets storlek
 t-fe568ae5 = Gränssnittets storlek
+
+# pt: Tamanho da letra
+# tr: Textstorlek för låttext
+t-881ba71a = Textstorlek för låttext
 
 # pt: Tamanho do texto
 # tr: Textstorlek
@@ -10448,6 +8416,10 @@ t-43ac7f0e = Version { $a0 } · ombyggnad i Rust
 # pt: Versão {v}
 # tr: Version {v}
 t-a007f07a = Version { $v }
+
+# pt: Versão {v} disponível
+# tr: Version {v} finns
+t-e0a69c4e = Version { $v } finns
 
 # pt: Versões de teste, que chegam antes e podem ter defeitos
 # tr: Testversioner, som kommer tidigare och kan ha fel
@@ -10577,6 +8549,10 @@ t-04298155 = scrobbling älskade profil konto
 # tr: {a0} färg accent windows violett blå grön rosa
 t-5a8b8e48 = { $a0 } färg accent windows violett blå grön rosa
 
+# pt: {a0} faixas
+# tr: {a0} låtar
+t-5c4caf66 = { $a0 } låtar
+
 # pt: {a0} fontes
 # tr: {a0} typsnitt
 t-4d86e3b7 = { $a0 } typsnitt
@@ -10657,6 +8633,498 @@ t-6f95c2b2 = ”Någon feat. Någon annan” blir två artister. Gäller direkt 
 # tr: ”The Beatles” hamnar under B. Namnet förblir detsamma på skärmen
 t-6605eeea = ”The Beatles” hamnar under B. Namnet förblir detsamma på skärmen
 
+# pt: : 1 filtro, exato
+# tr: : 1 filter, exakt
+t-e20f4b8d = : 1 filter, exakt
+
+# pt: : {n} filtros, exatos
+# tr: : {n} filter, exakta
+t-babec5f8 = : { $n } filter, exakta
+
+# pt: ; 1 filtro que não é pico nem prateleira ficou de fora
+# tr: ; 1 filter som varken är topp eller hylla utelämnades
+t-aa33be30 = ; 1 filter som varken är topp eller hylla utelämnades
+
+# pt: ; as 10 bandas ficam a ±{a0_f} dB do perfil
+# tr: ; de 10 banden håller sig inom ±{a0_f} dB från profilen
+t-974a7e45 = ; de 10 banden håller sig inom ±{ $a0_f } dB från profilen
+
+# pt: ; {n} filtros que não são pico nem prateleira ficaram de fora
+# tr: ; {n} filter som varken är toppar eller hyllor utelämnades
+t-61da73fd = ; { $n } filter som varken är toppar eller hyllor utelämnades
+
+# pt: A área de transferência está vazia. Copie o texto do ParametricEQ ou do GraphicEQ do AutoEQ.
+# tr: Urklippet är tomt. Kopiera texten för ParametricEQ eller GraphicEQ från AutoEQ.
+t-18e91240 = Urklippet är tomt. Kopiera texten för ParametricEQ eller GraphicEQ från AutoEQ.
+
+# pt: Abrir arquivo do AutoEQ…
+# tr: Öppna AutoEQ-fil…
+t-e19e01ea = Öppna AutoEQ-fil…
+
+# pt: Acessibilidade
+# tr: Tillgänglighet
+t-87e1635f = Tillgänglighet
+
+# pt: Acústico
+# tr: Akustisk
+t-1a71ebec = Akustisk
+
+# pt: Adicionar à coleção
+# tr: Lägg till i samlingen
+t-e069843a = Lägg till i samlingen
+
+# pt: Agora é uma pasta só: {p}. Nenhum arquivo saiu do lugar.
+# tr: Nu är det bara en mapp: {p}. Inga filer har flyttats.
+t-c4dbbc7a = Nu är det bara en mapp: { $p }. Inga filer har flyttats.
+
+# pt: Alt+
+# tr: Alt+
+t-b2f68f75 = Alt+
+
+# pt: Aparência
+# tr: Utseende
+t-76aa042f = Utseende
+
+# pt: As pastas voltaram a ser como antes.
+# tr: Mapparna är tillbaka som de var.
+t-85c74add = Mapparna är tillbaka som de var.
+
+# pt: As próximas estrelas vão também para os arquivos (FLAC, Ogg, MP3, WAV). As antigas ficam só no banco.
+# tr: Nya betyg skrivs också in i filerna (FLAC, Ogg, MP3, WAV). Gamla finns bara i databasen.
+t-c921754a = Nya betyg skrivs också in i filerna (FLAC, Ogg, MP3, WAV). Gamla finns bara i databasen.
+
+# pt: Aumentar o volume
+# tr: Höj volymen
+t-b0b4dcf9 = Höj volymen
+
+# pt: AutoEQ de “{nome}” aplicado
+# tr: AutoEQ för ”{nome}” tillämpad
+t-40367b46 = AutoEQ för ”{ $nome }” tillämpad
+
+# pt: AutoEQ · {nome}
+# tr: AutoEQ · {nome}
+t-b3995e56 = AutoEQ · { $nome }
+
+# pt: Automático
+# tr: Automatisk
+t-aabe9118 = Automatisk
+
+# pt: Avançado
+# tr: Avancerat
+t-1fd4f743 = Avancerat
+
+# pt: Azul
+# tr: Blå
+t-cba84f3b = Blå
+
+# pt: Baixo
+# tr: Ned
+t-bb9b5cbe = Ned
+
+# pt: Ciano
+# tr: Cyan
+t-76eb05bf = Cyan
+
+# pt: Cima
+# tr: Upp
+t-745543ff = Upp
+
+# pt: Clássica
+# tr: Klassisk
+t-29b7e0ff = Klassisk
+
+# pt: Colar perfil do AutoEQ
+# tr: Klistra in AutoEQ-profil
+t-db5bf952 = Klistra in AutoEQ-profil
+
+# pt: Coleção atualizada: {n} novas, {m} alteradas, {x} saíram.
+# tr: Samlingen uppdaterad: {n} nya, {m} ändrade, {x} borttagna.
+t-59db8794 = Samlingen uppdaterad: { $n } nya, { $m } ändrade, { $x } borttagna.
+
+# pt: Coleção em dia: nada mudou nas pastas.
+# tr: Samlingen är uppdaterad: inget ändrades i mapparna.
+t-0bce394d = Samlingen är uppdaterad: inget ändrades i mapparna.
+
+# pt: Conexão, pareamento, nome do PC e o que não vai
+# tr: Anslutning, parkoppling, datorns namn och vad som inte skickas
+t-45fe5ef8 = Anslutning, parkoppling, datorns namn och vad som inte skickas
+
+# pt: Conta, rede, pastas, transferências, conversas e avisos
+# tr: Konto, nätverk, mappar, överföringar, chattar och aviseringar
+t-80035e58 = Konto, nätverk, mappar, överföringar, chattar och aviseringar
+
+# pt: Contas e downloads em segundo plano
+# tr: Konton och nedladdningar i bakgrunden
+t-5c493904 = Konton och nedladdningar i bakgrunden
+
+# pt: Ctrl+
+# tr: Ctrl+
+t-0d8b9c7d = Ctrl+
+
+# pt: Delete
+# tr: Delete
+t-5797ea6a = Delete
+
+# pt: Diminuir o volume
+# tr: Sänk volymen
+t-09dfa333 = Sänk volymen
+
+# pt: Direita
+# tr: Höger
+t-4e4a67ed = Höger
+
+# pt: Do sistema ({a0})
+# tr: Från systemet ({a0})
+t-56912e0e = Från systemet ({ $a0 })
+
+# pt: Dopamine, Nicotine+, Audiophile antigo: simular, trazer e desfazer
+# tr: Dopamine, Nicotine+, gamla Audiophile: simulera, hämta och ångra
+t-a56762b2 = Dopamine, Nicotine+, gamla Audiophile: simulera, hämta och ångra
+
+# pt: Eletrônica
+# tr: Elektronisk
+t-8e203127 = Elektronisk
+
+# pt: End
+# tr: End
+t-cf93764a = End
+
+# pt: Escreva alguma coisa.
+# tr: Skriv något.
+t-2fdeb596 = Skriv något.
+
+# pt: Esquerda
+# tr: Vänster
+t-000d480b = Vänster
+
+# pt: Essa pasta já está na coleção (ou dentro de uma que está).
+# tr: Den mappen finns redan i samlingen (eller i en som finns).
+t-7ffb25c1 = Den mappen finns redan i samlingen (eller i en som finns).
+
+# pt: Essa pasta não serve: ela guarda também as suas coisas, e o Soulseek compartilharia todo áudio que houver nela, até as suas gravações. Escolha uma pasta só de música, ou crie uma nova.
+# tr: Den här mappen duger inte: den innehåller även dina egna saker, och Soulseek skulle dela allt ljud i den, till och med dina inspelningar. Välj en mapp med enbart musik, eller skapa en ny.
+t-e78703b4 = Den här mappen duger inte: den innehåller även dina egna saker, och Soulseek skulle dela allt ljud i den, till och med dina inspelningar. Välj en mapp med enbart musik, eller skapa en ny.
+
+# pt: Grande
+# tr: Stor
+t-975dcea8 = Stor
+
+# pt: Home
+# tr: Home
+t-52f50eae = Home
+
+# pt: Importar
+# tr: Importera
+t-faa80647 = Importera
+
+# pt: Insert
+# tr: Insert
+t-0f317948 = Insert
+
+# pt: Já está na lista.
+# tr: Finns redan i listan.
+t-a96d12ed = Finns redan i listan.
+
+# pt: Laranja
+# tr: Orange
+t-4f91b7be = Orange
+
+# pt: Letras, dados, links e downloads por programas à parte
+# tr: Låttexter, data, länkar och nedladdningar via separata program
+t-b0ebe61a = Låttexter, data, länkar och nedladdningar via separata program
+
+# pt: Maior
+# tr: Större
+t-90114a6b = Större
+
+# pt: Mais agudos
+# tr: Mer diskant
+t-e84354ea = Mer diskant
+
+# pt: Mais graves
+# tr: Mer bas
+t-b12e543b = Mer bas
+
+# pt: Menor
+# tr: Mindre
+t-677ca93a = Mindre
+
+# pt: Menos agudos
+# tr: Mindre diskant
+t-c508ada0 = Mindre diskant
+
+# pt: Menos graves
+# tr: Mindre bas
+t-3fbd3c75 = Mindre bas
+
+# pt: Migração
+# tr: Migrering
+t-f90fe392 = Migrering
+
+# pt: No máximo {n} filtros
+# tr: Högst {n} filter
+t-cf514d49 = Högst { $n } filter
+
+# pt: Nome do PC nos aparelhos
+# tr: PC:ns namn på enheterna
+t-d5ff3539 = PC:ns namn på enheterna
+
+# pt: Nome que nunca se separa
+# tr: Namn som aldrig delas upp
+t-65ae70ca = Namn som aldrig delas upp
+
+# pt: Novo separador de artistas
+# tr: Ny artistavgränsare
+t-17e36570 = Ny artistavgränsare
+
+# pt: Não consegui abrir o arquivo: {e}
+# tr: Det gick inte att öppna filen: {e}
+t-c490d0fe = Det gick inte att öppna filen: { $e }
+
+# pt: Não deu para atualizar a coleção: {e}
+# tr: Det gick inte att uppdatera samlingen: {e}
+t-b95474a5 = Det gick inte att uppdatera samlingen: { $e }
+
+# pt: Não deu para criar o pacote: {e}
+# tr: Det gick inte att skapa paketet: {e}
+t-3317e9dd = Det gick inte att skapa paketet: { $e }
+
+# pt: Não deu para gerar o pacote: {e}
+# tr: Kunde inte skapa paketet: {e}
+t-361abe6b = Kunde inte skapa paketet: { $e }
+
+# pt: Não deu para ler o perfil: {e}.
+# tr: Det gick inte att läsa profilen: {e}.
+t-697d9acd = Det gick inte att läsa profilen: { $e }.
+
+# pt: Não deu para recomeçar o app: {e}
+# tr: Det gick inte att starta om appen: {e}
+t-861a66a3 = Det gick inte att starta om appen: { $e }
+
+# pt: O Windows não deixa gravar nessa pasta: dá para ouvir o que está nela, mas o que você baixar não vai chegar. Prefira outra.
+# tr: Windows tillåter inte att man skriver till den här mappen: du kan lyssna på det som finns där, men det du laddar ner kommer inte fram. Välj en annan.
+t-d0b93886 = Windows tillåter inte att man skriver till den här mappen: du kan lyssna på det som finns där, men det du laddar ner kommer inte fram. Välj en annan.
+
+# pt: O Windows não ligou o IPv6
+# tr: Windows slog inte på IPv6
+t-3d1f28ba = Windows slog inte på IPv6
+
+# pt: O do Windows
+# tr: Som i Windows
+t-9d1df9e2 = Som i Windows
+
+# pt: O endereço precisa começar com https://
+# tr: Adressen måste börja med https://
+t-482c0ec8 = Adressen måste börja med https://
+
+# pt: O nome da pasta em Para o celular (Podcasts) ou o caminho (Rock/Antigos)
+# tr: Mappnamnet under Till telefonen (Podcasts) eller sökvägen (Rock/Antigos)
+t-0b400676 = Mappnamnet under Till telefonen (Podcasts) eller sökvägen (Rock/Antigos)
+
+# pt: O nome inteiro, como aparece: Simon & Garfunkel
+# tr: Hela namnet, som det visas: Simon & Garfunkel
+t-ed5d4e4b = Hela namnet, som det visas: Simon & Garfunkel
+
+# pt: O nome novo vale quando o canal religar
+# tr: Det nya namnet gäller när kanalen startar om
+t-6e7eb9ed = Det nya namnet gäller när kanalen startar om
+
+# pt: O que aparece enquanto toca, letras e estrelas
+# tr: Vad som visas medan det spelas, texter och betyg
+t-dc763a07 = Vad som visas medan det spelas, texter och betyg
+
+# pt: Pacote criado. Edite o tokens.toml e salve: o app aplica na hora.
+# tr: Paketet skapades. Redigera tokens.toml och spara: appen tillämpar det direkt.
+t-dbd8d1e0 = Paketet skapades. Redigera tokens.toml och spara: appen tillämpar det direkt.
+
+# pt: Pacote de diagnóstico pronto
+# tr: Diagnostikpaketet är klart
+t-31f96f95 = Diagnostikpaketet är klart
+
+# pt: PageDown
+# tr: PageDown
+t-c13511be = PageDown
+
+# pt: PageUp
+# tr: PageUp
+t-3e3d06ab = PageUp
+
+# pt: Palavra ignorada ao ordenar
+# tr: Ord som ignoreras vid sortering
+t-800dd4f0 = Ord som ignoreras vid sortering
+
+# pt: Pasta que não vai aos aparelhos
+# tr: Mapp som inte skickas till enheterna
+t-43e3e89c = Mapp som inte skickas till enheterna
+
+# pt: Pastas, artistas e telas
+# tr: Mappar, artister och skärmar
+t-463e9480 = Mappar, artister och skärmar
+
+# pt: Pastas, conferência, conversão, metadados e curadoria
+# tr: Mappar, kontroll, konvertering, metadata och kurering
+t-fec31eac = Mappar, kontroll, konvertering, metadata och kurering
+
+# pt: Plano
+# tr: Platt
+t-a4c58c67 = Platt
+
+# pt: Por exemplo: feat.  ·  ft.  ·  &  ·  ;  (com espaços em volta, se precisar)
+# tr: Till exempel: feat.  ·  ft.  ·  &  ·  ;  (med mellanslag runt, vid behov)
+t-a38598b2 = Till exempel: feat.  ·  ft.  ·  &  ·  ;  (med mellanslag runt, vid behov)
+
+# pt: Registros, dados e desempenho
+# tr: Loggar, data och prestanda
+t-49f3af11 = Loggar, data och prestanda
+
+# pt: Reprodução
+# tr: Uppspelning
+t-240131ad = Uppspelning
+
+# pt: Rosa
+# tr: Pink
+t-946e6a72 = Pink
+
+# pt: Saída, transições, volume igual e equalizador
+# tr: Utgång, övergångar, jämn volym och equalizer
+t-4a19dac9 = Utgång, övergångar, jämn volym och equalizer
+
+# pt: Sempre
+# tr: Alltid
+t-d1b5c8e1 = Alltid
+
+# pt: Serviços
+# tr: Tjänster
+t-d2f263e4 = Tjänster
+
+# pt: Shift+
+# tr: Shift+
+t-f08e8d24 = Shift+
+
+# pt: Tema, cor e tamanho
+# tr: Tema, färg och storlek
+t-e0d02eeb = Tema, färg och storlek
+
+# pt: Toque, texto, contraste, foco e movimento
+# tr: Pekning, text, kontrast, fokus och rörelse
+t-d8ac5c84 = Pekning, text, kontrast, fokus och rörelse
+
+# pt: Transição entre faixas
+# tr: Övergång mellan låtar
+t-62c23a03 = Övergång mellan låtar
+
+# pt: Uma palavra: The, Los, Os…
+# tr: Ett ord: The, Los, Os…
+t-00793552 = Ett ord: The, Los, Os…
+
+# pt: Use Ctrl, Alt ou Win junto com uma letra, número, seta, F1–F24 ou Espaço.
+# tr: Använd Ctrl, Alt eller Win tillsammans med en bokstav, siffra, piltangent, F1–F24 eller Mellanslag.
+t-60300397 = Använd Ctrl, Alt eller Win tillsammans med en bokstav, siffra, piltangent, F1–F24 eller Mellanslag.
+
+# pt: Vazio usa o nome do computador
+# tr: Tomt använder datorns namn
+t-e53dafd0 = Tomt använder datorns namn
+
+# pt: Verde
+# tr: Grön
+t-7860b2f5 = Grön
+
+# pt: Vermelho
+# tr: Röd
+t-d7c012b9 = Röd
+
+# pt: Voz
+# tr: Sång
+t-e4abf598 = Sång
+
+# pt: Win+
+# tr: Win+
+t-c9419096 = Win+
+
+# pt: Windows, bandeja, atalhos, instalação e atualizações
+# tr: Windows, systemfält, genvägar, installation och uppdateringar
+t-8e4fbfc6 = Windows, systemfält, genvägar, installation och uppdateringar
+
+# pt: https://api.github.com/repos/DONO/REPO/releases · vazio desliga
+# tr: https://api.github.com/repos/OWNER/REPO/releases · tomt stänger av
+t-2097353e = https://api.github.com/repos/OWNER/REPO/releases · tomt stänger av
+
+# pt: https://relay.exemplo.org · vazio usa os públicos
+# tr: https://relay.example.org · tomt använder de offentliga
+t-78f93f15 = https://relay.example.org · tomt använder de offentliga
+
+# pt: perfil colado
+# tr: inklistrad profil
+t-93a9d3bd = inklistrad profil
+
+# pt: {a0} (com erro)
+# tr: {a0} (med fel)
+t-a541ada4 = { $a0 } (med fel)
+
+# pt: {a0} (padrão agora)
+# tr: {a0} (nu standard)
+t-50f07135 = { $a0 } (nu standard)
+
+# pt: {a0} saiu da coleção. Os arquivos continuam no disco.
+# tr: {a0} lämnade samlingen. Filerna finns kvar på disken.
+t-1b128116 = { $a0 } lämnade samlingen. Filerna finns kvar på disken.
+
+# pt: {a0} · a revisar
+# tr: {a0} · ej granskad
+t-06c28170 = { $a0 } · ej granskad
+
+# pt: {s} já é “{a0}”.
+# tr: {s} är redan ”{a0}”.
+t-072ce554 = { $s } är redan ”{ $a0 }”.
+
+# pt: A seguir: {a0} · {a1}
+# tr: Nästa: {a0} · {a1}
+t-3930addd = Nästa: { $a0 } · { $a1 }
+
+# pt: Nada para descobrir aqui: escolha outro gênero.
+# tr: Inget att upptäcka här: välj en annan genre.
+t-283221fe = Inget att upptäcka här: välj en annan genre.
+
+# pt: Para você
+# tr: För dig
+t-133cce52 = För dig
+
+# pt: Prévias da sua coleção, começando no melhor trecho. O que você menos ouviu vem antes.
+# tr: Förhandslyssningar från din samling, med början på det bästa stället. Det du lyssnat minst på kommer först.
+t-eb5598af = Förhandslyssningar från din samling, med början på det bästa stället. Det du lyssnat minst på kommer först.
+
+# pt: Salva
+# tr: Sparad
+t-38f6d1ee = Sparad
+
+# pt: Tocar inteira
+# tr: Spela hela låten
+t-e50d879c = Spela hela låten
+
+# pt: ↑ ↓ ou a roda do mouse trocam · S salva · Enter toca inteira · Espaço pausa
+# tr: ↑ ↓ eller mushjulet byter · S sparar · Enter spelar hela låten · Mellanslag pausar
+t-f0b0b60a = ↑ ↓ eller mushjulet byter · S sparar · Enter spelar hela låten · Mellanslag pausar
+
+# pt: Fim do feed: escolha outro gênero para continuar
+# tr: Slutet på flödet: välj en annan genre för att fortsätta
+t-37d7b70d = Slutet på flödet: välj en annan genre för att fortsätta
+
+# pt: Não deu para criar a lista Salvos: {e}
+# tr: Det gick inte att skapa listan Sparade: {e}
+t-65a603f6 = Det gick inte att skapa listan Sparade: { $e }
+
+# pt: Salvos
+# tr: Sparade
+t-497cef9d = Sparade
+
+# pt: Tirada dos Salvos
+# tr: Borttagen från Sparade
+t-f049878a = Borttagen från Sparade
+
+# pt: A fila começa às {a0}. Deixe o app aberto.
+# tr: Kön startar kl. {a0}. Låt appen vara öppen.
+t-62428cee = Kön startar kl. { $a0 }. Låt appen vara öppen.
+
 # pt: Abrir a pasta
 # tr: Öppna mappen
 t-d37a11cf = Öppna mappen
@@ -10705,17 +9173,77 @@ t-1fb010e8 = När kön är klar meddelar appen
 # tr: När kön är klar stängs appen
 t-910cc5df = När kön är klar stängs appen
 
+# pt: Só restam {a0} no disco dos downloads
+# tr: Bara {a0} kvar på nedladdningsdisken
+t-2a1452b7 = Bara { $a0 } kvar på nedladdningsdisken
+
 # pt: Vale só para esta fila. O app só fecha se tudo tiver baixado e a esteira tiver parado.
 # tr: Gäller bara den här kön. Appen stängs bara om allt har laddats ner och bearbetningen har stannat.
 t-4d364add = Gäller bara den här kön. Appen stängs bara om allt har laddats ner och bearbetningen har stannat.
 
+# pt: Copiado: {a0}
+# tr: Kopierat: {a0}
+t-d9ab3b57 = Kopierat: { $a0 }
+
+# pt: Downloads terminados
+# tr: Nedladdningar klara
+t-f2431784 = Nedladdningar klara
+
+# pt: Downloads terminados: {a0}
+# tr: Nedladdningar klara: {a0}
+t-79e41349 = Nedladdningar klara: { $a0 }
+
+# pt: Escreva a hora assim: 22:30
+# tr: Skriv tiden så här: 22:30
+t-4956c19b = Skriv tiden så här: 22:30
+
+# pt: Fechando o Audiophile
+# tr: Stänger Audiophile
+t-0989b0ce = Stänger Audiophile
+
+# pt: Fechar agora
+# tr: Stäng nu
+t-42608a20 = Stäng nu
+
+# pt: O app ficou aberto porque algo não baixou: {a0}
+# tr: Appen förblev öppen eftersom något inte laddades ner: {a0}
+t-3f6762bb = Appen förblev öppen eftersom något inte laddades ner: { $a0 }
+
+# pt: Os downloads começaram
+# tr: Nedladdningarna har börjat
+t-b46d0185 = Nedladdningarna har börjat
+
+# pt: Os downloads terminaram. O app fecha em 30 segundos, como você pediu.
+# tr: Nedladdningarna är klara. Appen stängs om 30 sekunder, som du bad om.
+t-c01a1200 = Nedladdningarna är klara. Appen stängs om 30 sekunder, som du bad om.
+
+# pt: baixado
+# tr: nedladdad
+t-3104be15 = nedladdad
+
+# pt: baixados
+# tr: nedladdade
+t-9077ba92 = nedladdade
+
+# pt: download que falhou
+# tr: misslyckad nedladdning
+t-f0441325 = misslyckad nedladdning
+
+# pt: downloads que falharam
+# tr: misslyckade nedladdningar
+t-dd18b399 = misslyckade nedladdningar
+
+# pt: falharam
+# tr: misslyckades
+t-c3256195 = misslyckades
+
+# pt: {a0} · {a1}
+# tr: {a0} · {a1}
+t-63a69cd1 = { $a0 } · { $a1 }
+
 # pt: Antes: {a0}
 # tr: Tidigare: {a0}
 t-ffc034c3 = Tidigare: { $a0 }
-
-# pt: Editar informações
-# tr: Redigera information
-t-453c2f24 = Redigera information
 
 # pt: Editar {n} faixas
 # tr: Redigera {n} spår
@@ -10760,6 +9288,58 @@ t-db34e203 = avgränsa med ;
 # pt: {a0} de {a1}
 # tr: {a0} av {a1}
 t-b399c9d9 = { $a0 } av { $a1 }
+
+# pt: Capa salva
+# tr: Omslaget sparat
+t-33d2eb63 = Omslaget sparat
+
+# pt: Data
+# tr: Datum
+t-3f5279c5 = Datum
+
+# pt: Estes arquivos não guardam informações que dê para editar
+# tr: De här filerna sparar ingen information som går att redigera
+t-09aac542 = De här filerna sparar ingen information som går att redigera
+
+# pt: Gravado em {a0}
+# tr: Sparat i {a0}
+t-33790b36 = Sparat i { $a0 }
+
+# pt: Já estava assim: nada foi gravado
+# tr: Var redan så: inget skrevs
+t-271da448 = Var redan så: inget skrevs
+
+# pt: Nada encontrado
+# tr: Inget hittades
+t-386b1912 = Inget hittades
+
+# pt: Número da faixa
+# tr: Spårnummer
+t-6841be6b = Spårnummer
+
+# pt: Número do disco
+# tr: Skivnummer
+t-ce9536f4 = Skivnummer
+
+# pt: Use uma imagem JPEG ou PNG de até 20 MB
+# tr: Använd en JPEG- eller PNG-bild på högst 20 MB
+t-df3f0f03 = Använd en JPEG- eller PNG-bild på högst 20 MB
+
+# pt: Vários valores
+# tr: Flera värden
+t-568094c4 = Flera värden
+
+# pt: arquivo
+# tr: fil
+t-0fe3622c = fil
+
+# pt: arquivos
+# tr: filer
+t-61f3db8d = filer
+
+# pt: {a0} arquivos não puderam ser gravados. O primeiro: {um}
+# tr: {a0} filer kunde inte skrivas. Den första: {um}
+t-04b4cc86 = { $a0 } filer kunde inte skrivas. Den första: { $um }
 
 # pt: 4 semanas
 # tr: 4 veckor
@@ -10893,6 +9473,10 @@ t-3e3bcc39 = Matchningen var under 80 %: inget sparades. Markera det som stämme
 # tr: Pipelinen har ingen samling ännu
 t-27029ad1 = Pipelinen har ingen samling ännu
 
+# pt: A esteira está desligada
+# tr: Pipelinen är av
+t-aec9aa37 = Pipelinen är av
+
 # pt: Abrir pasta
 # tr: Öppna mapp
 t-0847c118 = Öppna mapp
@@ -10905,9 +9489,17 @@ t-5cbc1aca = Godta ändå
 # tr: Hämtar
 t-4811f10b = Hämtar
 
+# pt: Baixar
+# tr: Hämta
+t-21840a9a = Hämta
+
 # pt: Busca: {c}
 # tr: Sökning: {c}
 t-ce573740 = Sökning: { $c }
+
+# pt: Cancelar todos
+# tr: Avbryt alla
+t-1d9e0395 = Avbryt alla
 
 # pt: Colar link
 # tr: Klistra in länk
@@ -11021,6 +9613,10 @@ t-4b766b07 = Markera minst en
 # tr: I din samling, utan den konverterade kopian
 t-2ee6ef16 = I din samling, utan den konverterade kopian
 
+# pt: Na fila do outro lado
+# tr: I kön på andra sidan
+t-39b95506 = I kön på andra sidan
+
 # pt: Nada ainda
 # tr: Inget ännu
 t-9d86944c = Inget ännu
@@ -11065,6 +9661,10 @@ t-0e934865 = Begär i Sök, klistra in en länk, hämta från Spotify eller beg�
 # tr: Begär en låt i Sök, klistra in en länk eller ladda ner på Soulseek: begäran visas här medan den rör sig.
 t-9ab64d4d = Begär en låt i Sök, klistra in en länk eller ladda ner på Soulseek: begäran visas här medan den rör sig.
 
+# pt: Rever todos
+# tr: Granska alla
+t-8f48f994 = Granska alla
+
 # pt: Revisão de metadados · {a0}
 # tr: Metadatagranskning · {a0}
 t-8e538a2e = Metadatagranskning · { $a0 }
@@ -11092,6 +9692,10 @@ t-3bfee714 = Allt är uppdaterat. Det du begär, klistrar in eller laddar ner ko
 # pt: Tudo o que você pede ou baixa passa por aqui: a Esteira procura, confere, organiza na coleção e prepara a cópia do celular.
 # tr: Allt du begär eller laddar ner passerar här: Pipelinen söker, kontrollerar, ordnar i samlingen och förbereder kopian för telefonen.
 t-3dd110f5 = Allt du begär eller laddar ner passerar här: Pipelinen söker, kontrollerar, ordnar i samlingen och förbereder kopian för telefonen.
+
+# pt: Usar o Soulseek
+# tr: Använd Soulseek
+t-896ebd7e = Använd Soulseek
 
 # pt: corte em {a0_f} kHz
 # tr: avskärning vid {a0_f} kHz
@@ -11145,9 +9749,161 @@ t-eed181eb = { $a0 }/{ $a1 } låtar
 # tr: {esperando} väntar på dig
 t-bd94470e = { $esperando } väntar på dig
 
+# pt: A busca falhou: {e}
+# tr: Sökningen misslyckades: {e}
+t-04a15f7c = Sökningen misslyckades: { $e }
+
+# pt: A esteira não ligou: {e}
+# tr: Pipelinen startade inte: {e}
+t-bfc9e9f5 = Pipelinen startade inte: { $e }
+
+# pt: Andando
+# tr: Pågår
+t-90c43e00 = Pågår
+
+# pt: Cada um volta ao começo: primeiro o site do link e os seus plugins, depois o Soulseek. Com muitos pedidos, pode levar horas.
+# tr: Var och en börjar om från början: först länkens webbplats och dina tillägg, sedan Soulseek. Med många begäranden kan det ta timmar.
+t-d64e07ff = Var och en börjar om från början: först länkens webbplats och dina tillägg, sedan Soulseek. Med många begäranden kan det ta timmar.
+
+# pt: Cancelar {n} pedidos?
+# tr: Avbryta {n} begäranden?
+t-69bca98f = Avbryta { $n } begäranden?
+
+# pt: Coleção da esteira
+# tr: Pipelinens samling
+t-47d407bf = Pipelinens samling
+
+# pt: Completando {a0}: a esteira busca o álbum e baixa só as faixas que faltam (acompanhe na tela Esteira)
+# tr: Kompletterar {a0}: pipelinen söker efter albumet och laddar bara ner spåren som saknas (följ det i Pipeline-vyn)
+t-8a0b088b = Kompletterar { $a0 }: pipelinen söker efter albumet och laddar bara ner spåren som saknas (följ det i Pipeline-vyn)
+
+# pt: Completar a discografia
+# tr: Komplettera diskografin
+t-634b1eb9 = Komplettera diskografin
+
+# pt: Completar a discografia de {a}
+# tr: Komplettera {a}s diskografi
+t-79aedfff = Komplettera { $a }s diskografi
+
+# pt: Conecte ao Soulseek para buscar
+# tr: Anslut till Soulseek för att söka
+t-b8479875 = Anslut till Soulseek för att söka
+
+# pt: Curadoria rodando
+# tr: Kurering pågår
+t-29bd7910 = Kurering pågår
+
+# pt: Escolha a pasta da coleção para ligar a esteira
+# tr: Välj samlingens mapp för att slå på pipelinen
+t-407d1880 = Välj samlingens mapp för att slå på pipelinen
+
+# pt: Esperando você
+# tr: Väntar på dig
+t-a7f6b7eb = Väntar på dig
+
+# pt: Gravando {n} revisão(ões) de metadados
+# tr: Sparar {n} metadatagranskning(ar)
+t-36d7861b = Sparar { $n } metadatagranskning(ar)
+
+# pt: Ligue a esteira para buscar
+# tr: Slå på pipelinen för att söka
+t-962a33cb = Slå på pipelinen för att söka
+
+# pt: Na coleção
+# tr: I samlingen
+t-698e4f26 = I samlingen
+
+# pt: Não achei o audiophile.exe ao lado do app para rodar o perfil
+# tr: Hittade inte audiophile.exe bredvid appen för att köra profilen
+t-64f5b4f2 = Hittade inte audiophile.exe bredvid appen för att köra profilen
+
+# pt: Não gravou a configuração: {e}
+# tr: Det gick inte att spara inställningarna: {e}
+t-c467f777 = Det gick inte att spara inställningarna: { $e }
+
+# pt: O Soulseek não está conectado
+# tr: Soulseek är inte anslutet
+t-b5f3f334 = Soulseek är inte anslutet
+
+# pt: O perfil “{nome}” não rodou: {e}
+# tr: Profilen ”{nome}” kördes inte: {e}
+t-0212dc0f = Profilen ”{ $nome }” kördes inte: { $e }
+
+# pt: Pasta Para o celular
+# tr: Mappen Till telefonen
+t-2cd76465 = Mappen Till telefonen
+
+# pt: Pasta da saída extra (ex.: o arquivo em MP3)
+# tr: Mapp för extra utdata (t.ex. MP3-filerna)
+t-9e2431ec = Mapp för extra utdata (t.ex. MP3-filerna)
+
+# pt: Pasta de recebidos
+# tr: Mapp för mottagna
+t-541e1169 = Mapp för mottagna
+
+# pt: Perfil “{nome}” concluído
+# tr: Profilen ”{nome}” är klar
+t-68166102 = Profilen ”{ $nome }” är klar
+
+# pt: Perfil “{nome}” rodando
+# tr: Profilen ”{nome}” körs
+t-604ce550 = Profilen ”{ $nome }” körs
+
+# pt: Perfil “{nome}” terminou com problemas (código {a0}); detalhes: audiophile converter --profile
+# tr: Profilen ”{nome}” avslutades med problem (kod {a0}); detaljer: audiophile converter --profile
+t-ae07f08a = Profilen ”{ $nome }” avslutades med problem (kod { $a0 }); detaljer: audiophile converter --profile
+
+# pt: Procurando versão melhor de {a0}: acompanhe na tela Esteira
+# tr: Letar efter en bättre version av {a0}: följ det i Pipeline-vyn
+t-b3a4e580 = Letar efter en bättre version av { $a0 }: följ det i Pipeline-vyn
+
+# pt: Procurar de novo {n} pedidos?
+# tr: Söka igen efter {n} begäranden?
+t-db29b31f = Söka igen efter { $n } begäranden?
+
+# pt: Procurar versão melhor
+# tr: Sök efter en bättre version
+t-e4c99093 = Sök efter en bättre version
+
+# pt: Procurar versão melhor de tudo
+# tr: Sök efter en bättre version av allt
+t-8b816a84 = Sök efter en bättre version av allt
+
+# pt: Remoção confirmada: as cópias do celular vão para a lixeira
+# tr: Borttagning bekräftad: telefonkopiorna går till papperskorgen
+t-a569ff40 = Borttagning bekräftad: telefonkopiorna går till papperskorgen
+
+# pt: Revisões descartadas: os arquivos ficam como estão
+# tr: Granskningarna förkastades: filerna förblir som de är
+t-6750deae = Granskningarna förkastades: filerna förblir som de är
+
+# pt: Saída tirada da lista. Os arquivos continuam na pasta
+# tr: Utdata borttagen från listan. Filerna ligger kvar i mappen
+t-237fa683 = Utdata borttagen från listan. Filerna ligger kvar i mappen
+
+# pt: Só os que esperam você. A wishlist, a quarentena e a sua coleção ficam como estão.
+# tr: Bara de som väntar på dig. Önskelistan, karantänen och din samling lämnas som de är.
+t-868c64c8 = Bara de som väntar på dig. Önskelistan, karantänen och din samling lämnas som de är.
+
+# pt: Vai para a wishlist: a esteira tenta de novo de tempos em tempos
+# tr: Går till wishlist: pipelinen försöker igen då och då
+t-f6679fc1 = Går till wishlist: pipelinen försöker igen då och då
+
+# pt: {falta}: abrindo a busca do Soulseek para você escolher
+# tr: {falta}: öppnar Soulseek-sökningen så att du kan välja
+t-038cef45 = { $falta }: öppnar Soulseek-sökningen så att du kan välja
+
+# pt: {falta}: ligue a esteira e conecte ao Soulseek
+# tr: {falta}: slå på pipelinen och anslut till Soulseek
+t-10adb368 = { $falta }: slå på pipelinen och anslut till Soulseek
+
 # pt: Aleatório. Serve para eu saber que dois relatos vieram do mesmo lugar, sem saber de quem
 # tr: Slumpmässig. Den visar att två rapporter kom från samma ställe, utan att jag vet vem de är från.
 t-3fde3640 = Slumpmässig. Den visar att två rapporter kom från samma ställe, utan att jag vet vem de är från.
+
+# pt: Continuar
+# tr: Fortsätt
+t-b9c116de = Fortsätt
 
 # pt: Código desta instalação: {c}
 # tr: Kod för den här installationen: {c}
@@ -11216,6 +9972,10 @@ t-fdd6860a = I kö: skickas när det finns en anslutning
 # pt: Na próxima tela você lê tudo o que vai sair, antes de mandar.
 # tr: På nästa skärm ser du allt som ska skickas innan du skickar.
 t-1040bfb9 = På nästa skärm ser du allt som ska skickas innan du skickar.
+
+# pt: Nota {k} de 5
+# tr: Betyg {k} av 5
+t-b7d6f028 = Betyg { $k } av 5
 
 # pt: O Audiophile é feito por uma pessoa só, no tempo livre. Não tenho equipe de testes e não vejo o que acontece no seu computador: só fico sabendo de um problema quando alguém me conta. Cada relato, mesmo pequeno, me ajuda a consertar e a escolher o que fazer em seguida. Obrigado por estar aqui.
 # tr: Audiophile görs av en person på fritiden. Jag har inget testteam och ser inte vad som händer på din dator: jag får bara veta om ett problem när någon berättar. Varje rapport, även en liten, hjälper mig att laga saker och välja vad som kommer härnäst. Tack för att du är här.
@@ -11321,45 +10081,161 @@ t-8b4ef3be = Bara detta, och inget mer, lämnar din dator. Det går till en priv
 # tr: Det är en detalj
 t-f2edd7de = Det är en detalj
 
-# pt: 1 estrela ou mais
-# tr: 1 stjärna eller mer
-t-7e90384c = 1 stjärna eller mer
+# pt: A busca ficou girando e não trouxe nada
+# tr: Sökningen snurrade runt och hittade ingenting
+t-24b7139d = Sökningen snurrade runt och hittade ingenting
 
-# pt: Alta resolução
-# tr: Hög upplösning
-t-ec50cb86 = Hög upplösning
+# pt: Apareceu este erro: {erro}
+# tr: Det här felet dök upp: {erro}
+t-0d504612 = Det här felet dök upp: { $erro }
 
-# pt: Com perdas
-# tr: Med förluster
-t-83be8e63 = Med förluster
+# pt: Código trocado: os próximos relatos não se ligam aos anteriores.
+# tr: Koden ändrades: dina nästa rapporter kopplas inte till de tidigare.
+t-b6089649 = Koden ändrades: dina nästa rapporter kopplas inte till de tidigare.
 
-# pt: Limpar filtros
-# tr: Rensa filter
-t-8d4b6457 = Rensa filter
+# pt: E-mail, só se quiser resposta (opcional)
+# tr: E-post, bara om du vill ha svar (valfritt)
+t-f99d3865 = E-post, bara om du vill ha svar (valfritt)
 
-# pt: Qualquer nota
-# tr: Valfritt betyg
-t-25d6a591 = Valfritt betyg
+# pt: Escreva ao menos uma frase para eu entender.
+# tr: Skriv minst en mening så att det blir tydligt.
+t-908cc097 = Skriv minst en mening så att det blir tydligt.
 
-# pt: Qualquer qualidade
-# tr: Valfri kvalitet
-t-33b2b191 = Valfri kvalitet
+# pt: Escreva do seu jeito
+# tr: Skriv på ditt sätt
+t-a980b525 = Skriv på ditt sätt
 
-# pt: Todos os artistas
-# tr: Alla artister
-t-1d7ad44f = Alla artister
+# pt: Não deu para abrir a pasta
+# tr: Det gick inte att öppna mappen
+t-7cd22b2c = Det gick inte att öppna mappen
 
-# pt: Todos os gêneros
-# tr: Alla genrer
-t-a44f96a7 = Alla genrer
+# pt: Não deu para desfazer: {e}
+# tr: Kunde inte ångra: {e}
+t-8660cf8b = Kunde inte ångra: { $e }
 
-# pt: Todos os álbuns
-# tr: Alla album
-t-d28470ae = Alla album
+# pt: Não mandei: sobrou algo pessoal no relato ({o}). Desligue os dados anônimos e tente de novo.
+# tr: Inte skickat: något personligt finns kvar i rapporten ({o}). Stäng av anonyma data och försök igen.
+t-1bd42cc9 = Inte skickat: något personligt finns kvar i rapporten ({ $o }). Stäng av anonyma data och försök igen.
 
-# pt: {a0} estrelas ou mais
-# tr: {a0} stjärnor eller mer
-t-6b21e2df = { $a0 } stjärnor eller mer
+# pt: O app fechou sozinho da última vez. Estou mandando o relatório anônimo, como você pediu.
+# tr: Appen stängdes av sig själv senast. Jag skickar den anonyma rapporten, som du bad om.
+t-6e60dd6b = Appen stängdes av sig själv senast. Jag skickar den anonyma rapporten, som du bad om.
+
+# pt: O que aconteceu?
+# tr: Vad hände?
+t-914daa67 = Vad hände?
+
+# pt: O que está funcionando e o que atrapalha?
+# tr: Vad fungerar, och vad stör?
+t-b2aebd99 = Vad fungerar, och vad stör?
+
+# pt: O que mais faz falta, vindo do Spotify ou de outro app?
+# tr: Vad saknar du mest om du kommer från Spotify eller någon annan app?
+t-55bb6d97 = Vad saknar du mest om du kommer från Spotify eller någon annan app?
+
+# pt: O que você esperava?
+# tr: Vad förväntade du dig?
+t-8b657a3e = Vad förväntade du dig?
+
+# pt: O que você estava fazendo?
+# tr: Vad höll du på med?
+t-d81df834 = Vad höll du på med?
+
+# pt: O que você queria fazer?
+# tr: Vad ville du göra?
+t-09eb8878 = Vad ville du göra?
+
+# pt: O relato foi recusado. Salve em arquivo e mande do seu jeito.
+# tr: Rapporten avvisades. Spara den i en fil och skicka den på ditt sätt.
+t-76ac0b02 = Rapporten avvisades. Spara den i en fil och skicka den på ditt sätt.
+
+# pt: Opcional
+# tr: Valfritt
+t-94b26e62 = Valfritt
+
+# pt: Ouvir uma playlist sem as faixas ao vivo
+# tr: Lyssna på en spellista utan livespåren
+t-5119cc1e = Lyssna på en spellista utan livespåren
+
+# pt: Por que isso ajudaria?
+# tr: Varför skulle det hjälpa?
+t-b8f0b1c3 = Varför skulle det hjälpa?
+
+# pt: Recebido, obrigado. O número do seu relato é {n}; o andamento aparece em Meus envios.
+# tr: Mottaget, tack. Ditt rapportnummer är {n}; du kan följa läget under Mina rapporter.
+t-c8464b05 = Mottaget, tack. Ditt rapportnummer är { $n }; du kan följa läget under Mina rapporter.
+
+# pt: Relato fora da lista
+# tr: Rapport borttagen från listan
+t-9c0e54ec = Rapport borttagen från listan
+
+# pt: Relato salvo
+# tr: Rapporten sparad
+t-3540c281 = Rapporten sparad
+
+# pt: Sem resposta agora. O relato ficou guardado e sai sozinho quando der.
+# tr: Inget svar just nu. Rapporten är sparad och skickas av sig själv när det går.
+t-3825c3cd = Inget svar just nu. Rapporten är sparad och skickas av sig själv när det går.
+
+# pt: Tinha acabado de entrar na conta e procurei um álbum
+# tr: Jag hade just loggat in och sökte efter ett album
+t-15dadee7 = Jag hade just loggat in och sökte efter ett album
+
+# pt: Boas-vindas ao Audiophile
+# tr: Välkommen till Audiophile
+t-350315b8 = Välkommen till Audiophile
+
+# pt: Começar
+# tr: Kom igång
+t-4fbc898c = Kom igång
+
+# pt: Começar a ouvir
+# tr: Börja lyssna
+t-a18b779a = Börja lyssna
+
+# pt: Escolha a pasta das suas músicas. Ainda não tem nenhuma? Pule: logo depois, o app ajuda a baixar.
+# tr: Välj mappen med din musik. Har du ingen än? Hoppa över: strax efteråt hjälper appen dig att ladda ner.
+t-591116da = Välj mappen med din musik. Har du ingen än? Hoppa över: strax efteråt hjälper appen dig att ladda ner.
+
+# pt: IDIOMA
+# tr: SPRÅK
+t-f14391d6 = SPRÅK
+
+# pt: Nenhuma pasta ainda. Clique para escolher
+# tr: Inga mappar ännu. Klicka för att välja
+t-ed41ea8d = Inga mappar ännu. Klicka för att välja
+
+# pt: Onde está a sua música?
+# tr: Var finns din musik?
+t-b7fa1132 = Var finns din musik?
+
+# pt: Pular
+# tr: Hoppa över
+t-10973eb5 = Hoppa över
+
+# pt: Pular por agora
+# tr: Hoppa över för nu
+t-8872148c = Hoppa över för nu
+
+# pt: Se o app cair, ele pode me mandar um relatório com os passos até o erro, sem seu nome, suas senhas, seus arquivos nem o que você digitou. Vem desligado. Se você puder ligar, me ajuda muito: a maior parte dos problemas nunca chega até mim, porque ninguém tem tempo de escrever.
+# tr: Om appen kraschar kan den skicka en rapport till mig med stegen fram till felet, utan ditt namn, dina lösenord, dina filer eller det du skrivit. Den är avstängd från början. Om du kan slå på den hjälper det mycket: de flesta problem når aldrig mig, för ingen har tid att skriva.
+t-2b7cd085 = Om appen kraschar kan den skicka en rapport till mig med stegen fram till felet, utan ditt namn, dina lösenord, dina filer eller det du skrivit. Den är avstängd från början. Om du kan slå på den hjälper det mycket: de flesta problem når aldrig mig, för ingen har tid att skriva.
+
+# pt: Trocar a pasta
+# tr: Byt mapp
+t-a02ffebe = Byt mapp
+
+# pt: Um pedido
+# tr: En begäran
+t-58ed8214 = En begäran
+
+# pt: Um player para a sua coleção: o som sai como está no arquivo, as capas dão a cor e nada disputa atenção com a música. São poucos passos, e dá para pular.
+# tr: En spelare för din samling: ljudet kommer ut precis som det är i filen, omslagen styr färgen och inget tävlar med musiken. Det är några få steg, och du kan hoppa över dem.
+t-883da930 = En spelare för din samling: ljudet kommer ut precis som det är i filen, omslagen styr färgen och inget tävlar med musiken. Det är några få steg, och du kan hoppa över dem.
+
+# pt: pula as boas-vindas
+# tr: hoppar över välkomsten
+t-523a04b2 = hoppar över välkomsten
 
 # pt: Abrir o tutorial
 # tr: Öppna guiden
@@ -11473,6 +10349,378 @@ t-2ebde0fb = Tillbaka till guiden
 # tr: {a} av {b}
 t-c040b39f = { $a } av { $b }
 
+# pt: "Começar rádio", no menu da música
+# tr: ”Starta radio” i en låts meny
+t-4d45fa77 = ”Starta radio” i en låts meny
+
+# pt: "Começar rádio", no menu de uma música, monta uma fila com as parecidas da sua coleção.
+# tr: ”Starta radio” i en låts meny skapar en kö med liknande låtar från din samling.
+t-dfc0ad41 = ”Starta radio” i en låts meny skapar en kö med liknande låtar från din samling.
+
+# pt: "Completar a discografia", no menu de um artista, mostra os álbuns que faltam e pede os que você quiser.
+# tr: ”Komplettera diskografin” i en artists meny visar saknade album och begär de du vill ha.
+t-855da0be = ”Komplettera diskografin” i en artists meny visar saknade album och begär de du vill ha.
+
+# pt: A coleção inteira do PC aparece no celular e toca na hora, sem baixar antes. Em casa vai o arquivo original; fora, uma versão leve.
+# tr: Hela datorns samling visas i telefonen och spelas direkt, utan att ladda ner först. Hemma får du originalfilen; borta en lätt version.
+t-5d2e827c = Hela datorns samling visas i telefonen och spelas direkt, utan att ladda ner först. Hemma får du originalfilen; borta en lätt version.
+
+# pt: A coleção tem {n}.
+# tr: Samlingen har {n}.
+t-3b2363be = Samlingen har { $n }.
+
+# pt: A pasta da coleção é compartilhada sozinha. No Soulseek, cada um divide o que tem.
+# tr: Samlingsmappen delas automatiskt. På Soulseek delar var och en det de har.
+t-5a8aa9bd = Samlingsmappen delas automatiskt. På Soulseek delar var och en det de har.
+
+# pt: A pasta está vazia. Baixe a primeira música por um plugin ou pelo Soulseek.
+# tr: Mappen är tom. Ladda ner första låten via ett plugin eller Soulseek.
+t-617cf86e = Mappen är tom. Ladda ner första låten via ett plugin eller Soulseek.
+
+# pt: Amei, na sua biblioteca
+# tr: Älskad, i ditt bibliotek
+t-5f646ea1 = Älskad, i ditt bibliotek
+
+# pt: As 200 mais ouvidas e as “Amei” ficam guardadas no celular, em boa qualidade, e tocam até no avião. Para guardar mais, use “Baixar no celular”, no menu de um álbum ou de uma música.
+# tr: De 200 mest spelade och dina ”Gillade” sparas i telefonen, i bra kvalitet, och spelas även på planet. Om du vill spara mer använder du ”Ladda ner till telefonen” i menyn för ett album eller en låt.
+t-fb833f42 = De 200 mest spelade och dina ”Gillade” sparas i telefonen, i bra kvalitet, och spelas även på planet. Om du vill spara mer använder du ”Ladda ner till telefonen” i menyn för ett album eller en låt.
+
+# pt: As mais ouvidas e as “Amei” já ficam no celular
+# tr: De mest spelade och “Älskade” sparas redan i telefonen
+t-e14129e9 = De mest spelade och “Älskade” sparas redan i telefonen
+
+# pt: Assim que houver música na coleção, é só tocar.
+# tr: Så snart det finns musik i samlingen är det bara att spela.
+t-c33c30c9 = Så snart det finns musik i samlingen är det bara att spela.
+
+# pt: Baixando. No Soulseek, ele pode esperar a vez na fila da pessoa.
+# tr: Hämtar. På Soulseek kan den få vänta på sin tur i personens kö.
+t-3e0ebbfe = Hämtar. På Soulseek kan den få vänta på sin tur i personens kö.
+
+# pt: Baixar o app
+# tr: Ladda ner appen
+t-44127798 = Ladda ner appen
+
+# pt: Buscar a sugestão
+# tr: Hämta förslaget
+t-1c12756c = Hämta förslaget
+
+# pt: Buscar uma música
+# tr: Sök efter en låt
+t-f482b982 = Sök efter en låt
+
+# pt: Busque uma música e baixe um resultado. Ela entra na coleção sozinha.
+# tr: Sök efter en låt och ladda ner ett resultat. Den hamnar i samlingen av sig själv.
+t-fa3c10dd = Sök efter en låt och ladda ner ett resultat. Den hamnar i samlingen av sig själv.
+
+# pt: Chegou! A Esteira espera uns 2 minutos e então põe na coleção.
+# tr: Kommit! Pipelinen väntar i cirka 2 minuter och lägger sedan in den i samlingen.
+t-799f8207 = Kommit! Pipelinen väntar i cirka 2 minuter och lägger sedan in den i samlingen.
+
+# pt: Chegou. A Esteira está arrumando.
+# tr: Kommit fram. Pipeline städar upp den.
+t-b0c561df = Kommit fram. Pipeline städar upp den.
+
+# pt: Clique em "Ligar a conexão": o código para o celular aparece em seguida.
+# tr: Klicka på ”Starta anslutningen”: koden till telefonen visas härnäst.
+t-1181ae33 = Klicka på ”Starta anslutningen”: koden till telefonen visas härnäst.
+
+# pt: Com um que baixa músicas, procure na aba Plugins da Busca ou cole um link. O que chega passa pela Esteira, como tudo.
+# tr: Med ett tillägg som hämtar musik söker du under fliken Tillägg i Sök eller klistrar in en länk. Det som kommer in går genom pipelinen, precis som allt annat.
+t-87fbde9f = Med ett tillägg som hämtar musik söker du under fliken Tillägg i Sök eller klistrar in en länk. Det som kommer in går genom pipelinen, precis som allt annat.
+
+# pt: Como achar música nova
+# tr: Så hittar du ny musik
+t-e6abdfa4 = Så hittar du ny musik
+
+# pt: Como escolher um resultado
+# tr: Så väljer du ett resultat
+t-5989d3eb = Så väljer du ett resultat
+
+# pt: Como o Audiophile funciona
+# tr: Så fungerar Audiophile
+t-b24fbfe3 = Så fungerar Audiophile
+
+# pt: Conectar
+# tr: Anslut
+t-b3212762 = Anslut
+
+# pt: Configurações › Reprodução
+# tr: Inställningar › Uppspelning
+t-8dc9156f = Inställningar › Uppspelning
+
+# pt: Confira a sua internet. O app continua tentando sozinho.
+# tr: Kontrollera din internetanslutning. Appen fortsätter att försöka av sig själv.
+t-f138c5cc = Kontrollera din internetanslutning. Appen fortsätter att försöka av sig själv.
+
+# pt: Corrigir a conta
+# tr: Åtgärda kontot
+t-b1a913a0 = Åtgärda kontot
+
+# pt: Descobertas
+# tr: Upptäckter
+t-f63d7c1a = Upptäckter
+
+# pt: Descobrir, só com o que você já tem
+# tr: Upptäck, bara med det du redan har
+t-50246bf9 = Upptäck, bara med det du redan har
+
+# pt: Do Spotify para cá: onde está cada coisa
+# tr: Från Spotify hit: var allt finns
+t-eb651ff1 = Från Spotify hit: var allt finns
+
+# pt: Dê preferência a quem está sem fila: começa na hora. Os outros fazem você esperar a vez.
+# tr: Välj helst någon som inte har kö: det startar direkt. De andra får dig att vänta på din tur.
+t-f629a926 = Välj helst någon som inte har kö: det startar direkt. De andra får dig att vänta på din tur.
+
+# pt: Ela procura o que você pede (site do link, plugins e Soulseek) e, depois do download, trabalha sozinha: confere se o arquivo está inteiro, completa os dados e a capa, e guarda na pasta certa.
+# tr: Den söker efter det du begär (länkens webbplats, plugin och Soulseek) och arbetar själv efter nedladdningen: kontrollerar att filen är hel, kompletterar uppgifterna och omslaget och sparar den i rätt mapp.
+t-f9775371 = Den söker efter det du begär (länkens webbplats, plugin och Soulseek) och arbetar själv efter nedladdningen: kontrollerar att filen är hel, kompletterar uppgifterna och omslaget och sparar den i rätt mapp.
+
+# pt: Em “Diagnóstico da conexão”, no celular, dá para ver por onde a música chega e quanto ela gastou neste mês.
+# tr: Under “Anslutningsdiagnostik” i telefonen ser du vilken väg musiken kommer och hur mycket data den använt den här månaden.
+t-80dfac8e = Under “Anslutningsdiagnostik” i telefonen ser du vilken väg musiken kommer och hur mycket data den använt den här månaden.
+
+# pt: Entrando no Soulseek…
+# tr: Loggar in på Soulseek…
+t-62fab41c = Loggar in på Soulseek…
+
+# pt: Escolher a pasta
+# tr: Välj mapp
+t-913d3e84 = Välj mapp
+
+# pt: Escolher outra
+# tr: Välj en annan
+t-796759a5 = Välj en annan
+
+# pt: Estatísticas: o ícone de barras no topo da janela
+# tr: Statistik: stapelikonen högst upp i fönstret
+t-43a231b8 = Statistik: stapelikonen högst upp i fönstret
+
+# pt: FLAC guarda o som inteiro e ocupa mais. MP3 de 320 já soa muito bem e baixa mais rápido.
+# tr: FLAC behåller allt ljud och tar mer plats. MP3 i 320 låter redan mycket bra och laddar ner snabbare.
+t-d830bd91 = FLAC behåller allt ljud och tar mer plats. MP3 i 320 låter redan mycket bra och laddar ner snabbare.
+
+# pt: Instalar um plugin
+# tr: Installera ett tillägg
+t-8cb7d3d2 = Installera ett tillägg
+
+# pt: Instale o app no Android e toque em Parear. Ele toca a coleção inteira do PC, sem baixar.
+# tr: Installera appen på Android och tryck på Para ihop. Den spelar hela datorns samling, utan att ladda ner något.
+t-7842e979 = Installera appen på Android och tryck på Para ihop. Den spelar hela datorns samling, utan att ladda ner något.
+
+# pt: Já tocou. A sua coleção inteira fica na barra lateral.
+# tr: Redan spelad. Hela din samling finns i sidofältet.
+t-a0f85654 = Redan spelad. Hela din samling finns i sidofältet.
+
+# pt: Lendo a pasta…
+# tr: Läser mappen…
+t-d7ebe06b = Läser mappen…
+
+# pt: Ler de novo
+# tr: Läs igen
+t-2e9317c5 = Läs igen
+
+# pt: Letra e fila
+# tr: Låttext och kö
+t-32b0f706 = Låttext och kö
+
+# pt: Ligar a Esteira
+# tr: Slå på Pipeline
+t-da75ad7c = Slå på Pipeline
+
+# pt: Ligue a Esteira: é ela que põe na coleção o que você baixar.
+# tr: Slå på Pipelinen: det är den som lägger in det du laddar ner i samlingen.
+t-d143d446 = Slå på Pipelinen: det är den som lägger in det du laddar ner i samlingen.
+
+# pt: Modo offline
+# tr: Offlineläge
+t-abfd344b = Offlineläge
+
+# pt: Músicas curtidas
+# tr: Gillade låtar
+t-87d6fec9 = Gillade låtar
+
+# pt: No Spotify a música fica no servidor deles. Aqui ela é sua: são arquivos no seu computador.
+# tr: På Spotify ligger musiken på deras servrar. Här är den din: filer på din dator.
+t-fcd2c529 = På Spotify ligger musiken på deras servrar. Här är den din: filer på din dator.
+
+# pt: No fim, prepara a cópia que vai para o celular. Se precisar de você, o pedido aparece em "Esperando você".
+# tr: Till sist förbereder den kopian som går till telefonen. Behöver den dig, dyker begäran upp under ”Väntar på dig”.
+t-b6925e21 = Till sist förbereder den kopian som går till telefonen. Behöver den dig, dyker begäran upp under ”Väntar på dig”.
+
+# pt: Não achei a pasta {p}. Conecte o disco e leia de novo, ou escolha outra.
+# tr: Hittade inte mappen {p}. Anslut disken och läs in igen, eller välj en annan.
+t-9d37900f = Hittade inte mappen { $p }. Anslut disken och läs in igen, eller välj en annan.
+
+# pt: Não achou? Tente só o artista, ou só parte do título. Na Wishlist, o app repete a busca por você de tempos em tempos.
+# tr: Hittade du inget? Prova bara artisten, eller en del av titeln. På Wishlist upprepar appen sökningen åt dig då och då.
+t-ddb02b96 = Hittade du inget? Prova bara artisten, eller en del av titeln. På Wishlist upprepar appen sökningen åt dig då och då.
+
+# pt: Não uso celular
+# tr: Jag använder inte mobil
+t-1ce798cb = Jag använder inte mobil
+
+# pt: O Descobrir toca trechos do que você já tem e quase não ouve.
+# tr: Upptäck spelar utdrag ur musik som du redan har men knappt lyssnar på.
+t-a2d0e721 = Upptäck spelar utdrag ur musik som du redan har men knappt lyssnar på.
+
+# pt: O PC precisa estar ligado, com o Audiophile aberto. Enquanto ele estiver aberto, o computador não dorme; a tela pode apagar.
+# tr: Datorn måste vara på, med Audiophile öppet. Så länge det är öppet somnar inte datorn; skärmen får släckas.
+t-1d28b035 = Datorn måste vara på, med Audiophile öppet. Så länge det är öppet somnar inte datorn; skärmen får släckas.
+
+# pt: O PC procura, baixa, arruma e toca. O celular toca a coleção do PC pela rede e guarda as que você mais ouve.
+# tr: Datorn söker, hämtar, ordnar och spelar. Telefonen spelar datorns samling via nätverket och sparar de låtar du spelar mest.
+t-174815b3 = Datorn söker, hämtar, ordnar och spelar. Telefonen spelar datorns samling via nätverket och sparar de låtar du spelar mest.
+
+# pt: O Soulseek está desconectado. Conecte para buscar.
+# tr: Soulseek är frånkopplat. Anslut för att söka.
+t-f9983ef6 = Soulseek är frånkopplat. Anslut för att söka.
+
+# pt: O Soulseek recusou a entrada: {m}
+# tr: Soulseek nekade inloggningen: {m}
+t-63bb9cac = Soulseek nekade inloggningen: { $m }
+
+# pt: O celular acha o PC sozinho, em qualquer rede, sem abrir porta no roteador. O que está baixado toca mesmo sem rede.
+# tr: Telefonen hittar datorn själv, på vilket nätverk som helst, utan att öppna någon port i routern. Det som är nedladdat spelas även utan nätverk.
+t-b8019f4c = Telefonen hittar datorn själv, på vilket nätverk som helst, utan att öppna någon port i routern. Det som är nedladdat spelas även utan nätverk.
+
+# pt: O celular controla o que toca no PC
+# tr: Telefonen styr vad som spelas på datorn
+t-c4207f0d = Telefonen styr vad som spelas på datorn
+
+# pt: O celular fora de casa
+# tr: Telefonen utanför hemmet
+t-fba5769f = Telefonen utanför hemmet
+
+# pt: O nome da sua conta é público. Os outros veem só as músicas que você compartilha e o que acompanha os discos (letras, capas, encarte).
+# tr: Ditt kontonamn är offentligt. Andra ser bara de låtar du delar och det som följer med albumen (texter, omslag, häfte).
+t-c2d43e1b = Ditt kontonamn är offentligt. Andra ser bara de låtar du delar och det som följer med albumen (texter, omslag, häfte).
+
+# pt: O que a Esteira faz
+# tr: Vad Pipeline gör
+t-ec81ed7a = Vad Pipeline gör
+
+# pt: O que faltar fica marcado na playlist, e “Baixar o que falta” pede tudo de uma vez.
+# tr: Det som saknas markeras i spellistan, och “Ladda ner det som saknas” begär allt på en gång.
+t-eff7767a = Det som saknas markeras i spellistan, och “Ladda ner det som saknas” begär allt på en gång.
+
+# pt: O que são os plugins
+# tr: Vad tillägg är
+t-5ef8dcf5 = Vad tillägg är
+
+# pt: O que é o Soulseek
+# tr: Vad är Soulseek
+t-b1149a2f = Vad är Soulseek
+
+# pt: Os botões na barra de baixo
+# tr: Knapparna i det nedre fältet
+t-e7fffd3f = Knapparna i det nedre fältet
+
+# pt: Os plugins procuram em outros lugares. O app não vem com nenhum: instale só os de quem você confia.
+# tr: Plugin söker på andra ställen. Appen levereras inte med några: installera bara de från personer du litar på.
+t-853e3731 = Plugin söker på andra ställen. Appen levereras inte med några: installera bara de från personer du litar på.
+
+# pt: Ouvir no celular sem baixar
+# tr: Lyssna i telefonen utan att ladda ner
+t-dcb892e7 = Lyssna i telefonen utan att ladda ner
+
+# pt: Pareado, o celular toca a coleção inteira do PC, em casa ou fora, sem baixar antes.
+# tr: Ihopparad spelar telefonen hela datorns samling, hemma eller ute, utan att ladda ner först.
+t-bf69f401 = Ihopparad spelar telefonen hela datorns samling, hemma eller ute, utan att ladda ner först.
+
+# pt: Pareado. No celular, toque em qualquer música: ela vem do PC na hora.
+# tr: Ihopparad. Tryck på valfri låt i telefonen: den kommer direkt från datorn.
+t-daceb3e7 = Ihopparad. Tryck på valfri låt i telefonen: den kommer direkt från datorn.
+
+# pt: Parear o celular
+# tr: Para ihop telefonen
+t-562ffa57 = Para ihop telefonen
+
+# pt: Playlists, na barra lateral
+# tr: Spellistor, i sidofältet
+t-1c670dc6 = Spellistor, i sidofältet
+
+# pt: Por isso a mesma busca muda de um dia para o outro, e um download pode esperar a vez ou parar se a pessoa desligar o computador.
+# tr: Därför ändras samma sökning från dag till dag, och en nedladdning kan vänta på sin tur eller stanna om personen stänger av datorn.
+t-c2bc0e3d = Därför ändras samma sökning från dag till dag, och en nedladdning kan vänta på sin tur eller stanna om personen stänger av datorn.
+
+# pt: Quando as duas redes não deixam a ligação direta, a música passa, cifrada, por um servidor de apoio, a até 96 kbps. Aí as baixadas esperam o caminho direto.
+# tr: När de två näten inte tillåter en direkt anslutning går musiken krypterad genom en relayserver, med upp till 96 kbps. Nedladdningarna väntar då på den direkta vägen.
+t-d0a21902 = När de två näten inte tillåter en direkt anslutning går musiken krypterad genom en relayserver, med upp till 96 kbps. Nedladdningarna väntar då på den direkta vägen.
+
+# pt: Retrospectiva
+# tr: Wrapped
+t-02f9a196 = Wrapped
+
+# pt: Rádio da música
+# tr: Låtradio
+t-a7a642a0 = Låtradio
+
+# pt: Seguir artistas
+# tr: Följ artister
+t-9ff8fa1d = Följ artister
+
+# pt: Sem música ainda? Baixe a primeira pelo Soulseek ou por um plugin.
+# tr: Ingen musik än? Ladda ner den första via Soulseek eller ett plugin.
+t-11e1829a = Ingen musik än? Ladda ner den första via Soulseek eller ett plugin.
+
+# pt: Spotify Connect
+# tr: Spotify Connect
+t-c4768193 = Spotify Connect
+
+# pt: São programas pequenos que você instala em Configurações › Plugins. Cada um faz uma coisa: baixar músicas, trazer letras, corrigir informações ou achar links.
+# tr: Det är små program som du installerar under Inställningar › Tillägg. Varje gör en sak: hämtar musik, hämtar texter, rättar uppgifter eller hittar länkar.
+t-0944958b = Det är små program som du installerar under Inställningar › Tillägg. Varje gör en sak: hämtar musik, hämtar texter, rättar uppgifter eller hittar länkar.
+
+# pt: Tentar agora
+# tr: Försök nu
+t-66958387 = Försök nu
+
+# pt: Tocar agora
+# tr: Spela nu
+t-b70ab696 = Spela nu
+
+# pt: Toque a primeira. Depois, é só dar dois cliques em qualquer faixa.
+# tr: Spela den första. Sedan räcker det att dubbelklicka på vilket spår som helst.
+t-8da10541 = Spela den första. Sedan räcker det att dubbelklicka på vilket spår som helst.
+
+# pt: Trocar de conta
+# tr: Byt konto
+t-ba4ccb02 = Byt konto
+
+# pt: Tudo o que você baixa passa por aqui: a Esteira confere, arruma os nomes e põe na coleção.
+# tr: Allt du laddar ner går genom här: Pipelinen kontrollerar det, fixar namnen och lägger det i samlingen.
+t-af8f8d9f = Allt du laddar ner går genom här: Pipelinen kontrollerar det, fixar namnen och lägger det i samlingen.
+
+# pt: Um aparelho está pedindo para entrar. Confira o nome e permita.
+# tr: En enhet vill ansluta. Kontrollera namnet och tillåt den.
+t-371b0bf5 = En enhet vill ansluta. Kontrollera namnet och tillåt den.
+
+# pt: Um pedido parou e precisa de você: veja o motivo na Esteira.
+# tr: En begäran stannade och behöver dig: se orsaken i Pipeline.
+t-70106ac6 = En begäran stannade och behöver dig: se orsaken i Pipeline.
+
+# pt: Ver na Esteira
+# tr: Visa i Pipeline
+t-62b50240 = Visa i Pipeline
+
+# pt: Ver os aparelhos
+# tr: Visa enheterna
+t-21418bb7 = Visa enheterna
+
+# pt: Você disse que não usa o celular com o app.
+# tr: Du sa att du inte använder telefonen med appen.
+t-70d188d7 = Du sa att du inte använder telefonen med appen.
+
+# pt: É uma rede em que pessoas trocam as próprias coleções. Não há um catálogo central: cada resultado é um arquivo no computador de alguém.
+# tr: Det är ett nätverk där folk byter ut sina egna samlingar. Det finns ingen central katalog: varje resultat är en fil på någons dator.
+t-14d92885 = Det är ett nätverk där folk byter ut sina egna samlingar. Det finns ingen central katalog: varje resultat är en fil på någons dator.
+
+# pt: “Acompanhar”, no artista do Catálogo, na Busca: avisa quando sai disco novo
+# tr: ”Följ” på en artist i katalogen, i Sök: meddelar när ett nytt album kommer
+t-63237e59 = ”Följ” på en artist i katalogen, i Sök: meddelar när ett nytt album kommer
+
 # pt: A busca parou no meio. Confira a internet.
 # tr: Sökningen stannade halvvägs. Kontrollera din internetanslutning.
 t-807af036 = Sökningen stannade halvvägs. Kontrollera din internetanslutning.
@@ -11517,10 +10765,6 @@ t-0d0edcec = Söker i dina tillägg…
 # tr: Sök på internet
 t-26c939ef = Sök på internet
 
-# pt: Trocar foto
-# tr: Byt foto
-t-d6eca054 = Byt foto
-
 # pt: Usar esta
 # tr: Använd den här
 t-e93adc41 = Använd den här
@@ -11532,6 +10776,18 @@ t-de5f1461 = Använd en fil…
 # pt: Voltar à automática
 # tr: Tillbaka till automatisk
 t-0306e92d = Tillbaka till automatisk
+
+# pt: Capa trocada. As músicas não foram alteradas.
+# tr: Omslaget ändrat. Dina låtar är inte ändrade.
+t-200c5c0a = Omslaget ändrat. Dina låtar är inte ändrade.
+
+# pt: De volta à escolha automática.
+# tr: Tillbaka till det automatiska valet.
+t-104aad0f = Tillbaka till det automatiska valet.
+
+# pt: Foto trocada.
+# tr: Foto ändrat.
+t-225eb49f = Foto ändrat.
 
 # pt: Adicionar da biblioteca
 # tr: Lägg till från biblioteket
@@ -11592,6 +10848,10 @@ t-a441b637 = Flytta ned
 # pt: Do seu gênero favorito, os que menos tocaram
 # tr: Från din favoritgenre, de som spelats minst
 t-a2c93627 = Från din favoritgenre, de som spelats minst
+
+# pt: Esconder do Início
+# tr: Dölj från Hem
+t-4c56ab2b = Dölj från Hem
 
 # pt: Lendo a coleção: {feitos} de {total} arquivos
 # tr: Läser samlingen: {feitos} av {total} filer
@@ -11657,6 +10917,10 @@ t-f60eaaa6 = Dina spellistor
 # tr: Flytta upp
 t-362e39d2 = Flytta upp
 
+# pt: Tirar do Início
+# tr: Ta bort från Hem
+t-65d59840 = Ta bort från Hem
+
 # pt: Tocadas há pouco
 # tr: Nyligen spelade
 t-74d88b42 = Nyligen spelade
@@ -11684,6 +10948,26 @@ t-715dfa84 = på disk
 # pt: Álbuns que você ouviu
 # tr: Album du lyssnat på
 t-52847bad = Album du lyssnat på
+
+# pt: Mostrar
+# tr: Visa
+t-9b6f5f33 = Visa
+
+# pt: Personalizar o Início
+# tr: Anpassa Hem
+t-387cc700 = Anpassa Hem
+
+# pt: Pôr no topo
+# tr: Flytta överst
+t-884d8abf = Flytta överst
+
+# pt: Seção adicionada ao Início
+# tr: Sektionen lades till på Hem
+t-e1bb8d03 = Sektionen lades till på Hem
+
+# pt: Tudo da biblioteca já está no Início
+# tr: Allt från biblioteket finns redan på Hem
+t-287af42b = Allt från biblioteket finns redan på Hem
 
 # pt: Abrir a Biblioteca em tela cheia
 # tr: Öppna Biblioteket i helskärm
@@ -11757,69 +11041,9 @@ t-d16db10b = Spelas nu
 # tr: Album · {a0}
 t-99707263 = Album · { $a0 }
 
-# pt: Cancelada. {r}
-# tr: Avbröts. {r}
-t-fc7363d1 = Avbröts. { $r }
-
-# pt: Cancelando…
-# tr: Avbryter…
-t-9461bb6f = Avbryter…
-
-# pt: Ligue as letras da internet ou instale um plugin de letra
-# tr: Slå på internettexter eller installera ett textplugin
-t-1c643108 = Slå på internettexter eller installera ett textplugin
-
-# pt: No LRCLIB (instale um plugin de letra para procurar nele antes)
-# tr: På LRCLIB (installera ett textplugin först för att söka där)
-t-9d9fb240 = På LRCLIB (installera ett textplugin först för att söka där)
-
-# pt: Parou sem internet ({e}). {r}
-# tr: Stoppades utan internet ({e}). {r}
-t-2b43257c = Stoppades utan internet ({ $e }). { $r }
-
-# pt: Plugins de letra primeiro, depois o LRCLIB
-# tr: Först textplugin, sedan LRCLIB
-t-0038ad16 = Först textplugin, sedan LRCLIB
-
-# pt: Procurando {a0} de {a1} · {a2}
-# tr: Söker {a0} av {a1} · {a2}
-t-758a7528 = Söker { $a0 } av { $a1 } · { $a2 }
-
-# pt: Procurar letras
-# tr: Sök texter
-t-35d86796 = Sök texter
-
-# pt: Só as que faltam
-# tr: Bara de som saknas
-t-75104d08 = Bara de som saknas
-
-# pt: Só os plugins de letra (a busca no LRCLIB está desligada)
-# tr: Bara textplugin (sökning på LRCLIB är av)
-t-cde97170 = Bara textplugin (sökning på LRCLIB är av)
-
-# pt: Todas sem sincronizada
-# tr: Alla utan synkroniserad
-t-ae3e1272 = Alla utan synkroniserad
-
-# pt: {a0} já tinham
-# tr: {a0} hade redan
-t-bae2a1eb = { $a0 } hade redan
-
-# pt: {a0} sem letra melhor
-# tr: {a0} utan bättre text
-t-54920820 = { $a0 } utan bättre text
-
-# pt: {a0} sem tempos
-# tr: {a0} utan tidskoder
-t-c58e5307 = { $a0 } utan tidskoder
-
-# pt: {a0} sincronizadas novas
-# tr: {a0} nya synkroniserade
-t-5a56b9c9 = { $a0 } nya synkroniserade
-
-# pt: Última procura: {r}
-# tr: Senaste sökning: {r}
-t-011551c3 = Senaste sökning: { $r }
+# pt: Fixado na Biblioteca
+# tr: Fäst i Bibliotek
+t-2d069d91 = Fäst i Bibliotek
 
 # pt: Formato barra
 # tr: Fältformat
@@ -11844,6 +11068,10 @@ t-f16b4ab3 = Alltid överst (på)
 # pt: Voltar à janela completa
 # tr: Tillbaka till hela fönstret
 t-cd8f4932 = Tillbaka till hela fönstret
+
+# pt: Não consegui abrir o miniplayer: {e}
+# tr: Det gick inte att öppna minispelaren: {e}
+t-45ac1a2d = Det gick inte att öppna minispelaren: { $e }
 
 # pt: A prévia aparece quando a coleção tiver músicas.
 # tr: Förhandsvisningen syns när samlingen har musik.
@@ -11893,6 +11121,46 @@ t-41ad0573 = { $a0 } · inget över
 # tr: {a0} · {a1} från låtar som lämnat samlingen
 t-7873fddd = { $a0 } · { $a1 } från låtar som lämnat samlingen
 
+# pt: Artista e álbum
+# tr: Artist och album
+t-6c8bb28a = Artist och album
+
+# pt: Com o ano
+# tr: Med år
+t-fbb212b3 = Med år
+
+# pt: Como chegou
+# tr: Som den kom
+t-9f50196a = Som den kom
+
+# pt: Disco
+# tr: Skiva
+t-ba204579 = Skiva
+
+# pt: Este modelo tem uma parte que o app não conhece
+# tr: Mönstret har en del som appen inte känner till
+t-9e6207da = Mönstret har en del som appen inte känner till
+
+# pt: Não deu para limpar: {e}
+# tr: Kunde inte rensa: {e}
+t-95e17ace = Kunde inte rensa: { $e }
+
+# pt: O nome do arquivo precisa do título ou do número da faixa
+# tr: Filnamnet behöver titeln eller spårnumret
+t-3763c4f2 = Filnamnet behöver titeln eller spårnumret
+
+# pt: Outra pasta
+# tr: Annan mapp
+t-83c13c8d = Annan mapp
+
+# pt: Só o nome do arquivo
+# tr: Bara filnamnet
+t-ecb0d9b8 = Bara filnamnet
+
+# pt: {a0} liberados
+# tr: {a0} frigjort
+t-02b3a84d = { $a0 } frigjort
+
 # pt: Esteira · {n} andando
 # tr: Pipeline · {n} pågår
 t-68c312e4 = Pipeline · { $n } pågår
@@ -11925,6 +11193,194 @@ t-3072bc50 = När en låt kommer, en nedladdning misslyckas, en enhet vill anslu
 # tr: Alla
 t-ddc067a0 = Alla
 
+# pt: Abrir {onde}
+# tr: Öppna {onde}
+t-b07b7db3 = Öppna { $onde }
+
+# pt: Aplicativo
+# tr: App
+t-1504faeb = App
+
+# pt: Discos novos de quem você acompanha
+# tr: Nya skivor från dem du följer
+t-00f69c8b = Nya skivor från dem du följer
+
+# pt: Downloads que terminaram ou falharam e achados da wishlist
+# tr: Nedladdningar som blev klara eller misslyckades och fynd från wishlist
+t-ceec6a8f = Nedladdningar som blev klara eller misslyckades och fynd från wishlist
+
+# pt: Este pedido não está mais na Esteira
+# tr: Den här begäran finns inte längre i Pipelinen
+t-3a141a8c = Den här begäran finns inte längre i Pipelinen
+
+# pt: Estou cuidando do seu relato
+# tr: Jag tittar på din rapport
+t-0de11bdb = Jag tittar på din rapport
+
+# pt: Hoje
+# tr: Idag
+t-22ee0759 = Idag
+
+# pt: Há {a0} dias
+# tr: För {a0} dagar sedan
+t-272ca9dd = För { $a0 } dagar sedan
+
+# pt: Lançamentos
+# tr: Släpp
+t-15a8c023 = Släpp
+
+# pt: Mensagens
+# tr: Meddelanden
+t-6720b59c = Meddelanden
+
+# pt: Mensagens que chegaram com você em outra tela
+# tr: Meddelanden som kom medan du var på en annan skärm
+t-4d72c2d0 = Meddelanden som kom medan du var på en annan skärm
+
+# pt: Músicas
+# tr: Låtar
+t-41af9026 = Låtar
+
+# pt: Notificação dispensada
+# tr: Aviseringen togs bort
+t-525561af = Aviseringen togs bort
+
+# pt: O que a Esteira trouxe, o que falhou e o que espera você
+# tr: Vad Pipelinen hämtade, vad som misslyckades och vad som väntar på dig
+t-a99d0c49 = Vad Pipelinen hämtade, vad som misslyckades och vad som väntar på dig
+
+# pt: Ontem
+# tr: Igår
+t-0bf5e492 = Igår
+
+# pt: Pareamento, músicas que foram para o celular e problemas
+# tr: Parkoppling, låtar som gick till telefonen och problem
+t-985dd629 = Parkoppling, låtar som gick till telefonen och problem
+
+# pt: Plugins que falharam
+# tr: Tillägg som misslyckades
+t-01539a1e = Tillägg som misslyckades
+
+# pt: Seu relato foi resolvido
+# tr: Din rapport är löst
+t-e89496f0 = Din rapport är löst
+
+# pt: Um relato seu foi recusado
+# tr: En av dina rapporter avslogs
+t-5699ced9 = En av dina rapporter avslogs
+
+# pt: Verificação concluída: {n} resultado(s) para revisar
+# tr: Kontrollen klar: {n} resultat att granska
+t-72e74ebd = Kontrollen klar: { $n } resultat att granska
+
+# pt: Verificações, conversões, FLAC falso e pastas com problema
+# tr: Kontroller, konverteringar, falsk FLAC och mappar med problem
+t-1e6d0f6d = Kontroller, konverteringar, falsk FLAC och mappar med problem
+
+# pt: Versão nova, relatos respondidos e outros erros
+# tr: Ny version, besvarade rapporter och andra fel
+t-4c32fffe = Ny version, besvarade rapporter och andra fel
+
+# pt: aparelho quer entrar
+# tr: enhet vill ansluta
+t-bb46dff2 = enhet vill ansluta
+
+# pt: aparelhos querem entrar
+# tr: enheter vill ansluta
+t-8a7b9f7f = enheter vill ansluta
+
+# pt: download falhou
+# tr: nedladdning misslyckades
+t-dc81f46a = nedladdning misslyckades
+
+# pt: download terminou
+# tr: nedladdning klar
+t-f9a3766e = nedladdning klar
+
+# pt: downloads falharam
+# tr: nedladdningar misslyckades
+t-007f74de = nedladdningar misslyckades
+
+# pt: downloads terminaram
+# tr: nedladdningar klara
+t-4eb38612 = nedladdningar klara
+
+# pt: mensagem nova no Soulseek
+# tr: nytt meddelande på Soulseek
+t-dde07ace = nytt meddelande på Soulseek
+
+# pt: mensagens novas no Soulseek
+# tr: nya meddelanden på Soulseek
+t-d02b63e9 = nya meddelanden på Soulseek
+
+# pt: música chegou
+# tr: låt har kommit
+t-6553a198 = låt har kommit
+
+# pt: música foi para o aparelho
+# tr: låt gick till enheten
+t-0b46f9d8 = låt gick till enheten
+
+# pt: música não tocou
+# tr: låt spelades inte
+t-58543e84 = låt spelades inte
+
+# pt: músicas chegaram
+# tr: låtar har kommit
+t-2cd56e08 = låtar har kommit
+
+# pt: músicas foram para o aparelho
+# tr: låtar gick till enheten
+t-021352d4 = låtar gick till enheten
+
+# pt: músicas não tocaram
+# tr: låtar spelades inte
+t-9ad29b74 = låtar spelades inte
+
+# pt: notificação dispensada
+# tr: avisering borttagen
+t-78ec788f = avisering borttagen
+
+# pt: notificações dispensadas
+# tr: aviseringar borttagna
+t-5e0b2a9f = aviseringar borttagna
+
+# pt: pedido espera você
+# tr: begäran väntar på dig
+t-695ae5fb = begäran väntar på dig
+
+# pt: pedido não deu certo
+# tr: begäran lyckades inte
+t-9724221c = begäran lyckades inte
+
+# pt: pedidos esperam você
+# tr: begäranden väntar på dig
+t-25f6afbd = begäranden väntar på dig
+
+# pt: pedidos não deram certo
+# tr: begäranden lyckades inte
+t-6e6ac9e4 = begäranden lyckades inte
+
+# pt: problema na coleção
+# tr: problem i samlingen
+t-72163226 = problem i samlingen
+
+# pt: problemas na coleção
+# tr: problem i samlingen
+t-3a3ec113 = problem i samlingen
+
+# pt: {nomes} e mais {n}
+# tr: {nomes} och {n} till
+t-0270b66e = { $nomes } och { $n } till
+
+# pt: {nome} pareado
+# tr: {nome} parkopplad
+t-def64682 = { $nome } parkopplad
+
+# pt: {titulo} ({n} vezes)
+# tr: {titulo} ({n} gånger)
+t-4658bc0e = { $titulo } ({ $n } gånger)
+
 # pt: Arquivo
 # tr: Fil
 t-e7d400cc = Fil
@@ -11932,6 +11388,10 @@ t-e7d400cc = Fil
 # pt: CHEGOU POR ÚLTIMO
 # tr: SENAST ANLÄNT
 t-70b7bbe3 = SENAST ANLÄNT
+
+# pt: Coletâneas
+# tr: Samlingsalbum
+t-f6b31750 = Samlingsalbum
 
 # pt: Compositor, produtor e os outros créditos aparecem quando estão nas etiquetas do arquivo.
 # tr: Kompositör, producent och andra medverkande visas när de finns i filens taggar.
@@ -11989,6 +11449,18 @@ t-83ff95b5 = DET DU SPELAR MEST
 # tr: Dölj
 t-9831da1d = Dölj
 
+# pt: Palavra por palavra
+# tr: Ord för ord
+t-c8619c8e = Ord för ord
+
+# pt: Parecidas
+# tr: Liknande
+t-80f2ed19 = Liknande
+
+# pt: Participações
+# tr: Medverkar på
+t-48b9c806 = Medverkar på
+
 # pt: Playlist e mais…
 # tr: Spellista och mer…
 t-2e164bf2 = Spellista och mer…
@@ -12013,6 +11485,14 @@ t-a1266fd8 = Ingen biografi ännu. Slå på tjänsterna i Inställningar › Tj�
 # tr: Ingen text
 t-692a0964 = Ingen text
 
+# pt: Simples
+# tr: Enkel
+t-0e010f84 = Enkel
+
+# pt: Singles e EPs
+# tr: Singlar och EP
+t-628fc2e3 = Singlar och EP
+
 # pt: Tocar em seguida
 # tr: Spela härnäst
 t-9e3f58ac = Spela härnäst
@@ -12024,6 +11504,266 @@ t-9c8f9639 = { $a0 } (skiva { $a1 })
 # pt: {a0} selecionadas
 # tr: {a0} valda
 t-0e1d6d65 = { $a0 } valda
+
+# pt: A faixa voltou a aparecer
+# tr: Låten visas igen
+t-e24b8106 = Låten visas igen
+
+# pt: Baixar todas
+# tr: Hämta alla
+t-1d15b55d = Hämta alla
+
+# pt: Baixar {a0} que faltam?
+# tr: Hämta de {a0} som saknas?
+t-de55c11c = Hämta de { $a0 } som saknas?
+
+# pt: Buscar neste artista
+# tr: Sök hos den här artisten
+t-237f7e8e = Sök hos den här artisten
+
+# pt: Elas vão para a esteira, uma de cada vez: primeiro os plugins, depois o Soulseek, com as mesmas regras de qualidade e a mesma pasta de destino. Dá para cancelar no meio.
+# tr: De går till kön en i taget: först plugin-tilläggen, sedan Soulseek, med samma kvalitetsregler och samma målmapp. Det går att avbryta mitt i.
+t-504e3fcd = De går till kön en i taget: först plugin-tilläggen, sedan Soulseek, med samma kvalitetsregler och samma målmapp. Det går att avbryta mitt i.
+
+# pt: Faixa escondida: some das rádios e do Descobrir, e a fila pula ela
+# tr: Dold låt: den försvinner från radio och Upptäck, och kön hoppar över den
+t-4ece94d0 = Dold låt: den försvinner från radio och Upptäck, och kön hoppar över den
+
+# pt: Já estavam em {a0}
+# tr: Fanns redan i {a0}
+t-16f87e65 = Fanns redan i { $a0 }
+
+# pt: Não deu para criar a lista: {e}
+# tr: Det gick inte att skapa listan: {e}
+t-f4d070f4 = Det gick inte att skapa listan: { $e }
+
+# pt: {a0} em "{PARA_CELULAR}": marque essa playlist na escolha do aparelho para ela ficar guardada no celular
+# tr: {a0} i ”{PARA_CELULAR}”: markera den här spellistan i enhetsvalet så att den sparas i telefonen
+t-757381d2 = { $a0 } i ”{ $PARA_CELULAR }”: markera den här spellistan i enhetsvalet så att den sparas i telefonen
+
+# pt: {a0} em {a1}
+# tr: {a0} i {a1}
+t-e3c3560e = { $a0 } i { $a1 }
+
+# pt: Parado: {a0} de {a1} pedidas
+# tr: Pausad: {a0} av {a1} begärda
+t-fb1777cc = Pausad: { $a0 } av { $a1 } begärda
+
+# pt: Pedido cancelado
+# tr: Begäran avbröts
+t-692e5e4c = Begäran avbröts
+
+# pt: {a0} pedidas: a esteira busca e baixa
+# tr: {a0} begärda: kön söker och hämtar
+t-6fecb472 = { $a0 } begärda: kön söker och hämtar
+
+# pt: Baixar todas as que faltam ({a0})
+# tr: Hämta alla som saknas ({a0})
+t-4b8b7e89 = Hämta alla som saknas ({ $a0 })
+
+# pt: Baixar “{titulo}”
+# tr: Hämta ”{titulo}”
+t-5c98c22c = Hämta ”{ $titulo }”
+
+# pt: Mais tocadas
+# tr: Mest spelade
+t-cd4950e0 = Mest spelade
+
+# pt: NÃO BAIXADA
+# tr: INTE HÄMTAD
+t-f706e450 = INTE HÄMTAD
+
+# pt: PEDIDA
+# tr: BEGÄRD
+t-61be62d6 = BEGÄRD
+
+# pt: Pedindo {a0} de {a1}
+# tr: Begär {a0} av {a1}
+t-65d374bc = Begär { $a0 } av { $a1 }
+
+# pt: Pelas suas reproduções
+# tr: Från dina uppspelningar
+t-49838afb = Från dina uppspelningar
+
+# pt: Pelo ListenBrainz e pelas suas reproduções
+# tr: Från ListenBrainz och dina uppspelningar
+t-8ead9a5f = Från ListenBrainz och dina uppspelningar
+
+# pt: Procurando as mais ouvidas…
+# tr: Letar efter de mest lyssnade…
+t-4c0ebb5f = Letar efter de mest lyssnade…
+
+# pt: Nada encontrado para “{q}”
+# tr: Inget hittades för ”{q}”
+t-8d781cc2 = Inget hittades för ”{ $q }”
+
+# pt: Tente parte do título, do artista ou do álbum.
+# tr: Prova en del av titeln, artisten eller albumet.
+t-bd08d8ce = Prova en del av titeln, artisten eller albumet.
+
+# pt: abrir
+# tr: öppna
+t-b465fa73 = öppna
+
+# pt: fechar
+# tr: stäng
+t-4dc93f40 = stäng
+
+# pt: navegar
+# tr: navigera
+t-1bfc58e5 = navigera
+
+# pt: Buscar ações, telas e faixas…
+# tr: Sök åtgärder, skärmar och låtar…
+t-7e966ed2 = Sök åtgärder, skärmar och låtar…
+
+# pt: Conectar ao Last.fm
+# tr: Anslut till Last.fm
+t-5c9acc5d = Anslut till Last.fm
+
+# pt: Conectar ao ListenBrainz
+# tr: Anslut till ListenBrainz
+t-a1b10c4b = Anslut till ListenBrainz
+
+# pt: Cor da capa no app
+# tr: Omslagets färg i appen
+t-34886ab3 = Omslagets färg i appen
+
+# pt: Desligar o aleatório
+# tr: Stäng av blandning
+t-1ae7ecce = Stäng av blandning
+
+# pt: Discord: mostrar o que está tocando
+# tr: Discord: visa vad som spelas
+t-d952f29b = Discord: visa vad som spelas
+
+# pt: Discord: parar de mostrar
+# tr: Discord: sluta visa
+t-f6d1dbfe = Discord: sluta visa
+
+# pt: Fazer backup das estrelas e do “amei”
+# tr: Säkerhetskopiera betyg och älskade
+t-711fd66f = Säkerhetskopiera betyg och älskade
+
+# pt: Importar playlist
+# tr: Importera spellista
+t-37c4b2cb = Importera spellista
+
+# pt: LRCLIB
+# tr: LRCLIB
+t-58173947 = LRCLIB
+
+# pt: Last.fm, ListenBrainz, Discord, downloads, Windows
+# tr: Last.fm, ListenBrainz, Discord, nedladdningar, Windows
+t-e9a26c25 = Last.fm, ListenBrainz, Discord, nedladdningar, Windows
+
+# pt: Ligar o aleatório
+# tr: Slå på blandning
+t-9d1f4b44 = Slå på blandning
+
+# pt: M3U8, XSPF, CSV, JSON, TXT
+# tr: M3U8, XSPF, CSV, JSON, TXT
+t-07ff8921 = M3U8, XSPF, CSV, JSON, TXT
+
+# pt: Modo exclusivo (bit-perfect)
+# tr: Exklusivt läge (bit-perfect)
+t-bb099b5c = Exklusivt läge (bit-perfect)
+
+# pt: Mudar a repetição
+# tr: Ändra upprepning
+t-366bff27 = Ändra upprepning
+
+# pt: Nova lista inteligente
+# tr: Ny smart lista
+t-d27d80fc = Ny smart lista
+
+# pt: Nova pasta de playlists
+# tr: Ny spellistemapp
+t-40c4b200 = Ny spellistemapp
+
+# pt: Ouvir o som “{a0}”
+# tr: Lyssna på ljudet ”{a0}”
+t-a250a1b8 = Lyssna på ljudet ”{ $a0 }”
+
+# pt: Recentes
+# tr: Senaste
+t-84b09776 = Senaste
+
+# pt: Restaurar backup das estrelas e do “amei”
+# tr: Återställ säkerhetskopian av betyg och älskade
+t-86c96e2c = Återställ säkerhetskopian av betyg och älskade
+
+# pt: Sair do Last.fm
+# tr: Logga ut från Last.fm
+t-9a0ac19c = Logga ut från Last.fm
+
+# pt: Sair do ListenBrainz
+# tr: Logga ut från ListenBrainz
+t-e2a67d98 = Logga ut från ListenBrainz
+
+# pt: Saída de áudio
+# tr: Ljudutgång
+t-e0b92ea2 = Ljudutgång
+
+# pt: Serviços e integração
+# tr: Tjänster och integration
+t-39622b10 = Tjänster och integration
+
+# pt: Tema: {a0}
+# tr: Theme: {a0}
+t-e5bce5e9 = Theme: { $a0 }
+
+# pt: Tocar a coleção no aleatório
+# tr: Blanda samlingen
+t-5a237e65 = Blanda samlingen
+
+# pt: Wikipédia e Wikimedia Commons
+# tr: Wikipedia och Wikimedia Commons
+t-25b0411e = Wikipedia och Wikimedia Commons
+
+# pt: agora: a fila toda
+# tr: nu: hela kön
+t-bc2d4f6c = nu: hela kön
+
+# pt: agora: desligada
+# tr: nu: av
+t-c08f315b = nu: av
+
+# pt: agora: uma faixa
+# tr: nu: en låt
+t-f34f409d = nu: en låt
+
+# pt: em uso
+# tr: används
+t-c9f42892 = används
+
+# pt: regras que se atualizam sozinhas
+# tr: regler som uppdaterar sig själva
+t-471b85a5 = regler som uppdaterar sig själva
+
+# pt: salva um JSON
+# tr: sparar en JSON
+t-75315cf2 = sparar en JSON
+
+# pt: scrobbling aberto
+# tr: öppen scrobbling
+t-c159071d = öppen scrobbling
+
+# pt: scrobbling e “amei”
+# tr: scrobbling och älskade
+t-0a49dee2 = scrobbling och älskade
+
+# pt: {a0} fotos e resumos de artistas
+# tr: {a0} artistfoton och biografier
+t-93f32872 = { $a0 } artistfoton och biografier
+
+# pt: {a0} o download de letras
+# tr: {a0} nedladdning av texter
+t-3e7047f9 = { $a0 } nedladdning av texter
+
+# pt: {a0} o ícone na área de notificação
+# tr: {a0} ikonen i aviseringsfältet
+t-0ac3c4fc = { $a0 } ikonen i aviseringsfältet
 
 # pt: 1 estrela (clique nela de novo para tirar)
 # tr: 1 stjärna (klicka igen för att ta bort)
@@ -12040,10 +11780,6 @@ t-310e7ed3 = 1 ersättare att välja
 # pt: 1 substituta · desfazer
 # tr: 1 ersättare · ångra
 t-2ea1f7af = 1 ersättare · ångra
-
-# pt: 4 faixas
-# tr: 4 låtar
-t-303330a5 = 4 låtar
 
 # pt: A coleção já tem todos os álbuns de estúdio de {artista} (pelo MusicBrainz).
 # tr: Samlingen har redan alla studioalbum av {artista} (enligt MusicBrainz).
@@ -12065,10 +11801,6 @@ t-ec58f11e = Lätta på en regel eller byt ”alla” mot ”någon”.
 # tr: Nu: {a0} · {a1}
 t-5e6d867d = Nu: { $a0 } · { $a1 }
 
-# pt: Ao Vivo
-# tr: Live
-t-71a67031 = Live
-
 # pt: Apagar pasta…
 # tr: Ta bort mapp…
 t-4091d78c = Ta bort mapp…
@@ -12080,10 +11812,6 @@ t-168a3a55 = Ta bort…
 # pt: Arquivos que saíram da coleção (movidos ou apagados)
 # tr: Filer som lämnat samlingen (flyttade eller borttagna)
 t-d033a00b = Filer som lämnat samlingen (flyttade eller borttagna)
-
-# pt: Artista da Bancada
-# tr: Testbänkens artist
-t-ff1a69ce = Testbänkens artist
 
 # pt: COMEÇAR DE UM MODELO
 # tr: BÖRJA FRÅN EN MALL
@@ -12129,14 +11857,6 @@ t-8ee8c0da = Lämna som den är
 # tr: Ångra alla byten
 t-c11e5b24 = Ångra alla byten
 
-# pt: Duas Gravações
-# tr: Två inspelningar
-t-79d7a97d = Två inspelningar
-
-# pt: Dummy
-# tr: Dummy
-t-5e27297b = Dummy
-
 # pt: Duplicar
 # tr: Duplicera
 t-60a546b1 = Duplicera
@@ -12168,10 +11888,6 @@ t-de603032 = Välj en spellista till vänster.
 # pt: Esta playlist está vazia
 # tr: Den här spellistan är tom
 t-53f578eb = Den här spellistan är tom
-
-# pt: Estúdio
-# tr: Studio
-t-9279ba8a = Studio
 
 # pt: Exportar {a0}
 # tr: Exportera {a0}
@@ -12209,21 +11925,17 @@ t-8d6d9be7 = Slå ihop { $a0 } dubbletter
 # tr: SMART LISTA
 t-8d64ef94 = SMART LISTA
 
-# pt: Legião Urbana - Tempo Perdido
-# tr: Legião Urbana - Tempo Perdido
-t-3352a3a5 = Legião Urbana - Tempo Perdido
-
 # pt: Limitar a
 # tr: Begränsa till
 t-3e455b6c = Begränsa till
 
+# pt: MB
+# tr: MB
+t-44dfd4ae = MB
+
 # pt: MODELOS DE LISTA INTELIGENTE
 # tr: MALLAR FÖR SMARTA LISTOR
 t-2483f684 = MALLAR FÖR SMARTA LISTOR
-
-# pt: Mais de um minuto
-# tr: Över en minut
-t-c05f1c5a = Över en minut
 
 # pt: Manter as trocas
 # tr: Behåll byten
@@ -12249,13 +11961,17 @@ t-780ff338 = Inget att spela i den här spellistan ännu
 # tr: Ingen låt matchar reglerna
 t-bc34f3ed = Ingen låt matchar reglerna
 
-# pt: Nota {k} de 5
-# tr: Betyg {k} av 5
-t-b7d6f028 = Betyg { $k } av 5
+# pt: Nome
+# tr: Namn
+t-20569a90 = Namn
 
 # pt: Nova lista inteligente aqui
 # tr: Ny smart lista här
 t-b4b397dc = Ny smart lista här
+
+# pt: Nova pasta
+# tr: Ny mapp
+t-cb35bfec = Ny mapp
 
 # pt: Nova pasta dentro
 # tr: Ny mapp i
@@ -12277,17 +11993,9 @@ t-3063fbd8 = MusicBrainz svarade inte: { $e }
 # tr: Sortera efter
 t-26578e31 = Sortera efter
 
-# pt: Os Paralamas do Sucesso - Lanterna dos Afogados
-# tr: Os Paralamas do Sucesso - Lanterna dos Afogados
-t-6b6dcaad = Os Paralamas do Sucesso - Lanterna dos Afogados
-
 # pt: PLAYLIST
 # tr: SPELLISTA
 t-5351826b = SPELLISTA
-
-# pt: Para a estrada
-# tr: För vägen
-t-fa45ff46 = För vägen
 
 # pt: Pedir manda à Esteira: ela procura nos seus plugins e no Soulseek, baixa e põe na coleção.
 # tr: Begär skickar till Pipelinen: den söker i dina plugin och på Soulseek, laddar ner och lägger i samlingen.
@@ -12309,10 +12017,6 @@ t-92911095 = Sök ersättare för alla
 # tr: Byt namn…
 t-ed7efd3e = Byt namn…
 
-# pt: Rock nacional
-# tr: Brasiliansk rock
-t-57d1e131 = Brasiliansk rock
-
 # pt: Sem estrelas: clique para dar
 # tr: Inga stjärnor: klicka för att ge betyg
 t-32fc7887 = Inga stjärnor: klicka för att ge betyg
@@ -12333,17 +12037,9 @@ t-12b0d902 = Ersättare till ”{ $a0 }”
 # tr: SPELAS HÄRIFRÅN
 t-cc68760f = SPELAS HÄRIFRÅN
 
-# pt: Third
-# tr: Third
-t-1230b6de = Third
-
 # pt: Tirar da playlist
 # tr: Ta bort från spellistan
 t-cbb57864 = Ta bort från spellistan
-
-# pt: Tirar desta playlist
-# tr: Ta bort från den här spellistan
-t-41b2c31a = Ta bort från den här spellistan
 
 # pt: Tirar do “amei”
 # tr: Ta bort från älskade
@@ -12356,10 +12052,6 @@ t-c91dff29 = Ta bort den här regeln
 # pt: Tirar todas as não encontradas
 # tr: Ta bort alla som inte hittades
 t-bfafd8bf = Ta bort alla som inte hittades
-
-# pt: Titãs - Epitáfio
-# tr: Titãs - Epitáfio
-t-1c969a74 = Titãs - Epitáfio
 
 # pt: Todas as faixas
 # tr: Alla låtar
@@ -12380,10 +12072,6 @@ t-be6a79b8 = En ny smart lista: de här reglerna plus filtret
 # pt: Ver as playlists
 # tr: Visa spellistorna
 t-4b67b3c9 = Visa spellistorna
-
-# pt: achei aquela prensagem japonesa que você procurava
-# tr: hittade den där japanska pressningen du letade efter
-t-07ce1c1e = hittade den där japanska pressningen du letade efter
 
 # pt: até {a0} {a1}
 # tr: upp till {a0} {a1}
@@ -12456,6 +12144,242 @@ t-cb3d1cb6 = Album som saknas av { $artista }
 # pt: “{nome}” importada
 # tr: ”{nome}” importerades
 t-f40cab2c = ”{ $nome }” importerades
+
+# pt:  (e mais {a0})
+# tr:  (och {a0} till)
+t-c66410a4 = {""} (och { $a0 } till)
+
+# pt:  ({repetidas} já estavam)
+# tr:  ({repetidas} fanns redan)
+t-d96d9a8e = {""} ({ $repetidas } fanns redan)
+
+# pt: A pasta está vazia.
+# tr: Mappen är tom.
+t-455934da = Mappen är tom.
+
+# pt: A playlist
+# tr: Spellistan
+t-b2e6f27a = Spellistan
+
+# pt: A playlist e a ordem das suas {a0} somem. As faixas continuam na coleção.
+# tr: Spellistan och ordningen på dess {a0} försvinner. Låtarna finns kvar i samlingen.
+t-74e2ac44 = Spellistan och ordningen på dess { $a0 } försvinner. Låtarna finns kvar i samlingen.
+
+# pt: A regra {a0} está sem valor.
+# tr: Regeln {a0} saknar värde.
+t-c564eaa3 = Regeln { $a0 } saknar värde.
+
+# pt: A regra {a0} precisa de um número.
+# tr: Regeln {a0} behöver ett tal.
+t-65ef327c = Regeln { $a0 } behöver ett tal.
+
+# pt: Apagar
+# tr: Ta bort
+t-554a454b = Ta bort
+
+# pt: Apagar a pasta “{a0}”?
+# tr: Ta bort mappen ”{a0}”?
+t-9ac0dbbc = Ta bort mappen ”{ $a0 }”?
+
+# pt: Apagar “{a0}”?
+# tr: Ta bort ”{a0}”?
+t-5adb03d0 = Ta bort ”{ $a0 }”?
+
+# pt: As regras somem. As faixas continuam na coleção.
+# tr: Reglerna försvinner. Låtarna finns kvar i samlingen.
+t-e3f4d449 = Reglerna försvinner. Låtarna finns kvar i samlingen.
+
+# pt: As {dentro} playlists
+# tr: De {dentro} spellistorna
+t-d69356ca = De { $dentro } spellistorna
+
+# pt: Avaliações restauradas em {a0}
+# tr: Betygen återställdes på {a0}
+t-6c089819 = Betygen återställdes på { $a0 }
+
+# pt: Backup de {a0} salvo
+# tr: Säkerhetskopian av {a0} sparades
+t-6b6826a2 = Säkerhetskopian av { $a0 } sparades
+
+# pt: Dê um nome à lista.
+# tr: Ge listan ett namn.
+t-c4421b87 = Ge listan ett namn.
+
+# pt: Dê um nome.
+# tr: Ge den ett namn.
+t-72293425 = Ge den ett namn.
+
+# pt: Espere a coleção carregar para importar.
+# tr: Vänta tills samlingen har lästs in för att importera.
+t-d4114f19 = Vänta tills samlingen har lästs in för att importera.
+
+# pt: Esta lista casa “qualquer uma” das regras; o filtro não dá para somar. Troque por “todas”.
+# tr: Den här listan matchar ”någon” av reglerna; filtret kan inte läggas till. Byt till ”alla”.
+t-090dbcc9 = Den här listan matchar ”någon” av reglerna; filtret kan inte läggas till. Byt till ”alla”.
+
+# pt: Estrelas salvas no app, mas não no arquivo {nome}{mais}: {motivo}
+# tr: Betygen sparades i appen, men inte i filen {nome}{mais}: {motivo}
+t-96f806af = Betygen sparades i appen, men inte i filen { $nome }{ $mais }: { $motivo }
+
+# pt: Faixas de volta à playlist
+# tr: Spår tillbaka i spellistan
+t-29510b41 = Spår tillbaka i spellistan
+
+# pt: Já estava em “{nome}”
+# tr: Fanns redan i ”{nome}”
+t-0837e035 = Fanns redan i ”{ $nome }”
+
+# pt: Lista inteligente “{nome}” criada
+# tr: Smart lista ”{nome}” skapad
+t-cb066016 = Smart lista ”{ $nome }” skapad
+
+# pt: Lista “{nome}” atualizada
+# tr: Listan ”{nome}” uppdaterad
+t-757f1dbc = Listan ”{ $nome }” uppdaterad
+
+# pt: Movida para {onde}
+# tr: Flyttad till {onde}
+t-d9fa09fb = Flyttad till { $onde }
+
+# pt: Nada para tocar: a playlist está vazia.
+# tr: Inget att spela: spellistan är tom.
+t-c99a7c12 = Inget att spela: spellistan är tom.
+
+# pt: Nenhuma faixa para substituir
+# tr: Inget spår att ersätta
+t-44977a3e = Inget spår att ersätta
+
+# pt: Nome trocado
+# tr: Namnet ändrades
+t-19ffb6ea = Namnet ändrades
+
+# pt: Nova playlist com {a0}
+# tr: Ny spellista med {a0}
+t-14c4b419 = Ny spellista med { $a0 }
+
+# pt: Não consegui exportar: {e}
+# tr: Det gick inte att exportera: {e}
+t-b9ca261d = Det gick inte att exportera: { $e }
+
+# pt: Não consegui ler as playlists: {e}
+# tr: Det gick inte att läsa spellistorna: {e}
+t-9afd1ad4 = Det gick inte att läsa spellistorna: { $e }
+
+# pt: Não consegui restaurar: {e}
+# tr: Det gick inte att återställa: {e}
+t-52dcbe17 = Det gick inte att återställa: { $e }
+
+# pt: Não consegui salvar as estrelas: {e}
+# tr: Det gick inte att spara betygen: {e}
+t-ef302bbc = Det gick inte att spara betygen: { $e }
+
+# pt: Não consegui salvar o backup: {e}
+# tr: Det gick inte att spara säkerhetskopian: {e}
+t-6cce1902 = Det gick inte att spara säkerhetskopian: { $e }
+
+# pt: Não deu para apagar: {e}
+# tr: Det gick inte att ta bort: {e}
+t-7e82dac3 = Det gick inte att ta bort: { $e }
+
+# pt: Não deu para juntar as playlists: {e}
+# tr: Kunde inte slå ihop spellistorna: {e}
+t-d8b561d4 = Kunde inte slå ihop spellistorna: { $e }
+
+# pt: Não deu para procurar substitutas: {e}
+# tr: Kunde inte söka efter ersättare: {e}
+t-12df6b66 = Kunde inte söka efter ersättare: { $e }
+
+# pt: Não deu para trocar: {e}
+# tr: Kunde inte byta: {e}
+t-0e747f88 = Kunde inte byta: { $e }
+
+# pt: O limite precisa ser maior que zero.
+# tr: Gränsen måste vara större än noll.
+t-b9917fb6 = Gränsen måste vara större än noll.
+
+# pt: Pasta “{nome}” apagada
+# tr: Mappen ”{nome}” togs bort
+t-1680de95 = Mappen ”{ $nome }” togs bort
+
+# pt: Pasta “{nome}” criada
+# tr: Mappen ”{nome}” skapades
+t-ba0a1136 = Mappen ”{ $nome }” skapades
+
+# pt: Playlist “{nome}” apagada
+# tr: Spellistan ”{nome}” togs bort
+t-67203e14 = Spellistan ”{ $nome }” togs bort
+
+# pt: Playlist “{nome}” criada
+# tr: Spellistan ”{nome}” skapades
+t-063be54d = Spellistan ”{ $nome }” skapades
+
+# pt: Playlist “{nome}” criada com {a0}
+# tr: Spellistan ”{nome}” skapades med {a0}
+t-b4e28473 = Spellistan ”{ $nome }” skapades med { $a0 }
+
+# pt: Renomear pasta
+# tr: Byt namn på mappen
+t-ed718521 = Byt namn på mappen
+
+# pt: Renomear playlist
+# tr: Byt namn på spellistan
+t-001f803c = Byt namn på spellistan
+
+# pt: Restaurar
+# tr: Återställ
+t-dea9007a = Återställ
+
+# pt: Troca desfeita: a faixa voltou a ser a que não foi encontrada
+# tr: Byte ångrat: spåret blev igen det som inte hittades
+t-14dee109 = Byte ångrat: spåret blev igen det som inte hittades
+
+# pt: Uma lista inteligente escolhe as faixas pelas regras: não há entrada para trocar.
+# tr: En smart spellista väljer spår efter regler: det finns ingen post att byta.
+t-0b4f7c64 = En smart spellista väljer spår efter regler: det finns ingen post att byta.
+
+# pt: a raiz
+# tr: roten
+t-54b7717e = roten
+
+# pt: {a0} (cópia)
+# tr: {a0} (kopia)
+t-6d56d814 = { $a0 } (kopia)
+
+# pt: {a0} em “{nome}”{extra}
+# tr: {a0} i ”{nome}”{extra}
+t-b93d84fa = { $a0 } i ”{ $nome }”{ $extra }
+
+# pt: {a0} fora da playlist
+# tr: {a0} borttagna från spellistan
+t-16b26f47 = { $a0 } borttagna från spellistan
+
+# pt: {a0} para escolher
+# tr: {a0} att välja på
+t-b7799225 = { $a0 } att välja på
+
+# pt: {a0} repetidas saíram; ficou a mais antiga de cada
+# tr: {a0} dubbletter togs bort; den äldsta av varje behölls
+t-a9a76f23 = { $a0 } dubbletter togs bort; den äldsta av varje behölls
+
+# pt: {a0} sem par
+# tr: {a0} utan match
+t-7caef5be = { $a0 } utan match
+
+# pt: {a0} trocadas por uma cópia da coleção
+# tr: {a0} bytta mot en kopia från samlingen
+t-2c965b5b = { $a0 } bytta mot en kopia från samlingen
+
+# pt: {a0} trocas desfeitas
+# tr: {a0} byten ångrade
+t-af668d46 = { $a0 } byten ångrade
+
+# pt: “{a0}” importada: {a1}
+# tr: ”{a0}” importerades: {a1}
+t-005c9c44 = ”{ $a0 }” importerades: { $a1 }
+
+# pt: “{nome}” criada
+# tr: ”{nome}” skapades
+t-95cd5809 = ”{ $nome }” skapades
 
 # pt: A pasta que o plugin procura lá dentro, um nível só; {marca} vira a versão.
 # tr: Mappen som pluginet letar efter inuti, bara en nivå; {marca} blir versionen.
@@ -12589,6 +12513,10 @@ t-c5814c7d = Hur många begäranden tilläggen laddar ner samtidigt
 # tr: Regler
 t-752ec18d = Regler
 
+# pt: Remover
+# tr: Ta bort
+t-66a25ebd = Ta bort
+
 # pt: Sem subpasta: a variável recebe a pasta do pacote
 # tr: Ingen undermapp: variabeln får paketets mapp
 t-3b31d64a = Ingen undermapp: variabeln får paketets mapp
@@ -12657,41 +12585,129 @@ t-85dc7d82 = appens regel
 # tr: din regel
 t-8587a753 = din regel
 
-# pt: Baixar todas as que faltam ({a0})
-# tr: Hämta alla som saknas ({a0})
-t-4b8b7e89 = Hämta alla som saknas ({ $a0 })
+# pt: Dados das músicas
+# tr: Låtdata
+t-322232c7 = Låtdata
 
-# pt: Baixar “{titulo}”
-# tr: Hämta ”{titulo}”
-t-5c98c22c = Hämta ”{ $titulo }”
+# pt: Ele baixa músicas dos sites que declara.
+# tr: Det laddar ner musik från sidorna det uppger.
+t-ab6a51e0 = Det laddar ner musik från sidorna det uppger.
 
-# pt: Mais tocadas
-# tr: Mest spelade
-t-cd4950e0 = Mest spelade
+# pt: Ele diz em que outros lugares está a música de um link.
+# tr: Det talar om var mer musiken i en länk finns.
+t-0c9589e2 = Det talar om var mer musiken i en länk finns.
 
-# pt: NÃO BAIXADA
-# tr: INTE HÄMTAD
-t-f706e450 = INTE HÄMTAD
+# pt: Ele precisa do navegador dos plugins, que você escolhe nesta mesma tela.
+# tr: Det behöver webbläsaren för tillägg, som du väljer på samma skärm.
+t-f7ff214b = Det behöver webbläsaren för tillägg, som du väljer på samma skärm.
 
-# pt: PEDIDA
-# tr: BEGÄRD
-t-61be62d6 = BEGÄRD
+# pt: Ele procura dados das músicas.
+# tr: Det söker låtdata.
+t-3bc1d9f5 = Det söker låtdata.
 
-# pt: Pedindo {a0} de {a1}
-# tr: Begär {a0} av {a1}
-t-65d374bc = Begär { $a0 } av { $a1 }
+# pt: Ele procura letras.
+# tr: Det söker låttexter.
+t-18b4134c = Det söker låttexter.
 
-# pt: Pelas suas reproduções
-# tr: Från dina uppspelningar
-t-49838afb = Från dina uppspelningar
+# pt: Ficam de fora: {s}
+# tr: Utelämnade: {s}
+t-11ae3bb3 = Utelämnade: { $s }
 
-# pt: Pelo ListenBrainz e pelas suas reproduções
-# tr: Från ListenBrainz och dina uppspelningar
-t-8ead9a5f = Från ListenBrainz och dina uppspelningar
+# pt: Fora do ar agora: {m}
+# tr: Nere just nu: {m}
+t-2cbaca20 = Nere just nu: { $m }
 
-# pt: Procurando as mais ouvidas…
-# tr: Letar efter de mest lyssnade…
-t-4c0ebb5f = Letar efter de mest lyssnade…
+# pt: Funcionando agora
+# tr: Fungerar just nu
+t-40b9c0d9 = Fungerar just nu
+
+# pt: Funcionando agora: {s}
+# tr: Fungerar just nu: {s}
+t-02df449c = Fungerar just nu: { $s }
+
+# pt: Instalar {nome}?
+# tr: Installera {nome}?
+t-52d090bf = Installera { $nome }?
+
+# pt: Links
+# tr: Länkar
+t-9202088e = Länkar
+
+# pt: Nenhum serviço funcionando agora
+# tr: Ingen tjänst fungerar just nu
+t-f533b240 = Ingen tjänst fungerar just nu
+
+# pt: Novidades: {n}
+# tr: Nytt: {n}
+t-68a679ce = Nytt: { $n }
+
+# pt: Não deu para remover: {e}
+# tr: Kunde inte ta bort: {e}
+t-43647167 = Kunde inte ta bort: { $e }
+
+# pt: O pacote não trazia a ficha (browser.json), então o app montou uma. Programa escolhido: {p}. Depois de instalar, você pode trocar o programa e editar a ficha nesta tela.
+# tr: Paketet innehöll inget manifest (browser.json), så appen skapade ett. Valt program: {p}. Efter installationen kan du byta program och redigera manifestet på den här skärmen.
+t-73d59e81 = Paketet innehöll inget manifest (browser.json), så appen skapade ett. Valt program: { $p }. Efter installationen kan du byta program och redigera manifestet på den här skärmen.
+
+# pt: Os plugins que precisam dele deixam de abrir até você escolher outro.
+# tr: Tillägg som behöver den öppnas inte förrän du väljer en annan.
+t-246b1337 = Tillägg som behöver den öppnas inte förrän du väljer en annan.
+
+# pt: Precisa destes programas instalados: {p}
+# tr: Behöver dessa program installerade: {p}
+t-84e008b4 = Behöver dessa program installerade: { $p }
+
+# pt: Remover o navegador dos plugins?
+# tr: Ta bort webbläsaren för tillägg?
+t-037722e8 = Ta bort webbläsaren för tillägg?
+
+# pt: Sites que ele declara: {s}
+# tr: Sidor det uppger: {s}
+t-c8ebb11f = Sidor det uppger: { $s }
+
+# pt: São programas feitos por outras pessoas e rodam no seu computador com as suas permissões: instale só se você confia em quem fez cada um.
+# tr: Det här är program gjorda av andra som körs på din dator med dina behörigheter: installera dem bara om du litar på den som gjort dem.
+t-2d047098 = Det här är program gjorda av andra som körs på din dator med dina behörigheter: installera dem bara om du litar på den som gjort dem.
+
+# pt: Usar este
+# tr: Använd den här
+t-ed3ae28d = Använd den här
+
+# pt: Usar {nome} como navegador dos plugins?
+# tr: Använda {nome} som webbläsare för tillägg?
+t-e57ed2d3 = Använda { $nome } som webbläsare för tillägg?
+
+# pt: Versão {v}. Os plugins que precisam de um navegador passam a abrir este.
+# tr: Version {v}. Tillägg som behöver en webbläsare öppnar den här.
+t-576810c6 = Version { $v }. Tillägg som behöver en webbläsare öppnar den här.
+
+# pt: {nome} agora abre {p}
+# tr: {nome} öppnar nu {p}
+t-3126490e = { $nome } öppnar nu { $p }
+
+# pt: {nome} de volta
+# tr: {nome} är tillbaka
+t-2bb837eb = { $nome } är tillbaka
+
+# pt: {nome} instalado
+# tr: {nome} installerat
+t-792a934b = { $nome } installerat
+
+# pt: {nome} removido
+# tr: {nome} borttagen
+t-104a5843 = { $nome } borttagen
+
+# pt: {n} plugins instalados
+# tr: {n} tillägg installerade
+t-399695a3 = { $n } tillägg installerade
+
+# pt: É um programa e roda no seu computador com as suas permissões: use só se você confia em quem fez.
+# tr: Det är ett program som körs på din dator med dina behörigheter: använd det bara om du litar på den som gjort det.
+t-cb8ca839 = Det är ett program som körs på din dator med dina behörigheter: använd det bara om du litar på den som gjort det.
+
+# pt: É um programa feito por outra pessoa e roda no seu computador com as suas permissões: instale só se você confia em quem fez.
+# tr: Det är ett program gjort av någon annan och det körs på din dator med dina behörigheter: installera det bara om du litar på den som gjort det.
+t-2e99a0b2 = Det är ett program gjort av någon annan och det körs på din dator med dina behörigheter: installera det bara om du litar på den som gjort det.
 
 # pt: Abrir no navegador
 # tr: Öppna i webbläsaren
@@ -12773,6 +12789,22 @@ t-bb1317c2 = Använd och skriv till filen
 # tr: Se var mer en låt finns, efter namn eller länk.
 t-f40f2c1d = Se var mer en låt finns, efter namn eller länk.
 
+# pt: Desta playlist não sei ler as músicas. Servem as do Spotify e as do YouTube; de outros sites, cole o link de uma música ou de um álbum.
+# tr: Jag kan inte läsa låtarna i den här spellistan. Spotify- och YouTube-spellistor fungerar; för andra sajter, klistra in länken till en låt eller ett album.
+t-fd4a8629 = Jag kan inte läsa låtarna i den här spellistan. Spotify- och YouTube-spellistor fungerar; för andra sajter, klistra in länken till en låt eller ett album.
+
+# pt: Este link é de um álbum ou de uma playlist. Aqui vai o link de uma música só.
+# tr: Den här länken är till ett album eller en spellista. Klistra in länken till en enskild låt här.
+t-67c3eef5 = Den här länken är till ett album eller en spellista. Klistra in länken till en enskild låt här.
+
+# pt: Nome ou link
+# tr: Namn eller länk
+t-528e0e48 = Namn eller länk
+
+# pt: Pedido: acompanhe na Esteira
+# tr: Begärt: följ det i Pipeline
+t-fdea283c = Begärt: följ det i Pipeline
+
 # pt: A mais antiga; são iguais
 # tr: Den äldsta; de är identiska
 t-de581a39 = Den äldsta; de är identiska
@@ -12796,6 +12828,10 @@ t-83393d1e = På olika album
 # pt: Escolha a versão que fica. As outras vão para a lixeira do app, e tudo pode ser desfeito.
 # tr: Välj vilken version som ska vara kvar. De andra går till appens papperskorg, och allt kan ångras.
 t-4c30183c = Välj vilken version som ska vara kvar. De andra går till appens papperskorg, och allt kan ångras.
+
+# pt: Ficar com as sugeridas
+# tr: Behåll de föreslagna
+t-c056db7e = Behåll de föreslagna
 
 # pt: Ficar com esta
 # tr: Behåll den här
@@ -12921,6 +12957,102 @@ t-7180e34b = { $a0 } · { $a1 } extra · frigör { $a2 }
 # tr: Mest kompletta album
 t-a65061be = Mest kompletta album
 
+# pt: A coleção está vazia
+# tr: Samlingen är tom
+t-bff13d9d = Samlingen är tom
+
+# pt: A letra agora acende palavra por palavra
+# tr: Låttexten tänds nu ord för ord
+t-fcbb9c0d = Låttexten tänds nu ord för ord
+
+# pt: Achei o tempo das palavras, mas ele muda a hora das linhas: confira em Verificações
+# tr: Hittade ordens tider, men de flyttar raderna: se Kontroller
+t-a8a3e786 = Hittade ordens tider, men de flyttar raderna: se Kontroller
+
+# pt: Achei uma letra (sem tempos)
+# tr: Hittade en text (utan tidskoder)
+t-9a6ab870 = Hittade en text (utan tidskoder)
+
+# pt: Achei uma letra sincronizada
+# tr: Hittade en synkroniserad text
+t-50a754e7 = Hittade en synkroniserad text
+
+# pt: Coleção exportada: {a0}
+# tr: Samlingen exporterad: {a0}
+t-5cef719a = Samlingen exporterad: { $a0 }
+
+# pt: Desfeito: está como antes
+# tr: Ångrat: allt är som förut
+t-bf6e6215 = Ångrat: allt är som förut
+
+# pt: Esta faixa já tem letra sincronizada
+# tr: Det här spåret har redan en synkroniserad text
+t-9252cb58 = Det här spåret har redan en synkroniserad text
+
+# pt: Ficar com a sugerida em {a0}?
+# tr: Behålla den föreslagna för {a0}?
+t-98c1bc44 = Behålla den föreslagna för { $a0 }?
+
+# pt: Letra gravada no arquivo
+# tr: Låttexten skriven i filen
+t-a21a888f = Låttexten skriven i filen
+
+# pt: Nenhuma letra melhor nos plugins nem no LRCLIB
+# tr: Ingen bättre text i plugin eller på LRCLIB
+t-673e466d = Ingen bättre text i plugin eller på LRCLIB
+
+# pt: Não deu para desfazer tudo: {e}
+# tr: Det gick inte att ångra allt: {e}
+t-732ae1d5 = Det gick inte att ångra allt: { $e }
+
+# pt: Não deu para guardar: {e}
+# tr: Det gick inte att spara: {e}
+t-7335f9fb = Det gick inte att spara: { $e }
+
+# pt: Não há letra baixada para esta faixa
+# tr: Det finns ingen nedladdad låttext för spåret
+t-de535dca = Det finns ingen nedladdad låttext för spåret
+
+# pt: O grupo voltou para a lista
+# tr: Gruppen är tillbaka i listan
+t-3703cb28 = Gruppen är tillbaka i listan
+
+# pt: Procurando a letra…
+# tr: Söker efter texten…
+t-47deaabd = Söker efter texten…
+
+# pt: Procurando uma letra melhor…
+# tr: Söker efter en bättre text…
+t-32f05c5c = Söker efter en bättre text…
+
+# pt: ficou a versão {a0}, {a1} na lixeira do app
+# tr: behöll version {a0}, {a1} i appens papperskorg
+t-101f4543 = behöll version { $a0 }, { $a1 } i appens papperskorg
+
+# pt: guardado como “não são repetidas”
+# tr: sparat som ”inte dubbletter”
+t-1336fc19 = sparat som ”inte dubbletter”
+
+# pt: {a0} ({a1}) vão para a lixeira do app, que se esvazia em 30 dias. Notas, amei e playlists passam para a que fica. Dá para desfazer tudo de uma vez.
+# tr: {a0} ({a1}) går till appens papperskorg, som töms efter 30 dagar. Betyg, gillamarkeringar och spellistor flyttas till den som behålls. Du kan ångra allt på en gång.
+t-ffeb1c01 = { $a0 } ({ $a1 }) går till appens papperskorg, som töms efter 30 dagar. Betyg, gillamarkeringar och spellistor flyttas till den som behålls. Du kan ångra allt på en gång.
+
+# pt: {a0} resolvidas, {a1} continuam na lista. {e}
+# tr: {a0} lösta, {a1} finns kvar i listan. {e}
+t-9a393143 = { $a0 } lösta, { $a1 } finns kvar i listan. { $e }
+
+# pt: {a0} resolvidas, {a1} na lixeira do app
+# tr: {a0} lösta, {a1} i appens papperskorg
+t-c09bf3ff = { $a0 } lösta, { $a1 } i appens papperskorg
+
+# pt: {titulo}: nada foi tirado, {e}
+# tr: {titulo}: inget togs bort, {e}
+t-9d653f32 = { $titulo }: inget togs bort, { $e }
+
+# pt: {titulo}: não aparece mais como repetida
+# tr: {titulo}: visas inte längre som dubblett
+t-7301ab8a = { $titulo }: visas inte längre som dubblett
+
 # pt:  · falta 1
 # tr:  · 1 saknas
 t-13cb0ce3 = {""} · 1 saknas
@@ -13021,6 +13153,10 @@ t-f61f96b6 = Håll aktuell
 # tr: Ändrade utanför appen och ligger kvar som de är: {n}
 t-c02461e0 = Ändrade utanför appen och ligger kvar som de är: { $n }
 
+# pt: Na fila
+# tr: I kön
+t-2afae2f2 = I kön
+
 # pt: Não deu para conferir a pasta
 # tr: Det gick inte att kontrollera mappen
 t-e57e1ef2 = Det gick inte att kontrollera mappen
@@ -13116,6 +13252,10 @@ t-24749fe0 = { $n } av { $t }
 # pt: Última conversão {q}: {n}
 # tr: Senaste konvertering {q}: {n}
 t-53738f25 = Senaste konvertering { $q }: { $n }
+
+# pt: Conversão cancelada. O que já foi convertido fica na pasta
+# tr: Konverteringen avbröts. Det som redan konverterats ligger kvar i mappen
+t-2926151e = Konverteringen avbröts. Det som redan konverterats ligger kvar i mappen
 
 # pt:  · {a0} na fila
 # tr:  · {a0} i kö
@@ -13237,6 +13377,14 @@ t-6a385032 = På Last.fm-sidan som öppnades i webbläsaren, klicka på ”Yes, 
 # tr: Scrobbling och älskade på din profil
 t-06a431c4 = Scrobbling och älskade på din profil
 
+# pt: Segredo compartilhado
+# tr: Delad hemlighet
+t-3c7ff569 = Delad hemlighet
+
+# pt: Token do usuário
+# tr: Användartoken
+t-a58687e6 = Användartoken
+
 # pt: Tudo é opcional. O que vem da internet fica no banco do programa; nada é gravado nos seus arquivos.
 # tr: Allt är valfritt. Det som kommer från internet sparas i programmets databas; inget skrivs i dina filer.
 t-eb5b563e = Allt är valfritt. Det som kommer från internet sparas i programmets databas; inget skrivs i dina filer.
@@ -13292,6 +13440,982 @@ t-6c457ed6 = ”Lyssnar på” på din profil
 # pt: “Ouvindo” no seu perfil, pelo Discord aberto
 # tr: ”Lyssnar på” på din profil, via öppet Discord
 t-fbbb3aa1 = ”Lyssnar på” på din profil, via öppet Discord
+
+# pt: Cancelada. {r}
+# tr: Avbröts. {r}
+t-fc7363d1 = Avbröts. { $r }
+
+# pt: Cancelando…
+# tr: Avbryter…
+t-9461bb6f = Avbryter…
+
+# pt: Ligue as letras da internet ou instale um plugin de letra
+# tr: Slå på internettexter eller installera ett textplugin
+t-1c643108 = Slå på internettexter eller installera ett textplugin
+
+# pt: No LRCLIB (instale um plugin de letra para procurar nele antes)
+# tr: På LRCLIB (installera ett textplugin först för att söka där)
+t-9d9fb240 = På LRCLIB (installera ett textplugin först för att söka där)
+
+# pt: Parou sem internet ({e}). {r}
+# tr: Stoppades utan internet ({e}). {r}
+t-2b43257c = Stoppades utan internet ({ $e }). { $r }
+
+# pt: Plugins de letra primeiro, depois o LRCLIB
+# tr: Först textplugin, sedan LRCLIB
+t-0038ad16 = Först textplugin, sedan LRCLIB
+
+# pt: Procurando {a0} de {a1} · {a2}
+# tr: Söker {a0} av {a1} · {a2}
+t-758a7528 = Söker { $a0 } av { $a1 } · { $a2 }
+
+# pt: Procurar letras
+# tr: Sök texter
+t-35d86796 = Sök texter
+
+# pt: Só as que faltam
+# tr: Bara de som saknas
+t-75104d08 = Bara de som saknas
+
+# pt: Só os plugins de letra (a busca no LRCLIB está desligada)
+# tr: Bara textplugin (sökning på LRCLIB är av)
+t-cde97170 = Bara textplugin (sökning på LRCLIB är av)
+
+# pt: Todas as que podem melhorar
+# tr: Alla som kan bli bättre
+t-eb3d8eec = Alla som kan bli bättre
+
+# pt: {a0} ganharam palavra por palavra
+# tr: {a0} är nu ord för ord
+t-478b20b0 = { $a0 } är nu ord för ord
+
+# pt: {a0} já tinham
+# tr: {a0} hade redan
+t-bae2a1eb = { $a0 } hade redan
+
+# pt: {a0} para conferir em Verificações
+# tr: {a0} att granska i Kontroller
+t-37de2f2f = { $a0 } att granska i Kontroller
+
+# pt: {a0} sem letra melhor
+# tr: {a0} utan bättre text
+t-54920820 = { $a0 } utan bättre text
+
+# pt: {a0} sem tempos
+# tr: {a0} utan tidskoder
+t-c58e5307 = { $a0 } utan tidskoder
+
+# pt: {a0} sincronizadas novas
+# tr: {a0} nya synkroniserade
+t-5a56b9c9 = { $a0 } nya synkroniserade
+
+# pt: Última procura: {r}
+# tr: Senaste sökning: {r}
+t-011551c3 = Senaste sökning: { $r }
+
+# pt: A chave e o segredo têm 32 letras e números cada. Copie os dois da página da API.
+# tr: Nyckeln och hemligheten är 32 bokstäver och siffror var. Kopiera båda från API-sidan.
+t-6b1e62a9 = Nyckeln och hemligheten är 32 bokstäver och siffror var. Kopiera båda från API-sidan.
+
+# pt: Chave da API (32 letras e números)
+# tr: API-nyckel (32 bokstäver och siffror)
+t-d46d8182 = API-nyckel (32 bokstäver och siffror)
+
+# pt: Cole o token inteiro (fica em listenbrainz.org/settings).
+# tr: Klistra in hela token (finns på listenbrainz.org/settings).
+t-94e9ede1 = Klistra in hela token (finns på listenbrainz.org/settings).
+
+# pt: Conectado ao Last.fm como {u}
+# tr: Ansluten till Last.fm som {u}
+t-a53d6861 = Ansluten till Last.fm som { $u }
+
+# pt: Conectado ao ListenBrainz como {u}
+# tr: Ansluten till ListenBrainz som {u}
+t-8dab037d = Ansluten till ListenBrainz som { $u }
+
+# pt: Conferindo o token…
+# tr: Kontrollerar token…
+t-4b3109ca = Kontrollerar token…
+
+# pt: Discord ligado: aparece no perfil quando algo tocar
+# tr: Discord är på: det visas på din profil när något spelas
+t-79422e3b = Discord är på: det visas på din profil när något spelas
+
+# pt: Falando com o Last.fm…
+# tr: Pratar med Last.fm…
+t-0624c577 = Pratar med Last.fm…
+
+# pt: Ficha de {nome} salva
+# tr: Manifestet för {nome} sparades
+t-ac137605 = Manifestet för { $nome } sparades
+
+# pt: ID do aplicativo (só números)
+# tr: Program-ID (bara siffror)
+t-f2761a92 = Program-ID (bara siffror)
+
+# pt: Nome de usuário
+# tr: Användarnamn
+t-7b53efa6 = Användarnamn
+
+# pt: O ID do aplicativo tem de 17 a 20 números (Developer Portal → General Information).
+# tr: Program-ID:t har 17 till 20 siffror (Developer Portal → General Information).
+t-c99d61dc = Program-ID:t har 17 till 20 siffror (Developer Portal → General Information).
+
+# pt: O tempo para autorizar acabou. Clique em Continuar para tentar de novo.
+# tr: Tiden för att godkänna gick ut. Klicka på Fortsätt för att försöka igen.
+t-315dc12c = Tiden för att godkänna gick ut. Klicka på Fortsätt för att försöka igen.
+
+# pt: Saiu do Last.fm. As escutas não vão mais para lá.
+# tr: Utloggad från Last.fm. Lyssningar skickas inte längre dit.
+t-bb952003 = Utloggad från Last.fm. Lyssningar skickas inte längre dit.
+
+# pt: Saiu do ListenBrainz. As escutas não vão mais para lá.
+# tr: Utloggad från ListenBrainz. Lyssningar skickas inte längre dit.
+t-951b1011 = Utloggad från ListenBrainz. Lyssningar skickas inte längre dit.
+
+# pt: Senha
+# tr: Lösenord
+t-9bb5410e = Lösenord
+
+# pt: $a - $t
+# tr: $a - $t
+t-d96972f7 = $a - $t
+
+# pt: *.exe, *.msi, desktop.ini
+# tr: *.exe, *.msi, desktop.ini
+t-f15d32e6 = {""}*.exe, *.msi, desktop.ini
+
+# pt: A imagem passa de 4 MB; escolha uma menor.
+# tr: Bilden är över 4 MB; välj en mindre.
+t-286143e0 = Bilden är över 4 MB; välj en mindre.
+
+# pt: A pasta não pode ficar vazia
+# tr: Mappen får inte vara tom
+t-9c3b57e4 = Mappen får inte vara tom
+
+# pt: A porta do servidor vai de 1 a 65535
+# tr: Serverporten går från 1 till 65535
+t-299cd028 = Serverporten går från 1 till 65535
+
+# pt: Comando ($ é a pasta)
+# tr: Kommando ($ är mappen)
+t-1cdd5777 = Kommando ($ är mappen)
+
+# pt: Comando ($ é o arquivo)
+# tr: Kommando ($ är filen)
+t-ff2482f1 = Kommando ($ är filen)
+
+# pt: Códigos de duas letras: XX, YY
+# tr: Koder med två bokstäver: XX, YY
+t-e20e7d8d = Koder med två bokstäver: XX, YY
+
+# pt: Escreva IPs (IPv4), separados por vírgula; * vale qualquer número
+# tr: Skriv IP-adresser (IPv4), avgränsade med kommatecken; * matchar vilket tal som helst
+t-d89411d7 = Skriv IP-adresser (IPv4), avgränsade med kommatecken; * matchar vilket tal som helst
+
+# pt: Escreva o endereço do servidor, por exemplo server.slsknet.org:2242
+# tr: Skriv serverns adress, till exempel server.slsknet.org:2242
+t-01a1177e = Skriv serverns adress, till exempel server.slsknet.org:2242
+
+# pt: Escreva um IP deste computador (ou deixe vazio)
+# tr: Skriv en IP-adress för den här datorn (eller lämna tomt)
+t-8e64c273 = Skriv en IP-adress för den här datorn (eller lämna tomt)
+
+# pt: Escreva uma porta ou uma faixa entre 1024 e 65535, por exemplo 2234-2239
+# tr: Skriv en port eller ett intervall mellan 1024 och 65535, till exempel 2234-2239
+t-c34212e2 = Skriv en port eller ett intervall mellan 1024 och 65535, till exempel 2234-2239
+
+# pt: Ex.: *.cue, Thumbs.db, Rascunhos\\
+# tr: T.ex.: *.cue, Thumbs.db, Utkast\\
+t-35e47e68 = T.ex.: *.cue, Thumbs.db, Utkast\
+
+# pt: Ex.: 198.51.100.*
+# tr: T.ex.: 198.51.100.*
+t-9c12bebf = T.ex.: 198.51.100.*
+
+# pt: Ex.: 203.0.113.7
+# tr: T.ex.: 203.0.113.7
+t-d3a291af = T.ex.: 203.0.113.7
+
+# pt: Ex.: 2234-2239
+# tr: T.ex.: 2234-2239
+t-4d5f0b1a = T.ex.: 2234-2239
+
+# pt: Ex.: Estou longe, respondo depois
+# tr: T.ex.: Jag är borta, svarar senare
+t-c4d1c703 = T.ex.: Jag är borta, svarar senare
+
+# pt: Imagem do perfil
+# tr: Profilbild
+t-23e7102c = Profilbild
+
+# pt: Motivo mostrado a quem está banido
+# tr: Orsak som visas för bannade
+t-32f356de = Orsak som visas för bannade
+
+# pt: Motivo mostrado a quem está num país bloqueado
+# tr: Orsak som visas för den som befinner sig i ett blockerat land
+t-53e5e3f3 = Orsak som visas för den som befinner sig i ett blockerat land
+
+# pt: Não deu para ler a imagem: {e}
+# tr: Det gick inte att läsa bilden: {e}
+t-bb5c8fcd = Det gick inte att läsa bilden: { $e }
+
+# pt: Pasta do que mandam para você
+# tr: Mapp för det andra skickar till dig
+t-5e9a6045 = Mapp för det andra skickar till dig
+
+# pt: Pasta dos arquivos pela metade
+# tr: Mapp för halvfärdiga filer
+t-fc8f8b2c = Mapp för halvfärdiga filer
+
+# pt: Quem é você, o que coleciona…
+# tr: Vem du är, vad du samlar på…
+t-8df10133 = Vem du är, vad du samlar på…
+
+# pt: Vazio: automático
+# tr: Tomt: automatiskt
+t-c3a91c4f = Tomt: automatiskt
+
+# pt: jazz, coltrane, vinil
+# tr: jazz, coltrane, vinyl
+t-ab4a9092 = jazz, coltrane, vinyl
+
+# pt: {nome} está ignorado: mensagens e buscas dele somem
+# tr: {nome} ignoreras: deras meddelanden och sökningar försvinner
+t-fe846a23 = { $nome } ignoreras: deras meddelanden och sökningar försvinner
+
+# pt: {nome} não baixa mais de você
+# tr: {nome} kan inte längre hämta från dig
+t-8119ec50 = { $nome } kan inte längre hämta från dig
+
+# pt: {nome} não está mais ignorado
+# tr: {nome} ignoreras inte längre
+t-86476e36 = { $nome } ignoreras inte längre
+
+# pt: {nome} pode baixar de novo
+# tr: {nome} kan hämta igen
+t-a42de8ee = { $nome } kan hämta igen
+
+# pt: 0 h
+# tr: 0 h
+t-ada3d32f = 0 h
+
+# pt: 1 h
+# tr: 1 h
+t-3f5aa514 = 1 h
+
+# pt: 10 GB
+# tr: 10 GB
+t-85c0aa89 = 10 GB
+
+# pt: 15 min
+# tr: 15 min
+t-f7ce4dcb = 15 min
+
+# pt: 150 KiB/s
+# tr: 150 KiB/s
+t-7a765bb5 = 150 KiB/s
+
+# pt: 18 h
+# tr: 18 h
+t-e29b4be4 = 18 h
+
+# pt: 2 GB
+# tr: 2 GB
+t-899e590e = 2 GB
+
+# pt: 2 MiB/s
+# tr: 2 MiB/s
+t-79a593cf = 2 MiB/s
+
+# pt: 25 KiB/s
+# tr: 25 KiB/s
+t-45f15bf0 = 25 KiB/s
+
+# pt: 30 min
+# tr: 30 min
+t-e1cd9076 = 30 min
+
+# pt: 5 min
+# tr: 5 min
+t-af91da8c = 5 min
+
+# pt: 50 GB
+# tr: 50 GB
+t-62c6f705 = 50 GB
+
+# pt: 50 KiB/s
+# tr: 50 KiB/s
+t-bdf292f0 = 50 KiB/s
+
+# pt: 500 KiB/s
+# tr: 500 KiB/s
+t-328f6ee0 = 500 KiB/s
+
+# pt: 500 MB
+# tr: 500 MB
+t-9980b9df = 500 MB
+
+# pt: Aceitar arquivos mandados
+# tr: Ta emot skickade filer
+t-538fa569 = Ta emot skickade filer
+
+# pt: Aceitar convites para salas privadas
+# tr: Godta inbjudningar till privata rum
+t-b84ef7f7 = Godta inbjudningar till privata rum
+
+# pt: Agora sairia: {a0}
+# tr: Nu skulle den skicka: {a0}
+t-6ebe4c6d = Nu skulle den skicka: { $a0 }
+
+# pt: Alguém pediu um arquivo seu
+# tr: Någon bad om en av dina filer
+t-c2790066 = Någon bad om en av dina filer
+
+# pt: Além do seu nome, estas palavras destacam a mensagem e avisam
+# tr: Förutom ditt namn markerar de här orden meddelandet och aviserar dig
+t-720e0f58 = Förutom ditt namn markerar de här orden meddelandet och aviserar dig
+
+# pt: Amigos
+# tr: Vänner
+t-0862836d = Vänner
+
+# pt: Amigos sem limite de velocidade
+# tr: Vänner utan hastighetsgräns
+t-f30cbda1 = Vänner utan hastighetsgräns
+
+# pt: Ao terminar um arquivo
+# tr: När en fil är klar
+t-fbe13036 = När en fil är klar
+
+# pt: Ao terminar uma pasta
+# tr: När en mapp är klar
+t-51a283cb = När en mapp är klar
+
+# pt: Aparece para quem abre o seu perfil. Enter ou sair do campo grava
+# tr: Visas för den som öppnar din profil. Enter eller att lämna fältet sparar
+t-f4fff26d = Visas för den som öppnar din profil. Enter eller att lämna fältet sparar
+
+# pt: Aparecem quando a busca está vazia
+# tr: De visas när sökningen är tom
+t-3f3e7c79 = De visas när sökningen är tom
+
+# pt: Arquivo baixado
+# tr: Fil hämtad
+t-18035256 = Fil hämtad
+
+# pt: Arquivos de fora dessa turma são recusados
+# tr: Filer från utanför den gruppen nekas
+t-5cf60df8 = Filer från utanför den gruppen nekas
+
+# pt: Arquivos novos aparecem para os outros sem você pedir
+# tr: Nya filer visas för andra utan att du behöver be om det
+t-76c2a1b0 = Nya filer visas för andra utan att du behöver be om det
+
+# pt: Arquivos que o dono só libera para amigos dele aparecem com um cadeado
+# tr: Filer som ägaren bara delar med sina vänner visas med ett hänglås
+t-b1744393 = Filer som ägaren bara delar med sina vänner visas med ett hänglås
+
+# pt: Arquivos que outras pessoas mandam para você
+# tr: Filer som andra skickar till dig
+t-5471f7cd = Filer som andra skickar till dig
+
+# pt: As que estavam abertas voltam no próximo login
+# tr: De som var öppna kommer tillbaka vid nästa inloggning
+t-e4a51c95 = De som var öppna kommer tillbaka vid nästa inloggning
+
+# pt: Ausente
+# tr: Borta
+t-cb238758 = Borta
+
+# pt: Ausente porque ficou parado; volta sozinho quando você mexer no app
+# tr: Borta för att den stod orörd; kommer tillbaka av sig själv när du rör appen
+t-c7cd717c = Borta för att den stod orörd; kommer tillbaka av sig själv när du rör appen
+
+# pt: Banda para novas vagas
+# tr: Bandbredd för nya platser
+t-f45fad58 = Bandbredd för nya platser
+
+# pt: Banido: não baixa de você
+# tr: Bannad: kan inte hämta från dig
+t-5d3e47c2 = Bannad: kan inte hämta från dig
+
+# pt: Banir
+# tr: Banna
+t-92d7eb7d = Banna
+
+# pt: Bloquear alguém
+# tr: Blockera någon
+t-2b065b3e = Blockera någon
+
+# pt: Bloquear países
+# tr: Blockera länder
+t-132bde82 = Blockera länder
+
+# pt: Busca
+# tr: Sökning
+t-316f413d = Sökning
+
+# pt: Buscas curtas demais
+# tr: För korta sökningar
+t-5e701d21 = För korta sökningar
+
+# pt: Buscas dos outros com menos letras que isto são ignoradas
+# tr: Andras sökningar med färre bokstäver än så här ignoreras
+t-82ea86ec = Andras sökningar med färre bokstäver än så här ignoreras
+
+# pt: Cada arquivo que termina
+# tr: Varje fil som blir klar
+t-13e6c824 = Varje fil som blir klar
+
+# pt: Cada download e envio terminado vira uma linha em transferencias.log
+# tr: Varje slutförd nedladdning och uppladdning blir en rad i transferencias.log
+t-ed650a36 = Varje slutförd nedladdning och uppladdning blir en rad i transferencias.log
+
+# pt: Confiáveis
+# tr: Betrodda
+t-a2372d8b = Betrodda
+
+# pt: Contagem
+# tr: Antal
+t-30d91d1b = Antal
+
+# pt: Contando desde que o Soulseek foi ligado aqui
+# tr: Räknat sedan Soulseek slogs på här
+t-bd77ea8f = Räknat sedan Soulseek slogs på här
+
+# pt: Conversas
+# tr: Chattar
+t-d2f7cdc5 = Chattar
+
+# pt: Códigos ISO de duas letras, separados por vírgula
+# tr: ISO-koder med två bokstäver, avgränsade med kommatecken
+t-db2a844e = ISO-koder med två bokstäver, avgränsade med kommatecken
+
+# pt: De quantos começaram, e o tamanho
+# tr: Av hur många som startade, och storleken
+t-b24322e0 = Av hur många som startade, och storleken
+
+# pt: Deixar de ignorar
+# tr: Sluta ignorera
+t-f55dea07 = Sluta ignorera
+
+# pt: Depois de um tempo sem mexer no Audiophile
+# tr: Efter en tid utan att du rört Audiophile
+t-ab2e7392 = Efter en tid utan att du rört Audiophile
+
+# pt: Depois disso, os que chegam são descartados
+# tr: Efter det kasseras de som kommer
+t-71988370 = Efter det kasseras de som kommer
+
+# pt: Desbanir
+# tr: Häv bannlysning
+t-dab86653 = Häv bannlysning
+
+# pt: Descrição
+# tr: Beskrivning
+t-caf53706 = Beskrivning
+
+# pt: Desligado, cada pessoa recebe um arquivo por vez, em rodízio (mais justo)
+# tr: Av: varje person får en fil i taget, i tur och ordning (rättvisare)
+t-4ea8a2e3 = Av: varje person får en fil i taget, i tur och ordning (rättvisare)
+
+# pt: Desligado, convites são recusados sem aviso
+# tr: Av: inbjudningar nekas utan avisering
+t-d023da14 = Av: inbjudningar nekas utan avisering
+
+# pt: Dizer o motivo a quem está banido
+# tr: Berätta orsaken för bannade
+t-18169970 = Berätta orsaken för bannade
+
+# pt: Downloads concluídos
+# tr: Slutförda nedladdningar
+t-4df69c76 = Slutförda nedladdningar
+
+# pt: Downloads no limite alternativo
+# tr: Nedladdningar med alternativ gräns
+t-abd817a8 = Nedladdningar med alternativ gräns
+
+# pt: Em inglês chega a mais gente
+# tr: På engelska når den fler
+t-468a7fd3 = På engelska når den fler
+
+# pt: Em vez de um número fixo, abre vagas enquanto o envio total estiver abaixo do valor
+# tr: I stället för ett fast tal öppnas platser så länge den totala uppladdningen ligger under värdet
+t-cf71fd43 = I stället för ett fast tal öppnas platser så länge den totala uppladdningen ligger under värdet
+
+# pt: Endereço e porta. Vale na próxima conexão
+# tr: Adress och port. Gäller vid nästa anslutning
+t-3f73580c = Adress och port. Gäller vid nästa anslutning
+
+# pt: Envio total abaixo disto abre mais uma vaga
+# tr: Total uppladdning under det här öppnar en plats till
+t-1a5bddd3 = Total uppladdning under det här öppnar en plats till
+
+# pt: Envios concluídos
+# tr: Slutförda uppladdningar
+t-cf9ba9b1 = Slutförda uppladdningar
+
+# pt: Envios no limite alternativo
+# tr: Uppladdningar med alternativ gräns
+t-409b4773 = Uppladdningar med alternativ gräns
+
+# pt: Esconder
+# tr: Dölj
+t-90fbea62 = Dölj
+
+# pt: Escreva /np numa conversa. $t título, $a artista, $b álbum, $y ano, $l duração
+# tr: Skriv /np i en chatt. $t titel, $a artist, $b album, $y år, $l längd
+t-cb31a5d2 = Skriv /np i en chatt. $t titel, $a artist, $b album, $y år, $l längd
+
+# pt: Explicar o bloqueio por país
+# tr: Förklara landsblockeringen
+t-5144e4bf = Förklara landsblockeringen
+
+# pt: Ficar ausente sozinho
+# tr: Bli borta automatiskt
+t-1960b5e3 = Bli borta automatiskt
+
+# pt: Fila em ordem de chegada
+# tr: Kö i ankomstordning
+t-b9b046c0 = Kö i ankomstordning
+
+# pt: Fila por pessoa: arquivos
+# tr: Kö per person: filer
+t-e0404bd1 = Kö per person: filer
+
+# pt: Fila por pessoa: tamanho
+# tr: Kö per person: storlek
+t-9194478f = Kö per person: storlek
+
+# pt: Fora dessa turma, os pedidos são recusados com um aviso
+# tr: Utanför den gruppen nekas begäranden med ett meddelande
+t-5270c870 = Utanför den gruppen nekas begäranden med ett meddelande
+
+# pt: Gravar (Enter)
+# tr: Spara (Enter)
+t-64da1301 = Spara (Enter)
+
+# pt: Guardar as buscas recentes
+# tr: Spara senaste sökningar
+t-03f16e45 = Spara senaste sökningar
+
+# pt: Guardar as conversas privadas
+# tr: Spara privata chattar
+t-7404324b = Spara privata chattar
+
+# pt: Guardar as salas
+# tr: Spara rum
+t-4e3bc08f = Spara rum
+
+# pt: Histórico ao abrir uma conversa
+# tr: Historik när en chatt öppnas
+t-9a43d676 = Historik när en chatt öppnas
+
+# pt: Histórico ao abrir uma sala
+# tr: Historik när ett rum öppnas
+t-095d8890 = Historik när ett rum öppnas
+
+# pt: Hora da leitura
+# tr: Lästid
+t-37fd1b20 = Lästid
+
+# pt: IP local
+# tr: Lokal IP
+t-59f1621f = Lokal IP
+
+# pt: IPs bloqueados
+# tr: Blockerade IP-adresser
+t-766af978 = Blockerade IP-adresser
+
+# pt: IPs ignorados
+# tr: Ignorerade IP-adresser
+t-fe484529 = Ignorerade IP-adresser
+
+# pt: Ignorado: mensagens e buscas somem
+# tr: Ignorerad: meddelanden och sökningar försvinner
+t-116b2d1c = Ignorerad: meddelanden och sökningar försvinner
+
+# pt: Ignorar
+# tr: Ignorera
+t-39810ce7 = Ignorera
+
+# pt: Ignorar some com mensagens e buscas da pessoa; banir impede que ela baixe de você
+# tr: Att ignorera döljer personens meddelanden och sökningar; att banna hindrar personen från att hämta från dig
+t-7ea04914 = Att ignorera döljer personens meddelanden och sökningar; att banna hindrar personen från att hämta från dig
+
+# pt: Imagem
+# tr: Bild
+t-25ec69d5 = Bild
+
+# pt: KiB/s, somando todos os downloads
+# tr: KiB/s, summan av alla nedladdningar
+t-71a10e7a = KiB/s, summan av alla nedladdningar
+
+# pt: KiB/s, somando todos os envios
+# tr: KiB/s, summan av alla uppladdningar
+t-7424dadd = KiB/s, summan av alla uppladdningar
+
+# pt: Ler as pastas todo dia
+# tr: Läs mapparna varje dag
+t-2329f1e6 = Läs mapparna varje dag
+
+# pt: Limite por envio
+# tr: Gräns per uppladdning
+t-17756815 = Gräns per uppladdning
+
+# pt: Linhas lidas do arquivo
+# tr: Rader som lästs från filen
+t-81d2a6f1 = Rader som lästs från filen
+
+# pt: Mandada uma vez para cada pessoa que escrever enquanto você está ausente (vazio: nenhuma)
+# tr: Skickas en gång till varje person som skriver medan du är borta (tomt: inget)
+t-8bf8535c = Skickas en gång till varje person som skriver medan du är borta (tomt: inget)
+
+# pt: Mandado a quem tenta baixar
+# tr: Skickas till den som försöker hämta
+t-4bed3671 = Skickas till den som försöker hämta
+
+# pt: Mensagem privada
+# tr: Privat meddelande
+t-33b0d6d1 = Privat meddelande
+
+# pt: Mensagens e buscas destes IPs não chegam
+# tr: Meddelanden och sökningar från de här IP-adresserna kommer inte fram
+t-9842d302 = Meddelanden och sökningar från de här IP-adresserna kommer inte fram
+
+# pt: Mesmo com o aviso de mensagem desligado
+# tr: Även när meddelandeavisering är av
+t-8fe87518 = Även när meddelandeavisering är av
+
+# pt: Mostrar resultados privados
+# tr: Visa privata resultat
+t-fd3e6e93 = Visa privata resultat
+
+# pt: Motivo
+# tr: Orsak
+t-8a089ae5 = Orsak
+
+# pt: Motivo do bloqueio por país
+# tr: Orsak till landsblockeringen
+t-93e49f1b = Orsak till landsblockeringen
+
+# pt: Máximo de arquivos por resposta a uma busca dos outros
+# tr: Högsta antal filer per svar på andras sökningar
+t-6342f190 = Högsta antal filer per svar på andras sökningar
+
+# pt: Nenhum padrão ainda: ligue os filtros em Downloads e escreva os padrões
+# tr: Inga mönster ännu: slå på filtren i Nedladdningar och skriv mönstren
+t-9d321dec = Inga mönster ännu: slå på filtren i Nedladdningar och skriv mönstren
+
+# pt: Nenhuma conexão com estes IPs
+# tr: Ingen anslutning med de här IP-adresserna
+t-d29cd4e6 = Ingen anslutning med de här IP-adresserna
+
+# pt: Nenhuma. PNG, JPG, GIF ou WebP de até 4 MB
+# tr: Ingen. PNG, JPG, GIF eller WebP upp till 4 MB
+t-b3b4e3e0 = Ingen. PNG, JPG, GIF eller WebP upp till 4 MB
+
+# pt: Ninguém
+# tr: Ingen
+t-5f16dcb5 = Ingen
+
+# pt: No horário do computador
+# tr: I datorns tid
+t-7e3129d6 = I datorns tid
+
+# pt: Num arquivo por pessoa, na pasta de dados (o formato do Nicotine+)
+# tr: I en fil per person, i datamappen (Nicotine+-formatet)
+t-bff69567 = I en fil per person, i datamappen (Nicotine+-formatet)
+
+# pt: Num arquivo por sala
+# tr: I en fil per rum
+t-03001780 = I en fil per rum
+
+# pt: Não baixar certos arquivos
+# tr: Hämta inte vissa filer
+t-7e7358ff = Hämta inte vissa filer
+
+# pt: Não compartilhar
+# tr: Dela inte
+t-169febec = Dela inte
+
+# pt: O limite de envio não vale para eles
+# tr: Uppladdningsgränsen gäller inte dem
+t-645b84d6 = Uppladdningsgränsen gäller inte dem
+
+# pt: O limite vale para cada envio, não para a soma deles
+# tr: Gränsen gäller varje uppladdning, inte deras summa
+t-13888167 = Gränsen gäller varje uppladdning, inte deras summa
+
+# pt: O mesmo, com $ sendo a pasta
+# tr: Samma, där $ är mappen
+t-edb64a21 = Samma, där $ är mappen
+
+# pt: O total que uma pessoa pode deixar esperando
+# tr: Det totala antal en person kan låta vänta
+t-4d60094b = Det totala antal en person kan låta vänta
+
+# pt: Onde os downloads ficam enquanto não terminam
+# tr: Var nedladdningar ligger tills de är klara
+t-66fd9d6d = Var nedladdningar ligger tills de är klara
+
+# pt: Opções avançadas
+# tr: Avancerade alternativ
+t-6cec3dc3 = Avancerade alternativ
+
+# pt: Os avisos abaixo tocam um sino com o Soulseek ou a Comunidade na frente e a música parada
+# tr: Aviseringarna nedan ringer med en klocka när Soulseek eller Community är i förgrunden och musiken är stoppad
+t-36b08b4a = Aviseringarna nedan ringer med en klocka när Soulseek eller Community är i förgrunden och musiken är stoppad
+
+# pt: Os outros veem que você saiu; mensagens recebem a resposta automática
+# tr: Andra ser att du är borta; meddelanden får det automatiska svaret
+t-2951e1aa = Andra ser att du är borta; meddelanden får det automatiska svaret
+
+# pt: Ou uma palavra vigiada
+# tr: Eller ett bevakat ord
+t-c169e4cc = Eller ett bevakat ord
+
+# pt: Outros podem mandar arquivos direto para a pasta de recebidos
+# tr: Andra kan skicka filer direkt till mappen för mottagna
+t-523ea5d3 = Andra kan skicka filer direkt till mappen för mottagna
+
+# pt: Padrões
+# tr: Mönster
+t-55542a28 = Mönster
+
+# pt: Padrões do filtro de download
+# tr: Mönster för nedladdningsfiltret
+t-8f1f7d8c = Mönster för nedladdningsfiltret
+
+# pt: Palavras vigiadas
+# tr: Bevakade ord
+t-c02b26d7 = Bevakade ord
+
+# pt: Para quem tem mais de uma rede (VPN, cabo e Wi-Fi). Vazio: o Windows escolhe
+# tr: För den som har mer än ett nätverk (VPN, kabel och Wi-Fi). Tomt: Windows väljer
+t-48487750 = För den som har mer än ett nätverk (VPN, kabel och Wi-Fi). Tomt: Windows väljer
+
+# pt: Pasta baixada
+# tr: Mapp hämtad
+t-eb585d1c = Mapp hämtad
+
+# pt: Pasta dos incompletos
+# tr: Mapp för ofullständiga
+t-e8b6d1a1 = Mapp för ofullständiga
+
+# pt: Pasta dos recebidos
+# tr: Mapp för mottagna
+t-cf91974c = Mapp för mottagna
+
+# pt: Pastas inteiras chegam sem o que casar com os padrões abaixo
+# tr: Hela mappar kommer utan det som matchar mönstren nedan
+t-dc5f17b6 = Hela mappar kommer utan det som matchar mönstren nedan
+
+# pt: Países
+# tr: Länder
+t-fee89a43 = Länder
+
+# pt: Pedidos acima disto são recusados (amigos não têm limite)
+# tr: Begäranden över det här nekas (vänner har ingen gräns)
+t-bbddcabc = Begäranden över det här nekas (vänner har ingen gräns)
+
+# pt: Perfil
+# tr: Profil
+t-f48bbe83 = Profil
+
+# pt: Pessoas bloqueadas
+# tr: Blockerade personer
+t-70f98b86 = Blockerade personer
+
+# pt: Pode ser muita coisa em salas cheias
+# tr: Det kan bli mycket i välbesökta rum
+t-3f3e07a1 = Det kan bli mycket i välbesökta rum
+
+# pt: Portas de escuta
+# tr: Lyssningsportar
+t-1af63008 = Lyssningsportar
+
+# pt: Quando a janela não está na frente; clicar na notificação abre a conversa
+# tr: När fönstret inte är i förgrunden; ett klick på aviseringen öppnar chatten
+t-da9f8dab = När fönstret inte är i förgrunden; ett klick på aviseringen öppnar chatten
+
+# pt: Quando a pasta inteira termina
+# tr: När hela mappen är klar
+t-5c38e567 = När hela mappen är klar
+
+# pt: Quando você não está olhando a conversa
+# tr: När du inte tittar på chatten
+t-6a711b46 = När du inte tittar på chatten
+
+# pt: Quem está num país bloqueado recebe o motivo abaixo
+# tr: Den som befinner sig i ett blockerat land får orsaken nedan
+t-766b079c = Den som befinner sig i ett blockerat land får orsaken nedan
+
+# pt: Quem pode baixar de você
+# tr: Vem som kan hämta från dig
+t-27429782 = Vem som kan hämta från dig
+
+# pt: Quem pode mandar
+# tr: Vem som kan skicka
+t-4f3cc06c = Vem som kan skicka
+
+# pt: Quem se conecta de um país da lista é tratado como banido (pelo IP)
+# tr: Den som ansluter från ett land i listan behandlas som bannad (via IP)
+t-364e9665 = Den som ansluter från ett land i listan behandlas som bannad (via IP)
+
+# pt: Reabrir as conversas privadas
+# tr: Öppna privata chattar igen
+t-54e90602 = Öppna privata chattar igen
+
+# pt: Rede, pastas internas, listas de IPs e limites alternativos. Quase ninguém precisa mexer aqui.
+# tr: Nätverk, interna mappar, IP-listor och alternativa gränser. Nästan ingen behöver röra det här.
+t-aba9c9df = Nätverk, interna mappar, IP-listor och alternativa gränser. Nästan ingen behöver röra det här.
+
+# pt: Registrar transferências
+# tr: Logga överföringar
+t-3e81d474 = Logga överföringar
+
+# pt: Resposta automática
+# tr: Automatiskt svar
+t-a46cca7f = Automatiskt svar
+
+# pt: Resultados guardados por busca
+# tr: Sparade resultat per sökning
+t-266285ba = Sparade resultat per sökning
+
+# pt: Resultados novos para um item guardado
+# tr: Nya resultat för en sparad post
+t-1d9c300e = Nya resultat för en sparad post
+
+# pt: Resultados que você manda
+# tr: Resultat du skickar
+t-e809f478 = Resultat du skickar
+
+# pt: Roda este programa; $ vira o caminho do arquivo. Sem shell: só o programa e os argumentos
+# tr: Kör det här programmet; $ blir filens sökväg. Utan shell: bara programmet och dess argument
+t-a6d4c5e2 = Kör det här programmet; $ blir filens sökväg. Utan shell: bara programmet och dess argument
+
+# pt: Senão, o pedido só é recusado
+# tr: Annars nekas begäran bara
+t-7d2e9f91 = Annars nekas begäran bara
+
+# pt: Separadas por vírgula; palavra inteira, sem diferença de maiúsculas
+# tr: Avgränsade med kommatecken; helt ord, skiftlägesokänsligt
+t-a693d298 = Avgränsade med kommatecken; helt ord, skiftlägesokänsligt
+
+# pt: Separados por vírgula; * casa qualquer coisa
+# tr: Avgränsade med kommatecken; * matchar vad som helst
+t-d7f55ee7 = Avgränsade med kommatecken; * matchar vad som helst
+
+# pt: Servidor
+# tr: Server
+t-d97bf521 = Server
+
+# pt: Seu nome numa mensagem privada
+# tr: Ditt namn i ett privat meddelande
+t-e88739d8 = Ditt namn i ett privat meddelande
+
+# pt: Seu nome numa sala
+# tr: Ditt namn i ett rum
+t-6bae180f = Ditt namn i ett rum
+
+# pt: Som nos avisos
+# tr: Ljud vid aviseringar
+t-0ee51557 = Ljud vid aviseringar
+
+# pt: Só saem as músicas e o que acompanha o disco (letras, capas, encarte, .cue, .log). Aqui, os nomes que também ficam de fora; * e ? valem qualquer coisa, terminado em \\ é pasta. Vale na próxima leitura das pastas
+# tr: Bara musik och det som hör till albumet delas (låttexter, omslag, häfte, .cue, .log). Namn som lämnas utanför; * och ? matchar vad som helst, att sluta med \\ betyder mapp. Gäller vid nästa läsning av mapparna
+t-949c1c12 = Bara musik och det som hör till albumet delas (låttexter, omslag, häfte, .cue, .log). Namn som lämnas utanför; * och ? matchar vad som helst, att sluta med \ betyder mapp. Gäller vid nästa läsning av mapparna
+
+# pt: Também no Windows
+# tr: Även i Windows
+t-cf692d1a = Även i Windows
+
+# pt: Tirar a imagem
+# tr: Ta bort bilden
+t-0249de84 = Ta bort bilden
+
+# pt: Tocando agora (/np)
+# tr: Spelas nu (/np)
+t-2e565f85 = Spelas nu (/np)
+
+# pt: Toda mensagem de sala
+# tr: Varje rumsmeddelande
+t-2a78b290 = Varje rumsmeddelande
+
+# pt: Troca os limites de velocidade pelos de baixo, por exemplo enquanto você joga
+# tr: Byter hastighetsgränserna mot de nedan, till exempel medan du spelar spel
+t-6c13be5d = Byter hastighetsgränserna mot de nedan, till exempel medan du spelar spel
+
+# pt: Um envio novo entrou na fila
+# tr: En ny uppladdning hamnade i kön
+t-34026df8 = En ny uppladdning hamnade i kön
+
+# pt: Uma porta ou uma faixa; a primeira livre é usada. Vale na próxima conexão
+# tr: En port eller ett intervall; den första lediga används. Gäller vid nästa anslutning
+t-32aa4c0b = En port eller ett intervall; den första lediga används. Gäller vid nästa anslutning
+
+# pt: Usar o limite alternativo
+# tr: Använd den alternativa gränsen
+t-5f0f85f2 = Använd den alternativa gränsen
+
+# pt: Vagas pela banda
+# tr: Platser efter bandbredd
+t-e2633ac5 = Platser efter bandbredd
+
+# pt: Vazia. Guarde uma busca com a estrela para ela rodar sozinha
+# tr: Tom. Spara en sökning med stjärnan så körs den av sig själv
+t-2416e2c3 = Tom. Spara en sökning med stjärnan så körs den av sig själv
+
+# pt: Vigiar palavras
+# tr: Bevaka ord
+t-d41753a5 = Bevaka ord
+
+# pt: Wishlist encontrou algo
+# tr: Wishlist hittade något
+t-2ddd5114 = Wishlist hittade något
+
+# pt: Zeradas {a0}
+# tr: Nollställda {a0}
+t-dd91910a = Nollställda { $a0 }
+
+# pt: de {a0} · {a1}
+# tr: av {a0} · {a1}
+t-b05f42e6 = av { $a0 } · { $a1 }
+
+# pt: ignorar banir
+# tr: ignorera banna
+t-774603bd = ignorera banna
+
+# pt: item
+# tr: post
+t-9f3833e6 = post
+
+# pt: itens
+# tr: poster
+t-3276e860 = poster
+
+# pt: {a0}, um buscado a cada {intervalo} min
+# tr: {a0}, en söks var {intervalo}:e minut
+t-fd3014bf = { $a0 }, en söks var { $intervalo }:e minut
+
+# pt: {a0}; o intervalo chega do servidor ao conectar
+# tr: {a0}; intervallet kommer från servern vid anslutning
+t-c95c6b26 = { $a0 }; intervallet kommer från servern vid anslutning
+
+# pt: {ligados} de {a0} valendo; clique para ligar ou desligar sem apagar
+# tr: {ligados} av {a0} aktiva; klicka för att slå på eller av utan att ta bort
+t-c207ea4e = { $ligados } av { $a0 } aktiva; klicka för att slå på eller av utan att ta bort
+
+# pt: {nome} sumiu do disco; ninguém vê imagem até você escolher outra
+# tr: {nome} försvann från disken; ingen ser någon bild förrän du väljer en annan
+t-c8ce2986 = { $nome } försvann från disken; ingen ser någon bild förrän du väljer en annan
+
+# pt: {nome} · mandada a quem abre o seu perfil
+# tr: {nome} · skickas till den som öppnar din profil
+t-e4e34df8 = { $nome } · skickas till den som öppnar din profil
 
 # pt: "lado b"
 # tr: "b-sida"
@@ -13380,10 +14504,6 @@ t-b1bd2cad = Filer
 # pt: Arquivos compartilhados
 # tr: Delade filer
 t-c72906fb = Delade filer
-
-# pt: Ausente
-# tr: Borta
-t-cb238758 = Borta
 
 # pt: BUSCAS RECENTES
 # tr: SENASTE SÖKNINGAR
@@ -13509,10 +14629,6 @@ t-a20b526e = Kontrollerar spektrumet…
 # tr: Kontrollera nätverket
 t-1eb5bf12 = Kontrollera nätverket
 
-# pt: Confiáveis
-# tr: Betrodda
-t-a2372d8b = Betrodda
-
 # pt: Conta
 # tr: Konto
 t-011c7b44 = Konto
@@ -13537,13 +14653,13 @@ t-72546ccf = Skapa konto
 # tr: Skapa ett Soulseek-konto
 t-6159a515 = Skapa ett Soulseek-konto
 
-# pt: Deixar de ignorar
-# tr: Sluta ignorera
-t-f55dea07 = Sluta ignorera
+# pt: Desconectado
+# tr: Frånkopplad
+t-5f4bc3ab = Frånkopplad
 
-# pt: Desbanir
-# tr: Häv bannlysning
-t-dab86653 = Häv bannlysning
+# pt: Downloads
+# tr: Nedladdningar
+t-539307de = Nedladdningar
 
 # pt: Entra no Soulseek sozinho quando o Audiophile abre
 # tr: Loggar in på Soulseek av sig själv när Audiophile öppnas
@@ -13560,6 +14676,10 @@ t-605bc389 = Logga in på Soulseek
 # pt: Entre no Soulseek
 # tr: Logga in på Soulseek
 t-61dd763d = Logga in på Soulseek
+
+# pt: Envios
+# tr: Uppladdningar
+t-54073c91 = Uppladdningar
 
 # pt: Envios ao mesmo tempo
 # tr: Samtidiga uppladdningar
@@ -13628,6 +14748,10 @@ t-effff663 = Spara på wishlist: söks automatiskt då och då
 # pt: Guarde o que você procura e não acha: o app busca sozinho e avisa quando aparecer. A estrela numa busca aberta também guarda.
 # tr: Spara det du letar efter och inte hittar: appen söker själv och meddelar när det dyker upp. Stjärnan på en öppen sökning sparar den också.
 t-6cf9cfdf = Spara det du letar efter och inte hittar: appen söker själv och meddelar när det dyker upp. Stjärnan på en öppen sökning sparar den också.
+
+# pt: Ignorado
+# tr: Ignorerad
+t-2dfb5fda = Ignorerad
 
 # pt: Ignorado e banido
 # tr: Ignorerad och bannad
@@ -13781,6 +14905,10 @@ t-3b05b741 = Andra hittar dina filer när de söker
 # tr: Sluta dela
 t-d0cc202e = Sluta dela
 
+# pt: Pasta dos downloads
+# tr: Nedladdningsmapp
+t-d3ee09e7 = Nedladdningsmapp
+
 # pt: Pasta restrita: o usuário só libera para amigos; o pedido pode ser recusado.
 # tr: Begränsad mapp: användaren delar den bara med vänner; begäran kan nekas.
 t-d645488f = Begränsad mapp: användaren delar den bara med vänner; begäran kan nekas.
@@ -13792,6 +14920,10 @@ t-338941d5 = Mapp utan filer
 # pt: Pausadas: as suas buscas voltaram vazias depois de terem achado coisas, sinal de que o servidor está segurando as buscas desta conta. Elas voltam sozinhas quando uma busca sua achar algo.
 # tr: Pausade: dina sökningar kom tillbaka tomma efter att ha hittat saker tidigare, ett tecken på att servern håller tillbaka sökningarna för kontot. De återupptas av sig själva när någon av dina sökningar hittar något.
 t-44e15860 = Pausade: dina sökningar kom tillbaka tomma efter att ha hittat saker tidigare, ett tecken på att servern håller tillbaka sökningarna för kontot. De återupptas av sig själva när någon av dina sökningar hittar något.
+
+# pt: Pausado
+# tr: Pausad
+t-a865c690 = Pausad
 
 # pt: Pausar tudo
 # tr: Pausa allt
@@ -14113,693 +15245,453 @@ t-d19e3902 = { $fila } i kö
 # tr: {texto} · borta
 t-c123bd1f = { $texto } · borta
 
-# pt: 0 h
-# tr: 0 h
-t-ada3d32f = 0 h
-
-# pt: 1 h
-# tr: 1 h
-t-3f5aa514 = 1 h
-
-# pt: 10 GB
-# tr: 10 GB
-t-85c0aa89 = 10 GB
-
-# pt: 15 min
-# tr: 15 min
-t-f7ce4dcb = 15 min
-
-# pt: 150 KiB/s
-# tr: 150 KiB/s
-t-7a765bb5 = 150 KiB/s
-
-# pt: 18 h
-# tr: 18 h
-t-e29b4be4 = 18 h
-
-# pt: 2 GB
-# tr: 2 GB
-t-899e590e = 2 GB
-
-# pt: 2 MiB/s
-# tr: 2 MiB/s
-t-79a593cf = 2 MiB/s
-
-# pt: 25 KiB/s
-# tr: 25 KiB/s
-t-45f15bf0 = 25 KiB/s
-
-# pt: 30 min
-# tr: 30 min
-t-e1cd9076 = 30 min
-
-# pt: 5 min
-# tr: 5 min
-t-af91da8c = 5 min
-
-# pt: 50 GB
-# tr: 50 GB
-t-62c6f705 = 50 GB
-
-# pt: 50 KiB/s
-# tr: 50 KiB/s
-t-bdf292f0 = 50 KiB/s
-
-# pt: 500 KiB/s
-# tr: 500 KiB/s
-t-328f6ee0 = 500 KiB/s
-
-# pt: 500 MB
-# tr: 500 MB
-t-9980b9df = 500 MB
-
-# pt: Aceitar arquivos mandados
-# tr: Ta emot skickade filer
-t-538fa569 = Ta emot skickade filer
-
-# pt: Aceitar convites para salas privadas
-# tr: Godta inbjudningar till privata rum
-t-b84ef7f7 = Godta inbjudningar till privata rum
-
-# pt: Agora sairia: {a0}
-# tr: Nu skulle den skicka: {a0}
-t-6ebe4c6d = Nu skulle den skicka: { $a0 }
-
-# pt: Alguém pediu um arquivo seu
-# tr: Någon bad om en av dina filer
-t-c2790066 = Någon bad om en av dina filer
-
-# pt: Além do seu nome, estas palavras destacam a mensagem e avisam
-# tr: Förutom ditt namn markerar de här orden meddelandet och aviserar dig
-t-720e0f58 = Förutom ditt namn markerar de här orden meddelandet och aviserar dig
-
-# pt: Amigos sem limite de velocidade
-# tr: Vänner utan hastighetsgräns
-t-f30cbda1 = Vänner utan hastighetsgräns
-
-# pt: Ao terminar um arquivo
-# tr: När en fil är klar
-t-fbe13036 = När en fil är klar
-
-# pt: Ao terminar uma pasta
-# tr: När en mapp är klar
-t-51a283cb = När en mapp är klar
-
-# pt: Aparece para quem abre o seu perfil. Enter ou sair do campo grava
-# tr: Visas för den som öppnar din profil. Enter eller att lämna fältet sparar
-t-f4fff26d = Visas för den som öppnar din profil. Enter eller att lämna fältet sparar
-
-# pt: Aparecem quando a busca está vazia
-# tr: De visas när sökningen är tom
-t-3f3e7c79 = De visas när sökningen är tom
-
-# pt: Arquivo baixado
-# tr: Fil hämtad
-t-18035256 = Fil hämtad
-
-# pt: Arquivos de fora dessa turma são recusados
-# tr: Filer från utanför den gruppen nekas
-t-5cf60df8 = Filer från utanför den gruppen nekas
-
-# pt: Arquivos novos aparecem para os outros sem você pedir
-# tr: Nya filer visas för andra utan att du behöver be om det
-t-76c2a1b0 = Nya filer visas för andra utan att du behöver be om det
-
-# pt: Arquivos que o dono só libera para amigos dele aparecem com um cadeado
-# tr: Filer som ägaren bara delar med sina vänner visas med ett hänglås
-t-b1744393 = Filer som ägaren bara delar med sina vänner visas med ett hänglås
-
-# pt: Arquivos que outras pessoas mandam para você
-# tr: Filer som andra skickar till dig
-t-5471f7cd = Filer som andra skickar till dig
-
-# pt: As que estavam abertas voltam no próximo login
-# tr: De som var öppna kommer tillbaka vid nästa inloggning
-t-e4a51c95 = De som var öppna kommer tillbaka vid nästa inloggning
-
-# pt: Ausente porque ficou parado; volta sozinho quando você mexer no app
-# tr: Borta för att den stod orörd; kommer tillbaka av sig själv när du rör appen
-t-c7cd717c = Borta för att den stod orörd; kommer tillbaka av sig själv när du rör appen
-
-# pt: Banda para novas vagas
-# tr: Bandbredd för nya platser
-t-f45fad58 = Bandbredd för nya platser
-
-# pt: Banido: não baixa de você
-# tr: Bannad: kan inte hämta från dig
-t-5d3e47c2 = Bannad: kan inte hämta från dig
-
-# pt: Banir
-# tr: Banna
-t-92d7eb7d = Banna
-
-# pt: Bloquear alguém
-# tr: Blockera någon
-t-2b065b3e = Blockera någon
-
-# pt: Bloquear países
-# tr: Blockera länder
-t-132bde82 = Blockera länder
-
-# pt: Busca
-# tr: Sökning
-t-316f413d = Sökning
-
-# pt: Buscas curtas demais
-# tr: För korta sökningar
-t-5e701d21 = För korta sökningar
-
-# pt: Buscas dos outros com menos letras que isto são ignoradas
-# tr: Andras sökningar med färre bokstäver än så här ignoreras
-t-82ea86ec = Andras sökningar med färre bokstäver än så här ignoreras
-
-# pt: Cada arquivo que termina
-# tr: Varje fil som blir klar
-t-13e6c824 = Varje fil som blir klar
-
-# pt: Cada download e envio terminado vira uma linha em transferencias.log
-# tr: Varje slutförd nedladdning och uppladdning blir en rad i transferencias.log
-t-ed650a36 = Varje slutförd nedladdning och uppladdning blir en rad i transferencias.log
-
-# pt: Contagem
-# tr: Antal
-t-30d91d1b = Antal
-
-# pt: Contando desde que o Soulseek foi ligado aqui
-# tr: Räknat sedan Soulseek slogs på här
-t-bd77ea8f = Räknat sedan Soulseek slogs på här
-
-# pt: Códigos ISO de duas letras, separados por vírgula
-# tr: ISO-koder med två bokstäver, avgränsade med kommatecken
-t-db2a844e = ISO-koder med två bokstäver, avgränsade med kommatecken
-
-# pt: De quantos começaram, e o tamanho
-# tr: Av hur många som startade, och storleken
-t-b24322e0 = Av hur många som startade, och storleken
-
-# pt: Depois de um tempo sem mexer no Audiophile
-# tr: Efter en tid utan att du rört Audiophile
-t-ab2e7392 = Efter en tid utan att du rört Audiophile
-
-# pt: Depois disso, os que chegam são descartados
-# tr: Efter det kasseras de som kommer
-t-71988370 = Efter det kasseras de som kommer
-
-# pt: Descrição
-# tr: Beskrivning
-t-caf53706 = Beskrivning
-
-# pt: Desligado, cada pessoa recebe um arquivo por vez, em rodízio (mais justo)
-# tr: Av: varje person får en fil i taget, i tur och ordning (rättvisare)
-t-4ea8a2e3 = Av: varje person får en fil i taget, i tur och ordning (rättvisare)
-
-# pt: Desligado, convites são recusados sem aviso
-# tr: Av: inbjudningar nekas utan avisering
-t-d023da14 = Av: inbjudningar nekas utan avisering
-
-# pt: Dizer o motivo a quem está banido
-# tr: Berätta orsaken för bannade
-t-18169970 = Berätta orsaken för bannade
-
-# pt: Downloads concluídos
-# tr: Slutförda nedladdningar
-t-4df69c76 = Slutförda nedladdningar
-
-# pt: Downloads no limite alternativo
-# tr: Nedladdningar med alternativ gräns
-t-abd817a8 = Nedladdningar med alternativ gräns
-
-# pt: Em inglês chega a mais gente
-# tr: På engelska når den fler
-t-468a7fd3 = På engelska når den fler
-
-# pt: Em vez de um número fixo, abre vagas enquanto o envio total estiver abaixo do valor
-# tr: I stället för ett fast tal öppnas platser så länge den totala uppladdningen ligger under värdet
-t-cf71fd43 = I stället för ett fast tal öppnas platser så länge den totala uppladdningen ligger under värdet
-
-# pt: Endereço e porta. Vale na próxima conexão
-# tr: Adress och port. Gäller vid nästa anslutning
-t-3f73580c = Adress och port. Gäller vid nästa anslutning
-
-# pt: Envio total abaixo disto abre mais uma vaga
-# tr: Total uppladdning under det här öppnar en plats till
-t-1a5bddd3 = Total uppladdning under det här öppnar en plats till
-
-# pt: Envios concluídos
-# tr: Slutförda uppladdningar
-t-cf9ba9b1 = Slutförda uppladdningar
-
-# pt: Envios no limite alternativo
-# tr: Uppladdningar med alternativ gräns
-t-409b4773 = Uppladdningar med alternativ gräns
-
-# pt: Esconder
-# tr: Dölj
-t-90fbea62 = Dölj
-
-# pt: Escreva /np numa conversa. $t título, $a artista, $b álbum, $y ano, $l duração
-# tr: Skriv /np i en chatt. $t titel, $a artist, $b album, $y år, $l längd
-t-cb31a5d2 = Skriv /np i en chatt. $t titel, $a artist, $b album, $y år, $l längd
-
-# pt: Explicar o bloqueio por país
-# tr: Förklara landsblockeringen
-t-5144e4bf = Förklara landsblockeringen
-
-# pt: Ficar ausente sozinho
-# tr: Bli borta automatiskt
-t-1960b5e3 = Bli borta automatiskt
-
-# pt: Fila em ordem de chegada
-# tr: Kö i ankomstordning
-t-b9b046c0 = Kö i ankomstordning
-
-# pt: Fila por pessoa: arquivos
-# tr: Kö per person: filer
-t-e0404bd1 = Kö per person: filer
-
-# pt: Fila por pessoa: tamanho
-# tr: Kö per person: storlek
-t-9194478f = Kö per person: storlek
-
-# pt: Fora dessa turma, os pedidos são recusados com um aviso
-# tr: Utanför den gruppen nekas begäranden med ett meddelande
-t-5270c870 = Utanför den gruppen nekas begäranden med ett meddelande
-
-# pt: Gravar (Enter)
-# tr: Spara (Enter)
-t-64da1301 = Spara (Enter)
-
-# pt: Guardar as buscas recentes
-# tr: Spara senaste sökningar
-t-03f16e45 = Spara senaste sökningar
-
-# pt: Guardar as conversas privadas
-# tr: Spara privata chattar
-t-7404324b = Spara privata chattar
-
-# pt: Guardar as salas
-# tr: Spara rum
-t-4e3bc08f = Spara rum
-
-# pt: Histórico ao abrir uma conversa
-# tr: Historik när en chatt öppnas
-t-9a43d676 = Historik när en chatt öppnas
-
-# pt: Histórico ao abrir uma sala
-# tr: Historik när ett rum öppnas
-t-095d8890 = Historik när ett rum öppnas
-
-# pt: Hora da leitura
-# tr: Lästid
-t-37fd1b20 = Lästid
-
-# pt: IP local
-# tr: Lokal IP
-t-59f1621f = Lokal IP
-
-# pt: IPs bloqueados
-# tr: Blockerade IP-adresser
-t-766af978 = Blockerade IP-adresser
-
-# pt: IPs ignorados
-# tr: Ignorerade IP-adresser
-t-fe484529 = Ignorerade IP-adresser
-
-# pt: Ignorado: mensagens e buscas somem
-# tr: Ignorerad: meddelanden och sökningar försvinner
-t-116b2d1c = Ignorerad: meddelanden och sökningar försvinner
-
-# pt: Ignorar
-# tr: Ignorera
-t-39810ce7 = Ignorera
-
-# pt: Ignorar some com mensagens e buscas da pessoa; banir impede que ela baixe de você
-# tr: Att ignorera döljer personens meddelanden och sökningar; att banna hindrar personen från att hämta från dig
-t-7ea04914 = Att ignorera döljer personens meddelanden och sökningar; att banna hindrar personen från att hämta från dig
-
-# pt: Imagem
-# tr: Bild
-t-25ec69d5 = Bild
-
-# pt: KiB/s, somando todos os downloads
-# tr: KiB/s, summan av alla nedladdningar
-t-71a10e7a = KiB/s, summan av alla nedladdningar
-
-# pt: KiB/s, somando todos os envios
-# tr: KiB/s, summan av alla uppladdningar
-t-7424dadd = KiB/s, summan av alla uppladdningar
-
-# pt: Ler as pastas todo dia
-# tr: Läs mapparna varje dag
-t-2329f1e6 = Läs mapparna varje dag
-
-# pt: Limite por envio
-# tr: Gräns per uppladdning
-t-17756815 = Gräns per uppladdning
-
-# pt: Linhas lidas do arquivo
-# tr: Rader som lästs från filen
-t-81d2a6f1 = Rader som lästs från filen
-
-# pt: Mandada uma vez para cada pessoa que escrever enquanto você está ausente (vazio: nenhuma)
-# tr: Skickas en gång till varje person som skriver medan du är borta (tomt: inget)
-t-8bf8535c = Skickas en gång till varje person som skriver medan du är borta (tomt: inget)
-
-# pt: Mandado a quem tenta baixar
-# tr: Skickas till den som försöker hämta
-t-4bed3671 = Skickas till den som försöker hämta
-
-# pt: Mensagem privada
-# tr: Privat meddelande
-t-33b0d6d1 = Privat meddelande
-
-# pt: Mensagens e buscas destes IPs não chegam
-# tr: Meddelanden och sökningar från de här IP-adresserna kommer inte fram
-t-9842d302 = Meddelanden och sökningar från de här IP-adresserna kommer inte fram
-
-# pt: Mesmo com o aviso de mensagem desligado
-# tr: Även när meddelandeavisering är av
-t-8fe87518 = Även när meddelandeavisering är av
-
-# pt: Mostrar resultados privados
-# tr: Visa privata resultat
-t-fd3e6e93 = Visa privata resultat
-
-# pt: Motivo
-# tr: Orsak
-t-8a089ae5 = Orsak
-
-# pt: Motivo do bloqueio por país
-# tr: Orsak till landsblockeringen
-t-93e49f1b = Orsak till landsblockeringen
-
-# pt: Máximo de arquivos por resposta a uma busca dos outros
-# tr: Högsta antal filer per svar på andras sökningar
-t-6342f190 = Högsta antal filer per svar på andras sökningar
-
-# pt: Nenhum padrão ainda: ligue os filtros em Downloads e escreva os padrões
-# tr: Inga mönster ännu: slå på filtren i Nedladdningar och skriv mönstren
-t-9d321dec = Inga mönster ännu: slå på filtren i Nedladdningar och skriv mönstren
-
-# pt: Nenhuma conexão com estes IPs
-# tr: Ingen anslutning med de här IP-adresserna
-t-d29cd4e6 = Ingen anslutning med de här IP-adresserna
-
-# pt: Nenhuma. PNG, JPG, GIF ou WebP de até 4 MB
-# tr: Ingen. PNG, JPG, GIF eller WebP upp till 4 MB
-t-b3b4e3e0 = Ingen. PNG, JPG, GIF eller WebP upp till 4 MB
-
-# pt: Ninguém
-# tr: Ingen
-t-5f16dcb5 = Ingen
-
-# pt: No horário do computador
-# tr: I datorns tid
-t-7e3129d6 = I datorns tid
-
-# pt: Num arquivo por pessoa, na pasta de dados (o formato do Nicotine+)
-# tr: I en fil per person, i datamappen (Nicotine+-formatet)
-t-bff69567 = I en fil per person, i datamappen (Nicotine+-formatet)
-
-# pt: Num arquivo por sala
-# tr: I en fil per rum
-t-03001780 = I en fil per rum
-
-# pt: Não baixar certos arquivos
-# tr: Hämta inte vissa filer
-t-7e7358ff = Hämta inte vissa filer
-
-# pt: Não compartilhar
-# tr: Dela inte
-t-169febec = Dela inte
-
-# pt: O limite de envio não vale para eles
-# tr: Uppladdningsgränsen gäller inte dem
-t-645b84d6 = Uppladdningsgränsen gäller inte dem
-
-# pt: O limite vale para cada envio, não para a soma deles
-# tr: Gränsen gäller varje uppladdning, inte deras summa
-t-13888167 = Gränsen gäller varje uppladdning, inte deras summa
-
-# pt: O mesmo, com $ sendo a pasta
-# tr: Samma, där $ är mappen
-t-edb64a21 = Samma, där $ är mappen
-
-# pt: O total que uma pessoa pode deixar esperando
-# tr: Det totala antal en person kan låta vänta
-t-4d60094b = Det totala antal en person kan låta vänta
-
-# pt: Onde os downloads ficam enquanto não terminam
-# tr: Var nedladdningar ligger tills de är klara
-t-66fd9d6d = Var nedladdningar ligger tills de är klara
-
-# pt: Opções avançadas
-# tr: Avancerade alternativ
-t-6cec3dc3 = Avancerade alternativ
-
-# pt: Os avisos abaixo tocam um sino com o Soulseek ou a Comunidade na frente e a música parada
-# tr: Aviseringarna nedan ringer med en klocka när Soulseek eller Community är i förgrunden och musiken är stoppad
-t-36b08b4a = Aviseringarna nedan ringer med en klocka när Soulseek eller Community är i förgrunden och musiken är stoppad
-
-# pt: Os outros veem que você saiu; mensagens recebem a resposta automática
-# tr: Andra ser att du är borta; meddelanden får det automatiska svaret
-t-2951e1aa = Andra ser att du är borta; meddelanden får det automatiska svaret
-
-# pt: Ou uma palavra vigiada
-# tr: Eller ett bevakat ord
-t-c169e4cc = Eller ett bevakat ord
-
-# pt: Outros podem mandar arquivos direto para a pasta de recebidos
-# tr: Andra kan skicka filer direkt till mappen för mottagna
-t-523ea5d3 = Andra kan skicka filer direkt till mappen för mottagna
-
-# pt: Padrões
-# tr: Mönster
-t-55542a28 = Mönster
-
-# pt: Padrões do filtro de download
-# tr: Mönster för nedladdningsfiltret
-t-8f1f7d8c = Mönster för nedladdningsfiltret
-
-# pt: Palavras vigiadas
-# tr: Bevakade ord
-t-c02b26d7 = Bevakade ord
-
-# pt: Para quem tem mais de uma rede (VPN, cabo e Wi-Fi). Vazio: o Windows escolhe
-# tr: För den som har mer än ett nätverk (VPN, kabel och Wi-Fi). Tomt: Windows väljer
-t-48487750 = För den som har mer än ett nätverk (VPN, kabel och Wi-Fi). Tomt: Windows väljer
-
-# pt: Pasta dos incompletos
-# tr: Mapp för ofullständiga
-t-e8b6d1a1 = Mapp för ofullständiga
-
-# pt: Pasta dos recebidos
-# tr: Mapp för mottagna
-t-cf91974c = Mapp för mottagna
-
-# pt: Pastas inteiras chegam sem o que casar com os padrões abaixo
-# tr: Hela mappar kommer utan det som matchar mönstren nedan
-t-dc5f17b6 = Hela mappar kommer utan det som matchar mönstren nedan
-
-# pt: Países
-# tr: Länder
-t-fee89a43 = Länder
-
-# pt: Pedidos acima disto são recusados (amigos não têm limite)
-# tr: Begäranden över det här nekas (vänner har ingen gräns)
-t-bbddcabc = Begäranden över det här nekas (vänner har ingen gräns)
-
-# pt: Perfil
-# tr: Profil
-t-f48bbe83 = Profil
-
-# pt: Pessoas bloqueadas
-# tr: Blockerade personer
-t-70f98b86 = Blockerade personer
-
-# pt: Pode ser muita coisa em salas cheias
-# tr: Det kan bli mycket i välbesökta rum
-t-3f3e07a1 = Det kan bli mycket i välbesökta rum
-
-# pt: Portas de escuta
-# tr: Lyssningsportar
-t-1af63008 = Lyssningsportar
-
-# pt: Quando a janela não está na frente; clicar na notificação abre a conversa
-# tr: När fönstret inte är i förgrunden; ett klick på aviseringen öppnar chatten
-t-da9f8dab = När fönstret inte är i förgrunden; ett klick på aviseringen öppnar chatten
-
-# pt: Quando a pasta inteira termina
-# tr: När hela mappen är klar
-t-5c38e567 = När hela mappen är klar
-
-# pt: Quando você não está olhando a conversa
-# tr: När du inte tittar på chatten
-t-6a711b46 = När du inte tittar på chatten
-
-# pt: Quem está num país bloqueado recebe o motivo abaixo
-# tr: Den som befinner sig i ett blockerat land får orsaken nedan
-t-766b079c = Den som befinner sig i ett blockerat land får orsaken nedan
-
-# pt: Quem pode baixar de você
-# tr: Vem som kan hämta från dig
-t-27429782 = Vem som kan hämta från dig
-
-# pt: Quem pode mandar
-# tr: Vem som kan skicka
-t-4f3cc06c = Vem som kan skicka
-
-# pt: Quem se conecta de um país da lista é tratado como banido (pelo IP)
-# tr: Den som ansluter från ett land i listan behandlas som bannad (via IP)
-t-364e9665 = Den som ansluter från ett land i listan behandlas som bannad (via IP)
-
-# pt: Reabrir as conversas privadas
-# tr: Öppna privata chattar igen
-t-54e90602 = Öppna privata chattar igen
-
-# pt: Rede, pastas internas, listas de IPs e limites alternativos. Quase ninguém precisa mexer aqui.
-# tr: Nätverk, interna mappar, IP-listor och alternativa gränser. Nästan ingen behöver röra det här.
-t-aba9c9df = Nätverk, interna mappar, IP-listor och alternativa gränser. Nästan ingen behöver röra det här.
-
-# pt: Registrar transferências
-# tr: Logga överföringar
-t-3e81d474 = Logga överföringar
-
-# pt: Resposta automática
-# tr: Automatiskt svar
-t-a46cca7f = Automatiskt svar
-
-# pt: Resultados guardados por busca
-# tr: Sparade resultat per sökning
-t-266285ba = Sparade resultat per sökning
-
-# pt: Resultados novos para um item guardado
-# tr: Nya resultat för en sparad post
-t-1d9c300e = Nya resultat för en sparad post
-
-# pt: Resultados que você manda
-# tr: Resultat du skickar
-t-e809f478 = Resultat du skickar
-
-# pt: Roda este programa; $ vira o caminho do arquivo. Sem shell: só o programa e os argumentos
-# tr: Kör det här programmet; $ blir filens sökväg. Utan shell: bara programmet och dess argument
-t-a6d4c5e2 = Kör det här programmet; $ blir filens sökväg. Utan shell: bara programmet och dess argument
-
-# pt: Senão, o pedido só é recusado
-# tr: Annars nekas begäran bara
-t-7d2e9f91 = Annars nekas begäran bara
-
-# pt: Separadas por vírgula; palavra inteira, sem diferença de maiúsculas
-# tr: Avgränsade med kommatecken; helt ord, skiftlägesokänsligt
-t-a693d298 = Avgränsade med kommatecken; helt ord, skiftlägesokänsligt
-
-# pt: Separados por vírgula; * casa qualquer coisa
-# tr: Avgränsade med kommatecken; * matchar vad som helst
-t-d7f55ee7 = Avgränsade med kommatecken; * matchar vad som helst
-
-# pt: Servidor
-# tr: Server
-t-d97bf521 = Server
-
-# pt: Seu nome numa mensagem privada
-# tr: Ditt namn i ett privat meddelande
-t-e88739d8 = Ditt namn i ett privat meddelande
-
-# pt: Seu nome numa sala
-# tr: Ditt namn i ett rum
-t-6bae180f = Ditt namn i ett rum
-
-# pt: Som nos avisos
-# tr: Ljud vid aviseringar
-t-0ee51557 = Ljud vid aviseringar
-
-# pt: Só saem as músicas e o que acompanha o disco (letras, capas, encarte, .cue, .log). Aqui, os nomes que também ficam de fora; * e ? valem qualquer coisa, terminado em \\ é pasta. Vale na próxima leitura das pastas
-# tr: Bara musik och det som hör till albumet delas (låttexter, omslag, häfte, .cue, .log). Namn som lämnas utanför; * och ? matchar vad som helst, att sluta med \\ betyder mapp. Gäller vid nästa läsning av mapparna
-t-949c1c12 = Bara musik och det som hör till albumet delas (låttexter, omslag, häfte, .cue, .log). Namn som lämnas utanför; * och ? matchar vad som helst, att sluta med \ betyder mapp. Gäller vid nästa läsning av mapparna
-
-# pt: Também no Windows
-# tr: Även i Windows
-t-cf692d1a = Även i Windows
-
-# pt: Tirar a imagem
-# tr: Ta bort bilden
-t-0249de84 = Ta bort bilden
-
-# pt: Tocando agora (/np)
-# tr: Spelas nu (/np)
-t-2e565f85 = Spelas nu (/np)
-
-# pt: Toda mensagem de sala
-# tr: Varje rumsmeddelande
-t-2a78b290 = Varje rumsmeddelande
-
-# pt: Troca os limites de velocidade pelos de baixo, por exemplo enquanto você joga
-# tr: Byter hastighetsgränserna mot de nedan, till exempel medan du spelar spel
-t-6c13be5d = Byter hastighetsgränserna mot de nedan, till exempel medan du spelar spel
-
-# pt: Um envio novo entrou na fila
-# tr: En ny uppladdning hamnade i kön
-t-34026df8 = En ny uppladdning hamnade i kön
-
-# pt: Uma porta ou uma faixa; a primeira livre é usada. Vale na próxima conexão
-# tr: En port eller ett intervall; den första lediga används. Gäller vid nästa anslutning
-t-32aa4c0b = En port eller ett intervall; den första lediga används. Gäller vid nästa anslutning
-
-# pt: Usar o limite alternativo
-# tr: Använd den alternativa gränsen
-t-5f0f85f2 = Använd den alternativa gränsen
-
-# pt: Vagas pela banda
-# tr: Platser efter bandbredd
-t-e2633ac5 = Platser efter bandbredd
-
-# pt: Vazia. Guarde uma busca com a estrela para ela rodar sozinha
-# tr: Tom. Spara en sökning med stjärnan så körs den av sig själv
-t-2416e2c3 = Tom. Spara en sökning med stjärnan så körs den av sig själv
-
-# pt: Vigiar palavras
-# tr: Bevaka ord
-t-d41753a5 = Bevaka ord
-
-# pt: Zeradas {a0}
-# tr: Nollställda {a0}
-t-dd91910a = Nollställda { $a0 }
-
-# pt: de {a0} · {a1}
-# tr: av {a0} · {a1}
-t-b05f42e6 = av { $a0 } · { $a1 }
-
-# pt: ignorar banir
-# tr: ignorera banna
-t-774603bd = ignorera banna
-
-# pt: item
-# tr: post
-t-9f3833e6 = post
-
-# pt: itens
-# tr: poster
-t-3276e860 = poster
-
-# pt: {a0}, um buscado a cada {intervalo} min
-# tr: {a0}, en söks var {intervalo}:e minut
-t-fd3014bf = { $a0 }, en söks var { $intervalo }:e minut
-
-# pt: {a0}; o intervalo chega do servidor ao conectar
-# tr: {a0}; intervallet kommer från servern vid anslutning
-t-c95c6b26 = { $a0 }; intervallet kommer från servern vid anslutning
-
-# pt: {ligados} de {a0} valendo; clique para ligar ou desligar sem apagar
-# tr: {ligados} av {a0} aktiva; klicka för att slå på eller av utan att ta bort
-t-c207ea4e = { $ligados } av { $a0 } aktiva; klicka för att slå på eller av utan att ta bort
-
-# pt: {nome} sumiu do disco; ninguém vê imagem até você escolher outra
-# tr: {nome} försvann från disken; ingen ser någon bild förrän du väljer en annan
-t-c8ce2986 = { $nome } försvann från disken; ingen ser någon bild förrän du väljer en annan
-
-# pt: {nome} · mandada a quem abre o seu perfil
-# tr: {nome} · skickas till den som öppnar din profil
-t-e4e34df8 = { $nome } · skickas till den som öppnar din profil
+# pt:  · faltam {a0}
+# tr:  · {a0} kvar
+t-1dc2fe6a = {""} · { $a0 } kvar
+
+# pt: 01 Abertura.flac
+# tr: 01 Opening.flac
+t-172ab6e0 = 01 Opening.flac
+
+# pt: 02 Céu de Inverno.flac
+# tr: 02 Winter Sky.flac
+t-4b7e8ad9 = 02 Winter Sky.flac
+
+# pt: 03 Ruas Molhadas.flac
+# tr: 03 Wet Streets.flac
+t-85465486 = 03 Wet Streets.flac
+
+# pt: 04 Distância.flac
+# tr: 04 Distance.flac
+t-a2112d3d = 04 Distance.flac
+
+# pt: 05 Farol.flac
+# tr: 05 Lighthouse.flac
+t-8d5d7ab4 = 05 Lighthouse.flac
+
+# pt: Algo no espectro não parece sem perda
+# tr: Något i spektrumet ser inte förlustfritt ut
+t-b67df90a = Något i spektrumet ser inte förlustfritt ut
+
+# pt: Artista, álbum, faixa…
+# tr: Artist, album, låt…
+t-a8693280 = Artist, album, låt…
+
+# pt: As buscas voltaram a achar resultados. As automáticas seguem.
+# tr: Sökningarna hittar resultat igen. De automatiska fortsätter.
+t-a0d3fbf0 = Sökningarna hittar resultat igen. De automatiska fortsätter.
+
+# pt: As portas do Soulseek estão ocupadas, e o {programa} está aberto. Feche-o e conecte de novo, ou troque a faixa de portas nas configurações.
+# tr: Soulseek-portarna är upptagna och {programa} är öppen. Stäng den och anslut igen, eller byt portintervall i inställningarna.
+t-508a9411 = Soulseek-portarna är upptagna och { $programa } är öppen. Stäng den och anslut igen, eller byt portintervall i inställningarna.
+
+# pt: BR
+# tr: BR
+t-2edd7375 = BR
+
+# pt: Baixado: {nome}
+# tr: Hämtad: {nome}
+t-600a42b0 = Hämtad: { $nome }
+
+# pt: Baixando {nome} de {usuario}
+# tr: Hämtar {nome} från {usuario}
+t-1b5a71f3 = Hämtar { $nome } från { $usuario }
+
+# pt: Baixando {nome} de {u}
+# tr: Hämtar {nome} från {u}
+t-173dc0d2 = Hämtar { $nome } från { $u }
+
+# pt: Bitrate
+# tr: Bitrate
+t-478b4312 = Bitrate
+
+# pt: Busca testada: a rede do Soulseek está respondendo ✓
+# tr: Sökning testad: Soulseek-nätverket svarar ✓
+t-310730a4 = Sökning testad: Soulseek-nätverket svarar ✓
+
+# pt: Buscas novas começam sem filtros
+# tr: Nya sökningar startar utan filter
+t-dc3efa23 = Nya sökningar startar utan filter
+
+# pt: Caiu ({motivo}); tenta de novo em {segundos} s
+# tr: Tappade anslutningen ({motivo}); försöker igen om {segundos} s
+t-86c8b1e9 = Tappade anslutningen ({ $motivo }); försöker igen om { $segundos } s
+
+# pt: Coleção em FLAC, quase tudo rip próprio de CD. Peça com calma; tenho 3 vagas.
+# tr: FLAC-samling, nästan allt egna CD-rippar. Fråga i lugn och ro; jag har 3 platser.
+t-dd774180 = FLAC-samling, nästan allt egna CD-rippar. Fråga i lugn och ro; jag har 3 platser.
+
+# pt: Com
+# tr: Med
+t-54186a7e = Med
+
+# pt: Compartilhada
+# tr: Delad
+t-7e44145e = Delad
+
+# pt: Compartilhar no Soulseek
+# tr: Dela på Soulseek
+t-339d5883 = Dela på Soulseek
+
+# pt: Concluído · {a0}
+# tr: Slutförd · {a0}
+t-79854d1c = Slutförd · { $a0 }
+
+# pt: Concluído · {a0} · média {a1}
+# tr: Slutförd · {a0} · medel {a1}
+t-24e79194 = Slutförd · { $a0 } · medel { $a1 }
+
+# pt: Conectado ao Soulseek como {usuario}
+# tr: Ansluten till Soulseek som {usuario}
+t-556dff8e = Ansluten till Soulseek som { $usuario }
+
+# pt: Conectando…
+# tr: Ansluter…
+t-c432606d = Ansluter…
+
+# pt: Conecte ao Soulseek para buscar.
+# tr: Anslut till Soulseek för att söka.
+t-73b4d741 = Anslut till Soulseek för att söka.
+
+# pt: Conferindo a conta {usuario}…
+# tr: Kontrollerar kontot {usuario}…
+t-b1fc4f48 = Kontrollerar kontot { $usuario }…
+
+# pt: Conta ativa na rede ✓
+# tr: Kontot är aktivt på nätverket ✓
+t-737f1167 = Kontot är aktivt på nätverket ✓
+
+# pt: Corte em {a0}: pode ter vindo de um MP3 ou AAC
+# tr: Avskärning vid {a0}: kan komma från en MP3 eller AAC
+t-dfe6199e = Avskärning vid { $a0 }: kan komma från en MP3 eller AAC
+
+# pt: Corte em {a0}: é um arquivo com perdas convertido para FLAC
+# tr: Avskärning vid {a0}: en fil med förlustkomprimering konverterad till FLAC
+t-7d430469 = Avskärning vid { $a0 }: en fil med förlustkomprimering konverterad till FLAC
+
+# pt: Curto ou silencioso demais para julgar
+# tr: För kort eller för tyst för att bedöma
+t-e6edaeb2 = För kort eller för tyst för att bedöma
+
+# pt: Digite um pouco mais para buscar.
+# tr: Skriv lite mer för att söka.
+t-c0b93589 = Skriv lite mer för att söka.
+
+# pt: Download concluído
+# tr: Nedladdningen är klar
+t-cf1d1440 = Nedladdningen är klar
+
+# pt: Escreva o nome do usuário no campo ao lado.
+# tr: Skriv användarnamnet i fältet bredvid.
+t-37bdea2f = Skriv användarnamnet i fältet bredvid.
+
+# pt: Esse nome já tem dono: escolha outro, ou digite a senha dessa conta
+# tr: Det här namnet är redan taget: välj ett annat eller ange lösenordet för det här kontot
+t-ff934879 = Det här namnet är redan taget: välj ett annat eller ange lösenordet för det här kontot
+
+# pt: Estes filtros valem para toda busca nova
+# tr: De här filtren gäller för varje ny sökning
+t-68c5d5fb = De här filtren gäller för varje ny sökning
+
+# pt: FLAC falso
+# tr: Falsk FLAC
+t-57958162 = Falsk FLAC
+
+# pt: FLAC falso: {nome}. {a0}
+# tr: Falsk FLAC: {nome}. {a0}
+t-5a7aa602 = Falsk FLAC: { $nome }. { $a0 }
+
+# pt: GB
+# tr: GB
+t-5cd0efec = GB
+
+# pt: Música
+# tr: Musik
+t-1cbe5f71 = Musik
+
+# pt: Música\\Banda Exemplo
+# tr: Music\\Example Band
+t-e48efbd3 = Music\Example Band
+
+# pt: Música\\Banda Exemplo\\2019 - Disco Exemplo
+# tr: Music\\Example Band\\2019 - Example Record
+t-5d7ad198 = Music\Example Band\2019 - Example Record
+
+# pt: Música\\Banda Exemplo\\2019 - Disco Exemplo\\
+# tr: Music\\Example Band\\2019 - Example Record\\
+t-ec58378c = Music\Example Band\2019 - Example Record\
+
+# pt: Música\\Banda Exemplo\\2019 - Disco Exemplo\\{f}
+# tr: Music\\Example Band\\2019 - Example Record\\{f}
+t-e58fb75c = Music\Example Band\2019 - Example Record\{ $f }
+
+# pt: Música\\Banda Exemplo\\2021 - Segundo Disco
+# tr: Music\\Example Band\\2021 - Second Record
+t-e350e9c8 = Music\Example Band\2021 - Second Record
+
+# pt: Música\\Outra Banda\\Single
+# tr: Music\\Another Band\\Single
+t-e9f0341a = Music\Another Band\Single
+
+# pt: Na fila · {l}º lugar
+# tr: I kön · plats {l}
+t-3c3de0bc = I kön · plats { $l }
+
+# pt: Na fila: {a0}
+# tr: I kön: {a0}
+t-5932965f = I kön: { $a0 }
+
+# pt: Nenhuma porta livre para o Soulseek: {erro}
+# tr: Ingen ledig port för Soulseek: {erro}
+t-689321f7 = Ingen ledig port för Soulseek: { $erro }
+
+# pt: Nome do usuário
+# tr: Användarnamn
+t-a7c25718 = Användarnamn
+
+# pt: Nome inválido: só letras e números, até 30
+# tr: Ogiltigt namn: endast bokstäver och siffror, högst 30
+t-c75569e9 = Ogiltigt namn: endast bokstäver och siffror, högst 30
+
+# pt: Não deu para baixar {nome}: {motivo}
+# tr: Det gick inte att hämta {nome}: {motivo}
+t-9dac836c = Det gick inte att hämta { $nome }: { $motivo }
+
+# pt: Não deu para gravar a configuração do Soulseek: {e}
+# tr: Det gick inte att spara Soulseek-inställningarna: {e}
+t-f581205c = Det gick inte att spara Soulseek-inställningarna: { $e }
+
+# pt: Não deu para ligar o Soulseek: {e}
+# tr: Det gick inte att starta Soulseek: {e}
+t-45f3acd2 = Det gick inte att starta Soulseek: { $e }
+
+# pt: O Soulseek parou de responder às suas buscas. Pausei as buscas automáticas para a conta não piorar.
+# tr: Soulseek slutade svara på dina sökningar. Jag pausade de automatiska sökningarna så att kontot inte blir sämre.
+t-993be8a4 = Soulseek slutade svara på dina sökningar. Jag pausade de automatiska sökningarna så att kontot inte blir sämre.
+
+# pt: O espectro vai até o fim, como num FLAC de verdade
+# tr: Spektrumet går ända upp, som i en äkta FLAC
+t-0aebd5a9 = Spektrumet går ända upp, som i en äkta FLAC
+
+# pt: O nome de usuário tem até 30 letras, sem espaço nas pontas.
+# tr: Användarnamnet har upp till 30 tecken, utan mellanslag i ändarna.
+t-444024d0 = Användarnamnet har upp till 30 tecken, utan mellanslag i ändarna.
+
+# pt: O que procurar sempre (ex.: miles davis kind of blue)
+# tr: Vad som alltid ska sökas (t.ex. miles davis kind of blue)
+t-6d21d0a7 = Vad som alltid ska sökas (t.ex. miles davis kind of blue)
+
+# pt: O servidor aceitou a entrada, mas não confirmou a conta: as buscas podem voltar vazias.
+# tr: Servern tog emot indatan men bekräftade inte kontot: sökningar kan bli tomma.
+t-ff18263a = Servern tog emot indatan men bekräftade inte kontot: sökningar kan bli tomma.
+
+# pt: O servidor não confirmou a conta {usuario}: saia e entre de novo, ou escolha outro nome
+# tr: Servern bekräftade inte kontot {usuario}: logga ut och in igen, eller välj ett annat namn
+t-1d5b146e = Servern bekräftade inte kontot { $usuario }: logga ut och in igen, eller välj ett annat namn
+
+# pt: O servidor não respondeu: tentando de novo em {segundos} s
+# tr: Servern svarar inte: försöker igen om {segundos} s
+t-ad2812df = Servern svarar inte: försöker igen om { $segundos } s
+
+# pt: Pasta baixada: {nome}
+# tr: Mapp hämtad: {nome}
+t-dc30dd5d = Mapp hämtad: { $nome }
+
+# pt: País
+# tr: Land
+t-ed0bd6b3 = Land
+
+# pt: Pedindo a pasta {nome} a {u}…
+# tr: Ber {u} om mappen {nome}…
+t-e958656d = Ber { $u } om mappen { $nome }…
+
+# pt: Pedindo…
+# tr: Frågar…
+t-15bb44fc = Frågar…
+
+# pt: Preencha o usuário e a senha.
+# tr: Fyll i användarnamn och lösenord.
+t-fdbab0f8 = Fyll i användarnamn och lösenord.
+
+# pt: Raridades
+# tr: Rariteter
+t-ebe80162 = Rariteter
+
+# pt: Recusado: {a0}
+# tr: Nekad: {a0}
+t-5dada1f0 = Nekad: { $a0 }
+
+# pt: Saiu do Soulseek. A senha foi apagada deste computador.
+# tr: Utloggad från Soulseek. Lösenordet raderades från den här datorn.
+t-53738e0f = Utloggad från Soulseek. Lösenordet raderades från den här datorn.
+
+# pt: Sem laudo
+# tr: Ingen rapport
+t-62b9902b = Ingen rapport
+
+# pt: Sem perda real
+# tr: Verkligen förlustfri
+t-7d257bfc = Verkligen förlustfri
+
+# pt: Sem porta livre: {erro}
+# tr: Ingen ledig port: {erro}
+t-7858b89a = Ingen ledig port: { $erro }
+
+# pt: Sua conta do Soulseek entrou em outro lugar, e o {programa} está aberto neste computador. Feche-o e conecte de novo: cada conta fica em um programa por vez.
+# tr: Ditt Soulseek-konto loggade in någon annanstans, och {programa} är öppen på den här datorn. Stäng den och anslut igen: varje konto kan bara vara i ett program åt gången.
+t-f22f5f71 = Ditt Soulseek-konto loggade in någon annanstans, och { $programa } är öppen på den här datorn. Stäng den och anslut igen: varje konto kan bara vara i ett program åt gången.
+
+# pt: Sua conta do Soulseek entrou em outro programa ou computador, e esta sessão saiu: cada conta fica em um lugar por vez.
+# tr: Ditt Soulseek-konto loggade in i ett annat program eller på en annan dator, och den här sessionen avslutades: varje konto kan bara vara på ett ställe åt gången.
+t-370c5caf = Ditt Soulseek-konto loggade in i ett annat program eller på en annan dator, och den här sessionen avslutades: varje konto kan bara vara på ett ställe åt gången.
+
+# pt: Sua conta entrou em outro lugar
+# tr: Ditt konto loggade in på ett annat ställe
+t-d249a57a = Ditt konto loggade in på ett annat ställe
+
+# pt: Suspeito
+# tr: Misstänkt
+t-91cd0459 = Misstänkt
+
+# pt: Tamanho
+# tr: Storlek
+t-5c6c5bbb = Storlek
+
+# pt: Tipo
+# tr: Typ
+t-d9d80e9f = Typ
+
+# pt: Usuários
+# tr: Användare
+t-e13a8873 = Användare
+
+# pt: Wishlist: {quanto} para “{termo}”
+# tr: Wishlist: {quanto} för ”{termo}”
+t-0d426660 = Wishlist: { $quanto } för ”{ $termo }”
+
+# pt: banda exemplo disco exemplo
+# tr: example band example record
+t-e8e022ff = example band example record
+
+# pt: ex.: >20m <=50m
+# tr: t.ex. >20m <=50m
+t-e9e81876 = t.ex. >20m <=50m
+
+# pt: ex.: >2:00
+# tr: t.ex. >2:00
+t-cbcef7ae = t.ex. >2:00
+
+# pt: ex.: >=320
+# tr: t.ex. >=320
+t-bed095f8 = t.ex. >=320
+
+# pt: ex.: XX !YY
+# tr: t.ex. XX !YY
+t-bb9393dd = t.ex. XX !YY
+
+# pt: ex.: flac !mp3
+# tr: t.ex. flac !mp3
+t-bad26ebd = t.ex. flac !mp3
+
+# pt: ex.: live|karaoke
+# tr: t.ex. live|karaoke
+t-2a72fd8c = t.ex. live|karaoke
+
+# pt: ex.: remaster|deluxe
+# tr: t.ex. remaster|deluxe
+t-38ab3882 = t.ex. remaster|deluxe
+
+# pt: miles davis kind of blue flac
+# tr: miles davis kind of blue flac
+t-b6e59ae3 = miles davis kind of blue flac
+
+# pt: mp3\\Banda Exemplo\\Disco Exemplo\\{a0}
+# tr: mp3\\Example Band\\Example Record\\{a0}
+t-eefbe684 = mp3\Example Band\Example Record\{ $a0 }
+
+# pt: nara leão 1964
+# tr: nara leão 1964
+t-bdb3d34d = nara leão 1964
+
+# pt: resultado novo
+# tr: nytt resultat
+t-e42bb1aa = nytt resultat
+
+# pt: resultados novos
+# tr: nya resultat
+t-fd576a6a = nya resultat
+
+# pt: servidor cheio
+# tr: servern är full
+t-4d50ceef = servern är full
+
+# pt: servidor só para contas registradas
+# tr: servern är bara för registrerade konton
+t-8325bced = servern är bara för registrerade konton
+
+# pt: share\\Banda Exemplo - Disco Exemplo (2019) [FLAC]\\{f}
+# tr: share\\Example Band - Example Record (2019) [FLAC]\\{f}
+t-12a0b530 = share\Example Band - Example Record (2019) [FLAC]\{ $f }
+
+# pt: trilha sonora
+# tr: filmmusik
+t-816f2df3 = filmmusik
+
+# pt: trilha sonora exemplo
+# tr: exempel på filmmusik
+t-0a7b4f4b = exempel på filmmusik
+
+# pt: versão do cliente recusada
+# tr: klientversionen nekades
+t-5b7c05d1 = klientversionen nekades
+
+# pt: {a0} de {a1} · {a2}{eta}
+# tr: {a0} av {a1} · {a2}{eta}
+t-befdda79 = { $a0 } av { $a1 } · { $a2 }{ $eta }
+
+# pt: {a0} pediu um arquivo seu
+# tr: {a0} bad om en av dina filer
+t-bf7e4685 = { $a0 } bad om en av dina filer
+
+# pt: {base}01 Abertura.flac
+# tr: {base}01 Opening.flac
+t-93e4769f = { $base }01 Opening.flac
+
+# pt: {base}02 Céu de Inverno.flac
+# tr: {base}02 Winter Sky.flac
+t-098c2fe0 = { $base }02 Winter Sky.flac
+
+# pt: {base}03 Ruas Molhadas.flac
+# tr: {base}03 Wet Streets.flac
+t-b4775f0f = { $base }03 Wet Streets.flac
+
+# pt: {nome}: {a0} na fila
+# tr: {nome}: {a0} i kö
+t-4a118f0a = { $nome }: { $a0 } i kö
+
+# pt: {quanto} para “{termo}”
+# tr: {quanto} för ”{termo}”
+t-33cf890b = { $quanto } för ”{ $termo }”
+
+# pt: {usuario} · Conta ativa na rede ✓
+# tr: {usuario} · Kontot är aktivt på nätverket ✓
+t-3ec99abc = { $usuario } · Kontot är aktivt på nätverket ✓
+
+# pt: É um arquivo com perdas convertido para FLAC
+# tr: En fil med förlustkomprimering konverterad till FLAC
+t-6668391b = En fil med förlustkomprimering konverterad till FLAC
+
+# pt: “{termo}” entrou na wishlist: buscado sozinho de tempos em tempos
+# tr: ”{termo}” lades till på wishlist: söks av sig själv då och då
+t-a4f8b54e = ”{ $termo }” lades till på wishlist: söks av sig själv då och då
+
+# pt: “{termo}” já está na wishlist
+# tr: ”{termo}” finns redan på wishlist
+t-de0c7d63 = ”{ $termo }” finns redan på wishlist
+
+# pt: “{t}” saiu da wishlist
+# tr: ”{t}” togs bort från wishlist
+t-18cfbf06 = ”{ $t }” togs bort från wishlist
 
 # pt: Aberta
 # tr: Öppet
@@ -14913,6 +15805,10 @@ t-d8a5df75 = Stäng chatt
 # tr: Gillar
 t-046b3d01 = Gillar
 
+# pt: Interesses
+# tr: Intressen
+t-71481092 = Intressen
+
 # pt: Mandar (Enter)
 # tr: Skicka (Enter)
 t-233c16e3 = Skicka (Enter)
@@ -14920,6 +15816,14 @@ t-233c16e3 = Skicka (Enter)
 # pt: Mande a primeira mensagem.
 # tr: Skicka det första meddelandet.
 t-a1e934d9 = Skicka det första meddelandet.
+
+# pt: Mensagem  (/me age, /np anuncia a faixa)
+# tr: Meddelande  (/me agerar, /np annonserar låten)
+t-0da0bbed = Meddelande  (/me agerar, /np annonserar låten)
+
+# pt: Mensagem para a sala  (/me age, /np anuncia a faixa, /ticker deixa recado)
+# tr: Meddelande till rummet  (/me agerar, /np annonserar låten, /ticker lämnar ett meddelande)
+t-f59b9eab = Meddelande till rummet  (/me agerar, /np annonserar låten, /ticker lämnar ett meddelande)
 
 # pt: Nenhum amigo ainda
 # tr: Inga vänner ännu
@@ -15016,6 +15920,10 @@ t-f85d730b = Samtalscirklar efter genre, scen eller ämne; skapa din egen.
 # pt: Sair da sala
 # tr: Lämna rummet
 t-bcf2d29c = Lämna rummet
+
+# pt: Salas
+# tr: Rum
+t-26dc721b = Rum
 
 # pt: Salas aparecem ao conectar
 # tr: Rum visas vid anslutning
@@ -15116,6 +16024,198 @@ t-35f2f839 = { $online } av { $a0 } online
 # pt: {salas} · {conversas} · {online} de {amigos} conectados
 # tr: {salas} · {conversas} · {online} av {amigos} online
 t-9837bebc = { $salas } · { $conversas } · { $online } av { $amigos } online
+
+# pt: A sala {sala} é privada de outra pessoa
+# tr: Rummet {sala} är någon annans privata rum
+t-331301e0 = Rummet { $sala } är någon annans privata rum
+
+# pt: Artista, gênero, assunto…
+# tr: Artist, genre, ämne…
+t-5177378c = Artist, genre, ämne…
+
+# pt: Conecte ao Soulseek para entrar numa sala
+# tr: Anslut till Soulseek för att gå med i ett rum
+t-1594a8d9 = Anslut till Soulseek för att gå med i ett rum
+
+# pt: Conecte ao Soulseek para mandar mensagens
+# tr: Anslut till Soulseek för att skicka meddelanden
+t-2d6a277d = Anslut till Soulseek för att skicka meddelanden
+
+# pt: Conversar com…
+# tr: Chatta med…
+t-53194bc1 = Chatta med…
+
+# pt: Convidar alguém
+# tr: Bjud in någon
+t-4babac89 = Bjud in någon
+
+# pt: Nada tocando agora para anunciar
+# tr: Inget spelas just nu att annonsera
+t-dacfb542 = Inget spelas just nu att annonsera
+
+# pt: Nome da sala
+# tr: Rummets namn
+t-c636396a = Rummets namn
+
+# pt: Nome de quem adicionar
+# tr: Namn på den som ska läggas till
+t-4de48f8f = Namn på den som ska läggas till
+
+# pt: Nota sobre o amigo
+# tr: Anteckning om vännen
+t-91c22922 = Anteckning om vännen
+
+# pt: O modelo do /np ficou vazio para esta faixa
+# tr: /np-mallen blev tom för den här låten
+t-c76e5a87 = /np-mallen blev tom för den här låten
+
+# pt: Procurar sala
+# tr: Sök rum
+t-afb128bc = Sök rum
+
+# pt: Recado deixado na sala
+# tr: Meddelande lämnat i rummet
+t-10cecd29 = Meddelande lämnat i rummet
+
+# pt: Recado tirado
+# tr: Meddelandet togs bort
+t-2b7b8a38 = Meddelandet togs bort
+
+# pt: Você foi aceito na sala privada {sala}
+# tr: Du blev godkänd i det privata rummet {sala}
+t-dde4dde1 = Du blev godkänd i det privata rummet { $sala }
+
+# pt: Você perdeu o acesso a esta sala
+# tr: Du förlorade åtkomsten till det här rummet
+t-e10fcdcf = Du förlorade åtkomsten till det här rummet
+
+# pt: agora há pouco
+# tr: nyss
+t-8e86ff7d = nyss
+
+# pt: alguém tem a remasterização de 2020 do Kind of Blue?
+# tr: har någon 2020 års remaster av Kind of Blue?
+t-24bfdf52 = har någon 2020 års remaster av Kind of Blue?
+
+# pt: bossa nova
+# tr: bossa nova
+t-2b18510f = bossa nova
+
+# pt: cool jazz
+# tr: cool jazz
+t-5aa56721 = cool jazz
+
+# pt: entrou no Soulseek
+# tr: gick med i Soulseek
+t-ccc97bde = gick med i Soulseek
+
+# pt: eu tenho a de 2020, pode pegar na pasta Jazz
+# tr: jag har 2020-versionen, hämta den i mappen Jazz
+t-84d7a3cd = jag har 2020-versionen, hämta den i mappen Jazz
+
+# pt: free jazz
+# tr: free jazz
+t-a394ca6c = free jazz
+
+# pt: hard bop
+# tr: hard bop
+t-1fbc9a85 = hard bop
+
+# pt: há {a0} dias
+# tr: för {a0} dagar sedan
+t-5f2ff6fd = för { $a0 } dagar sedan
+
+# pt: há {a0} h
+# tr: för {a0} h sedan
+t-91d41252 = för { $a0 } h sedan
+
+# pt: há {a0} min
+# tr: för {a0} min sedan
+t-4d7dfb1a = för { $a0 } min sedan
+
+# pt: john coltrane
+# tr: john coltrane
+t-6909cdda = john coltrane
+
+# pt: modal jazz
+# tr: modal jazz
+t-15a36eb3 = modal jazz
+
+# pt: ontem
+# tr: igår
+t-6638dff2 = igår
+
+# pt: ouvindo A Love Supreme
+# tr: lyssnar på A Love Supreme
+t-f8df35d7 = lyssnar på A Love Supreme
+
+# pt: saiu do Soulseek
+# tr: lämnade Soulseek
+t-1ee79713 = lämnade Soulseek
+
+# pt: samba de raiz
+# tr: samba de raiz
+t-622e9aba = samba de raiz
+
+# pt: soul jazz
+# tr: soul jazz
+t-094cc733 = soul jazz
+
+# pt: tenho a de 1997, em FLAC 24/96
+# tr: jag har 1997-versionen, i FLAC 24/96
+t-624dcc2b = jag har 1997-versionen, i FLAC 24/96
+
+# pt: toca na banda do bairro
+# tr: spelar i kvarterets band
+t-1934a67d = spelar i kvarterets band
+
+# pt: trilhas sonoras
+# tr: filmmusik
+t-228ffc2f = filmmusik
+
+# pt: troca discos de jazz; tem o box do Coltrane
+# tr: byter jazzskivor; har Coltrane-boxen
+t-f8711bd3 = byter jazzskivor; har Coltrane-boxen
+
+# pt: valeu, ouvinte_exemplo! já está na fila
+# tr: tack, ouvinte_exemplo! den ligger redan i kön
+t-718d4edd = tack, ouvinte_exemplo! den ligger redan i kön
+
+# pt: {nome} entrou
+# tr: {nome} gick med
+t-47ccfc73 = { $nome } gick med
+
+# pt: {nome} entrou nos amigos
+# tr: {nome} lades till bland dina vänner
+t-99bc89bd = { $nome } lades till bland dina vänner
+
+# pt: {nome} já é amigo
+# tr: {nome} är redan en vän
+t-f866668b = { $nome } är redan en vän
+
+# pt: {nome} saiu dos amigos
+# tr: {nome} togs bort från dina vänner
+t-eb444e4e = { $nome } togs bort från dina vänner
+
+# pt: {usuario} citou você em {sala}
+# tr: {usuario} nämnde dig i {sala}
+t-69a42ca3 = { $usuario } nämnde dig i { $sala }
+
+# pt: {usuario} saiu
+# tr: {usuario} lämnade
+t-ea45d0b5 = { $usuario } lämnade
+
+# pt: {u} foi convidado para {sala}
+# tr: {u} bjöds in till {sala}
+t-20d10d42 = { $u } bjöds in till { $sala }
+
+# pt: {u} ganhou acesso à sala
+# tr: {u} fick åtkomst till rummet
+t-cf10bf66 = { $u } fick åtkomst till rummet
+
+# pt: {u} perdeu o acesso à sala
+# tr: {u} förlorade åtkomsten till rummet
+t-8724036a = { $u } förlorade åtkomsten till rummet
 
 # pt: A Esteira achou mais de uma versão
 # tr: Pipeline hittade fler än en version
@@ -15513,17 +16613,69 @@ t-d82b3002 = Det är valfritt. Be Spotify om din historik: den kommer via e-post
 # tr: En gratis öppen källkodssida gjord av andra människor. Du loggar in på Spotifys egen sida, och Audiophile ser inte ditt lösenord.
 t-127df904 = En gratis öppen källkodssida gjord av andra människor. Du loggar in på Spotifys egen sida, och Audiophile ser inte ditt lösenord.
 
+# pt: Baixar {n}?
+# tr: Ladda ner {n}?
+t-9451f10f = Ladda ner { $n }?
+
+# pt: Cada dúvida fica com a primeira parecida da sua coleção. Dá para desfazer depois.
+# tr: Varje fråga får första liknande låt i ditt bibliotek. Du kan ångra det efteråt.
+t-0d6da09c = Varje fråga får första liknande låt i ditt bibliotek. Du kan ångra det efteråt.
+
+# pt: De volta às dúvidas
+# tr: Tillbaka till frågorna
+t-d415e490 = Tillbaka till frågorna
+
+# pt: Nenhuma das parecidas serve, e todas entram na fila de baixar. Dá para desfazer depois.
+# tr: Ingen av de liknande passar, och alla hamnar i nedladdningskön. Du kan ångra det efteråt.
+t-257217d8 = Ingen av de liknande passar, och alla hamnar i nedladdningskön. Du kan ångra det efteråt.
+
+# pt: Não consegui trazer do Spotify: {e}
+# tr: Kunde inte hämta från Spotify: {e}
+t-762b1e47 = Kunde inte hämta från Spotify: { $e }
+
+# pt: Não consegui trazer do YouTube: {e}
+# tr: Jag kunde inte hämta från YouTube: {e}
+t-23c38e9a = Jag kunde inte hämta från YouTube: { $e }
+
+# pt: Não reconheci este arquivo. Serve o .zip ou um .csv do Exportify, ou o .zip que o Spotify manda.
+# tr: Jag känner inte igen den här filen. .zip eller en .csv från Exportify fungerar, eller den .zip som Spotify skickar.
+t-f0d4c503 = Jag känner inte igen den här filen. .zip eller en .csv från Exportify fungerar, eller den .zip som Spotify skickar.
+
+# pt: Pronto: o que você marcou já está aqui.
+# tr: Klart: det du markerade finns redan här.
+t-0e1d78cf = Klart: det du markerade finns redan här.
+
+# pt: dúvida
+# tr: fråga
+t-d490698c = fråga
+
+# pt: dúvidas
+# tr: frågor
+t-9e56dc6d = frågor
+
+# pt: o arquivo é grande demais
+# tr: filen är för stor
+t-a69ec6bd = filen är för stor
+
+# pt: {a0} resolvidas de uma vez
+# tr: {a0} lösta på en gång
+t-6b48778d = { $a0 } lösta på en gång
+
+# pt: “{nome}” ficou de fora
+# tr: ”{nome}” lämnades utanför
+t-dccb54d2 = ”{ $nome }” lämnades utanför
+
+# pt: “{nome}” vai para a fila de baixar
+# tr: ”{nome}” går till nedladdningskön
+t-e63114c0 = ”{ $nome }” går till nedladdningskön
+
+# pt: “{nome}”: ficou com a da sua coleção
+# tr: ”{nome}”: matchad med den i ditt bibliotek
+t-9ad13813 = ”{ $nome }”: matchad med den i ditt bibliotek
+
 # pt: A fila está vazia
 # tr: Kön är tom
 t-dd7d8f01 = Kön är tom
-
-# pt: Achar versão melhor
-# tr: Hitta en bättre version
-t-7864ef04 = Hitta en bättre version
-
-# pt: Achar versão melhor dos {a0} álbuns
-# tr: Hitta en bättre version av de {a0} albumen
-t-fa507163 = Hitta en bättre version av de { $a0 } albumen
 
 # pt: CONTINUA
 # tr: FORTSÄTTER
@@ -15541,18 +16693,6 @@ t-ff75b175 = Högerklicka på en låt eller ett album för att lägga det här.
 # tr: Med bearbetning
 t-ea5ee7b7 = Med bearbetning
 
-# pt: Comparar as letras dos plugins
-# tr: Jämför tilläggens låttexter
-t-82268aa5 = Jämför tilläggens låttexter
-
-# pt: Conferir no Verificador
-# tr: Kontrollera i Granskaren
-t-bbc55d88 = Kontrollera i Granskaren
-
-# pt: Desfazer a troca
-# tr: Ångra bytet
-t-2448b32b = Ångra bytet
-
 # pt: EM PAUSA
 # tr: PAUSAD
 t-13b1f591 = PAUSAD
@@ -15565,49 +16705,9 @@ t-ef85bdde = Blanda det här blocket
 # tr: Välj något i samlingen, i sökningen (Ctrl K) eller låt appen välja.
 t-ab759434 = Välj något i samlingen, i sökningen (Ctrl K) eller låt appen välja.
 
-# pt: Esta faixa não tem letra.
-# tr: Den här låten har ingen text.
-t-bce221d6 = Den här låten har ingen text.
-
 # pt: Fila · {a0}
 # tr: Kö · {a0}
 t-a54af4ad = Kö · { $a0 }
-
-# pt: Gravar a letra no arquivo
-# tr: Skriv låttexten i filen
-t-8fcadf41 = Skriv låttexten i filen
-
-# pt: Instrumental
-# tr: Instrumental
-t-19bad85d = Instrumental
-
-# pt: Mais opções
-# tr: Fler alternativ
-t-e0a98dcc = Fler alternativ
-
-# pt: O LRCLIB não tem esta. Procure nos seus plugins (Você › Plugins, aba Letras) ou ponha um .lrc com o mesmo nome ao lado da música.
-# tr: LRCLIB har inte den här. Sök i dina plugin (Du › Plugin, fliken Texter) eller lägg en .lrc med samma namn bredvid låten.
-t-1e96111b = LRCLIB har inte den här. Sök i dina plugin (Du › Plugin, fliken Texter) eller lägg en .lrc med samma namn bredvid låten.
-
-# pt: Onde mais está
-# tr: Var mer den finns
-t-807644f3 = Var mer den finns
-
-# pt: Perguntando ao LRCLIB, um acervo aberto de letras sincronizadas.
-# tr: Frågar LRCLIB, ett öppet arkiv med synkade texter.
-t-13b9406d = Frågar LRCLIB, ett öppet arkiv med synkade texter.
-
-# pt: Ponha um arquivo .lrc com o mesmo nome ao lado da música e ela aparece aqui, sincronizada.
-# tr: Lägg en .lrc-fil med samma namn bredvid låten så visas texten här, synkad.
-t-db1e05a1 = Lägg en .lrc-fil med samma namn bredvid låten så visas texten här, synkad.
-
-# pt: Procurar a letra de novo
-# tr: Sök låttexten igen
-t-f482308b = Sök låttexten igen
-
-# pt: Procurar uma letra melhor
-# tr: Sök en bättre text
-t-821dac8f = Sök en bättre text
 
 # pt: Repetir só este bloco
 # tr: Upprepa bara det här blocket
@@ -15629,14 +16729,6 @@ t-500b0e08 = Ta bort från kön
 # tr: Ta bort blocket från kön
 t-87570bdc = Ta bort blocket från kön
 
-# pt: Ver o espectro
-# tr: Visa spektrumet
-t-390a2152 = Visa spektrumet
-
-# pt: Voltar à linha atual
-# tr: Tillbaka till nuvarande rad
-t-667efd8d = Tillbaka till nuvarande rad
-
 # pt: palavra por palavra
 # tr: ord för ord
 t-8c5e106e = ord för ord
@@ -15645,61 +16737,77 @@ t-8c5e106e = ord för ord
 # tr: utan tidsangivelser
 t-8851f3c0 = utan tidsangivelser
 
-# pt: {a0} · {a1} faixas
-# tr: {a0} · {a1} låtar
-t-16d0da4f = { $a0 } · { $a1 } låtar
+# pt: sincronizada
+# tr: synkad
+t-36dd2766 = synkad
 
 # pt: {a0} · {bits}{khz} kHz
 # tr: {a0} · {bits}{khz} kHz
 t-c0a33ad1 = { $a0 } · { $bits }{ $khz } kHz
 
-# pt: Álbuns que faltam de {a}
-# tr: Album som saknas av {a}
-t-73b4dd29 = Album som saknas av { $a }
+# pt: Esta faixa não tem letra.
+# tr: Den här låten har ingen text.
+t-bce221d6 = Den här låten har ingen text.
 
-# pt: Ajuda
-# tr: Hjälp
-t-304ee1f6 = Hjälp
+# pt: Instrumental
+# tr: Instrumental
+t-19bad85d = Instrumental
 
-# pt: Amigos e conversas do Soulseek (Ctrl 0)
-# tr: Soulseek-vänner och chattar (Ctrl 0)
-t-e317e658 = Soulseek-vänner och chattar (Ctrl 0)
+# pt: O LRCLIB não tem esta. Procure nos seus plugins (Você › Plugins, aba Letras) ou ponha um .lrc com o mesmo nome ao lado da música.
+# tr: LRCLIB har inte den här. Sök i dina plugin (Du › Plugin, fliken Texter) eller lägg en .lrc med samma namn bredvid låten.
+t-1e96111b = LRCLIB har inte den här. Sök i dina plugin (Du › Plugin, fliken Texter) eller lägg en .lrc med samma namn bredvid låten.
 
-# pt: Configurações (Ctrl ,)
-# tr: Inställningar (Ctrl ,)
-t-b895928b = Inställningar (Ctrl ,)
+# pt: Perguntando ao LRCLIB, um acervo aberto de letras sincronizadas.
+# tr: Frågar LRCLIB, ett öppet arkiv med synkade texter.
+t-13b9406d = Frågar LRCLIB, ett öppet arkiv med synkade texter.
 
-# pt: Estatísticas: o que você mais ouviu
-# tr: Statistik: det du lyssnat mest på
-t-42285192 = Statistik: det du lyssnat mest på
+# pt: Ponha um arquivo .lrc com o mesmo nome ao lado da música e ela aparece aqui, sincronizada.
+# tr: Lägg en .lrc-fil med samma namn bredvid låten så visas texten här, synkad.
+t-db1e05a1 = Lägg en .lrc-fil med samma namn bredvid låten så visas texten här, synkad.
 
-# pt: Fechar (Ctrl W)
-# tr: Stäng (Ctrl W)
-t-b360458f = Stäng (Ctrl W)
+# pt: Voltar à linha atual
+# tr: Tillbaka till nuvarande rad
+t-667efd8d = Tillbaka till nuvarande rad
 
-# pt: Feedback: relatar um problema ou sugerir
-# tr: Feedback: rapportera ett problem eller föreslå något
-t-92de8eee = Feedback: rapportera ett problem eller föreslå något
+# pt: A SEGUIR
+# tr: NÄSTA
+t-b2c11b9b = NÄSTA
 
-# pt: Mais abas
-# tr: Fler flikar
-t-4609f34e = Fler flikar
+# pt: De volta à fila
+# tr: Tillbaka i kön
+t-70a2d7f7 = Tillbaka i kön
 
-# pt: Notificações (Ctrl N)
-# tr: Aviseringar (Ctrl N)
-t-127903c8 = Aviseringar (Ctrl N)
+# pt: JÁ TOCOU
+# tr: REDAN SPELAT
+t-332cbfb7 = REDAN SPELAT
 
-# pt: Você: ferramentas, Tutorial e Feedback
-# tr: Du: verktyg, Guide och Feedback
-t-8c9d9b10 = Du: verktyg, Guide och Feedback
+# pt: Postas na fila
+# tr: Lagda i kön
+t-6220a706 = Lagda i kön
 
-# pt: Voltar (Alt ←)
-# tr: Tillbaka (Alt ←)
-t-8a7aa373 = Tillbaka (Alt ←)
+# pt: TOCANDO DE
+# tr: SPELAS FRÅN
+t-b4c0421e = SPELAS FRÅN
 
-# pt: {rotulo} (Ctrl {a0})
-# tr: {rotulo} (Ctrl {a0})
-t-f6193259 = { $rotulo } (Ctrl { $a0 })
+# pt: faixa toca
+# tr: låt spelas
+t-bc818afd = låt spelas
+
+# pt: faixas tocam
+# tr: låtar spelas
+t-bec38de5 = låtar spelas
+
+# pt: {n} {a0} de "{nome}" fora da fila
+# tr: {n} {a0} från "{nome}" togs bort från kön
+t-60b6190f = { $n } { $a0 } från "{ $nome }" togs bort från kön
+
+# pt: {n} {a0} no fim da fila
+# tr: {n} {a0} i slutet av kön
+t-26175fea = { $n } { $a0 } i slutet av kön
+
+# pt: “{nome}” fora da fila
+# tr: ”{nome}” borttagen från kön
+t-e3f73788 = ”{ $nome }” borttagen från kön
 
 # pt:  · fora da rodada: {q}
 # tr:  · ute ur omgången: {q}
@@ -15793,6 +16901,10 @@ t-3d55bbba = Datorn vilar: efter { $n } min utan användning, bara med laddare.
 # tr: Pausad
 t-b665dc9a = Pausad
 
+# pt: Por linha
+# tr: Per rad
+t-f871e9f2 = Per rad
+
 # pt: Quando uma verificação achar algo melhor, aparece aqui para você decidir.
 # tr: När en kontroll hittar något bättre visas det här så att du kan bestämma.
 t-3a3bbc15 = När en kontroll hittar något bättre visas det här så att du kan bestämma.
@@ -15804,10 +16916,6 @@ t-494e6525 = Följer pluginernas takt och väntar på sin tur när pipelinen lad
 # pt: Sem perda ganha de com perda; depois mais bits e taxa; depois o mesmo master. A antiga vai para _substituidos e a troca pode ser desfeita.
 # tr: Förlustfritt slår förlustbehäftat; sedan fler bitar och samplingsfrekvens; sedan samma master. Den gamla hamnar i _substituidos och bytet kan ångras.
 t-759b53ca = Förlustfritt slår förlustbehäftat; sedan fler bitar och samplingsfrekvens; sedan samma master. Den gamla hamnar i _substituidos och bytet kan ångras.
-
-# pt: Simples
-# tr: Enkel
-t-0e010f84 = Enkel
 
 # pt: Só sugerir
 # tr: Bara föreslå
@@ -15904,6 +17012,74 @@ t-652bb0e3 = Det är instrumental
 # pt: Última: {quando} · {a0} · {a1} versões, {a2} com dados, {a3} letras · {a4} instrumentais ok
 # tr: Senaste: {quando} · {a0} · {a1} versioner, {a2} med data, {a3} låttexter · {a4} instrumentala OK
 t-95a6ee6c = Senaste: { $quando } · { $a0 } · { $a1 } versioner, { $a2 } med data, { $a3 } låttexter · { $a4 } instrumentala OK
+
+# pt: Desmarcada: a próxima verificação procura a letra
+# tr: Avmarkerad: nästa kontroll letar efter låttexten
+t-aeb803a7 = Avmarkerad: nästa kontroll letar efter låttexten
+
+# pt: Marcada como instrumental: sem letra está ok
+# tr: Markerad som instrumental: utan låttext är bra
+t-7a75db77 = Markerad som instrumental: utan låttext är bra
+
+# pt: Não vou sugerir isto de novo
+# tr: Jag föreslår inte detta igen
+t-dbacb059 = Jag föreslår inte detta igen
+
+# pt: Verificação cancelada: {n} resultado(s)
+# tr: Kontrollen avbröts: {n} resultat
+t-b9243392 = Kontrollen avbröts: { $n } resultat
+
+# pt: Verificação concluída: nada a melhorar
+# tr: Kontrollen klar: inget att förbättra
+t-e6796faf = Kontrollen klar: inget att förbättra
+
+# pt: {n} aceito(s)
+# tr: {n} accepterad(e)
+t-75ee6082 = { $n } accepterad(e)
+
+# pt: {n} aceito(s), {f} não: {e}
+# tr: {n} accepterad(e), {f} inte: {e}
+t-cab0d37c = { $n } accepterad(e), { $f } inte: { $e }
+
+# pt: {n} recusa(s) esquecida(s)
+# tr: {n} glömd(a) avvisning(ar)
+t-f229f796 = { $n } glömd(a) avvisning(ar)
+
+# pt: {n} resultado(s) ignorado(s)
+# tr: {n} resultat ignorerade
+t-1fca34b3 = { $n } resultat ignorerade
+
+# pt: {n} resultado(s) não voltam mais
+# tr: {n} resultat kommer inte tillbaka
+t-65f35d7a = { $n } resultat kommer inte tillbaka
+
+# pt: A esteira não respondeu; tente de novo
+# tr: Pipelinen svarade inte; försök igen
+t-a057f85d = Pipelinen svarade inte; försök igen
+
+# pt: Arquivo danificado
+# tr: Skadad fil
+t-85dc69e2 = Skadad fil
+
+# pt: Já pedido à esteira: acompanhe na tela Esteira
+# tr: Redan begärd från pipelinen: följ det i Pipeline-vyn
+t-5f7d0da0 = Redan begärd från pipelinen: följ det i Pipeline-vyn
+
+# pt: Lista copiada: {a0}
+# tr: Listan kopierad: {a0}
+t-fa9d666e = Listan kopierad: { $a0 }
+
+# pt: Não há plugin de baixar ligado, e o Soulseek não está conectado
+# tr: Inget nedladdningstillägg är på och Soulseek är inte anslutet
+t-f560d72f = Inget nedladdningstillägg är på och Soulseek är inte anslutet
+
+# pt: Procurando versão sem perdas de {a0}: a antiga só sai quando a nova chegar e passar na verificação (acompanhe na tela Esteira)
+# tr: Letar efter en verkligt förlustfri version av {a0}: den gamla tas bort först när den nya kommit och klarat kontrollen (följ det i Pipeline-vyn)
+t-213d6c56 = Letar efter en verkligt förlustfri version av { $a0 }: den gamla tas bort först när den nya kommit och klarat kontrollen (följ det i Pipeline-vyn)
+
+# pt: Procurando versão sem perdas de {a0}: a nova entra na coleção, e o seu arquivo fica onde está
+# tr: Vi letar efter en förlustfri version av {a0}: den nya hamnar i samlingen, och din fil ligger kvar där den är
+t-81add93e = Vi letar efter en förlustfri version av { $a0 }: den nya hamnar i samlingen, och din fil ligger kvar där den är
 
 # pt: Arquivo íntegro
 # tr: Hel fil
@@ -16025,6 +17201,10 @@ t-c92f1b24 = Inga misstänkta
 # tr: Kunde inte rita spektrumet: {e}
 t-ce5ddd57 = Kunde inte rita spektrumet: { $e }
 
+# pt: Não há músicas sem perda na coleção para conferir
+# tr: Det finns ingen förlustfri musik i samlingen att kontrollera
+t-fd5ae2ef = Det finns ingen förlustfri musik i samlingen att kontrollera
+
 # pt: O que entrar na coleção daqui em diante é conferido quando o PC está folgado
 # tr: Allt som kommer in i samlingen från och med nu granskas när datorn är ledig
 t-81a9a8c6 = Allt som kommer in i samlingen från och med nu granskas när datorn är ledig
@@ -16101,1146 +17281,6 @@ t-f205acbd = { $a0 } av { $a1 } kontrollerade
 # tr: {n} med problem
 t-fd8458cc = { $n } med problem
 
-# pt: Barras
-# tr: Staplar
-t-108ef358 = Staplar
-
-# pt: Chamas
-# tr: Lågor
-t-53e30470 = Lågor
-
-# pt: Linhas
-# tr: Linjer
-t-761ac970 = Linjer
-
-# pt: Visualizador · {a0} (clique troca)
-# tr: Visualiserare · {a0} (klicka för att byta)
-t-db6a89b7 = Visualiserare · { $a0 } (klicka för att byta)
-
-# pt: A coleção está vazia
-# tr: Samlingen är tom
-t-bff13d9d = Samlingen är tom
-
-# pt: Achei uma letra (sem tempos)
-# tr: Hittade en text (utan tidskoder)
-t-9a6ab870 = Hittade en text (utan tidskoder)
-
-# pt: Achei uma letra sincronizada
-# tr: Hittade en synkroniserad text
-t-50a754e7 = Hittade en synkroniserad text
-
-# pt: Coleção exportada: {a0}
-# tr: Samlingen exporterad: {a0}
-t-5cef719a = Samlingen exporterad: { $a0 }
-
-# pt: Desfeito: está como antes
-# tr: Ångrat: allt är som förut
-t-bf6e6215 = Ångrat: allt är som förut
-
-# pt: Esta faixa já tem letra sincronizada
-# tr: Det här spåret har redan en synkroniserad text
-t-9252cb58 = Det här spåret har redan en synkroniserad text
-
-# pt: Ficar com a sugerida em {a0}?
-# tr: Behålla den föreslagna för {a0}?
-t-98c1bc44 = Behålla den föreslagna för { $a0 }?
-
-# pt: Ficar com as sugeridas
-# tr: Behåll de föreslagna
-t-c056db7e = Behåll de föreslagna
-
-# pt: Letra gravada no arquivo
-# tr: Låttexten skriven i filen
-t-a21a888f = Låttexten skriven i filen
-
-# pt: Nenhuma letra melhor nos plugins nem no LRCLIB
-# tr: Ingen bättre text i plugin eller på LRCLIB
-t-673e466d = Ingen bättre text i plugin eller på LRCLIB
-
-# pt: Não deu para desfazer tudo: {e}
-# tr: Det gick inte att ångra allt: {e}
-t-732ae1d5 = Det gick inte att ångra allt: { $e }
-
-# pt: Não deu para guardar: {e}
-# tr: Det gick inte att spara: {e}
-t-7335f9fb = Det gick inte att spara: { $e }
-
-# pt: Não há letra baixada para esta faixa
-# tr: Det finns ingen nedladdad låttext för spåret
-t-de535dca = Det finns ingen nedladdad låttext för spåret
-
-# pt: O grupo voltou para a lista
-# tr: Gruppen är tillbaka i listan
-t-3703cb28 = Gruppen är tillbaka i listan
-
-# pt: Procurando a letra…
-# tr: Söker efter texten…
-t-47deaabd = Söker efter texten…
-
-# pt: Procurando uma letra melhor…
-# tr: Söker efter en bättre text…
-t-32f05c5c = Söker efter en bättre text…
-
-# pt: ficou a versão {a0}, {a1} na lixeira do app
-# tr: behöll version {a0}, {a1} i appens papperskorg
-t-101f4543 = behöll version { $a0 }, { $a1 } i appens papperskorg
-
-# pt: guardado como “não são repetidas”
-# tr: sparat som ”inte dubbletter”
-t-1336fc19 = sparat som ”inte dubbletter”
-
-# pt: {a0} ({a1}) vão para a lixeira do app, que se esvazia em 30 dias. Notas, amei e playlists passam para a que fica. Dá para desfazer tudo de uma vez.
-# tr: {a0} ({a1}) går till appens papperskorg, som töms efter 30 dagar. Betyg, gillamarkeringar och spellistor flyttas till den som behålls. Du kan ångra allt på en gång.
-t-ffeb1c01 = { $a0 } ({ $a1 }) går till appens papperskorg, som töms efter 30 dagar. Betyg, gillamarkeringar och spellistor flyttas till den som behålls. Du kan ångra allt på en gång.
-
-# pt: {a0} resolvidas, {a1} continuam na lista. {e}
-# tr: {a0} lösta, {a1} finns kvar i listan. {e}
-t-9a393143 = { $a0 } lösta, { $a1 } finns kvar i listan. { $e }
-
-# pt: {a0} resolvidas, {a1} na lixeira do app
-# tr: {a0} lösta, {a1} i appens papperskorg
-t-c09bf3ff = { $a0 } lösta, { $a1 } i appens papperskorg
-
-# pt: {titulo}: nada foi tirado, {e}
-# tr: {titulo}: inget togs bort, {e}
-t-9d653f32 = { $titulo }: inget togs bort, { $e }
-
-# pt: {titulo}: não aparece mais como repetida
-# tr: {titulo}: visas inte längre som dubblett
-t-7301ab8a = { $titulo }: visas inte längre som dubblett
-
-# pt: Conversão cancelada. O que já foi convertido fica na pasta
-# tr: Konverteringen avbröts. Det som redan konverterats ligger kvar i mappen
-t-2926151e = Konverteringen avbröts. Det som redan konverterats ligger kvar i mappen
-
-# pt: A chave e o segredo têm 32 letras e números cada. Copie os dois da página da API.
-# tr: Nyckeln och hemligheten är 32 bokstäver och siffror var. Kopiera båda från API-sidan.
-t-6b1e62a9 = Nyckeln och hemligheten är 32 bokstäver och siffror var. Kopiera båda från API-sidan.
-
-# pt: Chave da API (32 letras e números)
-# tr: API-nyckel (32 bokstäver och siffror)
-t-d46d8182 = API-nyckel (32 bokstäver och siffror)
-
-# pt: Cole o token inteiro (fica em listenbrainz.org/settings).
-# tr: Klistra in hela token (finns på listenbrainz.org/settings).
-t-94e9ede1 = Klistra in hela token (finns på listenbrainz.org/settings).
-
-# pt: Conectado ao Last.fm como {u}
-# tr: Ansluten till Last.fm som {u}
-t-a53d6861 = Ansluten till Last.fm som { $u }
-
-# pt: Conectado ao ListenBrainz como {u}
-# tr: Ansluten till ListenBrainz som {u}
-t-8dab037d = Ansluten till ListenBrainz som { $u }
-
-# pt: Conferindo o token…
-# tr: Kontrollerar token…
-t-4b3109ca = Kontrollerar token…
-
-# pt: Discord ligado: aparece no perfil quando algo tocar
-# tr: Discord är på: det visas på din profil när något spelas
-t-79422e3b = Discord är på: det visas på din profil när något spelas
-
-# pt: Falando com o Last.fm…
-# tr: Pratar med Last.fm…
-t-0624c577 = Pratar med Last.fm…
-
-# pt: Ficha de {nome} salva
-# tr: Manifestet för {nome} sparades
-t-ac137605 = Manifestet för { $nome } sparades
-
-# pt: ID do aplicativo (só números)
-# tr: Program-ID (bara siffror)
-t-f2761a92 = Program-ID (bara siffror)
-
-# pt: Nome de usuário
-# tr: Användarnamn
-t-7b53efa6 = Användarnamn
-
-# pt: O ID do aplicativo tem de 17 a 20 números (Developer Portal → General Information).
-# tr: Program-ID:t har 17 till 20 siffror (Developer Portal → General Information).
-t-c99d61dc = Program-ID:t har 17 till 20 siffror (Developer Portal → General Information).
-
-# pt: O tempo para autorizar acabou. Clique em Continuar para tentar de novo.
-# tr: Tiden för att godkänna gick ut. Klicka på Fortsätt för att försöka igen.
-t-315dc12c = Tiden för att godkänna gick ut. Klicka på Fortsätt för att försöka igen.
-
-# pt: Saiu do Last.fm. As escutas não vão mais para lá.
-# tr: Utloggad från Last.fm. Lyssningar skickas inte längre dit.
-t-bb952003 = Utloggad från Last.fm. Lyssningar skickas inte längre dit.
-
-# pt: Saiu do ListenBrainz. As escutas não vão mais para lá.
-# tr: Utloggad från ListenBrainz. Lyssningar skickas inte längre dit.
-t-951b1011 = Utloggad från ListenBrainz. Lyssningar skickas inte längre dit.
-
-# pt: Segredo compartilhado
-# tr: Delad hemlighet
-t-3c7ff569 = Delad hemlighet
-
-# pt: Senha
-# tr: Lösenord
-t-9bb5410e = Lösenord
-
-# pt: Token do usuário
-# tr: Användartoken
-t-a58687e6 = Användartoken
-
-# pt: <toast launch="{a0}"><visual><binding template="ToastGeneric"><text>{a1}</text><text>{a2}</text></binding></visual><audio silent="true"/></toast>
-# tr: <toast launch="{a0}"><visual><binding template="ToastGeneric"><text>{a1}</text><text>{a2}</text></binding></visual><audio silent="true"/></toast>
-t-3baab1f0 = <toast launch="{ $a0 }"><visual><binding template="ToastGeneric"><text>{ $a1 }</text><text>{ $a2 }</text></binding></visual><audio silent="true"/></toast>
-
-# pt: Mostrar o Audiophile
-# tr: Visa Audiophile
-t-302e4028 = Visa Audiophile
-
-# pt: Sair
-# tr: Avsluta
-t-2a2f64e6 = Avsluta
-
-# pt: não vale no modo portátil
-# tr: gäller inte i portabelt läge
-t-faaf3b86 = gäller inte i portabelt läge
-
-# pt: {texto} (não entendi)
-# tr: {texto} (förstod inte)
-t-4282dd30 = { $texto } (förstod inte)
-
-# pt: $a - $t
-# tr: $a - $t
-t-d96972f7 = $a - $t
-
-# pt: *.exe, *.msi, desktop.ini
-# tr: *.exe, *.msi, desktop.ini
-t-f15d32e6 = {""}*.exe, *.msi, desktop.ini
-
-# pt: A imagem passa de 4 MB; escolha uma menor.
-# tr: Bilden är över 4 MB; välj en mindre.
-t-286143e0 = Bilden är över 4 MB; välj en mindre.
-
-# pt: A pasta não pode ficar vazia
-# tr: Mappen får inte vara tom
-t-9c3b57e4 = Mappen får inte vara tom
-
-# pt: A porta do servidor vai de 1 a 65535
-# tr: Serverporten går från 1 till 65535
-t-299cd028 = Serverporten går från 1 till 65535
-
-# pt: Comando ($ é a pasta)
-# tr: Kommando ($ är mappen)
-t-1cdd5777 = Kommando ($ är mappen)
-
-# pt: Comando ($ é o arquivo)
-# tr: Kommando ($ är filen)
-t-ff2482f1 = Kommando ($ är filen)
-
-# pt: Códigos de duas letras: XX, YY
-# tr: Koder med två bokstäver: XX, YY
-t-e20e7d8d = Koder med två bokstäver: XX, YY
-
-# pt: Escreva IPs (IPv4), separados por vírgula; * vale qualquer número
-# tr: Skriv IP-adresser (IPv4), avgränsade med kommatecken; * matchar vilket tal som helst
-t-d89411d7 = Skriv IP-adresser (IPv4), avgränsade med kommatecken; * matchar vilket tal som helst
-
-# pt: Escreva o endereço do servidor, por exemplo server.slsknet.org:2242
-# tr: Skriv serverns adress, till exempel server.slsknet.org:2242
-t-01a1177e = Skriv serverns adress, till exempel server.slsknet.org:2242
-
-# pt: Escreva um IP deste computador (ou deixe vazio)
-# tr: Skriv en IP-adress för den här datorn (eller lämna tomt)
-t-8e64c273 = Skriv en IP-adress för den här datorn (eller lämna tomt)
-
-# pt: Escreva uma porta ou uma faixa entre 1024 e 65535, por exemplo 2234-2239
-# tr: Skriv en port eller ett intervall mellan 1024 och 65535, till exempel 2234-2239
-t-c34212e2 = Skriv en port eller ett intervall mellan 1024 och 65535, till exempel 2234-2239
-
-# pt: Ex.: *.cue, Thumbs.db, Rascunhos\\
-# tr: T.ex.: *.cue, Thumbs.db, Utkast\\
-t-35e47e68 = T.ex.: *.cue, Thumbs.db, Utkast\
-
-# pt: Ex.: 198.51.100.*
-# tr: T.ex.: 198.51.100.*
-t-9c12bebf = T.ex.: 198.51.100.*
-
-# pt: Ex.: 203.0.113.7
-# tr: T.ex.: 203.0.113.7
-t-d3a291af = T.ex.: 203.0.113.7
-
-# pt: Ex.: 2234-2239
-# tr: T.ex.: 2234-2239
-t-4d5f0b1a = T.ex.: 2234-2239
-
-# pt: Ex.: Estou longe, respondo depois
-# tr: T.ex.: Jag är borta, svarar senare
-t-c4d1c703 = T.ex.: Jag är borta, svarar senare
-
-# pt: Imagem do perfil
-# tr: Profilbild
-t-23e7102c = Profilbild
-
-# pt: Motivo mostrado a quem está banido
-# tr: Orsak som visas för bannade
-t-32f356de = Orsak som visas för bannade
-
-# pt: Motivo mostrado a quem está num país bloqueado
-# tr: Orsak som visas för den som befinner sig i ett blockerat land
-t-53e5e3f3 = Orsak som visas för den som befinner sig i ett blockerat land
-
-# pt: Não deu para ler a imagem: {e}
-# tr: Det gick inte att läsa bilden: {e}
-t-bb5c8fcd = Det gick inte att läsa bilden: { $e }
-
-# pt: Pasta do que mandam para você
-# tr: Mapp för det andra skickar till dig
-t-5e9a6045 = Mapp för det andra skickar till dig
-
-# pt: Pasta dos arquivos pela metade
-# tr: Mapp för halvfärdiga filer
-t-fc8f8b2c = Mapp för halvfärdiga filer
-
-# pt: Quem é você, o que coleciona…
-# tr: Vem du är, vad du samlar på…
-t-8df10133 = Vem du är, vad du samlar på…
-
-# pt: Vazio: automático
-# tr: Tomt: automatiskt
-t-c3a91c4f = Tomt: automatiskt
-
-# pt: jazz, coltrane, vinil
-# tr: jazz, coltrane, vinyl
-t-ab4a9092 = jazz, coltrane, vinyl
-
-# pt: {nome} está ignorado: mensagens e buscas dele somem
-# tr: {nome} ignoreras: deras meddelanden och sökningar försvinner
-t-fe846a23 = { $nome } ignoreras: deras meddelanden och sökningar försvinner
-
-# pt: {nome} não baixa mais de você
-# tr: {nome} kan inte längre hämta från dig
-t-8119ec50 = { $nome } kan inte längre hämta från dig
-
-# pt: {nome} não está mais ignorado
-# tr: {nome} ignoreras inte längre
-t-86476e36 = { $nome } ignoreras inte längre
-
-# pt: {nome} pode baixar de novo
-# tr: {nome} kan hämta igen
-t-a42de8ee = { $nome } kan hämta igen
-
-# pt:  · faltam {a0}
-# tr:  · {a0} kvar
-t-1dc2fe6a = {""} · { $a0 } kvar
-
-# pt: 01 Abertura.flac
-# tr: 01 Opening.flac
-t-172ab6e0 = 01 Opening.flac
-
-# pt: 02 Céu de Inverno.flac
-# tr: 02 Winter Sky.flac
-t-4b7e8ad9 = 02 Winter Sky.flac
-
-# pt: 03 Ruas Molhadas.flac
-# tr: 03 Wet Streets.flac
-t-85465486 = 03 Wet Streets.flac
-
-# pt: 04 Distância.flac
-# tr: 04 Distance.flac
-t-a2112d3d = 04 Distance.flac
-
-# pt: 05 Farol.flac
-# tr: 05 Lighthouse.flac
-t-8d5d7ab4 = 05 Lighthouse.flac
-
-# pt: Algo no espectro não parece sem perda
-# tr: Något i spektrumet ser inte förlustfritt ut
-t-b67df90a = Något i spektrumet ser inte förlustfritt ut
-
-# pt: Artista, álbum, faixa…
-# tr: Artist, album, låt…
-t-a8693280 = Artist, album, låt…
-
-# pt: As buscas voltaram a achar resultados. As automáticas seguem.
-# tr: Sökningarna hittar resultat igen. De automatiska fortsätter.
-t-a0d3fbf0 = Sökningarna hittar resultat igen. De automatiska fortsätter.
-
-# pt: As portas do Soulseek estão ocupadas, e o {programa} está aberto. Feche-o e conecte de novo, ou troque a faixa de portas nas configurações.
-# tr: Soulseek-portarna är upptagna och {programa} är öppen. Stäng den och anslut igen, eller byt portintervall i inställningarna.
-t-508a9411 = Soulseek-portarna är upptagna och { $programa } är öppen. Stäng den och anslut igen, eller byt portintervall i inställningarna.
-
-# pt: BR
-# tr: BR
-t-2edd7375 = BR
-
-# pt: Baixado: {nome}
-# tr: Hämtad: {nome}
-t-600a42b0 = Hämtad: { $nome }
-
-# pt: Baixando {nome} de {usuario}
-# tr: Hämtar {nome} från {usuario}
-t-1b5a71f3 = Hämtar { $nome } från { $usuario }
-
-# pt: Baixando {nome} de {u}
-# tr: Hämtar {nome} från {u}
-t-173dc0d2 = Hämtar { $nome } från { $u }
-
-# pt: Bitrate
-# tr: Bitrate
-t-478b4312 = Bitrate
-
-# pt: Busca testada: a rede do Soulseek está respondendo ✓
-# tr: Sökning testad: Soulseek-nätverket svarar ✓
-t-310730a4 = Sökning testad: Soulseek-nätverket svarar ✓
-
-# pt: Buscas novas começam sem filtros
-# tr: Nya sökningar startar utan filter
-t-dc3efa23 = Nya sökningar startar utan filter
-
-# pt: Caiu ({motivo}); tenta de novo em {segundos} s
-# tr: Tappade anslutningen ({motivo}); försöker igen om {segundos} s
-t-86c8b1e9 = Tappade anslutningen ({ $motivo }); försöker igen om { $segundos } s
-
-# pt: Coleção em FLAC, quase tudo rip próprio de CD. Peça com calma; tenho 3 vagas.
-# tr: FLAC-samling, nästan allt egna CD-rippar. Fråga i lugn och ro; jag har 3 platser.
-t-dd774180 = FLAC-samling, nästan allt egna CD-rippar. Fråga i lugn och ro; jag har 3 platser.
-
-# pt: Com
-# tr: Med
-t-54186a7e = Med
-
-# pt: Compartilhada
-# tr: Delad
-t-7e44145e = Delad
-
-# pt: Compartilhar no Soulseek
-# tr: Dela på Soulseek
-t-339d5883 = Dela på Soulseek
-
-# pt: Concluído · {a0}
-# tr: Slutförd · {a0}
-t-79854d1c = Slutförd · { $a0 }
-
-# pt: Concluído · {a0} · média {a1}
-# tr: Slutförd · {a0} · medel {a1}
-t-24e79194 = Slutförd · { $a0 } · medel { $a1 }
-
-# pt: Conectado ao Soulseek como {usuario}
-# tr: Ansluten till Soulseek som {usuario}
-t-556dff8e = Ansluten till Soulseek som { $usuario }
-
-# pt: Conectando…
-# tr: Ansluter…
-t-c432606d = Ansluter…
-
-# pt: Conecte ao Soulseek para buscar.
-# tr: Anslut till Soulseek för att söka.
-t-73b4d741 = Anslut till Soulseek för att söka.
-
-# pt: Conferindo a conta {usuario}…
-# tr: Kontrollerar kontot {usuario}…
-t-b1fc4f48 = Kontrollerar kontot { $usuario }…
-
-# pt: Conta ativa na rede ✓
-# tr: Kontot är aktivt på nätverket ✓
-t-737f1167 = Kontot är aktivt på nätverket ✓
-
-# pt: Corte em {a0}: pode ter vindo de um MP3 ou AAC
-# tr: Avskärning vid {a0}: kan komma från en MP3 eller AAC
-t-dfe6199e = Avskärning vid { $a0 }: kan komma från en MP3 eller AAC
-
-# pt: Corte em {a0}: é um arquivo com perdas convertido para FLAC
-# tr: Avskärning vid {a0}: en fil med förlustkomprimering konverterad till FLAC
-t-7d430469 = Avskärning vid { $a0 }: en fil med förlustkomprimering konverterad till FLAC
-
-# pt: Curto ou silencioso demais para julgar
-# tr: För kort eller för tyst för att bedöma
-t-e6edaeb2 = För kort eller för tyst för att bedöma
-
-# pt: Desconectado
-# tr: Frånkopplad
-t-5f4bc3ab = Frånkopplad
-
-# pt: Digite um pouco mais para buscar.
-# tr: Skriv lite mer för att söka.
-t-c0b93589 = Skriv lite mer för att söka.
-
-# pt: Download concluído
-# tr: Nedladdningen är klar
-t-cf1d1440 = Nedladdningen är klar
-
-# pt: Downloads
-# tr: Nedladdningar
-t-539307de = Nedladdningar
-
-# pt: Envios
-# tr: Uppladdningar
-t-54073c91 = Uppladdningar
-
-# pt: Escreva o nome do usuário no campo ao lado.
-# tr: Skriv användarnamnet i fältet bredvid.
-t-37bdea2f = Skriv användarnamnet i fältet bredvid.
-
-# pt: Esse nome já tem dono: escolha outro, ou digite a senha dessa conta
-# tr: Det här namnet är redan taget: välj ett annat eller ange lösenordet för det här kontot
-t-ff934879 = Det här namnet är redan taget: välj ett annat eller ange lösenordet för det här kontot
-
-# pt: Estes filtros valem para toda busca nova
-# tr: De här filtren gäller för varje ny sökning
-t-68c5d5fb = De här filtren gäller för varje ny sökning
-
-# pt: FLAC falso
-# tr: Falsk FLAC
-t-57958162 = Falsk FLAC
-
-# pt: FLAC falso: {nome}. {a0}
-# tr: Falsk FLAC: {nome}. {a0}
-t-5a7aa602 = Falsk FLAC: { $nome }. { $a0 }
-
-# pt: GB
-# tr: GB
-t-5cd0efec = GB
-
-# pt: MB
-# tr: MB
-t-44dfd4ae = MB
-
-# pt: Música
-# tr: Musik
-t-1cbe5f71 = Musik
-
-# pt: Música\\Banda Exemplo
-# tr: Music\\Example Band
-t-e48efbd3 = Music\Example Band
-
-# pt: Música\\Banda Exemplo\\2019 - Disco Exemplo
-# tr: Music\\Example Band\\2019 - Example Record
-t-5d7ad198 = Music\Example Band\2019 - Example Record
-
-# pt: Música\\Banda Exemplo\\2019 - Disco Exemplo\\
-# tr: Music\\Example Band\\2019 - Example Record\\
-t-ec58378c = Music\Example Band\2019 - Example Record\
-
-# pt: Música\\Banda Exemplo\\2019 - Disco Exemplo\\{f}
-# tr: Music\\Example Band\\2019 - Example Record\\{f}
-t-e58fb75c = Music\Example Band\2019 - Example Record\{ $f }
-
-# pt: Música\\Banda Exemplo\\2021 - Segundo Disco
-# tr: Music\\Example Band\\2021 - Second Record
-t-e350e9c8 = Music\Example Band\2021 - Second Record
-
-# pt: Música\\Outra Banda\\Single
-# tr: Music\\Another Band\\Single
-t-e9f0341a = Music\Another Band\Single
-
-# pt: Na fila do outro lado
-# tr: I kön på andra sidan
-t-39b95506 = I kön på andra sidan
-
-# pt: Na fila · {l}º lugar
-# tr: I kön · plats {l}
-t-3c3de0bc = I kön · plats { $l }
-
-# pt: Na fila: {a0}
-# tr: I kön: {a0}
-t-5932965f = I kön: { $a0 }
-
-# pt: Nenhuma porta livre para o Soulseek: {erro}
-# tr: Ingen ledig port för Soulseek: {erro}
-t-689321f7 = Ingen ledig port för Soulseek: { $erro }
-
-# pt: Nome do usuário
-# tr: Användarnamn
-t-a7c25718 = Användarnamn
-
-# pt: Nome inválido: só letras e números, até 30
-# tr: Ogiltigt namn: endast bokstäver och siffror, högst 30
-t-c75569e9 = Ogiltigt namn: endast bokstäver och siffror, högst 30
-
-# pt: Não deu para baixar {nome}: {motivo}
-# tr: Det gick inte att hämta {nome}: {motivo}
-t-9dac836c = Det gick inte att hämta { $nome }: { $motivo }
-
-# pt: Não deu para gravar a configuração do Soulseek: {e}
-# tr: Det gick inte att spara Soulseek-inställningarna: {e}
-t-f581205c = Det gick inte att spara Soulseek-inställningarna: { $e }
-
-# pt: Não deu para ligar o Soulseek: {e}
-# tr: Det gick inte att starta Soulseek: {e}
-t-45f3acd2 = Det gick inte att starta Soulseek: { $e }
-
-# pt: O Soulseek parou de responder às suas buscas. Pausei as buscas automáticas para a conta não piorar.
-# tr: Soulseek slutade svara på dina sökningar. Jag pausade de automatiska sökningarna så att kontot inte blir sämre.
-t-993be8a4 = Soulseek slutade svara på dina sökningar. Jag pausade de automatiska sökningarna så att kontot inte blir sämre.
-
-# pt: O espectro vai até o fim, como num FLAC de verdade
-# tr: Spektrumet går ända upp, som i en äkta FLAC
-t-0aebd5a9 = Spektrumet går ända upp, som i en äkta FLAC
-
-# pt: O nome de usuário tem até 30 letras, sem espaço nas pontas.
-# tr: Användarnamnet har upp till 30 tecken, utan mellanslag i ändarna.
-t-444024d0 = Användarnamnet har upp till 30 tecken, utan mellanslag i ändarna.
-
-# pt: O que procurar sempre (ex.: miles davis kind of blue)
-# tr: Vad som alltid ska sökas (t.ex. miles davis kind of blue)
-t-6d21d0a7 = Vad som alltid ska sökas (t.ex. miles davis kind of blue)
-
-# pt: O servidor aceitou a entrada, mas não confirmou a conta: as buscas podem voltar vazias.
-# tr: Servern tog emot indatan men bekräftade inte kontot: sökningar kan bli tomma.
-t-ff18263a = Servern tog emot indatan men bekräftade inte kontot: sökningar kan bli tomma.
-
-# pt: O servidor não confirmou a conta {usuario}: saia e entre de novo, ou escolha outro nome
-# tr: Servern bekräftade inte kontot {usuario}: logga ut och in igen, eller välj ett annat namn
-t-1d5b146e = Servern bekräftade inte kontot { $usuario }: logga ut och in igen, eller välj ett annat namn
-
-# pt: O servidor não respondeu: tentando de novo em {segundos} s
-# tr: Servern svarar inte: försöker igen om {segundos} s
-t-ad2812df = Servern svarar inte: försöker igen om { $segundos } s
-
-# pt: Pasta baixada
-# tr: Mapp hämtad
-t-eb585d1c = Mapp hämtad
-
-# pt: Pasta baixada: {nome}
-# tr: Mapp hämtad: {nome}
-t-dc30dd5d = Mapp hämtad: { $nome }
-
-# pt: Pasta dos downloads
-# tr: Nedladdningsmapp
-t-d3ee09e7 = Nedladdningsmapp
-
-# pt: Pausado
-# tr: Pausad
-t-a865c690 = Pausad
-
-# pt: País
-# tr: Land
-t-ed0bd6b3 = Land
-
-# pt: Pedindo a pasta {nome} a {u}…
-# tr: Ber {u} om mappen {nome}…
-t-e958656d = Ber { $u } om mappen { $nome }…
-
-# pt: Pedindo…
-# tr: Frågar…
-t-15bb44fc = Frågar…
-
-# pt: Preencha o usuário e a senha.
-# tr: Fyll i användarnamn och lösenord.
-t-fdbab0f8 = Fyll i användarnamn och lösenord.
-
-# pt: Raridades
-# tr: Rariteter
-t-ebe80162 = Rariteter
-
-# pt: Recusado: {a0}
-# tr: Nekad: {a0}
-t-5dada1f0 = Nekad: { $a0 }
-
-# pt: Saiu do Soulseek. A senha foi apagada deste computador.
-# tr: Utloggad från Soulseek. Lösenordet raderades från den här datorn.
-t-53738e0f = Utloggad från Soulseek. Lösenordet raderades från den här datorn.
-
-# pt: Sem
-# tr: Utan
-t-1fb19078 = Utan
-
-# pt: Sem laudo
-# tr: Ingen rapport
-t-62b9902b = Ingen rapport
-
-# pt: Sem perda real
-# tr: Verkligen förlustfri
-t-7d257bfc = Verkligen förlustfri
-
-# pt: Sem porta livre: {erro}
-# tr: Ingen ledig port: {erro}
-t-7858b89a = Ingen ledig port: { $erro }
-
-# pt: Sua conta do Soulseek entrou em outro lugar, e o {programa} está aberto neste computador. Feche-o e conecte de novo: cada conta fica em um programa por vez.
-# tr: Ditt Soulseek-konto loggade in någon annanstans, och {programa} är öppen på den här datorn. Stäng den och anslut igen: varje konto kan bara vara i ett program åt gången.
-t-f22f5f71 = Ditt Soulseek-konto loggade in någon annanstans, och { $programa } är öppen på den här datorn. Stäng den och anslut igen: varje konto kan bara vara i ett program åt gången.
-
-# pt: Sua conta do Soulseek entrou em outro programa ou computador, e esta sessão saiu: cada conta fica em um lugar por vez.
-# tr: Ditt Soulseek-konto loggade in i ett annat program eller på en annan dator, och den här sessionen avslutades: varje konto kan bara vara på ett ställe åt gången.
-t-370c5caf = Ditt Soulseek-konto loggade in i ett annat program eller på en annan dator, och den här sessionen avslutades: varje konto kan bara vara på ett ställe åt gången.
-
-# pt: Sua conta entrou em outro lugar
-# tr: Ditt konto loggade in på ett annat ställe
-t-d249a57a = Ditt konto loggade in på ett annat ställe
-
-# pt: Suspeito
-# tr: Misstänkt
-t-91cd0459 = Misstänkt
-
-# pt: Tamanho
-# tr: Storlek
-t-5c6c5bbb = Storlek
-
-# pt: Tipo
-# tr: Typ
-t-d9d80e9f = Typ
-
-# pt: Usuários
-# tr: Användare
-t-e13a8873 = Användare
-
-# pt: Wishlist encontrou algo
-# tr: Wishlist hittade något
-t-2ddd5114 = Wishlist hittade något
-
-# pt: Wishlist: {quanto} para “{termo}”
-# tr: Wishlist: {quanto} för ”{termo}”
-t-0d426660 = Wishlist: { $quanto } för ”{ $termo }”
-
-# pt: banda exemplo disco exemplo
-# tr: example band example record
-t-e8e022ff = example band example record
-
-# pt: ex.: >20m <=50m
-# tr: t.ex. >20m <=50m
-t-e9e81876 = t.ex. >20m <=50m
-
-# pt: ex.: >2:00
-# tr: t.ex. >2:00
-t-cbcef7ae = t.ex. >2:00
-
-# pt: ex.: >=320
-# tr: t.ex. >=320
-t-bed095f8 = t.ex. >=320
-
-# pt: ex.: XX !YY
-# tr: t.ex. XX !YY
-t-bb9393dd = t.ex. XX !YY
-
-# pt: ex.: flac !mp3
-# tr: t.ex. flac !mp3
-t-bad26ebd = t.ex. flac !mp3
-
-# pt: ex.: live|karaoke
-# tr: t.ex. live|karaoke
-t-2a72fd8c = t.ex. live|karaoke
-
-# pt: ex.: remaster|deluxe
-# tr: t.ex. remaster|deluxe
-t-38ab3882 = t.ex. remaster|deluxe
-
-# pt: miles davis kind of blue flac
-# tr: miles davis kind of blue flac
-t-b6e59ae3 = miles davis kind of blue flac
-
-# pt: mp3\\Banda Exemplo\\Disco Exemplo\\{a0}
-# tr: mp3\\Example Band\\Example Record\\{a0}
-t-eefbe684 = mp3\Example Band\Example Record\{ $a0 }
-
-# pt: nara leão 1964
-# tr: nara leão 1964
-t-bdb3d34d = nara leão 1964
-
-# pt: resultado novo
-# tr: nytt resultat
-t-e42bb1aa = nytt resultat
-
-# pt: resultados novos
-# tr: nya resultat
-t-fd576a6a = nya resultat
-
-# pt: servidor cheio
-# tr: servern är full
-t-4d50ceef = servern är full
-
-# pt: servidor só para contas registradas
-# tr: servern är bara för registrerade konton
-t-8325bced = servern är bara för registrerade konton
-
-# pt: share\\Banda Exemplo - Disco Exemplo (2019) [FLAC]\\{f}
-# tr: share\\Example Band - Example Record (2019) [FLAC]\\{f}
-t-12a0b530 = share\Example Band - Example Record (2019) [FLAC]\{ $f }
-
-# pt: trilha sonora
-# tr: filmmusik
-t-816f2df3 = filmmusik
-
-# pt: trilha sonora exemplo
-# tr: exempel på filmmusik
-t-0a7b4f4b = exempel på filmmusik
-
-# pt: versão do cliente recusada
-# tr: klientversionen nekades
-t-5b7c05d1 = klientversionen nekades
-
-# pt: {a0} de {a1} · {a2}{eta}
-# tr: {a0} av {a1} · {a2}{eta}
-t-befdda79 = { $a0 } av { $a1 } · { $a2 }{ $eta }
-
-# pt: {a0} pediu um arquivo seu
-# tr: {a0} bad om en av dina filer
-t-bf7e4685 = { $a0 } bad om en av dina filer
-
-# pt: {base}01 Abertura.flac
-# tr: {base}01 Opening.flac
-t-93e4769f = { $base }01 Opening.flac
-
-# pt: {base}02 Céu de Inverno.flac
-# tr: {base}02 Winter Sky.flac
-t-098c2fe0 = { $base }02 Winter Sky.flac
-
-# pt: {base}03 Ruas Molhadas.flac
-# tr: {base}03 Wet Streets.flac
-t-b4775f0f = { $base }03 Wet Streets.flac
-
-# pt: {nome}: {a0} na fila
-# tr: {nome}: {a0} i kö
-t-4a118f0a = { $nome }: { $a0 } i kö
-
-# pt: {quanto} para “{termo}”
-# tr: {quanto} för ”{termo}”
-t-33cf890b = { $quanto } för ”{ $termo }”
-
-# pt: {usuario} · Conta ativa na rede ✓
-# tr: {usuario} · Kontot är aktivt på nätverket ✓
-t-3ec99abc = { $usuario } · Kontot är aktivt på nätverket ✓
-
-# pt: É um arquivo com perdas convertido para FLAC
-# tr: En fil med förlustkomprimering konverterad till FLAC
-t-6668391b = En fil med förlustkomprimering konverterad till FLAC
-
-# pt: “{termo}” entrou na wishlist: buscado sozinho de tempos em tempos
-# tr: ”{termo}” lades till på wishlist: söks av sig själv då och då
-t-a4f8b54e = ”{ $termo }” lades till på wishlist: söks av sig själv då och då
-
-# pt: “{termo}” já está na wishlist
-# tr: ”{termo}” finns redan på wishlist
-t-de0c7d63 = ”{ $termo }” finns redan på wishlist
-
-# pt: “{t}” saiu da wishlist
-# tr: ”{t}” togs bort från wishlist
-t-18cfbf06 = ”{ $t }” togs bort från wishlist
-
-# pt: A sala {sala} é privada de outra pessoa
-# tr: Rummet {sala} är någon annans privata rum
-t-331301e0 = Rummet { $sala } är någon annans privata rum
-
-# pt: Amigos
-# tr: Vänner
-t-0862836d = Vänner
-
-# pt: Artista, gênero, assunto…
-# tr: Artist, genre, ämne…
-t-5177378c = Artist, genre, ämne…
-
-# pt: Conecte ao Soulseek para entrar numa sala
-# tr: Anslut till Soulseek för att gå med i ett rum
-t-1594a8d9 = Anslut till Soulseek för att gå med i ett rum
-
-# pt: Conecte ao Soulseek para mandar mensagens
-# tr: Anslut till Soulseek för att skicka meddelanden
-t-2d6a277d = Anslut till Soulseek för att skicka meddelanden
-
-# pt: Conversar com…
-# tr: Chatta med…
-t-53194bc1 = Chatta med…
-
-# pt: Conversas
-# tr: Chattar
-t-d2f7cdc5 = Chattar
-
-# pt: Convidar alguém
-# tr: Bjud in någon
-t-4babac89 = Bjud in någon
-
-# pt: Interesses
-# tr: Intressen
-t-71481092 = Intressen
-
-# pt: Mensagem  (/me age, /np anuncia a faixa)
-# tr: Meddelande  (/me agerar, /np annonserar låten)
-t-0da0bbed = Meddelande  (/me agerar, /np annonserar låten)
-
-# pt: Mensagem para a sala  (/me age, /np anuncia a faixa, /ticker deixa recado)
-# tr: Meddelande till rummet  (/me agerar, /np annonserar låten, /ticker lämnar ett meddelande)
-t-f59b9eab = Meddelande till rummet  (/me agerar, /np annonserar låten, /ticker lämnar ett meddelande)
-
-# pt: Nada tocando agora para anunciar
-# tr: Inget spelas just nu att annonsera
-t-dacfb542 = Inget spelas just nu att annonsera
-
-# pt: Nome da sala
-# tr: Rummets namn
-t-c636396a = Rummets namn
-
-# pt: Nome de quem adicionar
-# tr: Namn på den som ska läggas till
-t-4de48f8f = Namn på den som ska läggas till
-
-# pt: Nota sobre o amigo
-# tr: Anteckning om vännen
-t-91c22922 = Anteckning om vännen
-
-# pt: O modelo do /np ficou vazio para esta faixa
-# tr: /np-mallen blev tom för den här låten
-t-c76e5a87 = /np-mallen blev tom för den här låten
-
-# pt: Procurar sala
-# tr: Sök rum
-t-afb128bc = Sök rum
-
-# pt: Recado deixado na sala
-# tr: Meddelande lämnat i rummet
-t-10cecd29 = Meddelande lämnat i rummet
-
-# pt: Recado tirado
-# tr: Meddelandet togs bort
-t-2b7b8a38 = Meddelandet togs bort
-
-# pt: Salas
-# tr: Rum
-t-26dc721b = Rum
-
-# pt: Você foi aceito na sala privada {sala}
-# tr: Du blev godkänd i det privata rummet {sala}
-t-dde4dde1 = Du blev godkänd i det privata rummet { $sala }
-
-# pt: Você perdeu o acesso a esta sala
-# tr: Du förlorade åtkomsten till det här rummet
-t-e10fcdcf = Du förlorade åtkomsten till det här rummet
-
-# pt: agora há pouco
-# tr: nyss
-t-8e86ff7d = nyss
-
-# pt: alguém tem a remasterização de 2020 do Kind of Blue?
-# tr: har någon 2020 års remaster av Kind of Blue?
-t-24bfdf52 = har någon 2020 års remaster av Kind of Blue?
-
-# pt: bossa nova
-# tr: bossa nova
-t-2b18510f = bossa nova
-
-# pt: cool jazz
-# tr: cool jazz
-t-5aa56721 = cool jazz
-
-# pt: entrou no Soulseek
-# tr: gick med i Soulseek
-t-ccc97bde = gick med i Soulseek
-
-# pt: eu tenho a de 2020, pode pegar na pasta Jazz
-# tr: jag har 2020-versionen, hämta den i mappen Jazz
-t-84d7a3cd = jag har 2020-versionen, hämta den i mappen Jazz
-
-# pt: free jazz
-# tr: free jazz
-t-a394ca6c = free jazz
-
-# pt: hard bop
-# tr: hard bop
-t-1fbc9a85 = hard bop
-
-# pt: há {a0} dias
-# tr: för {a0} dagar sedan
-t-5f2ff6fd = för { $a0 } dagar sedan
-
-# pt: há {a0} h
-# tr: för {a0} h sedan
-t-91d41252 = för { $a0 } h sedan
-
-# pt: há {a0} min
-# tr: för {a0} min sedan
-t-4d7dfb1a = för { $a0 } min sedan
-
-# pt: john coltrane
-# tr: john coltrane
-t-6909cdda = john coltrane
-
-# pt: modal jazz
-# tr: modal jazz
-t-15a36eb3 = modal jazz
-
-# pt: ontem
-# tr: igår
-t-6638dff2 = igår
-
-# pt: ouvindo A Love Supreme
-# tr: lyssnar på A Love Supreme
-t-f8df35d7 = lyssnar på A Love Supreme
-
-# pt: saiu do Soulseek
-# tr: lämnade Soulseek
-t-1ee79713 = lämnade Soulseek
-
-# pt: samba de raiz
-# tr: samba de raiz
-t-622e9aba = samba de raiz
-
-# pt: soul jazz
-# tr: soul jazz
-t-094cc733 = soul jazz
-
-# pt: tenho a de 1997, em FLAC 24/96
-# tr: jag har 1997-versionen, i FLAC 24/96
-t-624dcc2b = jag har 1997-versionen, i FLAC 24/96
-
-# pt: toca na banda do bairro
-# tr: spelar i kvarterets band
-t-1934a67d = spelar i kvarterets band
-
-# pt: trilhas sonoras
-# tr: filmmusik
-t-228ffc2f = filmmusik
-
-# pt: troca discos de jazz; tem o box do Coltrane
-# tr: byter jazzskivor; har Coltrane-boxen
-t-f8711bd3 = byter jazzskivor; har Coltrane-boxen
-
-# pt: valeu, ouvinte_exemplo! já está na fila
-# tr: tack, ouvinte_exemplo! den ligger redan i kön
-t-718d4edd = tack, ouvinte_exemplo! den ligger redan i kön
-
-# pt: {nome} entrou
-# tr: {nome} gick med
-t-47ccfc73 = { $nome } gick med
-
-# pt: {nome} entrou nos amigos
-# tr: {nome} lades till bland dina vänner
-t-99bc89bd = { $nome } lades till bland dina vänner
-
-# pt: {nome} já é amigo
-# tr: {nome} är redan en vän
-t-f866668b = { $nome } är redan en vän
-
-# pt: {nome} saiu dos amigos
-# tr: {nome} togs bort från dina vänner
-t-eb444e4e = { $nome } togs bort från dina vänner
-
-# pt: {usuario} citou você em {sala}
-# tr: {usuario} nämnde dig i {sala}
-t-69a42ca3 = { $usuario } nämnde dig i { $sala }
-
-# pt: {usuario} saiu
-# tr: {usuario} lämnade
-t-ea45d0b5 = { $usuario } lämnade
-
-# pt: {u} foi convidado para {sala}
-# tr: {u} bjöds in till {sala}
-t-20d10d42 = { $u } bjöds in till { $sala }
-
-# pt: {u} ganhou acesso à sala
-# tr: {u} fick åtkomst till rummet
-t-cf10bf66 = { $u } fick åtkomst till rummet
-
-# pt: {u} perdeu o acesso à sala
-# tr: {u} förlorade åtkomsten till rummet
-t-8724036a = { $u } förlorade åtkomsten till rummet
-
-# pt: atenção
-# tr: obs
-t-abed719c = obs
-
-# pt: Baixar {n}?
-# tr: Ladda ner {n}?
-t-9451f10f = Ladda ner { $n }?
-
-# pt: Cada dúvida fica com a primeira parecida da sua coleção. Dá para desfazer depois.
-# tr: Varje fråga får första liknande låt i ditt bibliotek. Du kan ångra det efteråt.
-t-0d6da09c = Varje fråga får första liknande låt i ditt bibliotek. Du kan ångra det efteråt.
-
-# pt: De volta às dúvidas
-# tr: Tillbaka till frågorna
-t-d415e490 = Tillbaka till frågorna
-
-# pt: Nenhuma das parecidas serve, e todas entram na fila de baixar. Dá para desfazer depois.
-# tr: Ingen av de liknande passar, och alla hamnar i nedladdningskön. Du kan ångra det efteråt.
-t-257217d8 = Ingen av de liknande passar, och alla hamnar i nedladdningskön. Du kan ångra det efteråt.
-
-# pt: Não consegui trazer do Spotify: {e}
-# tr: Kunde inte hämta från Spotify: {e}
-t-762b1e47 = Kunde inte hämta från Spotify: { $e }
-
-# pt: Não consegui trazer do YouTube: {e}
-# tr: Jag kunde inte hämta från YouTube: {e}
-t-23c38e9a = Jag kunde inte hämta från YouTube: { $e }
-
-# pt: Não reconheci este arquivo. Serve o .zip ou um .csv do Exportify, ou o .zip que o Spotify manda.
-# tr: Jag känner inte igen den här filen. .zip eller en .csv från Exportify fungerar, eller den .zip som Spotify skickar.
-t-f0d4c503 = Jag känner inte igen den här filen. .zip eller en .csv från Exportify fungerar, eller den .zip som Spotify skickar.
-
-# pt: Pronto: o que você marcou já está aqui.
-# tr: Klart: det du markerade finns redan här.
-t-0e1d78cf = Klart: det du markerade finns redan här.
-
-# pt: dúvida
-# tr: fråga
-t-d490698c = fråga
-
-# pt: dúvidas
-# tr: frågor
-t-9e56dc6d = frågor
-
-# pt: o arquivo é grande demais
-# tr: filen är för stor
-t-a69ec6bd = filen är för stor
-
-# pt: {a0} resolvidas de uma vez
-# tr: {a0} lösta på en gång
-t-6b48778d = { $a0 } lösta på en gång
-
-# pt: “{nome}” ficou de fora
-# tr: ”{nome}” lämnades utanför
-t-dccb54d2 = ”{ $nome }” lämnades utanför
-
-# pt: “{nome}” vai para a fila de baixar
-# tr: ”{nome}” går till nedladdningskön
-t-e63114c0 = ”{ $nome }” går till nedladdningskön
-
-# pt: “{nome}”: ficou com a da sua coleção
-# tr: ”{nome}”: matchad med den i ditt bibliotek
-t-9ad13813 = ”{ $nome }”: matchad med den i ditt bibliotek
-
-# pt: O tokens.toml do pacote de tema não carregou ({e}); usando o padrão.
-# tr: Temapaketets tokens.toml kunde inte läsas in ({e}); använder standardvärdet.
-t-f936d01c = Temapaketets tokens.toml kunde inte läsas in ({ $e }); använder standardvärdet.
-
-# pt: Desmarcada: a próxima verificação procura a letra
-# tr: Avmarkerad: nästa kontroll letar efter låttexten
-t-aeb803a7 = Avmarkerad: nästa kontroll letar efter låttexten
-
-# pt: Ignorado
-# tr: Ignorerad
-t-2dfb5fda = Ignorerad
-
-# pt: Marcada como instrumental: sem letra está ok
-# tr: Markerad som instrumental: utan låttext är bra
-t-7a75db77 = Markerad som instrumental: utan låttext är bra
-
-# pt: Não vou sugerir isto de novo
-# tr: Jag föreslår inte detta igen
-t-dbacb059 = Jag föreslår inte detta igen
-
-# pt: Verificação cancelada: {n} resultado(s)
-# tr: Kontrollen avbröts: {n} resultat
-t-b9243392 = Kontrollen avbröts: { $n } resultat
-
-# pt: Verificação concluída: nada a melhorar
-# tr: Kontrollen klar: inget att förbättra
-t-e6796faf = Kontrollen klar: inget att förbättra
-
-# pt: {n} aceito(s)
-# tr: {n} accepterad(e)
-t-75ee6082 = { $n } accepterad(e)
-
-# pt: {n} aceito(s), {f} não: {e}
-# tr: {n} accepterad(e), {f} inte: {e}
-t-cab0d37c = { $n } accepterad(e), { $f } inte: { $e }
-
-# pt: {n} recusa(s) esquecida(s)
-# tr: {n} glömd(a) avvisning(ar)
-t-f229f796 = { $n } glömd(a) avvisning(ar)
-
-# pt: {n} resultado(s) ignorado(s)
-# tr: {n} resultat ignorerade
-t-1fca34b3 = { $n } resultat ignorerade
-
-# pt: {n} resultado(s) não voltam mais
-# tr: {n} resultat kommer inte tillbaka
-t-65f35d7a = { $n } resultat kommer inte tillbaka
-
 # pt: Conferidas {a0}: todas sem perda de verdade
 # tr: {a0} kontrollerade: alla verkligen förlustfria
 t-581998d4 = { $a0 } kontrollerade: alla verkligen förlustfria
@@ -17257,10 +17297,6 @@ t-42cd2d0b = Inga musikfiler där
 # tr: Varnar inte igen: {a0}
 t-063ded86 = Varnar inte igen: { $a0 }
 
-# pt: Não há músicas sem perda na coleção para conferir
-# tr: Det finns ingen förlustfri musik i samlingen att kontrollera
-t-fd5ae2ef = Det finns ingen förlustfri musik i samlingen att kontrollera
-
 # pt: Peguei os primeiros {a0} arquivos: é o limite de uma vez
 # tr: Tog de första {a0} filerna: det är gränsen per gång
 t-9841c7c7 = Tog de första { $a0 } filerna: det är gränsen per gång
@@ -17268,3 +17304,7 @@ t-9841c7c7 = Tog de första { $a0 } filerna: det är gränsen per gång
 # pt: Verificador: {a0} · {a1} com problema
 # tr: Granskaren: {a0} · {a1} med problem
 t-6ff51e5c = Granskaren: { $a0 } · { $a1 } med problem
+
+# pt: O tokens.toml do pacote de tema não carregou ({e}); usando o padrão.
+# tr: Temapaketets tokens.toml kunde inte läsas in ({e}); använder standardvärdet.
+t-f936d01c = Temapaketets tokens.toml kunde inte läsas in ({ $e }); använder standardvärdet.

@@ -98,6 +98,9 @@ class Tocador(private val ctx: Context, private val e: Estado) {
         private set
     var carregando by mutableStateOf(false)
         private set
+    /** A hora exata de agora ([posMs] anda de 200 em 200 ms). Só na linha principal. */
+    val posicao: Long get() = player.currentPosition
+
     var posMs by mutableLongStateOf(0L)
         private set
     var durMs by mutableLongStateOf(0L)
@@ -825,8 +828,11 @@ class Tocador(private val ctx: Context, private val e: Estado) {
             val bp = withContext(Dispatchers.IO) { bitPerfeito.ajustar(prefs.bitPerfeito, i?.taxa?.toInt() ?: 0, i?.bits?.toInt() ?: 0) }
             saida = if (bp) bitPerfeito.descricao else null
             aplicarGanho(i, caminho, vizinhos, bp)
-            // sem letra no aparelho: o LRCLIB (questionário da R6, 9b); fica guardada no banco do app
-            if (l == null && prefs.letrasOnline) {
+            // sem letra no aparelho, ou sem o tempo das palavras: o LRCLIB (questionário da R6, 9b); fica no banco do app
+            if (prefs.letrasOnline && l?.porPalavra != true) {
+                // a letra já está na tela: não pergunta por música que só passou
+                if (l != null) delay(3_000)
+                if (caminhos.getOrNull(pos) != caminho) return@launch
                 val online = withContext(Dispatchers.IO) { runCatching { b.buscarLetraOnline(caminho) }.getOrNull() }
                 if (online != null && caminhos.getOrNull(pos) == caminho) letra = online
             }

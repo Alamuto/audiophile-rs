@@ -774,19 +774,25 @@ impl Casca {
                 texto,
                 plugin,
                 antes,
+                palavras,
             } => {
-                let de = if *antes == 0 {
-                    tr!("Sem letra")
-                } else {
-                    tr!("Letra sem tempos")
+                let de = match *antes {
+                    0 => tr!("Sem letra"),
+                    1 => tr!("Letra sem tempos"),
+                    _ => tr!("Por linha"),
                 };
-                let para = if *sincronizada {
+                let rica = core_meta::letras::interpretar(texto).is_some_and(|l| l.rica());
+                let para = if rica {
+                    tr!("Palavra por palavra")
+                } else if *sincronizada {
                     tr!("Sincronizada")
                 } else {
                     tr!("Simples")
                 };
                 let previa: String = texto
                     .lines()
+                    // a linha de informação não é letra
+                    .filter(|l| !l.starts_with("[palavras:"))
                     .map(|l| {
                         l.trim_start_matches(|c: char| {
                             c == '[' || c.is_ascii_digit() || c == ':' || c == '.' || c == ']'
@@ -824,7 +830,10 @@ impl Casca {
                             .child(etiqueta(para, t().tom_ok))
                             .child(tipo(div(), t().tipo.micro).text_color(v.tenue()).child(plugin.clone()))
                             .child(div().flex_1())
-                            .when(!ocupado, |d| d.child(instr).child(guardar)),
+                            .when(!ocupado, |d| {
+                                // quem já tem letra por linha não é instrumental
+                                d.when(palavras.is_none(), |d| d.child(instr)).child(guardar)
+                            }),
                     )
                     .child(
                         tipo(div(), t().tipo.caption)

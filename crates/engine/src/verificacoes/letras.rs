@@ -97,7 +97,7 @@ pub struct Resposta {
     pub texto: String,
 }
 
-/// A escolha: a primeira sincronizada; sem nenhuma e a faixa sem letra, a primeira simples; ou "instrumental"
+/// A escolha: a primeira com o tempo das palavras; senão, a primeira sincronizada; sem nenhuma e a faixa sem letra, a primeira simples; ou "instrumental"
 /// se algum plugin disse isso e nenhum trouxe letra.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum Escolha {
@@ -107,11 +107,15 @@ pub enum Escolha {
 }
 
 pub fn escolher(respostas: &[Resposta], grau_atual: u8) -> Option<Escolha> {
-    let sinc = |t: &str| core_meta::letras::interpretar(t).is_some_and(|l| l.sincronizada());
-    if let Some(r) = respostas
-        .iter()
-        .find(|r| !resposta_instrumental(&r.texto) && sinc(&r.texto))
-    {
+    // 2 com o tempo das palavras, 1 por linha
+    let grau =
+        |t: &str| core_meta::letras::interpretar(t).map_or(0, |l| u8::from(l.sincronizada()) + u8::from(l.rica()));
+    let com = |g: u8| {
+        respostas
+            .iter()
+            .find(|r| !resposta_instrumental(&r.texto) && grau(&r.texto) == g)
+    };
+    if let Some(r) = com(2).or_else(|| com(1)) {
         return Some(Escolha::Sincronizada(r.clone()));
     }
     let simples = respostas
@@ -178,6 +182,12 @@ mod testes {
         assert_eq!(
             escolher(&[p.clone(), s.clone()], 1),
             Some(Escolha::Sincronizada(s.clone()))
+        );
+        let rica = r("d", "[00:01.00]<00:01.00>oi <00:01.50>você\n[00:02.00]tchau");
+        assert_eq!(
+            escolher(&[s.clone(), rica.clone()], 1),
+            Some(Escolha::Sincronizada(rica)),
+            "a palavra por palavra ganha da por linha"
         );
         assert_eq!(escolher(&[p.clone(), i.clone()], 0), Some(Escolha::Simples(p.clone())));
         assert_eq!(

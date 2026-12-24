@@ -56,6 +56,7 @@ const MIGRACOES: &[&str] = &[
     include_str!("../migracoes/0016_populares.sql"),
     include_str!("../migracoes/0017_indices_do_historico.sql"),
     include_str!("../migracoes/0018_notificacoes.sql"),
+    include_str!("../migracoes/0019_letras_palavras.sql"),
 ];
 
 #[derive(Debug, thiserror::Error)]
@@ -690,6 +691,7 @@ impl Banco {
             "historico",
             "playlist_faixas",
             "letras_online",
+            "letras_palavras",
             "sync_hashes",
             "aparelho_tocadas",
         ] {

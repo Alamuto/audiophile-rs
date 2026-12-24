@@ -152,6 +152,10 @@ trocar de cópia, parar, sair da tela, acabar sozinho, arquivo estragado ou sumi
 voltar igual, e nada do trecho vai para o histórico nem para a sessão. O som sai pela saída nula, no tempo de verdade. Os
 nomes: `rep_tocar-ID` e `verif_ouvir`.
 
+`letra_palavras` toca um tom com um `.lrc` inventado (linha comprida, árabe, hebraico, japonês sem espaços): o tempo das
+palavras entra, clicar numa linha, pular e pausar deixam a linha certa acesa e à vista, e desfazer volta ao tempo por
+linha sem mexer no `.lrc`.
+
 `saida_faltam` é o "Converter o que falta" de uma saída extra, com WAVs de verdade no perfil (`dados/bancada-saidas`): a
 linha conta 2 de 6 (uma solta com outro nome, um arquivo da pessoa no lugar), a dúvida é respondida na prévia, as quatro
 convertem, trocar a capa oferece refazer só essas quatro, e os arquivos da pessoa saem com os mesmos bytes. Os nomes:

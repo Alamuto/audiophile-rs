@@ -131,7 +131,7 @@ fn texto_da_tela(b: &mut Bancada) -> String {
     t.chars().skip(n.saturating_sub(900)).collect()
 }
 
-fn texto_da_tela_tudo(b: &mut Bancada) -> String {
+pub(super) fn texto_da_tela_tudo(b: &mut Bancada) -> String {
     b.arvore()
         .elementos
         .iter()

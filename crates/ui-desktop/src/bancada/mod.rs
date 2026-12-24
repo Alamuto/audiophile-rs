@@ -23,6 +23,7 @@ mod fluxos_colecao;
 mod fluxos_conferencia;
 mod fluxos_dialogos;
 mod fluxos_guia;
+mod fluxos_letra;
 pub mod fluxos_notif;
 mod fluxos_repetidas;
 mod fluxos_saidas;

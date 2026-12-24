@@ -369,7 +369,7 @@ impl Casca {
                     let tipo_l = if lt.rica() {
                         tr!("palavra por palavra")
                     } else if lt.sincronizada() {
-                        "sincronizada"
+                        tr!("sincronizada")
                     } else {
                         tr!("sem tempos")
                     };

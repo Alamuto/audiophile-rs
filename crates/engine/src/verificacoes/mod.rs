@@ -190,8 +190,12 @@ pub enum Achado {
         sincronizada: bool,
         texto: String,
         plugin: String,
-        /// o que a faixa tem: 1 simples, 0 nada
+        /// o que a faixa tem: 2 por linha, 1 simples, 0 nada
         antes: u8,
+        /// só o tempo das palavras (do LRCLIB, pela procura de letras) para a letra que a faixa já tem; `texto` é a
+        /// prévia dela
+        #[serde(default)]
+        palavras: Option<String>,
     },
 }
 
@@ -625,8 +629,10 @@ impl Motor {
         }
         let Lote { remover, novos } = std::mem::take(lote);
         self.mexer_verificacoes(|e| {
+            // o tempo das palavras veio da procura de letras: a verificação, que só pergunta aos plugins, não o tira
+            let da_procura = |x: &Pendente| matches!(x.achado, Achado::Letra { palavras: Some(_), .. });
             e.pendentes
-                .retain(|x| !remover.contains(&x.id) && !novos.iter().any(|n| n.id == x.id));
+                .retain(|x| (!remover.contains(&x.id) || da_procura(x)) && !novos.iter().any(|n| n.id == x.id));
             e.pendentes.extend(novos);
         });
     }
@@ -763,12 +769,14 @@ impl Motor {
                         texto: r.texto,
                         plugin: r.plugin,
                         antes: grau,
+                        palavras: None,
                     }),
                     letras::Escolha::Simples(r) => Some(Achado::Letra {
                         sincronizada: false,
                         texto: r.texto,
                         plugin: r.plugin,
                         antes: grau,
+                        palavras: None,
                     }),
                     letras::Escolha::Instrumental(plugin) => {
                         // o plugin disse que não há letra: a faixa fica "ok" (a pessoa pode desmarcar)
@@ -1037,6 +1045,16 @@ impl Motor {
                 Ok(i18n::trf!("{n} campo(s) gravado(s)", n = quais.len()))
             }
             Achado::Letra {
+                palavras: Some(palavras),
+                ..
+            } => {
+                self.gravar_palavras(&p.caminho, core_store::servicos::EstadoPalavras::Tem, palavras.clone());
+                self.avisar(core_model::Event::LyricsFound {
+                    path: p.caminho.clone(),
+                });
+                Ok(i18n::tr!("letra guardada").to_owned())
+            }
+            Achado::Letra {
                 sincronizada, texto, ..
             } => {
                 let g = LetraGuardada {
@@ -1054,6 +1072,43 @@ impl Motor {
                 Ok(i18n::tr!("letra guardada").to_owned())
             }
         }
+    }
+
+    /// Põe em "para revisar" o tempo das palavras que mudaria a hora das linhas da letra da faixa. `false`: a pessoa
+    /// já disse que não quer sugestão de letra nela.
+    pub(crate) fn sugerir_palavras(
+        &self,
+        f: &core_store::servicos::FaixaSemLetra,
+        linhas: &[core_meta::letras::Linha],
+        palavras: String,
+    ) -> bool {
+        let pend = Pendente {
+            id: id_de(Tipo::Letras, &f.caminho),
+            caminho: f.caminho.clone(),
+            titulo: f.titulo.clone(),
+            artista: f
+                .artistas
+                .split(';')
+                .filter(|a| !a.is_empty())
+                .collect::<Vec<_>>()
+                .join(", "),
+            achado: Achado::Letra {
+                sincronizada: true,
+                texto: core_meta::letra_palavras::no_lrc(&core_meta::letras::em_lrc(linhas), &palavras),
+                plugin: core_meta::letras::Origem::Lrclib.nome().to_owned(),
+                antes: 2,
+                palavras: Some(palavras),
+            },
+            quando: agora(),
+        };
+        self.mexer_verificacoes(|e| {
+            if e.nunca.contains(&chave_nunca(Tipo::Letras, &f.caminho, "")) {
+                return false;
+            }
+            e.pendentes.retain(|x| x.id != pend.id);
+            e.pendentes.push(pend);
+            true
+        })
     }
 
     /// O pedido de troca: o link do plugin, só plugins; a faixa antiga vai para `_substituidos` quando a nova

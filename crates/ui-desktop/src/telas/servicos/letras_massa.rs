@@ -1,4 +1,4 @@
-//! "Procurar letras" em massa (Configurações → Serviços): todas as faixas sem letra sincronizada, ou só as
+//! "Procurar letras" em massa (Configurações → Serviços): todas as faixas sem o tempo das palavras, ou só as
 //! que não têm letra nenhuma. Roda por trás, com progresso, "Cancelar" e o resumo no fim. A procura é do
 //! motor (`engine::letras`): plugins de letra primeiro, depois o LRCLIB; nada vai para os arquivos.
 
@@ -22,9 +22,16 @@ fn resumo(p: &Progresso) -> String {
     let n = |a: &std::sync::atomic::AtomicUsize| a.load(Ordering::Relaxed) as u64;
     let mut partes = vec![
         trf!("{a0} sincronizadas novas", a0 = formatar_num(n(&p.sincronizadas))),
+        trf!("{a0} ganharam palavra por palavra", a0 = formatar_num(n(&p.palavras))),
         trf!("{a0} sem tempos", a0 = formatar_num(n(&p.simples))),
         trf!("{a0} sem letra melhor", a0 = formatar_num(n(&p.sem))),
     ];
+    if n(&p.sugeridas) > 0 {
+        partes.push(trf!(
+            "{a0} para conferir em Verificações",
+            a0 = formatar_num(n(&p.sugeridas))
+        ));
+    }
     if n(&p.ja_tinham) > 0 {
         partes.push(trf!("{a0} já tinham", a0 = formatar_num(n(&p.ja_tinham))));
     }
@@ -92,7 +99,12 @@ impl Casca {
         } else {
             r
         };
-        self.avisar(texto.clone(), false);
+        let ganharam = std::mem::take(&mut *p.ganharam.trava());
+        if ganharam.is_empty() {
+            self.avisar(texto.clone(), false);
+        } else {
+            self.avisar_com_desfazer(texto.clone(), Acao::LetraPorLinha(ganharam));
+        }
         self.servicos.letras_resumo = Some(texto);
         self.servicos.letras_massa = None;
         // a letra da faixa tocando pode ter mudado
@@ -174,7 +186,7 @@ impl Casca {
                 let todas = self.botao(
                     "letras_todas",
                     Some("text-search"),
-                    tr!("Todas sem sincronizada"),
+                    tr!("Todas as que podem melhorar"),
                     true,
                     ds,
                     Acao::Letras(AcaoLetras::Procurar(false)),

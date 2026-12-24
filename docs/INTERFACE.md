@@ -18,7 +18,9 @@ avisos, a aparência e a janela. Cada tela guarda o resto num campo próprio (`c
 As pastas têm o nome da tela. As que não são óbvias:
 
 - `telas/colecao`: Álbuns, Artistas, Gêneros, Faixas e Pastas; `telas/paginas`: as páginas de artista e álbum;
-- `telas/tocando`: Tocando agora e a fila; a letra é à parte, `letra.rs` (estado, busca) e `letra_desenho.rs` (o painel);
+- `telas/tocando`: Tocando agora e a fila; a letra é à parte, `letra.rs` (estado, busca) e `letra_desenho.rs` (o painel). O
+  tempo das palavras achado no LRCLIB fica à parte (`letras_palavras` no banco, ou a linha `[palavras:…]` no `.lrc` que a
+  esteira gera; `core-meta/src/letra_palavras.rs`): versão antiga e outros tocadores leem a letra por linha;
 - `telas/slsk` e `telas/social`: Soulseek e Comunidade; `telas/catalogo` e `telas/procurar`: o catálogo de fora em
   Buscar e a tela dos plugins;
 - `telas/barra`, `lateral`, `mini` e `paleta`: não são telas, mas têm estado e desenho próprios.

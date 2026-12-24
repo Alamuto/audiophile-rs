@@ -143,7 +143,17 @@ impl Casca {
                     // `bounds_for_item` dá a posição no conteúdo (sem a rolagem)
                     let topo = f32::from(b.origin.y) - f32::from(caixa.origin.y);
                     let max = f32::from(self.letra.rolagem.max_offset().y);
-                    (-(topo + f32::from(b.size.height) / 2.0 - alto * 0.42)).clamp(-max, 0.0)
+                    // a linha mais alta que o espaço encosta em cima: o começo dela nunca sai da vista
+                    let h = f32::from(b.size.height);
+                    let meio = (h / 2.0).min(alto * 0.42 - 8.0);
+                    // e, se não cabe nem assim, o painel desce com as palavras cantadas
+                    let sobra = (h + 16.0 - alto).max(0.0);
+                    let desce = if sobra > 0.0 {
+                        sobra * ativa.map_or(0.0, |i| letras::progresso_da_linha(linhas, i, ms))
+                    } else {
+                        0.0
+                    };
+                    (-(topo + meio - alto * 0.42 + desce)).clamp(-max, 0.0)
                 }
                 None => 0.0,
             };

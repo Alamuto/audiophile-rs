@@ -14,7 +14,9 @@ use std::sync::{Arc, Mutex, MutexGuard};
 
 use core_library::colecao::{Colecao, TipoArtista};
 use core_library::{capas, varredura};
-use core_store::servicos::LetraGuardada;
+use core_meta::letras::{Letra, Linha, Origem};
+use core_meta::lrclib::Palavras;
+use core_store::servicos::{EstadoPalavras, LetraGuardada, PalavrasGuardadas};
 use core_store::{Banco, Reproducao};
 use pc::Montada;
 
@@ -217,12 +219,23 @@ pub struct InfoTocar {
 pub struct LinhaLetra {
     pub inicio_ms: u64,
     pub texto: String,
+    /// Quando cada pedaço de `texto` é cantado. Vazio: só se sabe a hora da linha.
+    pub palavras: Vec<PalavraLetra>,
+}
+
+/// Um pedaço da linha: do fim do anterior até `fim`, na conta de letras do Kotlin (UTF-16).
+#[derive(Debug, Clone, PartialEq, Eq, uniffi::Record)]
+pub struct PalavraLetra {
+    pub inicio_ms: u64,
+    pub fim: u32,
 }
 
 /// Letra local (`.lrc` ao lado ou nas tags). Sem tempos, `inicio_ms` vale 0 em todas as linhas.
 #[derive(Debug, Clone, PartialEq, Eq, uniffi::Record)]
 pub struct LetraInfo {
     pub sincronizada: bool,
+    /// Alguma linha tem o tempo de cada palavra.
+    pub por_palavra: bool,
     pub linhas: Vec<LinhaLetra>,
     pub origem: String,
 }
@@ -385,44 +398,102 @@ fn agora_s() -> i64 {
         .map_or(0, |d| d.as_secs() as i64)
 }
 
-fn letra_info(l: core_meta::letras::Letra, origem: &str) -> LetraInfo {
-    use core_meta::letras::Letra;
-    let (sincronizada, linhas) = match l {
-        Letra::Sincronizada(v) => (
-            true,
-            v.into_iter()
-                .map(|x| LinhaLetra {
-                    inicio_ms: x.inicio_ms,
-                    texto: x.texto,
-                })
-                .collect(),
-        ),
-        Letra::Simples(v) => (
-            false,
-            v.into_iter().map(|texto| LinhaLetra { inicio_ms: 0, texto }).collect(),
-        ),
+fn letra_info(l: Letra, origem: Origem) -> LetraInfo {
+    let por_palavra = l.rica();
+    let sincronizada = l.sincronizada();
+    let linhas = match l {
+        Letra::Sincronizada(v) => v
+            .into_iter()
+            .map(|x| LinhaLetra {
+                inicio_ms: x.inicio_ms,
+                palavras: pedacos(&x),
+                texto: x.texto,
+            })
+            .collect(),
+        Letra::Simples(v) => v
+            .into_iter()
+            .map(|texto| LinhaLetra {
+                inicio_ms: 0,
+                texto,
+                palavras: Vec::new(),
+            })
+            .collect(),
     };
     LetraInfo {
         sincronizada,
+        por_palavra,
         linhas,
-        origem: origem.to_owned(),
+        origem: origem.nome().to_owned(),
     }
+}
+
+/// As palavras da linha, cada uma com onde ela acaba no texto.
+fn pedacos(l: &Linha) -> Vec<PalavraLetra> {
+    let mut fim = 0;
+    l.palavras
+        .iter()
+        .map(|p| {
+            fim += p.texto.encode_utf16().count() as u32;
+            PalavraLetra {
+                inicio_ms: p.inicio_ms,
+                fim,
+            }
+        })
+        .collect()
 }
 
 /// A letra do LRCLIB guardada no banco (a sincronizada vence). `None`: o serviço não tinha.
-fn guardada_em_info(g: &core_store::servicos::LetraGuardada) -> Option<LetraInfo> {
-    let origem = core_meta::letras::Origem::Lrclib.nome();
-    if let Some(l) = g.sincronizada.as_deref().and_then(core_meta::letras::interpretar) {
-        return Some(letra_info(l, origem));
+fn da_guardada(g: LetraGuardada) -> Option<(Letra, Origem)> {
+    let sinc = g.sincronizada.as_deref().and_then(core_meta::letras::interpretar);
+    sinc.or_else(|| Some(Letra::Simples(g.simples?.lines().map(str::to_owned).collect())))
+        .map(|l| (l, Origem::Lrclib))
+}
+
+/// O tempo das palavras que entra sozinho. A letra que o próprio app baixou pode ter as linhas acertadas; a do arquivo
+/// não muda de hora sem a pessoa pedir.
+fn palavras_que_servem(r: Option<Palavras>, origem: Origem) -> Option<String> {
+    match r? {
+        Palavras::Certas(p) => Some(p),
+        Palavras::MudamLinhas(p) => (origem == Origem::Lrclib).then_some(p),
     }
-    let s = g.simples.as_deref()?;
-    Some(letra_info(
-        core_meta::letras::Letra::Simples(s.lines().map(str::to_owned).collect()),
-        origem,
-    ))
 }
 
 impl Biblioteca {
+    /// A letra da faixa, sem rede, com o tempo das palavras que o app achou. A sem tempo das tags perde para uma por
+    /// linha já baixada.
+    fn letra_de(&self, caminho: &str) -> Option<(Letra, Origem)> {
+        let lida = self
+            .no_disco(caminho)
+            .and_then(|d| core_meta::letras::ler(Path::new(&d)));
+        let baixada = || self.banco().letra_online(caminho).ok()?.and_then(da_guardada);
+        let (mut l, origem) = match lida {
+            Some((l, Origem::Tags)) if !l.sincronizada() => {
+                baixada().filter(|b| b.0.sincronizada()).unwrap_or((l, Origem::Tags))
+            }
+            Some(l) => l,
+            None => baixada()?,
+        };
+        if let Ok(Some(p)) = self.banco().palavras_da_letra(caminho)
+            && p.estado == EstadoPalavras::Tem
+        {
+            core_meta::letra_palavras::aplicar_na_letra(&mut l, &p.palavras);
+        }
+        Some((l, origem))
+    }
+
+    fn guardar_palavras(&self, caminho: &str, palavras: Option<String>) {
+        let p = PalavrasGuardadas {
+            estado: if palavras.is_some() {
+                EstadoPalavras::Tem
+            } else {
+                EstadoPalavras::NaoTem
+            },
+            palavras: palavras.unwrap_or_default(),
+            quando: agora_s(),
+        };
+        let _ = self.banco().gravar_palavras(caminho, &p);
+    }
+
     /// O banco. Depois de um pânico com ele na mão, abre de novo o arquivo de sempre: desfazer a importação do Auxio
     /// põe outro no lugar por um instante, e seguir com aquele perderia tudo que fosse gravado.
     #[track_caller]
@@ -1058,48 +1129,57 @@ impl Biblioteca {
     /// A letra da faixa sem rede: o `.lrc` ao lado vence, depois a das tags, depois a do LRCLIB já guardada
     /// no banco do app (nunca nos arquivos de música, R-D14).
     pub fn letra(&self, caminho: String) -> Option<LetraInfo> {
-        let caminho = self.canonico(&caminho);
-        if let Some(d) = self.no_disco(&caminho)
-            && let Some((l, origem)) = core_meta::letras::ler(Path::new(&d))
-        {
-            return Some(letra_info(l, origem.nome()));
-        }
-        let g = self.banco().letra_online(&caminho).ok()??;
-        guardada_em_info(&g)
+        let (l, origem) = self.letra_de(&self.canonico(&caminho))?;
+        Some(letra_info(l, origem))
     }
 
-    /// Procura no LRCLIB a letra que não está no aparelho (questionário da R6, 9b). Bloqueia na rede: chame
-    /// fora da linha principal. Não busca se há letra local ou se o LRCLIB respondeu "não tem" há menos de 30
-    /// dias. A resposta, achando ou não, fica no banco; só saem do aparelho artista, título, álbum e duração.
+    /// Procura no LRCLIB o que falta à letra da faixa: ela inteira, ou só o tempo das palavras quando já há uma por
+    /// linha (que não é trocada). Bloqueia na rede: chame fora da linha principal. O que o LRCLIB não tinha há menos
+    /// de 30 dias não é pedido de novo. A resposta fica no banco; só saem do aparelho artista, título, álbum e
+    /// duração. `None`: a letra continua como [`Self::letra`] a dá.
     pub fn buscar_letra_online(&self, caminho: String) -> Option<LetraInfo> {
         const DE_NOVO_S: i64 = 30 * 86_400;
         let caminho = self.canonico(&caminho);
-        if self
-            .no_disco(&caminho)
-            .is_some_and(|d| core_meta::letras::ler(Path::new(&d)).is_some())
-        {
+        let ja_tinha = match self.letra_de(&caminho) {
+            Some((Letra::Simples(_), Origem::ArquivoLrc)) => return None,
+            Some((l, _)) if l.rica() => return None,
+            Some((Letra::Sincronizada(l), origem)) => Some((l, origem)),
+            _ => None,
+        };
+        let recente = if ja_tinha.is_some() {
+            let p = self.banco().palavras_da_letra(&caminho).ok()?;
+            p.is_some_and(|p| p.estado == EstadoPalavras::Recusada || p.quando > agora_s() - DE_NOVO_S)
+        } else {
+            let g = self.banco().letra_online(&caminho).ok()?;
+            g.is_some_and(|g| g.achou || g.quando > agora_s() - DE_NOVO_S)
+        };
+        if recente {
             return None;
-        }
-        if let Ok(Some(g)) = self.banco().letra_online(&caminho)
-            && (g.achou || g.quando > agora_s() - DE_NOVO_S)
-        {
-            return guardada_em_info(&g);
         }
         let c = self.montar().ok()?;
         let f = c.faixas.iter().find(|f| f.caminho == caminho)?;
+        let (artistas, segundos) = (f.artistas_texto(), (f.duracao_ms / 1000) as u32);
         // sem rede ou serviço fora do ar: não grava nada, tenta de novo na próxima vez que tocar
-        let achada = core_meta::lrclib::buscar(&f.artistas_texto(), &f.titulo, &f.album, (f.duracao_ms / 1000) as u32)
-            .ok()?
-            .unwrap_or_default();
-        let g = LetraGuardada {
-            achou: !achada.vazia(),
-            sincronizada: achada.sincronizada,
-            simples: achada.simples,
-            instrumental: achada.instrumental,
-            quando: agora_s(),
-        };
-        let _ = self.banco().gravar_letra_online(&caminho, &g);
-        guardada_em_info(&g)
+        if let Some((linhas, origem)) = ja_tinha {
+            let r = core_meta::lrclib::buscar_palavras(&artistas, &f.titulo, &f.album, segundos, &linhas).ok()?;
+            self.guardar_palavras(&caminho, palavras_que_servem(r, origem));
+        } else {
+            let a = core_meta::lrclib::buscar(&artistas, &f.titulo, &f.album, segundos)
+                .ok()?
+                .unwrap_or_default();
+            let g = LetraGuardada {
+                achou: !a.vazia(),
+                sincronizada: a.sincronizada,
+                simples: a.simples,
+                instrumental: a.instrumental,
+                quando: agora_s(),
+            };
+            let _ = self.banco().gravar_letra_online(&caminho, &g);
+            if !a.palavras_depois {
+                self.guardar_palavras(&caminho, a.palavras);
+            }
+        }
+        self.letra(caminho)
     }
 
     /// As playlists comuns (as inteligentes ficam no PC), com as faixas.
@@ -1422,8 +1502,41 @@ mod testes {
         assert!(l.sincronizada);
         assert_eq!(l.linhas[1].inicio_ms, 2500);
         assert!(bib.info_tocar(caminho.clone()).is_some());
-        // a local vence: nem consulta o LRCLIB
+        assert!(!l.por_palavra && l.linhas[0].palavras.is_empty());
+        // o LRCLIB não tinha o tempo das palavras há pouco: nem pergunta de novo
+        bib.guardar_palavras(&caminho, None);
         assert!(bib.buscar_letra_online(caminho.clone()).is_none());
+        // achado antes: pinta por palavra, sem rede, e as linhas do arquivo ficam onde estão
+        let interpretada = |t: &str| match core_meta::letras::interpretar(t) {
+            Some(Letra::Sincronizada(v)) => v,
+            _ => panic!("sem linhas"),
+        };
+        let por_linha = interpretada("[00:01.00]primeira linha\n[00:02.50]segunda\n");
+        let com = interpretada("[00:01.00]<00:01.00>primeira <00:01.70>linha\n[00:02.50]<00:02.60>segunda\n");
+        let p = core_meta::letra_palavras::escrever(&por_linha, &com);
+        bib.guardar_palavras(&caminho, Some(p.clone()));
+        let l = bib.letra(caminho.clone()).unwrap();
+        assert!(l.por_palavra);
+        assert_eq!((l.linhas[0].inicio_ms, l.linhas[1].inicio_ms), (1000, 2500));
+        let q = |n: usize| {
+            l.linhas[n]
+                .palavras
+                .iter()
+                .map(|p| (p.inicio_ms, p.fim))
+                .collect::<Vec<_>>()
+        };
+        assert_eq!(q(0), [(1000, 9), (1700, 14)]);
+        assert_eq!(q(1), [(2600, 7)]);
+        assert!(bib.buscar_letra_online(caminho.clone()).is_none());
+        // vindo do PC no próprio `.lrc`, com o banco do celular sem nada
+        std::fs::write(
+            f1.with_extension("lrc"),
+            core_meta::letra_palavras::no_lrc("[00:01.00]primeira linha\n[00:02.50]segunda\n", &p),
+        )
+        .unwrap();
+        bib.guardar_palavras(&caminho, None);
+        let l = bib.letra(caminho.clone()).unwrap();
+        assert!(l.por_palavra && l.linhas.len() == 2 && l.linhas[0].texto == "primeira linha");
 
         // letra do LRCLIB guardada no banco: sai sem rede, por `letra` e por `buscar_letra_online`
         let outra = c
@@ -1446,7 +1559,9 @@ mod testes {
         assert!(l.sincronizada);
         assert_eq!(l.origem, "LRCLIB");
         assert_eq!(l.linhas[0].texto, "do LRCLIB");
-        assert_eq!(bib.buscar_letra_online(outra.clone()).unwrap().linhas[0].inicio_ms, 500);
+        bib.guardar_palavras(&outra, None);
+        assert!(bib.buscar_letra_online(outra.clone()).is_none());
+        assert_eq!(bib.letra(outra.clone()).unwrap().linhas[0].inicio_ms, 500);
         // "não tem" há pouco: não pergunta de novo (e não precisa de rede para responder)
         let nada = LetraGuardada {
             achou: false,
@@ -1549,6 +1664,32 @@ mod testes_playlists_do_pc {
             juntar_relativo(b, "./x/../y.opus"),
             PathBuf::from("/sd/Music/Audiophile/Playlists/y.opus")
         );
+    }
+
+    #[test]
+    fn pedaco_da_linha_conta_como_o_kotlin() {
+        let p = |t: &str, ms| core_meta::letras::Palavra {
+            inicio_ms: ms,
+            texto: t.into(),
+        };
+        let l = Linha {
+            inicio_ms: 10,
+            texto: "é 🎵 あい".into(),
+            palavras: vec![p("é ", 10), p("🎵 ", 20), p("あ", 30), p("い", 40)],
+        };
+        let v: Vec<_> = pedacos(&l).iter().map(|p| p.fim).collect();
+        assert_eq!(v, [2, 5, 6, 7]);
+        assert_eq!(v[3] as usize, l.texto.encode_utf16().count());
+    }
+
+    #[test]
+    fn letra_do_arquivo_nao_muda_as_linhas_de_hora_sozinha() {
+        let certas = || Some(Palavras::Certas("a".into()));
+        let mudam = || Some(Palavras::MudamLinhas("b".into()));
+        assert!(palavras_que_servem(certas(), Origem::ArquivoLrc).is_some());
+        assert!(palavras_que_servem(mudam(), Origem::ArquivoLrc).is_none());
+        assert!(palavras_que_servem(mudam(), Origem::Tags).is_none());
+        assert!(palavras_que_servem(mudam(), Origem::Lrclib).is_some());
     }
 
     #[test]

@@ -157,6 +157,13 @@ impl Casca {
                     tr!("Procurar uma letra melhor").into(),
                     Acao::LetraMelhor(c.clone()),
                 ));
+                if self.motor.tem_palavras(&c) {
+                    extras.push(item(
+                        "undo-2",
+                        tr!("Voltar a letra ao tempo por linha").into(),
+                        Acao::LetraPorLinha(vec![c.clone()]),
+                    ));
+                }
                 extras.push((
                     "text-quote",
                     tr!("Procurar a letra de novo").into(),

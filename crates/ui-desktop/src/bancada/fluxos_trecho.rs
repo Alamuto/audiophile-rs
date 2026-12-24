@@ -13,7 +13,7 @@ use crate::app::{self, Casca, Tela};
 use crate::telas::verificador::AcaoVerificador;
 
 /// `s` segundos de um tom, em WAV.
-fn tom(c: &Path, s: u32) -> Result<(), String> {
+pub(super) fn tom(c: &Path, s: u32) -> Result<(), String> {
     let n = 44_100 * s;
     let mut v = Vec::with_capacity(44 + n as usize * 2);
     v.extend_from_slice(b"RIFF");
@@ -37,7 +37,7 @@ fn tom(c: &Path, s: u32) -> Result<(), String> {
 }
 
 /// Desenha até `pronto` valer (o som anda no tempo de verdade).
-fn ate(b: &mut Bancada, oque: &str, mut pronto: impl FnMut(&mut Casca) -> bool) -> Result<(), String> {
+pub(super) fn ate(b: &mut Bancada, oque: &str, mut pronto: impl FnMut(&mut Casca) -> bool) -> Result<(), String> {
     let t = Instant::now();
     loop {
         b.quadro();
