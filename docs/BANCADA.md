@@ -156,6 +156,11 @@ nomes: `rep_tocar-ID` e `verif_ouvir`.
 palavras entra, clicar numa linha, pular e pausar deixam a linha certa acesa e à vista, e desfazer volta ao tempo por
 linha sem mexer no `.lrc`.
 
+`letra_rotulo` confere o rótulo ao lado das abas ("palavra por palavra · arquivo .lrc") em três tamanhos de janela (até
+760×700) e em toda origem: inteiro ao lado delas, ou embaixo, onde só então pode ganhar reticências. Existe porque a
+varredura só mede `texto_cortado` no quadro que sobra no fim do caso (os fluxos voltam ao Início antes) e só o anota:
+ele não reprova.
+
 `saida_faltam` é o "Converter o que falta" de uma saída extra, com WAVs de verdade no perfil (`dados/bancada-saidas`): a
 linha conta 2 de 6 (uma solta com outro nome, um arquivo da pessoa no lugar), a dúvida é respondida na prévia, as quatro
 convertem, trocar a capa oferece refazer só essas quatro, e os arquivos da pessoa saem com os mesmos bytes. Os nomes:

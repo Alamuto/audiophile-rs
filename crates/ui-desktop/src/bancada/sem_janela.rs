@@ -206,6 +206,29 @@ impl Bancada {
             .unwrap_or_default()
     }
 
+    /// Cada linha de texto do último quadro, com a área e a parte à vista (na árvore, a de dentro de um elemento
+    /// interativo só soma no texto dele).
+    pub fn textos(&mut self) -> Vec<gpui_kit::bancada::Texto> {
+        self.cx
+            .update_window(self.h(), |_, window, _| {
+                window.bancada_quadro().map(|q| q.textos.clone()).unwrap_or_default()
+            })
+            .unwrap_or_default()
+    }
+
+    /// O tamanho da janela agora.
+    pub fn tamanho(&mut self) -> gpui_kit::Size<gpui_kit::Pixels> {
+        self.cx
+            .update_window(self.h(), |_, window, _| window.viewport_size())
+            .unwrap_or_default()
+    }
+
+    pub fn redimensionar(&mut self, tamanho: gpui_kit::Size<gpui_kit::Pixels>) {
+        let h = self.h();
+        self.cx.bancada_redimensionar(h, tamanho);
+        self.quadros(3);
+    }
+
     /// Executa uma ação e desenha o quadro seguinte.
     pub fn acao(&mut self, a: &Acao) -> Result<(), String> {
         // um diálogo recém-aberto ignora o mouse por um instante (`listas::Guarda`): a pessoa também espera

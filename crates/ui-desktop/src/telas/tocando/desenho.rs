@@ -373,9 +373,15 @@ impl Casca {
                     } else {
                         tr!("sem tempos")
                     };
+                    let dito = SharedString::from(format!("{tipo_l} · {}", o.nome()));
+                    let dica = dito.clone();
                     tipo(div(), t().tipo.caption)
+                        .id("letra_origem")
+                        .max_w_full()
+                        .truncate()
                         .text_color(v.tenue())
-                        .child(format!("{tipo_l} · {}", o.nome()))
+                        .tooltip(move |w, cx| Tooltip::new(dica.clone()).build(w, cx))
+                        .child(dito)
                         .into_any_element()
                 });
                 (origem, self.vista_letra(letra, ds, altura).into_any_element())
@@ -400,10 +406,15 @@ impl Casca {
             .overflow_hidden()
             .child(
                 div()
-                    .h(px(60.0))
+                    .min_h(px(60.0))
                     .flex_none()
                     .px(px(16.0))
+                    .py(px(8.0))
+                    // no painel estreito, o que não cabe ao lado das abas desce
                     .flex()
+                    .flex_wrap()
+                    .gap_x(px(12.0))
+                    .gap_y(px(6.0))
                     .items_center()
                     .justify_between()
                     .border_b_1()

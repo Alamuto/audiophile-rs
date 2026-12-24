@@ -24,6 +24,25 @@ const LRC: &str = "[00:01.00]a lontra azul conta caracóis\n\
     [00:32.00]fim da lontra\n";
 
 pub fn palavras(b: &mut Bancada) -> Result<Option<String>, String> {
+    com_pasta(b, fazer)
+}
+
+/// O tipo e a origem da letra, ao lado das abas, aparecem inteiros em janela larga e estreita (até menor que a mínima: o
+/// Windows encosta duas lado a lado), em toda origem.
+pub fn rotulo(b: &mut Bancada) -> Result<Option<String>, String> {
+    let (antes, mut lateral) = (b.tamanho(), None);
+    // a lateral estreita: com a de sempre, numa janela menor que a mínima não sobra painel
+    b.com_casca(|me, _, _| lateral = me.lateral.largura.replace(200.0));
+    let r = com_pasta(b, fazer_rotulo);
+    b.com_casca(|me, _, _| me.lateral.largura = lateral);
+    b.redimensionar(antes);
+    r
+}
+
+fn com_pasta(
+    b: &mut Bancada,
+    fazer: impl FnOnce(&mut Bancada, &Path) -> Result<(), String>,
+) -> Result<Option<String>, String> {
     let (mut pasta, mut baixar) = (PathBuf::new(), false);
     b.com_casca(|me, _, _| {
         pasta = me.motor.locais().dados.join("bancada-letra");
@@ -67,9 +86,72 @@ fn com_palavras(lrc: &str) -> String {
     letra_palavras::escrever(&linhas, &com)
 }
 
-fn fazer(b: &mut Bancada, pasta: &Path) -> Result<(), String> {
+fn fazer_rotulo(b: &mut Bancada, pasta: &Path) -> Result<(), String> {
+    use core_meta::letras::Origem;
+    abrir(b, pasta)?;
+    b.com_casca(|me, _, _| me.player.pausar());
+    ate(b, "a pausa", |me| me.player.instantaneo().estado == Estado::Pausado)?;
+    let por_linha = interpretar(LRC).ok_or("a letra inventada não se leu")?;
+    let mut por_palavra = por_linha.clone();
+    letra_palavras::aplicar_na_letra(&mut por_palavra, &com_palavras(LRC));
+    let sem_tempo = Letra::Simples(vec!["a lontra azul".into()]);
+    let da_janela = b.tamanho();
+    let mut ruins = Vec::new();
+    for tamanho in [
+        da_janela,
+        gpui_kit::size(gpui_kit::px(960.0), gpui_kit::px(600.0)),
+        gpui_kit::size(gpui_kit::px(760.0), gpui_kit::px(700.0)),
+    ] {
+        b.redimensionar(tamanho);
+        for origem in [Origem::ArquivoLrc, Origem::Tags, Origem::Lrclib] {
+            for (tipo, letra) in [
+                (i18n::tr!("palavra por palavra"), &por_palavra),
+                (i18n::tr!("sincronizada"), &por_linha),
+                (i18n::tr!("sem tempos"), &sem_tempo),
+            ] {
+                b.com_casca(|me, _, _| {
+                    if let Some(l) = &mut me.letra.atual {
+                        l.1 = Some(std::rc::Rc::new((letra.clone(), origem)));
+                    }
+                });
+                b.quadros(2);
+                let dito = format!("{tipo} · {}", origem.nome());
+                if let Err(e) = conferir_rotulo(b, &dito) {
+                    ruins.push(format!("{tamanho:?} “{dito}”: {e}"));
+                }
+            }
+        }
+    }
+    match ruins.len() {
+        0 => Ok(()),
+        n => Err(format!("{n} rótulos ruins: {}", ruins[..n.min(4)].join("; "))),
+    }
+}
+
+/// Ao lado das abas ele cabe inteiro; se não, desce, e só aí pode ganhar reticências (a dica diz tudo).
+fn conferir_rotulo(b: &mut Bancada, dito: &str) -> Result<(), String> {
+    let aba = b.arvore().achar("painel-0")?.area;
+    let t = b
+        .textos()
+        .into_iter()
+        .find(|t| {
+            let comeco = t.texto.strip_suffix('…');
+            t.texto == dito || comeco.is_some_and(|c| c.chars().count() > 3 && dito.starts_with(c.trim_end()))
+        })
+        .ok_or("não está na tela")?;
+    let (l, v) = (t.limites, t.visivel);
+    if f32::from(l.size.width - v.size.width) > 1.0 || f32::from(l.size.height - v.size.height) > 1.0 {
+        return Err(format!("cortado: só {v:?} de {l:?} à vista"));
+    }
+    if t.texto != dito && f32::from(l.origin.y) < aba[1] + aba[3] {
+        return Err(format!("encurtado (“{}”) ao lado das abas, sem descer", t.texto));
+    }
+    Ok(())
+}
+
+/// Toca um tom com o `.lrc` inventado ao lado e mostra a letra em Tocando.
+fn abrir(b: &mut Bancada, pasta: &Path) -> Result<PathBuf, String> {
     let faixa = pasta.join("lontra.wav");
-    let nome = faixa.to_string_lossy().into_owned();
     tom(&faixa, 60)?;
     std::fs::write(faixa.with_extension("lrc"), LRC).map_err(|e| e.to_string())?;
     b.com_casca(|me, _, _| me.player.tocar_fila(vec![Item::arquivo(&faixa)], 0));
@@ -79,8 +161,17 @@ fn fazer(b: &mut Bancada, pasta: &Path) -> Result<(), String> {
             me.executar(&Acao::Painel(Painel::Letra), w, cx);
         }
     });
-    let rica = |me: &crate::app::Casca| Some(me.letra.atual.as_ref()?.1.as_ref()?.0.rica());
     ate(b, "a letra por linha na tela", |me| rica(me) == Some(false))?;
+    Ok(faixa)
+}
+
+fn rica(me: &crate::app::Casca) -> Option<bool> {
+    Some(me.letra.atual.as_ref()?.1.as_ref()?.0.rica())
+}
+
+fn fazer(b: &mut Bancada, pasta: &Path) -> Result<(), String> {
+    let faixa = abrir(b, pasta)?;
+    let nome = faixa.to_string_lossy().into_owned();
 
     // achadas: a letra que está na tela passa a acender por palavra, e o `.lrc` da pessoa fica igual
     let guardado = com_palavras(LRC);
