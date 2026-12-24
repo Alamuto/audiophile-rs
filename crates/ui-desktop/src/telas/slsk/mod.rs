@@ -8,6 +8,8 @@ pub(crate) mod cfg;
 pub(crate) mod cfg_desenho;
 pub(crate) mod desenho;
 
+use crate::dialogos::Recado;
+use engine::soulseek::MotivoEspera;
 use std::collections::{BTreeMap, HashMap, VecDeque};
 use std::path::PathBuf;
 use std::rc::Rc;
@@ -813,7 +815,10 @@ pub fn texto_conexao(e: &Estado, conta: Option<bool>) -> (String, Tom) {
             ),
             None => (trf!("Conferindo a conta {usuario}…", usuario = usuario), Tom::Andando),
         },
-        Estado::Esperando { segundos, motivo } if motivo == engine::soulseek::SEM_RESPOSTA => (
+        Estado::Esperando {
+            segundos,
+            motivo: MotivoEspera::SemResposta,
+        } => (
             trf!(
                 "O servidor não respondeu: tentando de novo em {segundos} s",
                 segundos = segundos
@@ -1335,7 +1340,7 @@ impl Casca {
             }
             AcaoSlsk::ModoConta(criar) => {
                 self.slsk.criando = *criar;
-                self.dialogos.erro_dialogo = None;
+                self.dialogos.recado = None;
             }
             AcaoSlsk::VerRede => {
                 // um "a rede respondeu" de horas atrás não diz nada de agora
@@ -1994,13 +1999,14 @@ impl Casca {
     /// Entrar no Soulseek pelo diálogo (usuário e senha).
     pub fn confirmar_soulseek(&mut self, usuario: String, senha: String) {
         if usuario.is_empty() || senha.is_empty() {
-            self.dialogos.erro_dialogo = Some(tr!("Preencha o usuário e a senha.").into());
+            self.dialogos.recado = Some(Recado::Erro(tr!("Preencha o usuário e a senha.").into()));
             self.tocar_som(Som::Atencao);
             return;
         }
         if usuario.chars().count() > 30 || usuario.starts_with(' ') || usuario.ends_with(' ') {
-            self.dialogos.erro_dialogo =
-                Some(tr!("O nome de usuário tem até 30 letras, sem espaço nas pontas.").into());
+            self.dialogos.recado = Some(Recado::Erro(
+                tr!("O nome de usuário tem até 30 letras, sem espaço nas pontas.").into(),
+            ));
             self.tocar_som(Som::Atencao);
             return;
         }
@@ -2012,11 +2018,11 @@ impl Casca {
             })
         });
         if let Err(e) = r {
-            self.dialogos.erro_dialogo = Some(trf!("Não deu para gravar: {e}", e = e));
+            self.dialogos.recado = Some(Recado::Erro(trf!("Não deu para gravar: {e}", e = e)));
             return;
         }
         self.guia_trocou_conta(&antes, &usuario);
-        self.dialogos.erro_dialogo = None;
+        self.dialogos.recado = None;
         self.dialogos.dialogo_fechando = true;
         self.alvo("dialogo", "smooth", 0.0);
         if self.aparencia.reduzido {
@@ -2519,7 +2525,7 @@ mod testes {
         let (t, _) = texto_conexao(
             &Estado::Esperando {
                 segundos: 20,
-                motivo: engine::soulseek::SEM_RESPOSTA.into(),
+                motivo: MotivoEspera::SemResposta,
             },
             None,
         );

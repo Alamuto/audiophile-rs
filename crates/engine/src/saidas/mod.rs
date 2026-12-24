@@ -32,8 +32,21 @@ pub use plano::{Contagem, Item, Plano};
 use crate::Motor;
 use crate::config::{Config, SaidaExtraCfg};
 
-/// A conferência que alguém mandou parar.
-const PARADO: &str = "parado";
+/// Por que uma conferência não chegou ao plano.
+#[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
+pub enum NaoConferiu {
+    /// mandaram parar
+    #[error("parado")]
+    Parado,
+    #[error("{0}")]
+    Erro(String),
+}
+
+impl From<String> for NaoConferiu {
+    fn from(e: String) -> Self {
+        Self::Erro(e)
+    }
+}
 /// A coleção tem de ficar quieta este tempo para o "manter em dia" começar.
 const CALMA: Duration = Duration::from_secs(90);
 /// Sem notícia de mudança (a coleção fora da biblioteca não avisa), confere mesmo assim.
@@ -372,14 +385,14 @@ impl Motor {
         chave: &str,
         parar: &AtomicBool,
         avisar: &(dyn Fn(usize, usize) + Sync),
-    ) -> Result<Plano, String> {
+    ) -> Result<Plano, NaoConferiu> {
         let s = self
             .saida_da_config(chave)
             .ok_or_else(|| tr!("a saída não existe mais").to_owned())?;
         let c = self.config();
         let qual = c.esteira.saidas_extras.iter().position(|x| x.pasta == s.pasta);
         if let Some(p) = problema(&c, &s.pasta, qual) {
-            return Err(p.texto().to_owned());
+            return Err(NaoConferiu::Erro(p.texto().to_owned()));
         }
         let _uma = self.0.saidas.conferindo.trava();
         let g = self.saidas_ler(|m| m.get(chave).cloned()).unwrap_or_default();
@@ -394,8 +407,8 @@ impl Motor {
                     }
                 });
             }
-            Err(e) if e != PARADO => self.saida_mexer(chave, |g| g.erro = Some(e.clone())),
-            Err(_) => {}
+            Err(NaoConferiu::Erro(e)) => self.saida_mexer(chave, |g| g.erro = Some(e.clone())),
+            Err(NaoConferiu::Parado) => {}
         }
         r
     }
@@ -547,8 +560,8 @@ impl Motor {
         };
         let p = match self.saida_conferir(chave, &a.parar, &|_, _| {}) {
             Ok(p) => p,
-            Err(e) if e == PARADO => return Fim::Parado,
-            Err(e) => return Fim::Erro(e),
+            Err(NaoConferiu::Parado) => return Fim::Parado,
+            Err(NaoConferiu::Erro(e)) => return Fim::Erro(e),
         };
         let itens = match a.tipo {
             Tipo::Faltam => p.itens.into_iter().filter(Item::vai).collect(),

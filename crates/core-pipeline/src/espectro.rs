@@ -456,13 +456,22 @@ struct Leitura {
     mono: Vec<f32>,
 }
 
-fn ler(caminho: &Path, cancelar: &AtomicBool) -> Result<Leitura, String> {
-    let mut d = Decodificador::abrir(caminho).map_err(|e| e.to_string())?;
+/// Por que um arquivo não foi lido.
+enum NaoLeu {
+    Cancelado,
+    Falhou(String),
+}
+
+fn ler(caminho: &Path, cancelar: &AtomicBool) -> Result<Leitura, NaoLeu> {
+    let falhou = |e: core_audio::decodificar::ErroDecodificar| NaoLeu::Falhou(e.to_string());
+    let mut d = Decodificador::abrir(caminho).map_err(falhou)?;
     let (taxa, canais, bits) = (d.taxa, d.canais.max(1), d.bits);
     if taxa == 0 {
-        return Err("não consegui ler a amostragem".into());
+        return Err(NaoLeu::Falhou("não consegui ler a amostragem".into()));
     }
-    let duracao = d.duracao().ok_or("não consegui ler a duração")?;
+    let duracao = d
+        .duracao()
+        .ok_or_else(|| NaoLeu::Falhou("não consegui ler a duração".into()))?;
     let seg = SEGMENTO_S.min((duracao / 3.0).max(1.0));
     let inicios: Vec<f64> = if duracao > seg * 1.5 {
         [0.15, 0.5, 0.85]
@@ -480,15 +489,15 @@ fn ler(caminho: &Path, cancelar: &AtomicBool) -> Result<Leitura, String> {
     let mut tmp = Vec::new();
     for &ini in &inicios {
         if ini > 0.0 {
-            d.buscar(ini).map_err(|e| e.to_string())?;
+            d.buscar(ini).map_err(falhou)?;
         }
         let alvo = mono.len() + por_trecho;
         while mono.len() < alvo {
             if cancelar.load(Ordering::Relaxed) {
-                return Err("cancelado".into());
+                return Err(NaoLeu::Cancelado);
             }
             tmp.clear();
-            if d.ler(&mut tmp).map_err(|e| e.to_string())? == 0 {
+            if d.ler(&mut tmp).map_err(falhou)? == 0 {
                 break;
             }
             for q in tmp.chunks_exact(canais) {
@@ -523,10 +532,9 @@ pub fn analisar_arquivo(caminho: &Path, cancelar: &AtomicBool) -> LaudoArquivo {
     let mut r = LaudoArquivo::new(caminho);
     let l = match ler(caminho, cancelar) {
         Ok(l) => l,
-        Err(e) => {
-            if e != "cancelado" {
-                r.notas.push(format!("não deu para analisar: {e}"));
-            }
+        Err(NaoLeu::Cancelado) => return r,
+        Err(NaoLeu::Falhou(e)) => {
+            r.notas.push(format!("não deu para analisar: {e}"));
             return r;
         }
     };

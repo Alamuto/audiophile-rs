@@ -69,8 +69,23 @@ pub struct Opcoes {
     pub envio_parado: Duration,
 }
 
-/// Motivo da espera quando o servidor aceita a conexão mas não responde ao Login.
-pub const SEM_RESPOSTA: &str = "sem resposta do servidor";
+/// Por que estamos esperando para reconectar.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum MotivoEspera {
+    /// o servidor aceita a conexão mas não responde ao Login
+    SemResposta,
+    /// a conexão caiu ou não abriu, com o que se sabe do porquê
+    Caiu(String),
+}
+
+impl std::fmt::Display for MotivoEspera {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        match self {
+            Self::SemResposta => f.write_str("sem resposta do servidor"),
+            Self::Caiu(m) => f.write_str(m),
+        }
+    }
+}
 
 impl Opcoes {
     /// Servidor oficial, porta 2234, mapeamento ligado, espera de 5 a 15 s (os padrões do Nicotine+).
@@ -161,7 +176,7 @@ pub enum Estado {
     /// caiu; tenta de novo em tantos segundos
     Esperando {
         segundos: u64,
-        motivo: String,
+        motivo: MotivoEspera,
     },
     /// o servidor recusou o login (sem nova tentativa)
     Recusado {
@@ -614,7 +629,7 @@ impl Nucleo {
         tx
     }
 
-    fn agendar_reconexao(&mut self, motivo: String) {
+    fn agendar_reconexao(&mut self, motivo: MotivoEspera) {
         let (de, ate) = self.opcoes.as_ref().map_or((5, 15), |o| o.espera);
         self.espera = if self.espera < 0 {
             fastrand::u64(de..=ate.max(de)) as i64
@@ -627,7 +642,7 @@ impl Nucleo {
         self.emitir(Evento::Estado(Estado::Esperando { segundos: s, motivo }));
     }
 
-    fn servidor_caiu(&mut self, motivo: String) {
+    fn servidor_caiu(&mut self, motivo: MotivoEspera) {
         let estava = self.logado;
         self.limpar_sessao();
         if self.manual {
@@ -1209,7 +1224,7 @@ impl Nucleo {
         self.fechar_conn_sem_aviso(id);
         if self.servidor == Some(id) {
             self.servidor = None;
-            self.servidor_caiu("conexão perdida".into());
+            self.servidor_caiu(MotivoEspera::Caiu("conexão perdida".into()));
             return;
         }
         if tipo == Some(Tipo::D) {
@@ -1256,7 +1271,7 @@ impl Nucleo {
                 self.conectando = None;
                 warn!("sem conexão com o servidor: {e}");
                 if !self.manual {
-                    self.agendar_reconexao(e);
+                    self.agendar_reconexao(MotivoEspera::Caiu(e));
                 }
             }
             Interno::Entrada {
@@ -1291,7 +1306,7 @@ impl Nucleo {
         }
         if !self.logado && self.login_ate.is_some_and(|t| t <= agora) {
             warn!("o servidor não respondeu ao login");
-            self.servidor_caiu(SEM_RESPOSTA.into());
+            self.servidor_caiu(MotivoEspera::SemResposta);
         }
         if self.logado && self.renovar_em.is_some_and(|t| t <= agora) {
             self.mapear();

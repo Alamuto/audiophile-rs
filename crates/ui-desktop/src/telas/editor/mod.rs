@@ -2,6 +2,7 @@
 
 pub(crate) mod desenho;
 
+use crate::dialogos::Recado;
 use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
@@ -327,7 +328,7 @@ impl Casca {
         let Some(e) = self.editor.as_mut() else { return };
         let feitos = Arc::new(AtomicUsize::new(0));
         e.feitos = Some(feitos.clone());
-        self.dialogos.erro_dialogo = None;
+        self.dialogos.recado = None;
         let (v, k) = (e.caminhos.clone(), e.cancelar.clone());
         cx.spawn(async move |this, cx| {
             let k2 = k.clone();
@@ -375,7 +376,7 @@ impl Casca {
                             um = um
                         )
                     };
-                    me.dialogos.erro_dialogo = Some(t.clone());
+                    me.dialogos.recado = Some(Recado::Erro(t.clone()));
                     me.avisar(t, true);
                 } else if mudaram == 0 {
                     me.avisar(tr!("Já estava assim: nada foi gravado"), false);
@@ -440,7 +441,7 @@ impl Casca {
                             me.avisar(tr!("Nada encontrado"), false);
                         }
                     }
-                    Err(x) => me.dialogos.erro_dialogo = Some(x.to_string()),
+                    Err(x) => me.dialogos.recado = Some(Recado::Erro(x.to_string())),
                 }
                 cx.notify();
             });

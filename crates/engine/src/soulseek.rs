@@ -8,7 +8,7 @@
 use core_model::trava::Trava as _;
 pub use slsk_client as cliente;
 pub use slsk_client::busca::Modo;
-pub use slsk_client::{ConfigSoulseek, Estado, Evento, Pedido, PedidoSocial, SEM_RESPOSTA};
+pub use slsk_client::{ConfigSoulseek, Estado, Evento, MotivoEspera, Pedido, PedidoSocial};
 
 use crate::{Motor, Res};
 

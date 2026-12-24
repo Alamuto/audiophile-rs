@@ -17,6 +17,7 @@ use core_store::LinhaColecao;
 use serde::{Deserialize, Serialize};
 
 use super::Guardado;
+use super::NaoConferiu;
 use crate::Motor;
 use crate::config::SaidaExtraCfg;
 use crate::spotify::casar::{Folga, Indice, Veredito};
@@ -291,15 +292,15 @@ pub(super) fn conferir(
     g: &Guardado,
     parar: &AtomicBool,
     avisar: &(dyn Fn(usize, usize) + Sync),
-) -> Result<Plano, String> {
+) -> Result<Plano, NaoConferiu> {
     let c = motor.config().esteira.clone();
     let colecao = &c.colecao;
     if !colecao.is_dir() {
-        return Err(i18n::tr!("a pasta da coleção não está no lugar").to_owned());
+        return Err(i18n::tr!("a pasta da coleção não está no lugar").to_owned().into());
     }
     // o disco de fora desligado: criar a pasta de novo converteria tudo outra vez
     if !s.pasta.is_dir() && (g.ultima.is_some() || !s.pasta.ancestors().last().is_some_and(Path::is_dir)) {
-        return Err(i18n::tr!("a pasta da saída não está no lugar").to_owned());
+        return Err(i18n::tr!("a pasta da saída não está no lugar").to_owned().into());
     }
     let op = motor_saidas::opcoes(&super::da_config(s), c.recomprimir_com_perdas)?;
     let fontes = motor_saidas::fontes(colecao);
@@ -366,7 +367,7 @@ pub(super) fn conferir(
     }
     et.ler(&ler, parar, avisar);
     if parar.load(Ordering::Relaxed) {
-        return Err(super::PARADO.into());
+        return Err(NaoConferiu::Parado);
     }
 
     // as etiquetas das faixas da coleção: a biblioteca já as tem
@@ -415,7 +416,7 @@ pub(super) fn conferir(
     let indice = Indice::novo(&col);
     for (o, d, apagada) in procurar {
         if parar.load(Ordering::Relaxed) {
-            return Err(super::PARADO.into());
+            return Err(NaoConferiu::Parado);
         }
         let e = da_fonte(o);
         let a = alvo(&e);

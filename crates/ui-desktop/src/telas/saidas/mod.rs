@@ -145,7 +145,7 @@ impl Casca {
             let _ = this.update(cx, |me, cx| {
                 // outra prévia pode ter tomado o lugar
                 if let Some(p) = me.saidas_ui.previa.as_mut().filter(|p| Arc::ptr_eq(&p.parar, &parar)) {
-                    p.plano = Some(r.map(|mut pl| {
+                    p.plano = Some(r.map_err(|e| e.to_string()).map(|mut pl| {
                         // as dúvidas primeiro; as que a pessoa já tem no fim
                         pl.itens.sort_by_key(|i| (!i.em_duvida(), i.escolha == Some(false)));
                         pl

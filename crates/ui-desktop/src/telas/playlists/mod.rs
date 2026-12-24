@@ -6,6 +6,7 @@
 
 pub(crate) mod desenho;
 
+use crate::dialogos::Recado;
 use std::collections::{HashMap, HashSet};
 use std::path::PathBuf;
 use std::rc::Rc;
@@ -520,7 +521,7 @@ impl Casca {
             destino,
         });
         self.dialogos.dialogo_fechando = false;
-        self.dialogos.erro_dialogo = None;
+        self.dialogos.recado = None;
         let v = valor.to_owned();
         self.playlists.nome.update(cx, |s, cx| {
             s.set_value(v, window, cx);
@@ -571,7 +572,7 @@ impl Casca {
             previa: None,
         })));
         self.dialogos.dialogo_fechando = false;
-        self.dialogos.erro_dialogo = None;
+        self.dialogos.recado = None;
         let n = nome.to_owned();
         self.playlists.nome.update(cx, |s, cx| {
             s.set_value(n, window, cx);
@@ -627,7 +628,7 @@ impl Casca {
         match self.dialogos.dialogo.as_ref() {
             Some(Dialogo::Nome { destino, .. }) => {
                 if nome.is_empty() {
-                    self.dialogos.erro_dialogo = Some(tr!("Dê um nome.").into());
+                    self.dialogos.recado = Some(Recado::Erro(tr!("Dê um nome.").into()));
                     self.tocar_som(Som::Atencao);
                     return;
                 }
@@ -687,13 +688,13 @@ impl Casca {
             }
             Some(Dialogo::Regras(ed)) => {
                 if nome.is_empty() {
-                    self.dialogos.erro_dialogo = Some(tr!("Dê um nome à lista.").into());
+                    self.dialogos.recado = Some(Recado::Erro(tr!("Dê um nome à lista.").into()));
                     self.tocar_som(Som::Atencao);
                     return;
                 }
                 let regras = Self::regras_do_editor(ed, cx);
                 if let Some(e) = erro_nas_regras(&regras) {
-                    self.dialogos.erro_dialogo = Some(e);
+                    self.dialogos.recado = Some(Recado::Erro(e));
                     self.tocar_som(Som::Atencao);
                     return;
                 }
@@ -1441,7 +1442,7 @@ impl Casca {
         let Some(Dialogo::Regras(ed)) = self.dialogos.dialogo.as_mut() else {
             return;
         };
-        self.dialogos.erro_dialogo = None;
+        self.dialogos.recado = None;
         match e {
             EdicaoRegra::Adicionar => {
                 if let Some((ent, sub)) = novo {

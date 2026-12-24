@@ -693,15 +693,21 @@ impl Banco {
             "sync_hashes",
             "aparelho_tocadas",
         ] {
+            // tabela que este banco não tem (de outra parte do app): nada a trocar
+            let tem = tx.query_row(
+                "SELECT EXISTS (SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = ?1)",
+                [t],
+                |l| l.get::<_, bool>(0),
+            )?;
+            if !tem {
+                continue;
+            }
             let sql = format!(
                 "UPDATE OR IGNORE {t} SET caminho = ?2 || substr(caminho, length(?1) + 1) WHERE substr(caminho, 1, length(?1)) = ?1"
             );
-            match tx.execute(&sql, params![a, n]) {
-                Ok(k) if t == "faixas" => faixas = k,
-                Ok(_) => {}
-                // tabela que este banco não tem (de outra parte do app): nada a trocar
-                Err(rusqlite::Error::SqliteFailure(_, Some(m))) if m.contains("no such table") => {}
-                Err(e) => return Err(e.into()),
+            let k = tx.execute(&sql, params![a, n])?;
+            if t == "faixas" {
+                faixas = k;
             }
         }
         tx.execute(

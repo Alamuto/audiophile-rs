@@ -251,6 +251,14 @@ fn perto(a: gpui_kit::Point<gpui_kit::Pixels>, b: gpui_kit::Point<gpui_kit::Pixe
     f32::from(a.x - b.x).hypot(f32::from(a.y - b.y)) <= TREMOR
 }
 
+/// O recado no pé de um diálogo.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum Recado {
+    /// ainda fazendo o que a pessoa pediu ("Falando com…"): o ícone gira
+    Andamento(String),
+    Erro(String),
+}
+
 /// O que está aberto por cima da tela.
 #[derive(Default)]
 pub struct Dialogos {
@@ -259,7 +267,7 @@ pub struct Dialogos {
     pub guarda: Guarda,
     /// A abertura do diálogo cujo conteúdo não coube e não tem lista própria: ele rola inteiro.
     pub inteiro: std::rc::Rc<std::cell::Cell<Option<u64>>>,
-    pub erro_dialogo: Option<String>,
+    pub recado: Option<Recado>,
     pub suspenso: Option<Suspenso>,
     pub suspenso_fechando: bool,
 }
@@ -277,7 +285,7 @@ impl Casca {
     pub fn abrir_dialogo_simples(&mut self, d: Dialogo) {
         self.fechar_menu_ctx();
         self.dialogos.suspenso = None;
-        self.dialogos.erro_dialogo = None;
+        self.dialogos.recado = None;
         self.dialogos.mostrar(d);
         self.dialogos.dialogo_fechando = false;
         self.mola("dialogo", || crate::mola::Mola::de("smooth", 0.0))
@@ -296,7 +304,7 @@ impl Casca {
             Some(Dialogo::Lastfm | Dialogo::LastfmEspera | Dialogo::ListenBrainz | Dialogo::Discord)
         ) {
             self.servicos.lastfm_espera = None;
-            self.dialogos.erro_dialogo = None;
+            self.dialogos.recado = None;
             self.dialogos.mostrar(Dialogo::Servicos);
             return;
         }

@@ -862,7 +862,7 @@ impl Render for Casca {
         movendo |= self.demo.inicio.is_some();
         // carregando num diálogo de serviço: o ícone gira
         movendo |= matches!(self.dialogos.dialogo, Some(crate::dialogos::Dialogo::LastfmEspera))
-            || self.dialogos.erro_dialogo.as_deref().is_some_and(|e| e.ends_with('…'))
+            || matches!(self.dialogos.recado, Some(crate::dialogos::Recado::Andamento(_)))
             // procurando a letra: o ícone gira (até a resposta, no máximo 25 s)
             || self.letra.pedida.as_ref().is_some_and(|(c, t)| {
                 t.elapsed().as_secs() < 25 && self.atual.as_ref().is_some_and(|a| &a.caminho == c)

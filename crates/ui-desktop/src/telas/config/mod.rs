@@ -5,6 +5,7 @@
 
 pub(crate) mod desenho;
 
+use crate::dialogos::Recado;
 use gpui_kit::AppContext;
 use gpui_kit::Bounds;
 use gpui_kit::Entity;
@@ -2039,7 +2040,7 @@ impl Casca {
                     .map(|e| e.read(cx).value().trim().to_owned())
                     .unwrap_or_default();
                 if !texto.is_empty() && !engine::atualizacoes::endereco_valido(&texto) {
-                    self.dialogos.erro_dialogo = Some(tr!("O endereço precisa começar com https://").into());
+                    self.dialogos.recado = Some(Recado::Erro(tr!("O endereço precisa começar com https://").into()));
                     self.tocar_som(Som::Atencao);
                     return;
                 }
@@ -2056,7 +2057,7 @@ impl Casca {
                     .map(|e| e.read(cx).value().trim().to_owned())
                     .unwrap_or_default();
                 if !texto.is_empty() && sync::ponto::ler_relay(&texto).is_none() {
-                    self.dialogos.erro_dialogo = Some(tr!("O endereço precisa começar com https://").into());
+                    self.dialogos.recado = Some(Recado::Erro(tr!("O endereço precisa começar com https://").into()));
                     self.tocar_som(Som::Atencao);
                     return;
                 }
@@ -2101,7 +2102,7 @@ impl Casca {
                     texto.trim().to_owned()
                 };
                 if texto.trim().is_empty() {
-                    self.dialogos.erro_dialogo = Some(tr!("Escreva alguma coisa.").into());
+                    self.dialogos.recado = Some(Recado::Erro(tr!("Escreva alguma coisa.").into()));
                     self.tocar_som(Som::Atencao);
                     return;
                 }
@@ -2109,7 +2110,7 @@ impl Casca {
                     .iter()
                     .any(|x| x.eq_ignore_ascii_case(&texto))
                 {
-                    self.dialogos.erro_dialogo = Some(tr!("Já está na lista.").into());
+                    self.dialogos.recado = Some(Recado::Erro(tr!("Já está na lista.").into()));
                     self.tocar_som(Som::Atencao);
                     return;
                 }
@@ -2144,7 +2145,8 @@ impl Casca {
             Some(s) => {
                 let c = self.motor.config();
                 if let Some(j) = (0..ATALHOS.len()).find(|&j| j != i && atalho(&c, j).eq_ignore_ascii_case(&s)) {
-                    self.dialogos.erro_dialogo = Some(trf!("{s} já é “{a0}”.", s = s, a0 = i18n::tr(ATALHOS[j])));
+                    self.dialogos.recado =
+                        Some(Recado::Erro(trf!("{s} já é “{a0}”.", s = s, a0 = i18n::tr(ATALHOS[j]))));
                     self.tocar_som(Som::Atencao);
                 } else {
                     let _ = self.motor.mudar_config(|c| {
@@ -2158,8 +2160,9 @@ impl Casca {
                 }
             }
             None => {
-                self.dialogos.erro_dialogo =
-                    Some(tr!("Use Ctrl, Alt ou Win junto com uma letra, número, seta, F1–F24 ou Espaço.").into());
+                self.dialogos.recado = Some(Recado::Erro(
+                    tr!("Use Ctrl, Alt ou Win junto com uma letra, número, seta, F1–F24 ou Espaço.").into(),
+                ));
                 self.tocar_som(Som::Atencao);
             }
         }

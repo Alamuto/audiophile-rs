@@ -157,7 +157,7 @@ async fn servidor_mudo_tenta_de_novo() {
     let Evento::Estado(Estado::Esperando { motivo, .. }) = e else {
         unreachable!()
     };
-    assert_eq!(motivo, slsk_net::SEM_RESPOSTA);
+    assert_eq!(motivo, slsk_net::MotivoEspera::SemResposta);
     // o servidor volta a falar: a nova tentativa entra
     fs.mudo(false);
     c.esperar(|e| matches!(e, Evento::Estado(Estado::Conectado { .. })))

@@ -3,6 +3,7 @@
 
 pub(crate) mod desenho;
 
+use crate::dialogos::Recado;
 use std::collections::{BTreeMap, HashSet};
 use std::time::{Duration, Instant};
 
@@ -349,12 +350,12 @@ impl Casca {
             return;
         }
         let Some(quando) = engine::soulseek::proxima_hora(&texto) else {
-            self.dialogos.erro_dialogo = Some(tr!("Escreva a hora assim: 22:30").into());
+            self.dialogos.recado = Some(Recado::Erro(tr!("Escreva a hora assim: 22:30").into()));
             cx.notify();
             return;
         };
         if let Err(e) = self.motor.soulseek_mudar(|c| c.transferencias.comecar_em = quando) {
-            self.dialogos.erro_dialogo = Some(trf!("Não deu para gravar: {e}", e = e));
+            self.dialogos.recado = Some(Recado::Erro(trf!("Não deu para gravar: {e}", e = e)));
             cx.notify();
             return;
         }

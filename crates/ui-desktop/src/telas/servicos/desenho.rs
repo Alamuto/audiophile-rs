@@ -1,5 +1,6 @@
 //! Telas do diálogo "Serviços e integração" e dos passos de cada conta.
 
+use crate::dialogos::Recado;
 use std::cell::RefCell;
 use std::time::Instant;
 
@@ -245,7 +246,7 @@ impl Casca {
             } else {
                 String::new()
             };
-            if !painel.lastfm.ok && !painel.lastfm.mensagem.is_empty() && painel.lastfm.mensagem != "conectado" {
+            if !painel.lastfm.ok && !painel.lastfm.mensagem.is_empty() {
                 (i18n::traduzir(&painel.lastfm.mensagem), Tom::Erro)
             } else {
                 (
@@ -283,10 +284,7 @@ impl Casca {
         // ListenBrainz
         let lb_conectado = c.listenbrainz.ligado && !cred.listenbrainz.token.is_empty();
         let (lb_estado, lb_tom) = if lb_conectado {
-            if !painel.listenbrainz.ok
-                && !painel.listenbrainz.mensagem.is_empty()
-                && painel.listenbrainz.mensagem != "conectado"
-            {
+            if !painel.listenbrainz.ok && !painel.listenbrainz.mensagem.is_empty() {
                 (i18n::traduzir(&painel.listenbrainz.mensagem), Tom::Erro)
             } else {
                 let fila = if painel.listenbrainz.pendentes > 0 {
@@ -723,10 +721,8 @@ impl Casca {
     }
 
     pub(crate) fn mensagem_dialogo(&self, v: &V) -> Option<Div> {
-        let e = self.dialogos.erro_dialogo.clone()?;
-        // mensagens de andamento ("Falando com…") não são erro
-        if e.ends_with('…') {
-            Some(
+        match self.dialogos.recado.clone()? {
+            Recado::Andamento(e) => Some(
                 tipo(div(), t().tipo.callout)
                     .mt(px(10.0))
                     .flex()
@@ -735,9 +731,8 @@ impl Casca {
                     .text_color(v.fraco())
                     .child(Self::girando(14.0, v))
                     .child(e),
-            )
-        } else {
-            self.linha_erro()
+            ),
+            Recado::Erro(_) => self.linha_erro(),
         }
     }
 

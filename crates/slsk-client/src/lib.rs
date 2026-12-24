@@ -25,7 +25,7 @@ use core_model::trava::Trava as _;
 pub use nucleo::{Evento, Pedido, PedidoSocial};
 pub use slsk_net::porta::url_teste;
 pub use slsk_net::proto::tipos::{Arquivo, Pasta};
-pub use slsk_net::{Estado, InfoDistribuida, SEM_RESPOSTA};
+pub use slsk_net::{Estado, InfoDistribuida, MotivoEspera};
 use tokio::sync::mpsc;
 
 // dependências ligadas desde a R0 (as camadas do plano, seção 6.4)

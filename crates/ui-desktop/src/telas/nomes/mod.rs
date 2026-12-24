@@ -3,6 +3,7 @@
 
 pub(crate) mod desenho;
 
+use crate::dialogos::Recado;
 use std::path::Path;
 
 use core_library::colecao::Faixa;
@@ -162,7 +163,7 @@ impl Casca {
     }
 
     fn escrever_modelo(&mut self, m: String, window: &mut Window, cx: &mut Context<Self>) {
-        self.dialogos.erro_dialogo = None;
+        self.dialogos.recado = None;
         if let Some((e, _)) = &self.nomes_ui.campo {
             e.update(cx, |s, cx| s.set_value(m, window, cx));
         }
@@ -171,12 +172,12 @@ impl Casca {
     pub fn nomes_confirmar(&mut self, window: &mut Window, cx: &mut Context<Self>) {
         let m = self.modelo_digitado(cx);
         if let Some(p) = problema(&m) {
-            self.dialogos.erro_dialogo = Some(p.into());
+            self.dialogos.recado = Some(Recado::Erro(p.into()));
             cx.notify();
             return;
         }
         if let Err(e) = self.motor.mudar_config(|c| c.esteira.padrao_nomes = m) {
-            self.dialogos.erro_dialogo = Some(trf!("Não deu para gravar: {e}", e = e));
+            self.dialogos.recado = Some(Recado::Erro(trf!("Não deu para gravar: {e}", e = e)));
             cx.notify();
             return;
         }

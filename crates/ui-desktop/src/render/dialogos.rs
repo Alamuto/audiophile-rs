@@ -1,6 +1,7 @@
 //! A moldura dos diálogos, o menu suspenso e as peças que todo diálogo usa (campo, botões, rodapé, erro).
 
 use crate::dialogos::Dialogo;
+use crate::dialogos::Recado;
 use crate::render::*;
 use crate::telas::playlists::AcaoLista;
 use crate::telas::playlists::desenho::l;
@@ -523,16 +524,19 @@ impl Casca {
     }
 
     pub(crate) fn linha_erro(&self) -> Option<Div> {
-        self.dialogos.erro_dialogo.clone().map(|e| {
-            tipo(div(), t().tipo.callout)
-                .mt(px(10.0))
-                .flex()
-                .items_center()
-                .gap(px(6.0))
-                .text_color(crate::acesso_ui::tom(t().tom_erro))
-                .child(ico("circle-alert", 14.0, crate::acesso_ui::tom(t().tom_erro)))
-                .child(e)
-        })
+        self.dialogos
+            .recado
+            .clone()
+            .map(|(Recado::Andamento(e) | Recado::Erro(e))| {
+                tipo(div(), t().tipo.callout)
+                    .mt(px(10.0))
+                    .flex()
+                    .items_center()
+                    .gap(px(6.0))
+                    .text_color(crate::acesso_ui::tom(t().tom_erro))
+                    .child(ico("circle-alert", 14.0, crate::acesso_ui::tom(t().tom_erro)))
+                    .child(e)
+            })
     }
 
     fn dialogo_confirmar(&mut self, titulo: &str, texto: &str, botao: &str, ds: &mut Desenho) -> Div {
