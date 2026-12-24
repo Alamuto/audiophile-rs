@@ -126,7 +126,7 @@ impl Casca {
                 self.avisar(tr!("Copiado: cole onde quiser compartilhar"), false);
             }
             AcaoBarra::DaCapaCheia(x) => {
-                if self.capa_cheia {
+                if self.tocando.capa_cheia {
                     self.executar(&Acao::AlternarCapaCheia, window, cx);
                 }
                 match x {
@@ -185,7 +185,7 @@ impl Casca {
         let (_, amada) = self.avaliacao_de(&caminho);
         let salva = self
             .id_salvos()
-            .is_some_and(|_| self.descobrir_salvas.contains(&caminho));
+            .is_some_and(|_| self.descobrir.salvas.contains(&caminho));
         let oculta = self.oculta(&caminho);
         let texto = if a.artistas.is_empty() {
             a.titulo.clone()
@@ -307,8 +307,8 @@ impl Casca {
         };
         radio.evitar.ids.insert(a.id);
         // tira o que vinha depois da atual (de trás para a frente, para os índices não mudarem)
-        if let Some(p) = self.fila_pos {
-            for i in (p + 1..self.fila_itens.len()).rev() {
+        if let Some(p) = self.tocando.fila_pos {
+            for i in (p + 1..self.tocando.fila_itens.len()).rev() {
                 self.player.remover_da_fila(i);
             }
         }
@@ -361,7 +361,10 @@ impl Casca {
         if let Some(a) = &self.atual {
             r.evitar.ids.insert(a.id);
         }
-        let restantes = self.fila_pos.map_or(0, |p| self.fila_itens.len().saturating_sub(p + 1));
+        let restantes = self
+            .tocando
+            .fila_pos
+            .map_or(0, |p| self.tocando.fila_itens.len().saturating_sub(p + 1));
         if restantes < RENOVAR_COM
             && let Some(fi) = self.indice_atual()
         {

@@ -329,7 +329,8 @@ impl Casca {
             if qual == "menu_nova" {
                 self.executar(&l(AcaoLista::PaginaDoMenu(true)), window, cx);
                 self.executar(&l(AcaoLista::NovaNoMenu), window, cx);
-                self.nome_lista
+                self.playlists
+                    .nome
                     .update(cx, |s, cx| s.set_value(tr!("Para a estrada"), window, cx));
             }
             return;
@@ -455,7 +456,7 @@ impl Casca {
             if self.atual.is_none() {
                 self.atual_de_captura();
             }
-            if !self.capa_cheia {
+            if !self.tocando.capa_cheia {
                 self.executar(&Acao::AlternarCapaCheia, window, cx);
             }
             return;
@@ -816,7 +817,7 @@ impl Casca {
             // R2.7c: faixas com 4 selecionadas e o menu delas
             "boas_vindas0" | "boas_vindas1" | "boas_vindas2" => {
                 let n = qual.as_bytes()[11] - b'0';
-                self.boas_vindas = Some(0);
+                self.guia.boas_vindas = Some(0);
                 self.passo_boas_vindas(Some(n as usize));
             }
             // troca o formato do mini 2 s depois de abrir (prova que a janela é refeita no tamanho novo)

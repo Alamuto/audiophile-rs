@@ -3,6 +3,11 @@
 
 pub(crate) mod desenho;
 
+use gpui_kit::AppContext;
+use gpui_kit::Entity;
+use gpui_kit::Subscription;
+use gpui_kit::component::input::InputEvent;
+use gpui_kit::component::input::InputState;
 use std::collections::{HashMap, HashSet, VecDeque};
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
@@ -78,6 +83,9 @@ pub struct Quadro {
 }
 
 pub struct SpotifyUi {
+    /// o link da playlist do YouTube, na tela de trazer
+    pub link_youtube: Entity<InputState>,
+    pub _assinatura: Subscription,
     /// `None` até a primeira leitura.
     pub quadro: Option<Quadro>,
     pub sujo: bool,
@@ -112,9 +120,22 @@ pub struct SpotifyUi {
     pub rolagem: ScrollHandle,
 }
 
-impl Default for SpotifyUi {
-    fn default() -> Self {
+impl SpotifyUi {
+    pub fn novo(window: &mut Window, cx: &mut Context<Casca>) -> Self {
+        let link_youtube =
+            cx.new(|cx| InputState::new(window, cx).placeholder("https://music.youtube.com/playlist?list=…"));
+        let assinatura_youtube = cx.subscribe_in(
+            &link_youtube,
+            window,
+            |this: &mut Casca, _, ev: &InputEvent, window, cx| {
+                if matches!(ev, InputEvent::PressEnter { .. }) {
+                    this.executar_spotify(&crate::telas::spotify::AcaoSpotify::LerYouTube, window, cx);
+                }
+            },
+        );
         Self {
+            link_youtube,
+            _assinatura: assinatura_youtube,
             quadro: None,
             sujo: true,
             relendo: false,
@@ -518,7 +539,7 @@ impl Casca {
     pub fn executar_spotify(&mut self, a: &AcaoSpotify, window: &mut Window, cx: &mut Context<Self>) {
         match a {
             AcaoSpotify::Abrir => {
-                if self.boas_vindas.is_some() && !self.boas_vindas_fechando {
+                if self.guia.boas_vindas.is_some() && !self.guia.boas_vindas_fechando {
                     self.passo_boas_vindas(None);
                 }
                 self.spotify.youtube = false;
@@ -530,7 +551,9 @@ impl Casca {
                 self.spotify.erro = None;
                 self.spotify_nova_fase();
                 if let Some(l) = link {
-                    self.link_youtube.update(cx, |c, cx| c.set_value(l.clone(), window, cx));
+                    self.spotify
+                        .link_youtube
+                        .update(cx, |c, cx| c.set_value(l.clone(), window, cx));
                 }
                 self.ir_pela_aba(Tela::Spotify, window, cx);
                 if let Some(l) = link {
@@ -538,7 +561,7 @@ impl Casca {
                 }
             }
             AcaoSpotify::LerYouTube => {
-                let l = self.link_youtube.read(cx).value().to_string();
+                let l = self.spotify.link_youtube.read(cx).value().to_string();
                 self.youtube_ler_varios(&l, cx);
             }
             AcaoSpotify::Exportify => cx.open_url(spotify::EXPORTIFY),

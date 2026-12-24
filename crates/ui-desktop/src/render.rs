@@ -787,7 +787,7 @@ impl Render for Casca {
         self.seguir_abas(window, cx);
         self.seguir_trecho();
         self.seguir_descobrir(cx);
-        if self.tela == Tela::Inicio && self.boas_vindas.is_none() {
+        if self.tela == Tela::Inicio && self.guia.boas_vindas.is_none() {
             self.guia_reler(cx);
             self.guia_lembrete(window.is_window_active());
         }
@@ -827,15 +827,15 @@ impl Render for Casca {
         if self.tela_anterior.is_some() && self.v("tela", 1.0) >= 0.999 {
             self.tela_anterior = None;
         }
-        if self.voo.is_some() && self.v("voo", 1.0) >= 0.999 {
-            self.voo = None;
+        if self.tocando.voo.is_some() && self.v("voo", 1.0) >= 0.999 {
+            self.tocando.voo = None;
         }
         movendo |= self.demo.inicio.is_some();
         // carregando num diálogo de serviço: o ícone gira
         movendo |= matches!(self.dialogos.dialogo, Some(crate::dialogos::Dialogo::LastfmEspera))
             || self.dialogos.erro_dialogo.as_deref().is_some_and(|e| e.ends_with('…'))
             // procurando a letra: o ícone gira (até a resposta, no máximo 25 s)
-            || self.letra_pedida.as_ref().is_some_and(|(c, t)| {
+            || self.letra.pedida.as_ref().is_some_and(|(c, t)| {
                 t.elapsed().as_secs() < 25 && self.atual.as_ref().is_some_and(|a| &a.caminho == c)
             });
         movendo |= self.slsk_anima() || self.social_anima();
@@ -939,7 +939,7 @@ impl Render for Casca {
         }
         // com a capa cheia aberta por inteiro a página fica escondida: não desenhá-la poupa CPU (a letra
         // embaixo continuaria rolando a cada linha)
-        let coberta = self.capa_cheia && self.v("capa_cheia", 0.0) >= 0.999;
+        let coberta = self.tocando.capa_cheia && self.v("capa_cheia", 0.0) >= 0.999;
         let pag = if coberta {
             div()
         } else {
@@ -1054,7 +1054,7 @@ impl Render for Casca {
                     }
                 }
                 // boas-vindas por cima de tudo: Esc pula (ou fecha o menu), Enter segue, ← volta
-                if me.boas_vindas.is_some() && !me.boas_vindas_fechando && me.dialogos.dialogo.is_none() {
+                if me.guia.boas_vindas.is_some() && !me.guia.boas_vindas_fechando && me.dialogos.dialogo.is_none() {
                     let menu = me.dialogos.suspenso.is_some() && !me.dialogos.suspenso_fechando;
                     if menu {
                         if k.key == "escape" {

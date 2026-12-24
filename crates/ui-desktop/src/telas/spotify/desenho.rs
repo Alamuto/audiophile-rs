@@ -496,7 +496,7 @@ impl Casca {
 
     /// O começo do YouTube: o campo do link e o que acontece com ele.
     fn youtube_passos(&mut self, p: f32, v: &V, cx: &mut Context<Self>) -> Div {
-        let campo = self.campo(&self.link_youtube.clone(), None, v);
+        let campo = self.campo(&self.spotify.link_youtube.clone(), None, v);
         let ler = self.botao(
             "yt_ler",
             Some("arrow-right"),

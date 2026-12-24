@@ -180,8 +180,39 @@ pub struct Ouvindo {
     pub contada: bool,
 }
 
+/// O campo de nome dos diálogos de playlist, com o Enter que cria.
+pub struct PlaylistsUi {
+    /// o campo de nome dos diálogos de playlist (e do editor de regras)
+    pub nome: Entity<InputState>,
+    pub _assinatura: Subscription,
+}
+
+impl PlaylistsUi {
+    pub fn novo(window: &mut Window, cx: &mut Context<Casca>) -> Self {
+        let nome_lista = cx.new(|cx| InputState::new(window, cx).placeholder(tr!("Nome")));
+        // R7.10: Enter no campo de nova playlist dentro do menu cria na hora
+        let assinatura_nome = cx.subscribe_in(
+            &nome_lista,
+            window,
+            |this: &mut Casca, _, ev: &InputEvent, window, cx| {
+                if matches!(ev, InputEvent::PressEnter { .. }) && this.listas.nova_no_menu {
+                    this.executar_lista(&crate::telas::playlists::AcaoLista::CriarNoMenu, window, cx);
+                    cx.notify();
+                }
+            },
+        );
+        Self {
+            nome: nome_lista,
+            _assinatura: assinatura_nome,
+        }
+    }
+}
+
 #[derive(Default)]
 pub struct Listas {
+    pub ouvindo: Option<Ouvindo>,
+    /// A playlist de onde veio a fila que está tocando (a lateral e o cabeçalho dela mostram isso).
+    pub tocando: Option<i64>,
     pub pastas: Vec<PastaPlaylist>,
     pub playlists: Vec<Playlist>,
     pub sel: Option<i64>,
@@ -491,7 +522,7 @@ impl Casca {
         self.dialogos.dialogo_fechando = false;
         self.dialogos.erro_dialogo = None;
         let v = valor.to_owned();
-        self.nome_lista.update(cx, |s, cx| {
+        self.playlists.nome.update(cx, |s, cx| {
             s.set_value(v, window, cx);
             s.focus(window, cx);
         });
@@ -542,7 +573,7 @@ impl Casca {
         self.dialogos.dialogo_fechando = false;
         self.dialogos.erro_dialogo = None;
         let n = nome.to_owned();
-        self.nome_lista.update(cx, |s, cx| {
+        self.playlists.nome.update(cx, |s, cx| {
             s.set_value(n, window, cx);
             s.focus(window, cx);
         });
@@ -592,7 +623,7 @@ impl Casca {
         if self.dialogos.dialogo_fechando {
             return;
         }
-        let nome = self.nome_lista.read(cx).value().trim().to_owned();
+        let nome = self.playlists.nome.read(cx).value().trim().to_owned();
         match self.dialogos.dialogo.as_ref() {
             Some(Dialogo::Nome { destino, .. }) => {
                 if nome.is_empty() {
@@ -997,7 +1028,7 @@ impl Casca {
                 }
                 let caminhos = self.listas.itens.iter().map(|it| it.caminho.clone()).collect();
                 self.integracao.icone_playlist = Some((capas, caminhos));
-                self.lista_tocando = self.listas.sel;
+                self.listas.tocando = self.listas.sel;
                 self.atualizar_icone_da_janela();
             }
             AcaoLista::Exportar(id, formato) => self.exportar(*id, *formato, cx),
@@ -1212,13 +1243,13 @@ impl Casca {
             }
             AcaoLista::NovaNoMenu => {
                 self.listas.nova_no_menu = true;
-                self.nome_lista.update(cx, |s, cx| {
+                self.playlists.nome.update(cx, |s, cx| {
                     s.set_value("", window, cx);
                     s.focus(window, cx);
                 });
             }
             AcaoLista::CriarNoMenu => {
-                let nome = self.nome_lista.read(cx).value().trim().to_owned();
+                let nome = self.playlists.nome.read(cx).value().trim().to_owned();
                 let Some(m) = self.menu.clone() else { return };
                 if nome.is_empty() {
                     self.tocar_som(Som::Atencao);
@@ -1814,7 +1845,7 @@ impl Casca {
     pub fn acompanhar_ouvida(&mut self, cx: &mut Context<Self>) {
         let Some(at) = self.atual.clone() else { return };
         if self.listas_ouvindo().is_none_or(|o| o.caminho != at.caminho) {
-            self.ouvindo = Some(Ouvindo {
+            self.listas.ouvindo = Some(Ouvindo {
                 caminho: at.caminho.clone(),
                 id: at.id,
                 contada: false,
@@ -1826,7 +1857,7 @@ impl Casca {
         }
         let limiar = (dur / 2.0).min(240.0);
         let pos = self.inst.posicao;
-        let Some(o) = self.ouvindo.as_mut() else { return };
+        let Some(o) = self.listas.ouvindo.as_mut() else { return };
         if o.contada || pos < limiar {
             return;
         }
@@ -1864,12 +1895,12 @@ impl Casca {
     }
 
     fn listas_ouvindo(&self) -> Option<&Ouvindo> {
-        self.ouvindo.as_ref()
+        self.listas.ouvindo.as_ref()
     }
 
     /// "Próxima" antes de a faixa contar como ouvida: um pulo.
     pub fn contar_pulo_se_preciso(&mut self) {
-        if let Some(o) = self.ouvindo.as_mut()
+        if let Some(o) = self.listas.ouvindo.as_mut()
             && !o.contada
             && self.inst.posicao > 0.5
         {

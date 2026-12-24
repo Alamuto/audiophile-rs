@@ -308,6 +308,9 @@ pub struct BotaoGuia {
 }
 
 pub struct GuiaUi {
+    /// Passo das boas-vindas abertas (0 a 2), ou fechadas.
+    pub boas_vindas: Option<usize>,
+    pub boas_vindas_fechando: bool,
     pub marcas: Marcas,
     /// `None` até a primeira leitura.
     pub banco: Option<DoBanco>,
@@ -350,7 +353,14 @@ impl GuiaUi {
             marcas.convite_em = crate::telas::playlists::agora_s();
             let _ = motor.guia_marcar(&marcas);
         }
+        // só para quem chega de mãos vazias: sem pastas e sem nada no banco
+        let cfg = motor.config();
+        let abrir_boas_vindas = !cfg.interface.boas_vindas
+            && cfg.biblioteca.pastas.is_empty()
+            && motor.contagens().is_ok_and(|c| c.faixas == 0);
         Self {
+            boas_vindas: abrir_boas_vindas.then_some(0),
+            boas_vindas_fechando: false,
             marcas,
             banco: None,
             sujo: true,
@@ -594,7 +604,10 @@ impl Casca {
         if self.guia.dica == Some(self.tela) {
             return Some((icone, texto));
         }
-        if self.boas_vindas.is_some() || self.guia.demo.is_some() || self.guia.marcas.dicas.iter().any(|d| d == chave) {
+        if self.guia.boas_vindas.is_some()
+            || self.guia.demo.is_some()
+            || self.guia.marcas.dicas.iter().any(|d| d == chave)
+        {
             return None;
         }
         let mut m = self.guia.marcas.clone();
@@ -945,13 +958,13 @@ impl Casca {
     pub fn executar_guia(&mut self, a: &AcaoGuia, window: &mut Window, cx: &mut Context<Self>) {
         match a {
             AcaoGuia::Abrir => {
-                if self.boas_vindas.is_some() && !self.boas_vindas_fechando {
+                if self.guia.boas_vindas.is_some() && !self.guia.boas_vindas_fechando {
                     self.passo_boas_vindas(None);
                 }
                 self.guia_abrir(window, cx);
             }
             AcaoGuia::Comecar => {
-                if self.boas_vindas.is_some() && !self.boas_vindas_fechando {
+                if self.guia.boas_vindas.is_some() && !self.guia.boas_vindas_fechando {
                     self.passo_boas_vindas(None);
                 }
                 self.guia.sujo = true;
@@ -1131,7 +1144,7 @@ impl Casca {
         if self.guia.banco.is_none() || self.spotify.quadro.is_none() || !janela_ativa {
             return false;
         }
-        if self.boas_vindas.is_some() || !self.guia_fatos().lembrar(crate::telas::playlists::agora_s()) {
+        if self.guia.boas_vindas.is_some() || !self.guia_fatos().lembrar(crate::telas::playlists::agora_s()) {
             return false;
         }
         let m = Marcas {

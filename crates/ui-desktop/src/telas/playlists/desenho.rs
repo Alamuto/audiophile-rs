@@ -994,7 +994,7 @@ impl Casca {
                     } else {
                         tr!("PLAYLIST")
                     }))
-                    .when(self.lista_tocando == Some(pl.id) && self.atual.is_some(), |d| {
+                    .when(self.listas.tocando == Some(pl.id) && self.atual.is_some(), |d| {
                         d.child(
                             tipo(div(), t().tipo.micro)
                                 .id("pl_tocando")
@@ -1771,7 +1771,7 @@ impl Casca {
     }
 
     pub(crate) fn dialogo_nome(&mut self, titulo: &str, botao: &str, v: &V, cx: &mut Context<Self>) -> Div {
-        let campo = self.campo(&self.nome_lista.clone(), None, v);
+        let campo = self.campo(&self.playlists.nome.clone(), None, v);
         let rodape = self.rodape(botao, Estilo::Primario, false, v, cx);
         let mut d = div()
             .flex()
@@ -2256,7 +2256,7 @@ impl Casca {
             (n, d)
         });
 
-        let nome = self.campo(&self.nome_lista.clone(), None, v);
+        let nome = self.campo(&self.playlists.nome.clone(), None, v);
         let todas = regras.todas;
         let seg = {
             let mut s = div()

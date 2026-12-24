@@ -33,9 +33,9 @@ impl Casca {
     pub fn passo_boas_vindas(&mut self, passo: Option<usize>) {
         match passo {
             Some(n) => {
-                let antes = self.boas_vindas.unwrap_or(0);
+                let antes = self.guia.boas_vindas.unwrap_or(0);
                 self.direcao = if n >= antes { 1.0 } else { -1.0 };
-                self.boas_vindas = Some(n.min(PASSOS - 1));
+                self.guia.boas_vindas = Some(n.min(PASSOS - 1));
                 self.mola("bv_entra", || crate::mola::Mola::de("smooth", 0.0))
                     .saltar_para(0.0);
                 self.alvo("bv_entra", "smooth", 1.0);
@@ -43,7 +43,7 @@ impl Casca {
             None => {
                 let _ = self.motor.mudar_config(|c| c.interface.boas_vindas = true);
                 self.guia_convidado();
-                self.boas_vindas_fechando = true;
+                self.guia.boas_vindas_fechando = true;
                 self.alvo("bv", "smooth", 0.0);
                 self.tocar_som(crate::sons::Som::Chegou);
             }
@@ -51,7 +51,7 @@ impl Casca {
     }
 
     pub(crate) fn tecla_boas_vindas(&mut self, tecla: &str, window: &mut Window, cx: &mut Context<Self>) {
-        let passo = self.boas_vindas.unwrap_or(0);
+        let passo = self.guia.boas_vindas.unwrap_or(0);
         match tecla {
             "escape" => self.passo_boas_vindas(None),
             "enter" | "right" if passo + 1 < PASSOS => self.passo_boas_vindas(Some(passo + 1)),
@@ -63,14 +63,14 @@ impl Casca {
     }
 
     pub(crate) fn boas_vindas_vista(&mut self, v: &V, largura: f32, cx: &mut Context<Self>) -> Option<AnyElement> {
-        let passo = self.boas_vindas?;
-        if !self.boas_vindas_fechando {
+        let passo = self.guia.boas_vindas?;
+        if !self.guia.boas_vindas_fechando {
             self.alvo("bv", "smooth", 1.0);
         }
         let k = self.v("bv", 0.0).clamp(0.0, 1.0);
-        if self.boas_vindas_fechando && k <= 0.01 {
-            self.boas_vindas = None;
-            self.boas_vindas_fechando = false;
+        if self.guia.boas_vindas_fechando && k <= 0.01 {
+            self.guia.boas_vindas = None;
+            self.guia.boas_vindas_fechando = false;
             return None;
         }
         // a aura do fundo respira devagar nos primeiros segundos e depois para onde está: parada, a tela não

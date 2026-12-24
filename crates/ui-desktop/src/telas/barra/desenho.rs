@@ -27,7 +27,7 @@ impl Casca {
     /// As ilhas (visualizador e progresso) são pintadas por cima de tudo; o que cobre a janela inteira
     /// (a capa cheia, um diálogo) as esconde, senão a barra de baixo vaza através dele.
     pub(crate) fn ilhas_cobertas(&self) -> bool {
-        self.capa_cheia || self.dialogos.dialogo.is_some() || self.boas_vindas.is_some()
+        self.tocando.capa_cheia || self.dialogos.dialogo.is_some() || self.guia.boas_vindas.is_some()
     }
 
     /// R8.9: diz à ilha do progresso o que pintar; se mudou, acorda a ilha.
@@ -218,9 +218,9 @@ impl Casca {
                         .id("barra_capa")
                         .relative()
                         .flex_none()
-                        .opacity(if self.voo.is_some() { 0.0 } else { 1.0 })
+                        .opacity(if self.tocando.voo.is_some() { 0.0 } else { 1.0 })
                         .child({
-                            let c = self.caixa_capa_barra.clone();
+                            let c = self.tocando.caixa_capa_barra.clone();
                             canvas(move |b, _, _| c.set(b), |_, _, _, _| {}).absolute().size_full()
                         })
                         .rounded(px(t().raio.small))
@@ -659,7 +659,7 @@ impl Casca {
             )
         });
         let no_tocando = self.tela == Tela::Tocando;
-        let painel = self.painel;
+        let painel = self.tocando.painel;
         let b_fila = self.botao_icone(
             "barra_fila",
             "list-music",
@@ -891,35 +891,36 @@ impl Casca {
             return None;
         }
         let ms = (self.posicao_agora() * 1000.0) as u64;
-        let (antes, agora, depois): (String, String, String) = match self.letra.as_ref().and_then(|(_, l)| l.clone()) {
-            Some(l) => match &l.0 {
-                core_meta::letras::Letra::Sincronizada(linhas) => {
-                    let i = core_meta::letras::linha_em(linhas, ms);
-                    let txt = |j: Option<usize>| {
-                        j.and_then(|j| linhas.get(j))
-                            .map(|x| {
-                                if x.texto.trim().is_empty() {
-                                    "♪".to_owned()
-                                } else {
-                                    x.texto.clone()
-                                }
-                            })
-                            .unwrap_or_default()
-                    };
-                    match i {
-                        Some(i) => (txt(i.checked_sub(1)), txt(Some(i)), txt(Some(i + 1))),
-                        None => (String::new(), "♪".into(), txt(Some(0))),
+        let (antes, agora, depois): (String, String, String) =
+            match self.letra.atual.as_ref().and_then(|(_, l)| l.clone()) {
+                Some(l) => match &l.0 {
+                    core_meta::letras::Letra::Sincronizada(linhas) => {
+                        let i = core_meta::letras::linha_em(linhas, ms);
+                        let txt = |j: Option<usize>| {
+                            j.and_then(|j| linhas.get(j))
+                                .map(|x| {
+                                    if x.texto.trim().is_empty() {
+                                        "♪".to_owned()
+                                    } else {
+                                        x.texto.clone()
+                                    }
+                                })
+                                .unwrap_or_default()
+                        };
+                        match i {
+                            Some(i) => (txt(i.checked_sub(1)), txt(Some(i)), txt(Some(i + 1))),
+                            None => (String::new(), "♪".into(), txt(Some(0))),
+                        }
                     }
-                }
-                core_meta::letras::Letra::Simples(linhas) => {
-                    let mut it = linhas.iter().filter(|s| !s.trim().is_empty());
-                    let um = it.next().cloned().unwrap_or_default();
-                    let dois = it.next().cloned().unwrap_or_default();
-                    (tr!("Letra sem tempos").into(), um, dois)
-                }
-            },
-            None => (String::new(), tr!("Sem letra para esta faixa").into(), String::new()),
-        };
+                    core_meta::letras::Letra::Simples(linhas) => {
+                        let mut it = linhas.iter().filter(|s| !s.trim().is_empty());
+                        let um = it.next().cloned().unwrap_or_default();
+                        let dois = it.next().cloned().unwrap_or_default();
+                        (tr!("Letra sem tempos").into(), um, dois)
+                    }
+                },
+                None => (String::new(), tr!("Sem letra para esta faixa").into(), String::new()),
+            };
         let linha = |s: String, forte: bool| {
             tipo(div(), if forte { t().tipo.headline } else { t().tipo.callout })
                 .when(forte, |d| d.font_weight(peso(700.0)))

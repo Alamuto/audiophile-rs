@@ -105,7 +105,7 @@ impl Casca {
                 ));
             }
             if !fis.is_empty() && fis.len() == m.ids.len() {
-                let salvas = self.id_salvos().is_some() && caminhos.iter().all(|c| self.descobrir_salvas.contains(c));
+                let salvas = self.id_salvos().is_some() && caminhos.iter().all(|c| self.descobrir.salvas.contains(c));
                 extras.push(item(
                     if salvas { "bookmark-check" } else { "bookmark" },
                     if salvas {
@@ -484,7 +484,7 @@ impl Casca {
         // R7.10: a nova playlist se digita aqui dentro (Enter ou "Criar")
         if pagina && self.listas.nova_no_menu {
             let h = self.v("hm_criar", 0.0);
-            let vazio = self.nome_lista.read(cx).value().trim().is_empty();
+            let vazio = self.playlists.nome.read(cx).value().trim().is_empty();
             caixa = caixa.child(
                 div()
                     .mx(px(4.0))
@@ -496,7 +496,7 @@ impl Casca {
                         div()
                             .flex_1()
                             .min_w_0()
-                            .child(self.campo(&self.nome_lista.clone(), None, v)),
+                            .child(self.campo(&self.playlists.nome.clone(), None, v)),
                     )
                     .child(
                         tipo(div(), t().tipo.callout)

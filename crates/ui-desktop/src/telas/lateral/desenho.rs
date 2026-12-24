@@ -691,7 +691,7 @@ impl Casca {
                     v,
                 );
                 // a fila que toca veio desta playlist: título no acento, "Tocando" e o ícone (não só a cor)
-                let tocando = self.lista_tocando == Some(*id) && self.atual.is_some();
+                let tocando = self.listas.tocando == Some(*id) && self.atual.is_some();
                 let tipo_lista = if inteligente {
                     tr!("Lista inteligente")
                 } else {

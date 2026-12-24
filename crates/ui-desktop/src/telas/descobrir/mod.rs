@@ -50,6 +50,8 @@ pub enum AcaoDescobrir {
 #[derive(Default)]
 pub struct Descobrir {
     pub feed: Vec<usize>,
+    /// As faixas já salvas (caminhos).
+    pub salvas: HashSet<String>,
     pub i: usize,
     pub genero: Option<String>,
     pub generos: Vec<String>,
@@ -256,7 +258,7 @@ impl Casca {
                 self.descobrir.ativo = false;
                 self.descobrir.inicio = None;
                 self.integracao.icone_playlist = None;
-                self.lista_tocando = None;
+                self.listas.tocando = None;
                 self.player.tocar_fila(itens, inicio);
                 self.ir(Tela::Tocando);
             }
@@ -284,7 +286,7 @@ impl Casca {
         let (Some(fi), Some(c)) = (self.faixa_descobrir(), self.colecao.as_ref()) else {
             return false;
         };
-        self.descobrir_salvas.contains(&c.faixas[fi].caminho)
+        self.descobrir.salvas.contains(&c.faixas[fi].caminho)
     }
 
     fn salvar_descobrir(&mut self) {
@@ -302,12 +304,12 @@ impl Casca {
                 }
             },
         };
-        if self.descobrir_salvas.contains(&caminho) {
+        if self.descobrir.salvas.contains(&caminho) {
             if let Err(e) = self.motor.com_banco(|b| b.tirar_da_playlist(id, &caminho)) {
                 self.avisar(trf!("Não deu: {e}", e = e), true);
                 return;
             }
-            self.descobrir_salvas.remove(&caminho);
+            self.descobrir.salvas.remove(&caminho);
             self.avisar(tr!("Tirada dos Salvos"), false);
         } else {
             let r = self
@@ -317,7 +319,7 @@ impl Casca {
                 self.avisar(trf!("Não deu: {e}", e = e), true);
                 return;
             }
-            self.descobrir_salvas.insert(caminho);
+            self.descobrir.salvas.insert(caminho);
             self.avisar(tr!("Salva em Salvos"), false);
         }
         self.recarregar_listas();
@@ -343,7 +345,7 @@ impl Casca {
             }
         };
         if n > 0 {
-            self.descobrir_salvas.extend(caminhos.iter().cloned());
+            self.descobrir.salvas.extend(caminhos.iter().cloned());
             self.recarregar_listas();
         }
         n
@@ -354,7 +356,7 @@ impl Casca {
         if let Some(id) = self.id_salvos() {
             // sem conseguir ler, fica o que já se sabia
             if let Ok(v) = self.motor.com_banco(|b| b.faixas_da_playlist(id)) {
-                self.descobrir_salvas = v.into_iter().collect();
+                self.descobrir.salvas = v.into_iter().collect();
             }
         }
     }

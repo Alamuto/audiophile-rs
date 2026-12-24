@@ -137,7 +137,7 @@ fn voltar(b: &mut Bancada) {
 
 fn reabrir(b: &mut Bancada, captura: &str) -> Option<(&'static str, bool)> {
     // as boas-vindas de uma captura anterior ficariam por cima do diálogo
-    b.com_casca(|me, _, _| me.boas_vindas = None);
+    b.com_casca(|me, _, _| me.guia.boas_vindas = None);
     b.abrir(captura);
     b.quadros(1);
     super::acoes_feitas();

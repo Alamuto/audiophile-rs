@@ -697,7 +697,7 @@ impl Casca {
         cx: &mut Context<Self>,
     ) -> Option<AnyElement> {
         let q = self.guia.acompanhando?;
-        if self.tela == Tela::Guia || self.capa_cheia || self.boas_vindas.is_some() {
+        if self.tela == Tela::Guia || self.tocando.capa_cheia || self.guia.boas_vindas.is_some() {
             return None;
         }
         self.guia_ao_mostrar(cx);
@@ -838,7 +838,7 @@ impl Casca {
 
     /// A dica da primeira visita, no canto de baixo à direita (o cartão que acompanha fica à esquerda).
     pub(crate) fn guia_dica_vista(&mut self, v: &V, barra_em_cima: bool, cx: &mut Context<Self>) -> Option<AnyElement> {
-        if self.capa_cheia || self.dialogos.dialogo.is_some() {
+        if self.tocando.capa_cheia || self.dialogos.dialogo.is_some() {
             return None;
         }
         let (icone, texto) = self.guia_dica_agora()?;

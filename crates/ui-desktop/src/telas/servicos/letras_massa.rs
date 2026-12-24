@@ -96,7 +96,7 @@ impl Casca {
         self.servicos.letras_resumo = Some(texto);
         self.servicos.letras_massa = None;
         // a letra da faixa tocando pode ter mudado
-        self.letra = None;
+        self.letra.atual = None;
     }
 
     /// A linha do bloco "Letras" nas Configurações → Serviços.

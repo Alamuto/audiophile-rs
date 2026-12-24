@@ -1035,7 +1035,7 @@ impl Casca {
             duracao_ms: f.duracao_ms,
         };
         self.motor.pedir(engine::fundo::Pedido::LetraDeNovo(pedido));
-        self.letra_pedida = Some((caminho.to_owned(), std::time::Instant::now()));
+        self.letra.pedida = Some((caminho.to_owned(), std::time::Instant::now()));
         self.avisar(tr!("Procurando a letra…"), false);
         cx.notify();
     }
@@ -1075,8 +1075,8 @@ impl Casca {
                     Err(e) => me.avisar(trf!("Não deu para procurar a letra: {e}", e = e), true),
                 }
                 // relê a letra da faixa tocando e a da página aberta
-                if me.letra.as_ref().is_some_and(|(x, _)| *x == c) {
-                    me.letra = None;
+                if me.letra.atual.as_ref().is_some_and(|(x, _)| *x == c) {
+                    me.letra.atual = None;
                     me.carregar_letra(cx);
                 }
                 cx.notify();
@@ -1121,7 +1121,7 @@ impl Casca {
                 }
                 // só agora o arquivo tem a letra nova
                 if me.atual.as_ref().is_some_and(|a| a.caminho == caminho) {
-                    me.letra = None;
+                    me.letra.atual = None;
                     me.carregar_letra(cx);
                 }
                 cx.notify();

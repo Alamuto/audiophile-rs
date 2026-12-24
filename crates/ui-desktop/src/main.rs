@@ -316,7 +316,7 @@ fn main() {
                         me.abrir_de_fora(std::path::absolute(a).unwrap_or_else(|_| a.into()), cx);
                     }
                     if let Some(p) = &painel {
-                        me.painel = telas::tocando::Painel::de_chave(p);
+                        me.tocando.painel = telas::tocando::Painel::de_chave(p);
                     }
                     if capa_cheia {
                         me.executar(&app::Acao::AlternarCapaCheia, window, cx);

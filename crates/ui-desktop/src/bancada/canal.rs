@@ -345,9 +345,9 @@ pub fn estado(me: &Casca) -> Value {
         "tela_anterior": me.tela_anterior.map(|t| t.chave()),
         "menu_aberto": me.menu.is_some(),
         "paleta_aberta": me.paleta.aberta,
-        "capa_cheia": me.capa_cheia,
+        "capa_cheia": me.tocando.capa_cheia,
         "contagens": format!("{:?}", me.contagens),
-        "fila": me.fila_len,
+        "fila": me.tocando.fila_len,
         "tocando": me.atual.as_ref().map(|a| format!("{a:?}")),
         "esteira": {
             "ligada": me.motor.esteira_ligada(),

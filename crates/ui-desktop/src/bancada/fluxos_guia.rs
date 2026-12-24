@@ -35,8 +35,8 @@ pub fn com_restauro(
             let _ = me.motor.guia_marcar(&marcas);
         }
         me.guia = GuiaUi::novo(&me.motor);
-        me.boas_vindas = None;
-        me.boas_vindas_fechando = false;
+        me.guia.boas_vindas = None;
+        me.guia.boas_vindas_fechando = false;
         me.dialogos.dialogo = None;
         me.executar(&app::Acao::Ir(Tela::Inicio), w, cx);
     });
@@ -110,8 +110,8 @@ fn do_zero(b: &mut Bancada, pasta: bool) {
         me.guia.marcas = Marcas::default();
         me.dialogos.dialogo = None;
         me.executar(&app::Acao::Ir(Tela::Inicio), w, cx);
-        me.boas_vindas = Some(0);
-        me.boas_vindas_fechando = false;
+        me.guia.boas_vindas = Some(0);
+        me.guia.boas_vindas_fechando = false;
     });
     b.quadros(8);
 }
@@ -124,7 +124,7 @@ fn boas_vindas(b: &mut Bancada) -> Result<usize, String> {
         cliques += 1;
         b.quadros(12);
         let mut aberta = true;
-        b.com_casca(|me, _, _| aberta = me.boas_vindas.is_some() && !me.boas_vindas_fechando);
+        b.com_casca(|me, _, _| aberta = me.guia.boas_vindas.is_some() && !me.guia.boas_vindas_fechando);
         if !aberta {
             return Ok(cliques);
         }

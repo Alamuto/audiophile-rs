@@ -445,8 +445,10 @@ impl Casca {
     /// Esc / Alt+←: fecha o que está por cima (menu, seleção, capa cheia); senão volta na aba; senão
     /// o `voltar` de sempre (detalhe, pasta de cima).
     pub fn voltar_completo(&mut self, window: &mut Window, cx: &mut Context<Self>) -> bool {
-        let por_cima =
-            self.menu.is_some() || self.colecao_ui.sel.len() > 1 || self.capa_cheia || self.colecao_ui.menu_ordem;
+        let por_cima = self.menu.is_some()
+            || self.colecao_ui.sel.len() > 1
+            || self.tocando.capa_cheia
+            || self.colecao_ui.menu_ordem;
         if !por_cima && !self.abas.atual().atras.is_empty() {
             return self.voltar_na_aba(window, cx);
         }

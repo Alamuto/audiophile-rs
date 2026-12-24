@@ -296,8 +296,8 @@ impl Casca {
             Event::LyricsFound { path } => {
                 if self.atual.as_ref().is_some_and(|a| a.caminho == path) {
                     // a letra da faixa tocando chegou: relê (agora do banco)
-                    self.letra = None;
-                    self.letra_pedida = None;
+                    self.letra.atual = None;
+                    self.letra.pedida = None;
                     self.carregar_letra(cx);
                     cx.notify();
                 }
@@ -590,51 +590,6 @@ impl Casca {
                 amada,
             });
         }
-    }
-
-    /// Letra que não está no arquivo nem ao lado: a baixada (do banco), ou um pedido ao LRCLIB.
-    /// Devolve o que achou no banco; se pediu, marca `letra_pedida`.
-    pub fn letra_do_banco_ou_pedir(
-        &mut self,
-        caminho: &str,
-    ) -> Option<(core_meta::letras::Letra, core_meta::letras::Origem)> {
-        use core_meta::letras::{Letra, Origem, interpretar};
-        if let Some(g) = self.motor.letra_online(caminho) {
-            if g.achou {
-                if let Some(l) = g.sincronizada.as_deref().and_then(interpretar) {
-                    return Some((l, Origem::Lrclib));
-                }
-                if let Some(t) = g.simples {
-                    return Some((Letra::Simples(t.lines().map(str::to_owned).collect()), Origem::Lrclib));
-                }
-                if g.instrumental {
-                    self.letra_instrumental = Some(caminho.to_owned());
-                }
-                return None;
-            }
-            // já tentou há pouco e não tinha
-            let trinta_dias = 30 * 24 * 3600;
-            if g.quando > crate::telas::playlists::agora_s() - trinta_dias {
-                return None;
-            }
-        }
-        if !self.motor.config().servicos.baixar_letras {
-            return None;
-        }
-        let a = self.atual.as_ref().filter(|a| a.caminho == caminho)?;
-        if a.titulo.is_empty() || a.artistas.trim_matches(';').is_empty() {
-            return None;
-        }
-        self.motor
-            .pedir(engine::fundo::Pedido::Letra(core_store::servicos::FaixaSemLetra {
-                caminho: a.caminho.clone(),
-                titulo: a.titulo.clone(),
-                artistas: a.artistas.clone(),
-                album: a.album.clone(),
-                duracao_ms: a.duracao_ms,
-            }));
-        self.letra_pedida = Some((caminho.to_owned(), std::time::Instant::now()));
-        None
     }
 
     /// Abriu um artista: a foto e o resumo dele passam na frente na fila de downloads.

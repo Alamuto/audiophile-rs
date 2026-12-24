@@ -3,14 +3,62 @@
 //! veio) e mostra um cabeçalho por bloco, com embaralhar, repetir e tirar o bloco inteiro.
 
 pub(crate) mod desenho;
+pub(crate) mod letra;
+pub(crate) mod letra_desenho;
 
+use crate::sessao::Sessao;
 use core_audio::fila::Item;
-use core_meta::letras::{Letra, Origem};
+use gpui_kit::Bounds;
+use gpui_kit::Pixels;
 use gpui_kit::{Context, Window};
+use std::cell::Cell;
+use std::collections::HashMap;
 use std::rc::Rc;
 
 use crate::abas::Aba;
 use crate::app::Casca;
+
+/// O estado do "Tocando agora" e da fila.
+pub struct TocandoUi {
+    // R2.4
+    pub painel: Painel,
+    pub fila_itens: Vec<Item>,
+    pub fila_pos: Option<usize>,
+    pub fila_len: usize,
+    /// R7.8: o nome de cada bloco da fila, o último número dado e as linhas do painel
+    pub blocos: HashMap<u32, crate::telas::tocando::Bloco>,
+    pub bloco_seq: u32,
+    pub linhas_fila: Vec<crate::telas::tocando::LinhaFila>,
+    pub capa_cheia: bool,
+    /// último movimento do mouse na capa cheia (os controles somem depois de um tempo parado)
+    pub capa_cheia_mov: std::time::Instant,
+    pub tique_agendado: bool,
+    /// onde a capa estava no último quadro, na barra e no "Tocando agora" (para a capa voar entre elas)
+    pub caixa_capa_barra: Rc<Cell<Bounds<Pixels>>>,
+    pub caixa_capa_toc: Rc<Cell<Bounds<Pixels>>>,
+    /// capa voando: `Some(true)` da barra para o "Tocando agora", `Some(false)` de volta
+    pub voo: Option<bool>,
+}
+
+impl TocandoUi {
+    pub fn novo(sessao: &Sessao) -> Self {
+        Self {
+            painel: Painel::de_chave(&sessao.painel),
+            fila_itens: Vec::new(),
+            fila_pos: None,
+            fila_len: 0,
+            blocos: HashMap::new(),
+            bloco_seq: 0,
+            linhas_fila: Vec::new(),
+            capa_cheia: false,
+            capa_cheia_mov: std::time::Instant::now(),
+            tique_agendado: false,
+            caixa_capa_barra: Rc::default(),
+            caixa_capa_toc: Rc::default(),
+            voo: None,
+        }
+    }
+}
 
 /// Uma linha do painel da fila: o cabeçalho de um bloco ou um item (índice na ordem de tocar).
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -74,15 +122,15 @@ pub fn momento(inicio: usize, n: usize, pos: Option<usize>) -> &'static str {
 impl Casca {
     /// Abre um bloco novo com um nome e devolve o número dele.
     pub fn novo_bloco(&mut self, nome: impl Into<String>, icone: &'static str) -> u32 {
-        self.bloco_seq += 1;
-        self.blocos.insert(
-            self.bloco_seq,
+        self.tocando.bloco_seq += 1;
+        self.tocando.blocos.insert(
+            self.tocando.bloco_seq,
             Bloco {
                 nome: nome.into(),
                 icone,
             },
         );
-        self.bloco_seq
+        self.tocando.bloco_seq
     }
 
     /// Um bloco com o nome de onde a tela está (o álbum, o artista, a playlist, a tela).
@@ -103,7 +151,7 @@ impl Casca {
 
     /// O nome e o ícone de um bloco (o 0 e os perdidos, como os da sessão restaurada, são "Na fila").
     pub fn bloco(&self, b: u32) -> (String, &'static str) {
-        self.blocos.get(&b).map_or_else(
+        self.tocando.blocos.get(&b).map_or_else(
             || (tr!("Na fila").to_owned(), "list-music"),
             |x| (x.nome.clone(), x.icone),
         )
@@ -111,15 +159,15 @@ impl Casca {
 
     /// Refaz as linhas do painel depois que a fila mudou (e esquece os blocos que saíram).
     pub fn refazer_linhas_fila(&mut self) {
-        self.linhas_fila = montar_linhas(&self.fila_itens);
-        let vivos: std::collections::HashSet<u32> = self.fila_itens.iter().map(|i| i.bloco).collect();
-        self.blocos.retain(|b, _| vivos.contains(b));
+        self.tocando.linhas_fila = montar_linhas(&self.tocando.fila_itens);
+        let vivos: std::collections::HashSet<u32> = self.tocando.fila_itens.iter().map(|i| i.bloco).collect();
+        self.tocando.blocos.retain(|b, _| vivos.contains(b));
     }
 
     pub fn executar_fila(&mut self, a: &AcaoFila, _w: &mut Window, _cx: &mut Context<Self>) {
         match a {
             AcaoFila::Tirar(b) => {
-                let guardado = self.blocos.get(b).cloned().map(|x| (*b, x));
+                let guardado = self.tocando.blocos.get(b).cloned().map(|x| (*b, x));
                 let fora = self.player.remover_bloco_guardando(*b);
                 let n = fora.len();
                 let (nome, _) = self.bloco(*b);
@@ -137,7 +185,7 @@ impl Casca {
             }
             AcaoFila::Devolver(fora, bloco) => {
                 if let Some((b, x)) = bloco {
-                    self.blocos.insert(*b, x.clone());
+                    self.tocando.blocos.insert(*b, x.clone());
                 }
                 self.player.devolver(fora.clone());
                 self.avisar(tr!("De volta à fila"), false);
@@ -222,55 +270,7 @@ impl Painel {
     }
 }
 
-/// A letra da faixa atual: `None` enquanto lê ou quando não há.
-pub type LetraCarregada = Option<Rc<(Letra, Origem)>>;
-
 impl Casca {
-    /// Lê a letra da faixa atual fora da linha da interface (`.lrc` ao lado, depois as tags).
-    pub fn carregar_letra(&mut self, cx: &mut Context<Self>) {
-        let Some(caminho) = self.atual.as_ref().map(|a| a.caminho.clone()) else {
-            self.letra = None;
-            return;
-        };
-        if self.letra.as_ref().is_some_and(|(c, _)| *c == caminho) {
-            return;
-        }
-        self.letra = Some((caminho.clone(), None));
-        self.letra_manual_ate = None;
-        self.rolagem_letra
-            .set_offset(gpui_kit::point(gpui_kit::px(0.0), gpui_kit::px(0.0)));
-        if let Some(m) = self.molas.get_mut("letra_y") {
-            m.pos = 0.0;
-            m.vel = 0.0;
-            m.ir(0.0);
-        }
-        cx.spawn(async move |this, cx| {
-            let c2 = caminho.clone();
-            let lida = cx
-                .background_executor()
-                .spawn(async move { core_meta::letras::ler(std::path::Path::new(&c2)) })
-                .await;
-            let _ = this.update(cx, |me, cx| {
-                if me.letra.as_ref().is_some_and(|(c, _)| *c == caminho) {
-                    // a simples das tags perde para uma sincronizada guardada (o `.lrc` ao lado vence tudo)
-                    let lida = match lida {
-                        Some((l, core_meta::letras::Origem::Tags)) if !l.sincronizada() => {
-                            match me.letra_do_banco_ou_pedir(&caminho) {
-                                Some(g) if g.0.sincronizada() => Some(g),
-                                _ => Some((l, core_meta::letras::Origem::Tags)),
-                            }
-                        }
-                        // nem no arquivo nem ao lado: a baixada, ou um pedido ao LRCLIB
-                        lida => lida.or_else(|| me.letra_do_banco_ou_pedir(&caminho)),
-                    };
-                    me.letra = Some((caminho, lida.map(Rc::new)));
-                    cx.notify();
-                }
-            });
-        })
-        .detach();
-    }
-
     /// Parado com fila (sessão restaurada): mostra o item da posição atual.
     pub(crate) fn mostrar_da_fila(&mut self, cx: &mut Context<Self>) {
         let (itens, pos) = self.player.fila();
