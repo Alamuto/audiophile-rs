@@ -73,11 +73,11 @@ fn retoma_de_onde_parou_e_a_memoria_vale_ate_algo_mudar() {
         ..rapidas()
     });
     m.verificacoes_usar_fontes(Some(l.clone()));
-    // cancela no meio
+    // cancela no meio, já com alguma faixa pronta: com a máquina ocupada, 30 chamadas podem não acabar nenhuma
     let p = Progresso::default();
     std::thread::scope(|s| {
         s.spawn(|| {
-            while l.chamadas.load(Ordering::Relaxed) < 30 {
+            while l.chamadas.load(Ordering::Relaxed) < 30 || p.feitas.load(Ordering::Relaxed) == 0 {
                 std::thread::sleep(Duration::from_millis(2));
             }
             p.cancelar.store(true, Ordering::Relaxed);
