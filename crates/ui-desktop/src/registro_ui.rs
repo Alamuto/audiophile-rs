@@ -61,6 +61,7 @@ const DO_SISTEMA: [&str; 6] = [
 static SISTEMA: AtomicU8 = AtomicU8::new(0);
 
 /// Chamado nas linhas do Windows, logo antes de mandar um comando.
+#[cfg(windows)]
 pub fn sistema_diz(quem: &'static str) {
     let i = DO_SISTEMA.iter().position(|x| *x == quem).unwrap_or(0);
     SISTEMA.store(i as u8, Ordering::Relaxed);
