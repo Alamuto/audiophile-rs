@@ -10,6 +10,24 @@ O que saiu em cada versão, do mais novo para o mais velho, com somas e provas. 
   texto de um erro usa um tipo. Nada muda na tela, fora três consertos: a barra de rolagem larga não cobre mais o fim
   dos títulos em Buscar e no Início, e artista ou aba de nome invisível aparece como "desconhecido".
 
+## 2.6.1 publicada (26/12)
+
+Conserto da queda na tela do PC no celular e o registro completo e anônimo. Notas em `docs/NOTAS-2.6.1.md`. O banco
+continua na versão 19.
+
+- **Queda:** o mesmo pedido entrava duas vezes na lista (`249394f`).
+- **Registro:** cada ação e operação dos dois apps, sem nomes ([REGISTRO.md](REGISTRO.md)). O receptor não mudou.
+
+Provas:
+
+- Commit da versão `e78aef0`; 1.180 testes e a bancada rápida (2.268 casos), sem falhas; CI verde nos 7 jobs.
+- PC: zip `ec7ccca4…ff3e` (62,8 MB), `--version` 2.6.1, 0 caminhos locais, bancada fora dos dois programas, assinatura
+  confere, abriu num perfil novo e por cima de um da 2.6.0 (os dois sem músicas).
+- Celular: APK `52f79133…d8f9` (só arm64), versionCode 20601, certificado `5132e8c5…89e5`; emulador 2.6.0 → 2.6.1 (sem
+  biblioteca) e 1.200 toques aleatórios sem FATAL/ANR (com o APK x86_64 da mesma origem).
+- Rascunho com somas iguais; publicada como latest; downloads do latest iguais aos arquivos locais.
+- Não provado: celular real (4G, Android Auto, fone Bluetooth, bateria) e a causa do som "estourado e acelerado".
+
 ## 2.6.0 publicada (25/12)
 
 Letra palavra por palavra e o fim das três reformas. Notas em `docs/arquivo/notas/NOTAS-2.6.0.md`. O banco passou para a versão 19: a
