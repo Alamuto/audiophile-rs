@@ -368,7 +368,7 @@ impl Plugins {
         let r = loop {
             self.permitido(url.as_str())?;
             rede_publica::conferir(&url)?;
-            let r = a.get(url.as_str()).call().map_err(rede_publica::erro)?;
+            let r = core_meta::http::medir(url.as_str(), || a.get(url.as_str()).call()).map_err(rede_publica::erro)?;
             if !matches!(r.status().as_u16(), 301 | 302 | 303 | 307 | 308) {
                 break r;
             }

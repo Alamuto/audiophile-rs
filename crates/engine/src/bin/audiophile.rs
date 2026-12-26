@@ -156,6 +156,7 @@ fn segundos(ms: u128) -> String {
 /// Mostra o progresso da varredura numa linha que se reescreve.
 fn ouvir_progresso(m: &Motor) -> std::thread::JoinHandle<()> {
     let mut rx = m.assinar();
+    // registro-direto: o programa de linha de comando só mostra o andamento
     std::thread::spawn(move || {
         let mut ultimo = Instant::now();
         while let Ok(e) = rx.blocking_recv() {

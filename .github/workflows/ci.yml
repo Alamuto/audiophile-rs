@@ -57,6 +57,9 @@ jobs:
       # nenhuma trava pega direto, fora do ajudante que recupera do envenenamento
       - if: matrix.tarefa == 'clippy' && runner.os == 'Linux'
         run: python -X utf8 tools/dev/travas.py
+      # toda ação, tarefa e operação passa pelo registro (docs/REGISTRO.md)
+      - if: matrix.tarefa == 'clippy' && runner.os == 'Linux'
+        run: python -X utf8 tools/dev/registro.py
       - if: matrix.tarefa == 'clippy'
         run: cargo clippy --workspace --exclude gpui-nowplaying -- -D warnings
       # o código da bancada (docs/BANCADA.md) só compila com a feature: confere à parte, no Windows

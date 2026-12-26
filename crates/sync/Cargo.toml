@@ -26,6 +26,7 @@ futures-util = { version = "0.3", default-features = false, features = ["std"] }
 thiserror = "2"
 jiff = "1"
 tracing = "0.1"
+feedback = { path = "../feedback" }
 # QR do pareamento (matriz; a tela e o terminal desenham); MIT OR Apache-2.0
 # as páginas do catálogo vão comprimidas (Rust puro, já no workspace); MIT OR Apache-2.0
 flate2 = "1.1"

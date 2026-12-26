@@ -1,6 +1,7 @@
 //! O desenho da casca. Tudo que se mexe anda por molas (design system, seção 5); cores e medidas vêm
 //! dos tokens.
 
+use crate::registro_ui::Ouvir as _;
 pub(crate) use std::sync::Arc;
 pub(crate) use std::time::Instant;
 
@@ -292,25 +293,25 @@ impl Casca {
             .tooltip(move |w, cx| Tooltip::new(dica).build(w, cx))
             .botao_a11y(dica)
             .when(ativo, |d| d.aria_toggled(Toggled::True))
-            .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
+            .on_hover(ds.cx.ouvir(move |me, e: &bool, _, cx| {
                 me.alvo(&format!("h_{id}"), "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();
             }))
             .on_mouse_down(
                 MouseButton::Left,
-                ds.cx.listener(move |me, _, _, cx| {
+                ds.cx.ouvir(move |me, _, _, cx| {
                     me.alvo(&format!("p_{id}"), "snappy", 0.92);
                     cx.notify();
                 }),
             )
             .on_mouse_up(
                 MouseButton::Left,
-                ds.cx.listener(move |me, _, _, cx| {
+                ds.cx.ouvir(move |me, _, _, cx| {
                     me.alvo(&format!("p_{id}"), "snappy", 1.0);
                     cx.notify();
                 }),
             )
-            .on_click(ds.cx.listener(move |me, e, w, cx| {
+            .on_click(ds.cx.ouvir(move |me, e, w, cx| {
                 me.anotar_clique(e);
                 me.executar(&acao, w, cx);
             }))
@@ -327,7 +328,7 @@ impl Casca {
             None => d,
             Some(a) => d.on_mouse_down(
                 MouseButton::Right,
-                cx.listener(move |me, e: &MouseDownEvent, _, cx| {
+                cx.ouvir(move |me, e: &MouseDownEvent, _, cx| {
                     cx.stop_propagation();
                     me.menu_esteira(a.clone(), f32::from(e.position.x), f32::from(e.position.y));
                     cx.notify();
@@ -370,7 +371,7 @@ impl Casca {
                 .focus_visible(move |st| st.border_color(anel).text_color(realce))
                 .botao_a11y(s.clone())
                 .child(s)
-                .on_click(ds.cx.listener(move |me, e: &gpui_kit::ClickEvent, w, cx| {
+                .on_click(ds.cx.ouvir(move |me, e: &gpui_kit::ClickEvent, w, cx| {
                     cx.stop_propagation();
                     // pelo mouse o foco volta à janela (os atalhos seguem valendo); pelo teclado fica
                     if !e.is_keyboard() {
@@ -437,20 +438,20 @@ impl Casca {
         let rotulo: SharedString = rotulo.into();
         d.botao_a11y(rotulo.clone())
             .child(div().min_w_0().truncate().child(rotulo))
-            .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
+            .on_hover(ds.cx.ouvir(move |me, e: &bool, _, cx| {
                 me.alvo(&format!("h_{id}"), "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();
             }))
             .on_mouse_down(
                 MouseButton::Left,
-                ds.cx.listener(move |me, _, _, cx| {
+                ds.cx.ouvir(move |me, _, _, cx| {
                     me.alvo(&format!("p_{id}"), "snappy", 0.96);
                     cx.notify();
                 }),
             )
             .on_mouse_up(
                 MouseButton::Left,
-                ds.cx.listener(move |me, _, _, cx| {
+                ds.cx.ouvir(move |me, _, _, cx| {
                     me.alvo(&format!("p_{id}"), "snappy", 1.0);
                     if me.guia_destaca(id) {
                         me.guia_apagar_destaque();
@@ -458,7 +459,7 @@ impl Casca {
                     cx.notify();
                 }),
             )
-            .on_click(ds.cx.listener(move |me, e, w, cx| {
+            .on_click(ds.cx.ouvir(move |me, e, w, cx| {
                 me.anotar_clique(e);
                 me.executar(&acao, w, cx);
             }))
@@ -627,11 +628,11 @@ impl Casca {
                     .font_weight(peso(600.0))
                     .text_color(hsla(cor::misturar(v.acento, v.p.text, 0.35 * h)))
                     .child(tr!("Relatar isso"))
-                    .on_hover(ds.cx.listener(|me, e: &bool, _, cx| {
+                    .on_hover(ds.cx.ouvir(|me, e: &bool, _, cx| {
                         me.alvo("h_aviso_relatar", "snappy", if *e { 1.0 } else { 0.0 });
                         cx.notify();
                     }))
-                    .on_click(ds.cx.listener(move |me, _, w, cx| {
+                    .on_click(ds.cx.ouvir(move |me, _, w, cx| {
                         let a = crate::telas::feedback::AcaoFeedback::Relatar(e.clone());
                         me.executar(&Acao::Feedback(a), w, cx);
                     }))
@@ -647,11 +648,11 @@ impl Casca {
                 .text_color(hsla(cor::misturar(v.acento, v.p.text, 0.35 * h)))
                 .child(tr!("Desfazer"))
                 .botao_a11y(tr!("Desfazer"))
-                .on_hover(ds.cx.listener(|me, e: &bool, _, cx| {
+                .on_hover(ds.cx.ouvir(|me, e: &bool, _, cx| {
                     me.alvo("h_aviso_desfazer", "snappy", if *e { 1.0 } else { 0.0 });
                     cx.notify();
                 }))
-                .on_click(ds.cx.listener(move |me, _, w, cx| {
+                .on_click(ds.cx.ouvir(move |me, _, w, cx| {
                     if let Some(a) = me.aviso.as_mut() {
                         a.desfazer = None;
                         a.mola.ir(0.0);
@@ -679,11 +680,11 @@ impl Casca {
             .child(ico("x", 14.0, v.tenue()))
             .tooltip(|w, cx| Tooltip::new(tr!("Fechar")).build(w, cx))
             .botao_a11y(tr!("Fechar"))
-            .on_hover(ds.cx.listener(|me, e: &bool, _, cx| {
+            .on_hover(ds.cx.ouvir(|me, e: &bool, _, cx| {
                 me.alvo("h_aviso_x", "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();
             }))
-            .on_click(ds.cx.listener(|me, _, _, cx| {
+            .on_click(ds.cx.ouvir(|me, _, _, cx| {
                 if let Some(a) = me.aviso.as_mut() {
                     a.mola.ir(0.0);
                 }
@@ -812,6 +813,7 @@ impl Render for Casca {
             }
         }
         self.ultimo_quadro = Some(agora);
+        self.observar(window);
         demo::contar_quadro(self.animando);
         self.passo_demo(window, cx);
         self.seguir_abas(window, cx);
@@ -1055,7 +1057,7 @@ impl Render for Casca {
             .font_family(t().tipo.familia.clone())
             .text_size(px(t().tipo.body.tamanho))
             .track_focus(&self.foco)
-            .on_key_down(cx.listener(|me, ev: &KeyDownEvent, w, cx| {
+            .on_key_down(cx.ouvir(|me, ev: &KeyDownEvent, w, cx| {
                 me.slsk_atividade();
                 if me.paleta.aberta {
                     return;
@@ -1305,7 +1307,7 @@ impl Render for Casca {
                 };
                 me.executar(&acao, w, cx);
             }))
-            .on_mouse_move(cx.listener(|me, ev: &MouseMoveEvent, _, cx| {
+            .on_mouse_move(cx.ouvir(|me, ev: &MouseMoveEvent, _, cx| {
                 me.slsk_atividade();
                 if me.cursor_visivel {
                     me.cursor_visivel = false;
@@ -1331,13 +1333,15 @@ impl Render for Casca {
                     cx.notify();
                 }
             }))
+            .capture_key_down(|ev, _, _| crate::registro_ui::viu_tecla(ev))
             // Ctrl+clique abre o lugar numa aba nova (R7.2): marcado antes de qualquer peça tratar o clique
-            .capture_any_mouse_down(cx.listener(|me, ev: &MouseDownEvent, _, _| {
+            .capture_any_mouse_down(cx.ouvir(|me, ev: &MouseDownEvent, _, _| {
+                crate::registro_ui::viu_mouse(ev);
                 me.marcar_ctrl_clique(ev.modifiers.control && ev.button == MouseButton::Left);
                 me.mouse = (f32::from(ev.position.x), f32::from(ev.position.y));
             }))
-            .on_mouse_up(MouseButton::Left, cx.listener(|me, _, _, cx| me.soltar_arrasto(cx)))
-            .on_mouse_up_out(MouseButton::Left, cx.listener(|me, _, _, cx| me.soltar_arrasto(cx)))
+            .on_mouse_up(MouseButton::Left, cx.ouvir(|me, _, _, cx| me.soltar_arrasto(cx)))
+            .on_mouse_up_out(MouseButton::Left, cx.ouvir(|me, _, _, cx| me.soltar_arrasto(cx)))
             .child(barra_titulo);
         // retorno R9, item 22: a lateral se arrasta pela beirada (duplo clique volta ao tamanho padrão)
         let alca = lateral.is_some().then(|| {
@@ -1364,7 +1368,7 @@ impl Render for Casca {
                 )
                 .on_mouse_down(
                     MouseButton::Left,
-                    cx.listener(|me, ev: &MouseDownEvent, _, cx| {
+                    cx.ouvir(|me, ev: &MouseDownEvent, _, cx| {
                         cx.stop_propagation();
                         if ev.click_count >= 2 {
                             me.lateral.largura = None;

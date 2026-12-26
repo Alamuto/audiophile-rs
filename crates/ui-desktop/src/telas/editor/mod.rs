@@ -3,6 +3,7 @@
 pub(crate) mod desenho;
 
 use crate::dialogos::Recado;
+use crate::registro_ui::{Ouvir as _, Rodar as _};
 use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
@@ -110,7 +111,7 @@ impl Casca {
                     multiple: false,
                     prompt: Some(tr!("Abrir").into()),
                 });
-                cx.spawn(async move |this, cx| {
+                cx.tarefa(async move |this, cx| {
                     let r = rx.await;
                     let _ = this.update(cx, |me, cx| {
                         me.escolhendo = false;
@@ -189,11 +190,11 @@ impl Casca {
             cancelar: Arc::default(),
         });
         self.abrir_dialogo_simples(Dialogo::Editar);
-        cx.spawn_in(window, async move |this, cx| {
+        cx.tarefa_em(window, async move |this, cx| {
             let v = caminhos.clone();
             let (antes, capa) = cx
                 .background_executor()
-                .spawn(async move {
+                .rodar(async move {
                     let tags: Vec<_> = v.iter().map(|p| editor::ler(p)).collect();
                     let capa = v.first().and_then(|p| editor::capa(p)).and_then(|i| imagem(i.dados));
                     (comum(&tags), capa)
@@ -265,7 +266,7 @@ impl Casca {
             .and_then(|e| e.caminhos.first()?.parent().map(Path::to_path_buf))
             .unwrap_or_default();
         let rx = cx.prompt_for_new_path(&pasta, Some(nome));
-        cx.spawn(async move |this, cx| {
+        cx.tarefa(async move |this, cx| {
             let Ok(Ok(Some(p))) = rx.await else { return };
             let r = std::fs::write(&p, i.bytes());
             let _ = this.update(cx, |me, cx| {
@@ -330,11 +331,11 @@ impl Casca {
         e.feitos = Some(feitos.clone());
         self.dialogos.recado = None;
         let (v, k) = (e.caminhos.clone(), e.cancelar.clone());
-        cx.spawn(async move |this, cx| {
+        cx.tarefa(async move |this, cx| {
             let k2 = k.clone();
             let (mudaram, erros) = cx
                 .background_executor()
-                .spawn(async move {
+                .rodar(async move {
                     let (mut mudaram, mut erros) = (0usize, Vec::new());
                     for p in &v {
                         if k2.load(Ordering::Relaxed) {
@@ -407,11 +408,11 @@ impl Casca {
         };
         e.lendo = true;
         let (arq, k) = (e.caminhos[0].clone(), e.cancelar.clone());
-        cx.spawn_in(window, async move |this, cx| {
+        cx.tarefa_em(window, async move |this, cx| {
             let k2 = k.clone();
             let r = cx
                 .background_executor()
-                .spawn(async move { casa.dados(&p, &arq, "", &k2, |c| (editor::ler(c), editor::capa(c))) })
+                .rodar(async move { casa.dados(&p, &arq, "", &k2, |c| (editor::ler(c), editor::capa(c))) })
                 .await;
             let _ = this.update_in(cx, |me, window, cx| {
                 let Some(e) = me.editor.as_mut().filter(|e| Arc::ptr_eq(&e.cancelar, &k)) else {

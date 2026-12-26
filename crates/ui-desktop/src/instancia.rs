@@ -255,7 +255,7 @@ pub fn ouvir(tx: async_channel::Sender<ComandoSistema>) {
     let Some((l, codigo)) = ESCUTA.trava().take() else {
         return;
     };
-    let _ = std::thread::Builder::new().name("instancia".into()).spawn(move || {
+    let _ = engine::trilha::em_fundo("instancia", move || {
         for s in l.incoming().flatten() {
             atender(s, &codigo, &tx);
         }

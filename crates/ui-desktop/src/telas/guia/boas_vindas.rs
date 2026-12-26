@@ -3,6 +3,7 @@
 //! leva direto ao primeiro passo do tutorial que falta, na tela de verdade. Tudo o que se escolhe aqui também está em
 //! Configurações (o tema, em Aparência).
 
+use crate::registro_ui::Ouvir as _;
 use std::time::Duration;
 
 use crate::render::*;
@@ -314,13 +315,13 @@ impl Casca {
                             .text_color(v.fraco())
                             .child(tr!("Nenhuma pasta ainda. Clique para escolher")),
                     )
-                    .on_hover(ds.cx.listener(|me, e: &bool, _, cx| {
+                    .on_hover(ds.cx.ouvir(|me, e: &bool, _, cx| {
                         me.alvo("h_bv_vazia", "snappy", if *e { 1.0 } else { 0.0 });
                         cx.notify();
                     }))
                     .on_click(
                         ds.cx
-                            .listener(|me, _, w, cx| me.executar(&Acao::Config(AcaoConfig::EscolherColecao), w, cx)),
+                            .ouvir(|me, _, w, cx| me.executar(&Acao::Config(AcaoConfig::EscolherColecao), w, cx)),
                     ),
             );
         } else {

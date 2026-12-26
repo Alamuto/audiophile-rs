@@ -307,7 +307,7 @@ fn na_janela(f: impl FnOnce() + Send + 'static) {
     static FILA: std::sync::OnceLock<std::sync::mpsc::Sender<Tarefa>> = std::sync::OnceLock::new();
     let fila = FILA.get_or_init(|| {
         let (tx, rx) = std::sync::mpsc::channel::<Tarefa>();
-        let _ = std::thread::Builder::new().name("janela".into()).spawn(move || {
+        let _ = engine::trilha::em_fundo("janela", move || {
             while let Ok(f) = rx.recv() {
                 f();
             }
@@ -1138,6 +1138,7 @@ mod win {
                         _ => None,
                     };
                     if let Some(c) = c {
+                        crate::registro_ui::sistema_diz("teclas_de_midia");
                         let _ = t.send_blocking(c);
                     }
                 }
@@ -1150,6 +1151,7 @@ mod win {
             >::new(move |_, args| {
                 if let Ok(a) = args.ok() {
                     let p = a.RequestedPlaybackPosition()?;
+                    crate::registro_ui::sistema_diz("teclas_de_midia");
                     let _ = t.send_blocking(ComandoSistema::Buscar(p.Duration as f64 / 10_000_000.0));
                 }
                 Ok(())
@@ -1425,6 +1427,7 @@ mod win {
             b.menu_aberto = false;
             b.saindo
         });
+        crate::registro_ui::sistema_diz("bandeja");
         match escolha {
             CMD_TOCAR => mandar(ComandoSistema::TocarPausar),
             CMD_PROXIMA => mandar(ComandoSistema::Proxima),
@@ -1525,7 +1528,10 @@ mod win {
         match msg {
             WM_PEDIDO => atender_pedidos(),
             WM_ICONE => match lp.0 as u32 {
-                WM_LBUTTONUP => mandar(ComandoSistema::AlternarJanela),
+                WM_LBUTTONUP => {
+                    crate::registro_ui::sistema_diz("bandeja");
+                    mandar(ComandoSistema::AlternarJanela)
+                }
                 WM_RBUTTONUP => menu(),
                 _ => {}
             },
@@ -1533,6 +1539,7 @@ mod win {
                 let id = wp.0 as i32;
                 let c = com(|b| b.atalhos.iter().find(|(i, _)| *i == id).map(|(_, c)| c.clone()));
                 if let Some(Some(c)) = c {
+                    crate::registro_ui::sistema_diz("atalho_global");
                     mandar(c);
                 }
             }
@@ -1648,7 +1655,7 @@ mod win {
         pub fn iniciar(o: &OpcoesSistema, tx: async_channel::Sender<ComandoSistema>) -> Self {
             let (mtx, mrx) = mpsc::channel();
             let t = tx.clone();
-            let _ = std::thread::Builder::new().name("midia".into()).spawn(move || {
+            let _ = engine::trilha::em_fundo("midia", move || {
                 // SAFETY: a linha de execução entra no apartamento multithread do WinRT antes de usá-lo
                 unsafe {
                     let _ = windows::Win32::System::WinRT::RoInitialize(
@@ -1659,7 +1666,7 @@ mod win {
             });
             let (atx, arx) = mpsc::channel();
             let t = tx.clone();
-            let _ = std::thread::Builder::new().name("avisos".into()).spawn(move || {
+            let _ = engine::trilha::em_fundo("avisos", move || {
                 // SAFETY: idem, para as notificações
                 unsafe {
                     let _ = windows::Win32::System::WinRT::RoInitialize(
@@ -1670,9 +1677,7 @@ mod win {
             });
             let (btx, brx) = mpsc::channel();
             let (htx, hrx) = mpsc::channel();
-            let _ = std::thread::Builder::new()
-                .name("bandeja".into())
-                .spawn(move || rodar_bandeja(brx, tx, htx));
+            let _ = engine::trilha::em_fundo("bandeja", move || rodar_bandeja(brx, tx, htx));
             let hwnd_bandeja = hrx.recv_timeout(std::time::Duration::from_secs(3)).unwrap_or(0);
             let s = Self {
                 midia: mtx,
@@ -1763,6 +1768,7 @@ mod win {
                 let t = tx.clone();
                 aviso.Activated(&TypedEventHandler::<ToastNotification, IInspectable>::new(
                     move |_, _| {
+                        crate::registro_ui::sistema_diz("aviso_do_sistema");
                         let _ = t.send_blocking(ComandoSistema::Aviso(alvo.clone()));
                         Ok(())
                     },
@@ -1853,6 +1859,7 @@ mod win {
         // THBN_CLICKED: um dos botões da miniatura da barra de tarefas
         if msg == WM_COMMAND && (wp.0 >> 16) & 0xFFFF == 0x1800 {
             if let (Some(c), Some(tx)) = (miniatura::comando((wp.0 & 0xFFFF) as u32), TX_JANELA.get()) {
+                crate::registro_ui::sistema_diz("barra_de_tarefas");
                 let _ = tx.send_blocking(c);
             }
             return LRESULT(0);

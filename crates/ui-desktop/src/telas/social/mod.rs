@@ -791,15 +791,27 @@ impl Casca {
             crate::sistema::mostrar(self.integracao.hwnd);
         }
         match alvo.split_once(':') {
-            Some(("privada", u)) => self.executar_social(&AcaoSocial::ConversarCom(u.to_owned()), window, cx),
+            Some(("privada", u)) => self.executar(
+                &crate::app::Acao::Social(AcaoSocial::ConversarCom(u.to_owned())),
+                window,
+                cx,
+            ),
             Some(("sala", nome)) => {
                 self.ir(Tela::Comunidade);
-                self.executar_social(&AcaoSocial::Aba(AbaSocial::Salas), window, cx);
-                self.executar_social(&AcaoSocial::EntrarSalaNome(nome.to_owned()), window, cx);
+                self.executar(&crate::app::Acao::Social(AcaoSocial::Aba(AbaSocial::Salas)), window, cx);
+                self.executar(
+                    &crate::app::Acao::Social(AcaoSocial::EntrarSalaNome(nome.to_owned())),
+                    window,
+                    cx,
+                );
             }
             Some(("desejo", termo)) => {
                 self.ir(Tela::Soulseek);
-                self.executar_slsk(&crate::telas::slsk::AcaoSlsk::Aba(Aba::Buscar), window, cx);
+                self.executar(
+                    &crate::app::Acao::Slsk(crate::telas::slsk::AcaoSlsk::Aba(Aba::Buscar)),
+                    window,
+                    cx,
+                );
                 if let Some(i) = self.slsk.buscas.iter().position(|b| b.termo == termo) {
                     self.slsk.busca_sel = i;
                     self.slsk.ver_desejos = false;
@@ -808,7 +820,11 @@ impl Casca {
             _ => {
                 let aba = if alvo == "envios" { Aba::Envios } else { Aba::Downloads };
                 self.ir(Tela::Soulseek);
-                self.executar_slsk(&crate::telas::slsk::AcaoSlsk::Aba(aba), window, cx);
+                self.executar(
+                    &crate::app::Acao::Slsk(crate::telas::slsk::AcaoSlsk::Aba(aba)),
+                    window,
+                    cx,
+                );
             }
         }
     }
@@ -844,11 +860,11 @@ impl Casca {
                 }
                 let campo = self.social.campo_sala.clone();
                 self.limpar(&campo, window, cx);
-                self.executar_social(&AcaoSocial::EntrarSalaNome(nome), window, cx);
+                self.executar(&crate::app::Acao::Social(AcaoSocial::EntrarSalaNome(nome)), window, cx);
             }
             AcaoSocial::EntrarSalaNome(nome) => {
                 if let Some(i) = self.social.salas.iter().position(|s| s.nome == *nome) {
-                    self.executar_social(&AcaoSocial::SelSala(Some(i)), window, cx);
+                    self.executar(&crate::app::Acao::Social(AcaoSocial::SelSala(Some(i))), window, cx);
                     return;
                 }
                 if !conectado {
@@ -929,7 +945,7 @@ impl Casca {
                 }
                 let campo = self.social.campo_conversa.clone();
                 self.limpar(&campo, window, cx);
-                self.executar_social(&AcaoSocial::ConversarCom(nome), window, cx);
+                self.executar(&crate::app::Acao::Social(AcaoSocial::ConversarCom(nome)), window, cx);
             }
             AcaoSocial::ConversarCom(u) => {
                 let i = self.social.privada(u);
@@ -938,7 +954,11 @@ impl Casca {
                 if self.tela != Tela::Comunidade {
                     self.ir(Tela::Comunidade);
                 }
-                self.executar_social(&AcaoSocial::Aba(AbaSocial::Conversas), window, cx);
+                self.executar(
+                    &crate::app::Acao::Social(AcaoSocial::Aba(AbaSocial::Conversas)),
+                    window,
+                    cx,
+                );
                 let campo = self.social.campo_msg_privada.clone();
                 campo.update(cx, |s, cx| s.focus(window, cx));
             }
@@ -972,7 +992,11 @@ impl Casca {
                 }
                 let campo = self.social.campo_amigo.clone();
                 self.limpar(&campo, window, cx);
-                self.executar_social(&AcaoSocial::AdicionarAmigoNome(nome), window, cx);
+                self.executar(
+                    &crate::app::Acao::Social(AcaoSocial::AdicionarAmigoNome(nome)),
+                    window,
+                    cx,
+                );
             }
             AcaoSocial::AdicionarAmigoNome(nome) => {
                 if self.motor.config().soulseek.amigos.iter().any(|a| a.nome == *nome) {
@@ -1135,7 +1159,7 @@ impl Casca {
         match tecla {
             "enter" => {
                 if acao != AcaoSocial::ListarSalas {
-                    self.executar_social(&acao, window, cx);
+                    self.executar(&crate::app::Acao::Social(acao.clone()), window, cx);
                 }
             }
             "escape" => {

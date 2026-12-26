@@ -2,6 +2,7 @@
 //! listas inteligentes, os diálogos, o menu suspenso e as peças de avaliação (estrelas e "amei") usadas
 //! também na tabela de faixas, no "Tocando agora" e na barra.
 
+use crate::registro_ui::Ouvir as _;
 use std::rc::Rc;
 
 use core_library::inteligente::{Campo, Medida, Ordem, Regras, TipoCampo};
@@ -164,7 +165,7 @@ impl Casca {
                     .aria_label(trf!("Nota {k} de 5", k = k))
                     .opacity(if cheia || sobre.is_some() { 1.0 } else { vazias })
                     .child(ico(if cheia { "star-fill" } else { "star" }, tamanho * escala, cor))
-                    .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
+                    .on_hover(ds.cx.ouvir(move |me, e: &bool, _, cx| {
                         if *e {
                             me.listas.hover_estrela = Some((id2.clone(), k));
                         } else if me
@@ -177,7 +178,7 @@ impl Casca {
                         }
                         cx.notify();
                     }))
-                    .on_click(ds.cx.listener(move |me, _, w, cx| {
+                    .on_click(ds.cx.ouvir(move |me, _, w, cx| {
                         cx.stop_propagation();
                         let n = if k == nota { 0 } else { k };
                         let chave = format!("est_{id3}");
@@ -238,11 +239,11 @@ impl Casca {
             .child(ico(if amada { "heart-fill" } else { "heart" }, tamanho * pulso, cor))
             .tooltip(move |w, cx| Tooltip::new(if amada { tr!("Tirar do “amei”") } else { tr!("Amei") }).build(w, cx))
             .botao_a11y(if amada { tr!("Tirar do “amei”") } else { tr!("Amei") })
-            .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
+            .on_hover(ds.cx.ouvir(move |me, e: &bool, _, cx| {
                 me.alvo(&format!("h_{id}"), "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();
             }))
-            .on_click(ds.cx.listener(move |me, _, w, cx| {
+            .on_click(ds.cx.ouvir(move |me, _, w, cx| {
                 cx.stop_propagation();
                 me.executar(
                     &l(AcaoLista::Amar {
@@ -577,11 +578,11 @@ impl Casca {
             .child(ico("list-plus", 16.0, v.ac()))
             .tooltip(|w, cx| Tooltip::new(tr!("Criar ou importar")).build(w, cx))
             .botao_a11y(tr!("Criar ou importar"))
-            .on_hover(ds.cx.listener(|me, e: &bool, _, cx| {
+            .on_hover(ds.cx.ouvir(|me, e: &bool, _, cx| {
                 me.alvo("h_pl_mais", "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();
             }))
-            .on_click(ds.cx.listener(|me, e: &gpui_kit::ClickEvent, _, cx| {
+            .on_click(ds.cx.ouvir(|me, e: &gpui_kit::ClickEvent, _, cx| {
                 cx.stop_propagation();
                 let itens = me.itens_mais();
                 me.abrir_suspenso(
@@ -601,7 +602,7 @@ impl Casca {
             .pb(px(14.0))
             .rounded(px(t().raio.medium))
             .drag_over::<ArrastoBib>(move |s, _, _, _| s.bg(realce))
-            .on_drop(ds.cx.listener(|me, a: &ArrastoBib, w, cx| {
+            .on_drop(ds.cx.ouvir(|me, a: &ArrastoBib, w, cx| {
                 if let Some(id) = a.playlist {
                     me.executar(&l(AcaoLista::MoverPara { id, pasta: None }), w, cx);
                 }
@@ -757,11 +758,11 @@ impl Casca {
         }
         let ch = chave.clone();
         d = d
-            .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
+            .on_hover(ds.cx.ouvir(move |me, e: &bool, _, cx| {
                 me.alvo(&ch, "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();
             }))
-            .on_click(ds.cx.listener(move |me, _, w, cx| {
+            .on_click(ds.cx.ouvir(move |me, _, w, cx| {
                 let a = match no {
                     NoArvore::Pasta(id) => AcaoLista::AlternarPasta(id),
                     NoArvore::Playlist(id) => AcaoLista::Selecionar(id),
@@ -770,7 +771,7 @@ impl Casca {
             }))
             .on_mouse_down(
                 MouseButton::Right,
-                ds.cx.listener(move |me, e: &MouseDownEvent, w, cx| {
+                ds.cx.ouvir(move |me, e: &MouseDownEvent, w, cx| {
                     let itens = match no {
                         NoArvore::Pasta(id) => me.itens_da_pasta(id),
                         NoArvore::Playlist(id) => {
@@ -798,7 +799,7 @@ impl Casca {
             NoArvore::Pasta(pasta) => {
                 d = d
                     .drag_over::<ArrastoBib>(move |s, _, _, _| s.bg(realce))
-                    .on_drop(ds.cx.listener(move |me, a: &ArrastoBib, w, cx| {
+                    .on_drop(ds.cx.ouvir(move |me, a: &ArrastoBib, w, cx| {
                         if let Some(id) = a.playlist {
                             me.executar(&l(AcaoLista::MoverPara { id, pasta: Some(pasta) }), w, cx);
                         }
@@ -946,11 +947,11 @@ impl Casca {
                         Tooltip::new(tr!("Arquivos que saíram da coleção (movidos ou apagados)")).build(w, cx)
                     })
                     .botao_a11y(tr!("Arquivos que saíram da coleção (movidos ou apagados)"))
-                    .on_hover(ds.cx.listener(|me, e: &bool, _, cx| {
+                    .on_hover(ds.cx.ouvir(|me, e: &bool, _, cx| {
                         me.alvo("h_faltando", "snappy", if *e { 1.0 } else { 0.0 });
                         cx.notify();
                     }))
-                    .on_click(ds.cx.listener(|me, _, w, cx| {
+                    .on_click(ds.cx.ouvir(|me, _, w, cx| {
                         if let Some(id) = me.listas.sel {
                             me.executar(&l(AcaoLista::ProcurarSubstitutas(id, None)), w, cx);
                         }
@@ -1101,11 +1102,11 @@ impl Casca {
             .child(ico("upload", 16.0, v.texto()))
             .child(tr!("Exportar"))
             .child(ico("chevron-down", 14.0, v.tenue()))
-            .on_hover(ds.cx.listener(|me, e: &bool, _, cx| {
+            .on_hover(ds.cx.ouvir(|me, e: &bool, _, cx| {
                 me.alvo("h_pl_exportar", "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();
             }))
-            .on_click(ds.cx.listener(move |me, e: &gpui_kit::ClickEvent, _, cx| {
+            .on_click(ds.cx.ouvir(move |me, e: &gpui_kit::ClickEvent, _, cx| {
                 cx.stop_propagation();
                 let itens = Formato::TODOS
                     .into_iter()
@@ -1134,11 +1135,11 @@ impl Casca {
                 .child(ico("ellipsis", 18.0, v.fraco()))
                 .tooltip(|w, cx| Tooltip::new(tr!("Mais")).build(w, cx))
                 .botao_a11y(tr!("Mais"))
-                .on_hover(ds.cx.listener(|me, e: &bool, _, cx| {
+                .on_hover(ds.cx.ouvir(|me, e: &bool, _, cx| {
                     me.alvo("h_pl_tres", "snappy", if *e { 1.0 } else { 0.0 });
                     cx.notify();
                 }))
-                .on_click(ds.cx.listener(move |me, e: &gpui_kit::ClickEvent, _, cx| {
+                .on_click(ds.cx.ouvir(move |me, e: &gpui_kit::ClickEvent, _, cx| {
                     cx.stop_propagation();
                     let itens = me.itens_da_playlist(id);
                     me.abrir_suspenso(
@@ -1420,7 +1421,7 @@ impl Casca {
                 .child(ico("x", 14.0, v.fraco()))
                 .tooltip(|w, cx| Tooltip::new(tr!("Tirar da playlist")).build(w, cx))
                 .botao_a11y(tr!("Tirar da playlist"))
-                .on_click(ds.cx.listener(move |me, _, w, cx| {
+                .on_click(ds.cx.ouvir(move |me, _, w, cx| {
                     cx.stop_propagation();
                     me.executar(&l(AcaoLista::RemoverPosicoes(vec![pos])), w, cx);
                 }))
@@ -1460,7 +1461,7 @@ impl Casca {
                     .justify_center()
                     .botao_a11y(tr!("Tocar"))
                     .child(num)
-                    .on_click(ds.cx.listener(move |me, _, w, cx| {
+                    .on_click(ds.cx.ouvir(move |me, _, w, cx| {
                         cx.stop_propagation();
                         if presente {
                             me.executar(
@@ -1540,11 +1541,11 @@ impl Casca {
                     }),
             )
             .child(remover)
-            .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
+            .on_hover(ds.cx.ouvir(move |me, e: &bool, _, cx| {
                 me.alvo(&format!("hpl{pos}"), "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();
             }))
-            .on_click(ds.cx.listener(move |me, e: &ClickEvent, w, cx| {
+            .on_click(ds.cx.ouvir(move |me, e: &ClickEvent, w, cx| {
                 // dois cliques tocam a partir daqui (como na tabela de faixas)
                 if e.click_count() >= 2 && presente {
                     me.executar(
@@ -1559,7 +1560,7 @@ impl Casca {
             }))
             .on_mouse_down(
                 MouseButton::Right,
-                ds.cx.listener({
+                ds.cx.ouvir({
                     let fi = it.fi;
                     let caminho = it.caminho.clone();
                     move |me, e: &MouseDownEvent, _, cx| {
@@ -1615,7 +1616,7 @@ impl Casca {
             linha = linha
                 .on_drag(arrasto, |d, _, _, cx| cx.new(|_| d.clone()))
                 .drag_over::<ArrastoLista>(move |s, _, _, _| s.border_t_2().border_color(borda))
-                .on_drop(ds.cx.listener(move |me, d: &ArrastoLista, w, cx| {
+                .on_drop(ds.cx.ouvir(move |me, d: &ArrastoLista, w, cx| {
                     me.executar(&l(AcaoLista::Mover { de: d.de, para: pos }), w, cx);
                 }));
         }
@@ -1668,11 +1669,11 @@ impl Casca {
             }
             linha = linha.child(
                 d.child(div().max_w(px(180.0)).truncate().child(rotulo))
-                    .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
+                    .on_hover(ds.cx.ouvir(move |me, e: &bool, _, cx| {
                         me.alvo(&chave, "snappy", if *e { 1.0 } else { 0.0 });
                         cx.notify();
                     }))
-                    .on_click(ds.cx.listener(move |me, _, w, cx| {
+                    .on_click(ds.cx.ouvir(move |me, _, w, cx| {
                         // clicar na ficha ligada desliga
                         let novo = if me.listas.filtro == f { None } else { f.clone() };
                         me.executar(&l(AcaoLista::Filtrar(novo)), w, cx);
@@ -1725,11 +1726,11 @@ impl Casca {
             .cursor_pointer()
             .child(div().flex_1().min_w_0().truncate().child(texto))
             .child(ico("chevron-down", 14.0, v.tenue()))
-            .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
+            .on_hover(ds.cx.ouvir(move |me, e: &bool, _, cx| {
                 me.alvo(&chave, "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();
             }))
-            .on_click(ds.cx.listener(move |me, e: &gpui_kit::ClickEvent, _, cx| {
+            .on_click(ds.cx.ouvir(move |me, e: &gpui_kit::ClickEvent, _, cx| {
                 cx.stop_propagation();
                 let v = itens(me);
                 me.abrir_suspenso(
@@ -1852,13 +1853,13 @@ impl Casca {
                 selo("pl_escolher", "list-checks", texto.clone(), t().tom_aviso, h)
                     .cursor_pointer()
                     .botao_a11y(texto)
-                    .on_hover(ds.cx.listener(|me, e: &bool, _, cx| {
+                    .on_hover(ds.cx.ouvir(|me, e: &bool, _, cx| {
                         me.alvo("h_escolher", "snappy", if *e { 1.0 } else { 0.0 });
                         cx.notify();
                     }))
                     .on_click(
                         ds.cx
-                            .listener(|me, _, w, cx| me.executar(&l(AcaoLista::AbrirEscolhas), w, cx)),
+                            .ouvir(|me, _, w, cx| me.executar(&l(AcaoLista::AbrirEscolhas), w, cx)),
                     )
                     .into_any_element(),
             );
@@ -1879,11 +1880,11 @@ impl Casca {
                         Tooltip::new(tr!("Faixas que sumiram e voltaram por outra cópia da mesma música")).build(w, cx)
                     })
                     .botao_a11y(texto)
-                    .on_hover(ds.cx.listener(|me, e: &bool, _, cx| {
+                    .on_hover(ds.cx.ouvir(|me, e: &bool, _, cx| {
                         me.alvo("h_trocas", "snappy", if *e { 1.0 } else { 0.0 });
                         cx.notify();
                     }))
-                    .on_click(ds.cx.listener(move |me, e: &ClickEvent, _, cx| {
+                    .on_click(ds.cx.ouvir(move |me, e: &ClickEvent, _, cx| {
                         let p = e.position();
                         let itens = vec![
                             ItemSuspenso::novo(
@@ -1975,47 +1976,47 @@ impl Casca {
                 let h_chave = format!("h_subst{i}_{}", j.map_or(-1, |j| j as i64));
                 let h = self.v(&h_chave, 0.0);
                 let cor = if marcada { v.ac() } else { v.tenue() };
-                bloco =
-                    bloco.child(
-                        div()
-                            .id(SharedString::from(format!("subst_{i}_{}", j.map_or(-1, |j| j as i64))))
-                            .com_papel(Role::RadioButton, rotulo.clone())
-                            .when(marcada, |d| d.aria_toggled(Toggled::True))
-                            .flex_none()
-                            .ml(px(14.0))
-                            .px(px(8.0))
-                            .py(px(5.0))
-                            .rounded(px(t().raio.small))
-                            .bg(v.ac_a(0.06 * h))
-                            .flex()
-                            .items_center()
-                            .gap(px(10.0))
-                            .cursor_pointer()
-                            .child(ico(if marcada { "circle-dot" } else { "circle" }, 15.0, cor))
-                            .child(
-                                tipo(div(), t().tipo.callout)
-                                    .flex_1()
-                                    .min_w_0()
-                                    .truncate()
-                                    .child(rotulo),
+                bloco = bloco.child(
+                    div()
+                        .id(SharedString::from(format!("subst_{i}_{}", j.map_or(-1, |j| j as i64))))
+                        .com_papel(Role::RadioButton, rotulo.clone())
+                        .when(marcada, |d| d.aria_toggled(Toggled::True))
+                        .flex_none()
+                        .ml(px(14.0))
+                        .px(px(8.0))
+                        .py(px(5.0))
+                        .rounded(px(t().raio.small))
+                        .bg(v.ac_a(0.06 * h))
+                        .flex()
+                        .items_center()
+                        .gap(px(10.0))
+                        .cursor_pointer()
+                        .child(ico(if marcada { "circle-dot" } else { "circle" }, 15.0, cor))
+                        .child(
+                            tipo(div(), t().tipo.callout)
+                                .flex_1()
+                                .min_w_0()
+                                .truncate()
+                                .child(rotulo),
+                        )
+                        .when(!detalhe.is_empty(), |d| {
+                            d.child(
+                                tipo(div(), t().tipo.caption)
+                                    .flex_none()
+                                    .font_features(tnum())
+                                    .text_color(v.fraco())
+                                    .child(detalhe),
                             )
-                            .when(!detalhe.is_empty(), |d| {
-                                d.child(
-                                    tipo(div(), t().tipo.caption)
-                                        .flex_none()
-                                        .font_features(tnum())
-                                        .text_color(v.fraco())
-                                        .child(detalhe),
-                                )
-                            })
-                            .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
-                                me.alvo(&h_chave, "snappy", if *e { 1.0 } else { 0.0 });
-                                cx.notify();
-                            }))
-                            .on_click(ds.cx.listener(move |me, _, w, cx| {
-                                me.executar(&l(AcaoLista::EscolherSubstituta(i, j)), w, cx)
-                            })),
-                    );
+                        })
+                        .on_hover(ds.cx.ouvir(move |me, e: &bool, _, cx| {
+                            me.alvo(&h_chave, "snappy", if *e { 1.0 } else { 0.0 });
+                            cx.notify();
+                        }))
+                        .on_click(
+                            ds.cx
+                                .ouvir(move |me, _, w, cx| me.executar(&l(AcaoLista::EscolherSubstituta(i, j)), w, cx)),
+                        ),
+                );
             }
             lista = lista.child(bloco);
         }
@@ -2147,12 +2148,12 @@ impl Casca {
                             )
                             .child(div().flex_1().min_w_0().truncate().child(a.titulo.clone()))
                             .child(botao)
-                            .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
+                            .on_hover(ds.cx.ouvir(move |me, e: &bool, _, cx| {
                                 me.alvo(&format!("h_faltam{i}"), "snappy", if *e { 1.0 } else { 0.0 });
                                 cx.notify();
                             }))
                             .when(!pedido, |d| {
-                                d.on_click(ds.cx.listener(move |me, _, w, cx| {
+                                d.on_click(ds.cx.ouvir(move |me, _, w, cx| {
                                     me.executar(&l(AcaoLista::PedirQueFalta(i)), w, cx);
                                 }))
                             }),
@@ -2246,7 +2247,7 @@ impl Casca {
                         .font_weight(peso(if sel { 600.0 } else { 500.0 }))
                         .cursor_pointer()
                         .child(rot)
-                        .on_click(ds.cx.listener(move |me, _, w, cx| {
+                        .on_click(ds.cx.ouvir(move |me, _, w, cx| {
                             me.executar(&l(AcaoLista::Regra(EdicaoRegra::Todas(val))), w, cx)
                         })),
                 );
@@ -2308,7 +2309,7 @@ impl Casca {
                             .font_weight(peso(600.0))
                             .cursor_pointer()
                             .child(rot)
-                            .on_click(ds.cx.listener(move |me, _, w, cx| {
+                            .on_click(ds.cx.ouvir(move |me, _, w, cx| {
                                 me.executar(
                                     &l(AcaoLista::Regra(EdicaoRegra::Valor(
                                         i,
@@ -2334,35 +2335,35 @@ impl Casca {
                 _ => None,
             };
             let h = self.v(&format!("h_rgx{i}"), 0.0);
-            let remover =
-                div()
-                    .id(("rg_x", i))
-                    .size(px(32.0))
-                    .flex_none()
-                    .rounded_full()
-                    .flex()
-                    .items_center()
-                    .justify_center()
-                    .bg(hsla(com_alfa(t().tom_erro, 0.12 * h)))
-                    .cursor_pointer()
-                    .child(ico(
-                        "x",
-                        15.0,
-                        if h > 0.5 {
-                            crate::acesso_ui::tom(t().tom_erro)
-                        } else {
-                            v.tenue()
-                        },
-                    ))
-                    .tooltip(|w, cx| Tooltip::new(tr!("Tirar esta regra")).build(w, cx))
-                    .botao_a11y(tr!("Tirar esta regra"))
-                    .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
-                        me.alvo(&format!("h_rgx{i}"), "snappy", if *e { 1.0 } else { 0.0 });
-                        cx.notify();
-                    }))
-                    .on_click(ds.cx.listener(move |me, _, w, cx| {
-                        me.executar(&l(AcaoLista::Regra(EdicaoRegra::Remover(i))), w, cx)
-                    }));
+            let remover = div()
+                .id(("rg_x", i))
+                .size(px(32.0))
+                .flex_none()
+                .rounded_full()
+                .flex()
+                .items_center()
+                .justify_center()
+                .bg(hsla(com_alfa(t().tom_erro, 0.12 * h)))
+                .cursor_pointer()
+                .child(ico(
+                    "x",
+                    15.0,
+                    if h > 0.5 {
+                        crate::acesso_ui::tom(t().tom_erro)
+                    } else {
+                        v.tenue()
+                    },
+                ))
+                .tooltip(|w, cx| Tooltip::new(tr!("Tirar esta regra")).build(w, cx))
+                .botao_a11y(tr!("Tirar esta regra"))
+                .on_hover(ds.cx.ouvir(move |me, e: &bool, _, cx| {
+                    me.alvo(&format!("h_rgx{i}"), "snappy", if *e { 1.0 } else { 0.0 });
+                    cx.notify();
+                }))
+                .on_click(
+                    ds.cx
+                        .ouvir(move |me, _, w, cx| me.executar(&l(AcaoLista::Regra(EdicaoRegra::Remover(i))), w, cx)),
+                );
             let mut linha = div()
                 .flex()
                 .items_center()
@@ -2395,41 +2396,42 @@ impl Casca {
             .cursor_pointer()
             .child(ico("funnel", 15.0, v.ac()))
             .child(tr!("Adicionar regra"))
-            .on_hover(ds.cx.listener(|me, e: &bool, _, cx| {
+            .on_hover(ds.cx.ouvir(|me, e: &bool, _, cx| {
                 me.alvo("h_rg_add", "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();
             }))
             .on_click(
                 ds.cx
-                    .listener(|me, _, w, cx| me.executar(&l(AcaoLista::Regra(EdicaoRegra::Adicionar)), w, cx)),
+                    .ouvir(|me, _, w, cx| me.executar(&l(AcaoLista::Regra(EdicaoRegra::Adicionar)), w, cx)),
             );
 
         // limite e ordem
         let limitado = regras.limite.is_some();
         let medida = regras.limite.map_or(Medida::Faixas, |x| x.medida);
-        let caixa = div()
-            .id("rg_limitar")
-            .com_papel(Role::CheckBox, tr!("Limitar a"))
-            .aria_toggled(if limitado {
-                gpui_kit::Toggled::True
-            } else {
-                gpui_kit::Toggled::False
-            })
-            .focavel()
-            .size(px(20.0))
-            .flex_none()
-            .rounded(px(5.0))
-            .border_1()
-            .border_color(if limitado { v.ac() } else { v.borda() })
-            .bg(if limitado { v.ac() } else { hsla(v.p.surface_raised) })
-            .flex()
-            .items_center()
-            .justify_center()
-            .cursor_pointer()
-            .when(limitado, |d| d.child(ico("check", 13.0, V::h(v.sobre_ui))))
-            .on_click(ds.cx.listener(move |me, _, w, cx| {
-                me.executar(&l(AcaoLista::Regra(EdicaoRegra::Limitar(!limitado))), w, cx)
-            }));
+        let caixa =
+            div()
+                .id("rg_limitar")
+                .com_papel(Role::CheckBox, tr!("Limitar a"))
+                .aria_toggled(if limitado {
+                    gpui_kit::Toggled::True
+                } else {
+                    gpui_kit::Toggled::False
+                })
+                .focavel()
+                .size(px(20.0))
+                .flex_none()
+                .rounded(px(5.0))
+                .border_1()
+                .border_color(if limitado { v.ac() } else { v.borda() })
+                .bg(if limitado { v.ac() } else { hsla(v.p.surface_raised) })
+                .flex()
+                .items_center()
+                .justify_center()
+                .cursor_pointer()
+                .when(limitado, |d| d.child(ico("check", 13.0, V::h(v.sobre_ui))))
+                .on_click(ds.cx.ouvir(move |me, _, w, cx| {
+                    me.executar(&l(AcaoLista::Regra(EdicaoRegra::Limitar(!limitado))), w, cx)
+                }));
         let ficha_medida = self.ficha(
             SharedString::from("rg_medida"),
             nome_medida(medida).to_owned(),
@@ -2502,28 +2504,29 @@ impl Casca {
         for (i, (nome, _)) in Regras::modelos().into_iter().enumerate() {
             let chave = format!("h_rgm{i}");
             let h = self.v(&chave, 0.0);
-            modelos = modelos.child(
-                tipo(div(), t().tipo.caption)
-                    .id(("rg_modelo", i))
-                    .h(px(26.0))
-                    .px(px(10.0))
-                    .rounded_full()
-                    .flex()
-                    .items_center()
-                    .gap(px(5.0))
-                    .bg(v.ac_a(0.06 + 0.10 * h))
-                    .text_color(if h > 0.5 { v.ac() } else { v.fraco() })
-                    .cursor_pointer()
-                    .child(ico("sparkles", 12.0, v.ac()))
-                    .child(nome)
-                    .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
-                        me.alvo(&chave, "snappy", if *e { 1.0 } else { 0.0 });
-                        cx.notify();
-                    }))
-                    .on_click(ds.cx.listener(move |me, _, w, cx| {
-                        me.executar(&l(AcaoLista::Regra(EdicaoRegra::Modelo(i))), w, cx)
-                    })),
-            );
+            modelos =
+                modelos.child(
+                    tipo(div(), t().tipo.caption)
+                        .id(("rg_modelo", i))
+                        .h(px(26.0))
+                        .px(px(10.0))
+                        .rounded_full()
+                        .flex()
+                        .items_center()
+                        .gap(px(5.0))
+                        .bg(v.ac_a(0.06 + 0.10 * h))
+                        .text_color(if h > 0.5 { v.ac() } else { v.fraco() })
+                        .cursor_pointer()
+                        .child(ico("sparkles", 12.0, v.ac()))
+                        .child(nome)
+                        .on_hover(ds.cx.ouvir(move |me, e: &bool, _, cx| {
+                            me.alvo(&chave, "snappy", if *e { 1.0 } else { 0.0 });
+                            cx.notify();
+                        }))
+                        .on_click(ds.cx.ouvir(move |me, _, w, cx| {
+                            me.executar(&l(AcaoLista::Regra(EdicaoRegra::Modelo(i))), w, cx)
+                        })),
+                );
         }
 
         let problema = erro_nas_regras(&regras);

@@ -49,7 +49,7 @@ use tokio::sync::broadcast;
 use tracing::{info, warn};
 
 pub use config::Config;
-pub use feedback::{anonimo, relato, trilha};
+pub use feedback::{achatar, anonimo, codigo, limpo, relato, trilha, vigia};
 
 // dependências ligadas desde a R0 (as camadas do plano, seção 6.4)
 use sync as _;
@@ -264,13 +264,32 @@ impl Motor {
         self.0.config.trava().clone()
     }
 
-    /// Muda a configuração e grava o arquivo.
+    /// Muda a configuração e grava o arquivo. O registro leva o que mudou, de quanto para quanto, e quem mudou.
+    #[track_caller]
     pub fn mudar_config(&self, f: impl FnOnce(&mut Config)) -> Res<()> {
+        let onde = std::panic::Location::caller();
         let mut c = self.0.config.trava();
         let mut nova = Config::clone(&c);
         f(&mut nova);
-        nova.gravar(&self.0.locais.config)?;
-        *c = Arc::new(nova);
+        if let Err(e) = nova.gravar(&self.0.locais.config) {
+            trilha::marcar("falhou", "config_nao_gravou");
+            tracing::error!(erro = %e, "a configuração não foi gravada");
+            return Err(e.into());
+        }
+        let (antes, depois) = (c.clone(), Arc::new(nova));
+        *c = depois.clone();
+        drop(c);
+        for (opcao, de, para) in achatar::diferencas(&achatar::achatar(&*antes), &achatar::achatar(&*depois)) {
+            trilha::passo(
+                "ajuste.mudou",
+                &[
+                    ("opcao", trilha::Valor::Limpo(opcao)),
+                    ("antes", trilha::Valor::Limpo(de)),
+                    ("depois", trilha::Valor::Limpo(para)),
+                    ("onde", trilha::onde(onde)),
+                ],
+            );
+        }
         Ok(())
     }
 
@@ -280,6 +299,16 @@ impl Motor {
     }
 
     pub(crate) fn avisar(&self, e: Event) {
+        if !matches!(e, Event::PlaybackPosition { .. }) {
+            let (nome, dados) = trilha::acao(&e);
+            trilha::evento(
+                "motor.evento",
+                &[
+                    ("qual", trilha::Valor::Limpo(nome)),
+                    ("dados", trilha::Valor::Limpo(dados)),
+                ],
+            );
+        }
         // sem ninguém ouvindo não é erro
         let _ = self.0.eventos.send(e);
     }
@@ -308,6 +337,9 @@ impl Motor {
         let c = self.config();
         let (mut linhas, pastas) =
             self.com_banco(|b| Ok((b.linhas_colecao_por(&c.biblioteca.albuns_por)?, b.pastas()?)))?;
+        if let Ok(ids) = self.com_banco(|b| b.catalogo_ids()) {
+            codigo::mapear(ids.iter().map(|(k, v)| (k.as_str(), v.as_str())));
+        }
         let falsos = self.conferencia_falsos();
         if !falsos.is_empty() {
             for l in &mut linhas {
@@ -325,8 +357,33 @@ impl Motor {
         Ok((col, duvidas))
     }
 
+    /// Todo acesso passa por aqui: um erro ou uma demora ficam no registro, com quem pediu.
+    #[track_caller]
     pub fn com_banco<T>(&self, f: impl FnOnce(&mut Banco) -> core_store::Res<T>) -> Res<T> {
-        Ok(f(&mut self.banco())?)
+        let onde = std::panic::Location::caller();
+        let t = std::time::Instant::now();
+        let mut b = self.banco();
+        let espera = t.elapsed();
+        let r = f(&mut b);
+        drop(b);
+        let ms = t.elapsed();
+        if ms.as_millis() >= 200 {
+            trilha::evento(
+                "banco.lento",
+                &[
+                    ("ms", ms.into()),
+                    ("espera_ms", espera.into()),
+                    ("onde", trilha::onde(onde)),
+                ],
+            );
+        }
+        if let Err(e) = &r {
+            trilha::aviso(
+                "banco.erro",
+                &[("erro", trilha::Valor::de_fora(e)), ("onde", trilha::onde(onde))],
+            );
+        }
+        Ok(r?)
     }
 
     fn opcoes(&self) -> Opcoes {

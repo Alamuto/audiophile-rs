@@ -4700,6 +4700,18 @@ t-1c969a74 = Titãs - Epitáfio
 # tr: našel jsem to japonské vydání, které jsi hledal
 t-07ce1c1e = našel jsem to japonské vydání, které jsi hledal
 
+# pt: palavra por palavra
+# tr: slovo po slovu
+t-8c5e106e = slovo po slovu
+
+# pt: sem tempos
+# tr: bez časování
+t-8851f3c0 = bez časování
+
+# pt: sincronizada
+# tr: synchronizováno
+t-36dd2766 = synchronizováno
+
 # pt: Sincronizada
 # tr: Synchronizovaný
 t-31adee86 = Synchronizovaný
@@ -9941,6 +9953,10 @@ t-4302a4a0 = Odeslat
 # tr: Odesílat anonymní data
 t-2a935cb9 = Odesílat anonymní data
 
+# pt: Faixas, álbuns e pessoas viram códigos, como faixa:a1b2c3. O mesmo código é sempre a mesma coisa, e não dá para voltar dele ao nome.
+# tr: Skladby, alba a lidé se mění na kódy, například faixa:a1b2c3. Stejný kód je vždy totéž a jméno se z něj zpětně zjistit nedá.
+t-4583e5ab = Skladby, alba a lidé se mění na kódy, například faixa:a1b2c3. Stejný kód je vždy totéž a jméno se z něj zpětně zjistit nedá.
+
 # pt: Foi isto que saiu do seu computador.
 # tr: Toto opustilo tvůj počítač.
 t-c7d86e67 = Toto opustilo tvůj počítač.
@@ -10005,6 +10021,10 @@ t-26134449 = Odesláno
 # tr: Co se odešle
 t-35086f9e = Co se odešle
 
+# pt: O que você faz no app, o que ele faz sozinho, os ajustes e o estado do aparelho, nos relatos e quando ele cair. Sem nomes de música, buscas ou senhas. Fica ligado até você desligar.
+# tr: Co v aplikaci děláte, co dělá sama, nastavení a stav zařízení, v hlášeních a při pádu. Bez názvů hudby, hledání a hesel. Zůstává zapnuté, dokud to nevypnete.
+t-b942f4ab = Co v aplikaci děláte, co dělá sama, nastavení a stav zařízení, v hlášeních a při pádu. Bez názvů hudby, hledání a hesel. Zůstává zapnuté, dokud to nevypnete.
+
 # pt: Opinião
 # tr: Názor
 t-e78a9b97 = Názor
@@ -10040,10 +10060,6 @@ t-d7a01a66 = Vyřešeno ve verzi { $v }
 # pt: Salvar em arquivo
 # tr: Uložit do souboru
 t-78f2733d = Uložit do souboru
-
-# pt: Seus últimos passos no app, nos relatos e quando ele cair. Fica ligado até você desligar.
-# tr: Vaše poslední kroky v aplikaci, v hlášeních a při pádu. Zůstane zapnuté, dokud ho nevypnete.
-t-753d4997 = Vaše poslední kroky v aplikaci, v hlášeních a při pádu. Zůstane zapnuté, dokud ho nevypnete.
 
 # pt: Sugerir uma ideia
 # tr: Navrhnout nápad
@@ -16728,18 +16744,6 @@ t-500b0e08 = Odebrat z fronty
 # pt: Tirar o bloco da fila
 # tr: Odebrat blok z fronty
 t-87570bdc = Odebrat blok z fronty
-
-# pt: palavra por palavra
-# tr: slovo po slovu
-t-8c5e106e = slovo po slovu
-
-# pt: sem tempos
-# tr: bez časování
-t-8851f3c0 = bez časování
-
-# pt: sincronizada
-# tr: synchronizováno
-t-36dd2766 = synchronizováno
 
 # pt: {a0} · {bits}{khz} kHz
 # tr: {a0} · {bits}{khz} kHz

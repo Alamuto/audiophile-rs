@@ -4700,6 +4700,18 @@ t-1c969a74 = Titãs - Epitáfio
 # tr: tìm thấy bản ép Nhật Bản mà bạn đang tìm
 t-07ce1c1e = tìm thấy bản ép Nhật Bản mà bạn đang tìm
 
+# pt: palavra por palavra
+# tr: từng từ
+t-8c5e106e = từng từ
+
+# pt: sem tempos
+# tr: không có thời gian
+t-8851f3c0 = không có thời gian
+
+# pt: sincronizada
+# tr: đã đồng bộ
+t-36dd2766 = đã đồng bộ
+
 # pt: Sincronizada
 # tr: Đồng bộ
 t-31adee86 = Đồng bộ
@@ -9941,6 +9953,10 @@ t-4302a4a0 = Gửi
 # tr: Gửi dữ liệu ẩn danh
 t-2a935cb9 = Gửi dữ liệu ẩn danh
 
+# pt: Faixas, álbuns e pessoas viram códigos, como faixa:a1b2c3. O mesmo código é sempre a mesma coisa, e não dá para voltar dele ao nome.
+# tr: Bài hát, album và người trở thành mã, như faixa:a1b2c3. Cùng một mã luôn là cùng một thứ, và không thể suy ngược từ mã ra tên.
+t-4583e5ab = Bài hát, album và người trở thành mã, như faixa:a1b2c3. Cùng một mã luôn là cùng một thứ, và không thể suy ngược từ mã ra tên.
+
 # pt: Foi isto que saiu do seu computador.
 # tr: Đây là những gì đã rời khỏi máy tính của bạn.
 t-c7d86e67 = Đây là những gì đã rời khỏi máy tính của bạn.
@@ -10005,6 +10021,10 @@ t-26134449 = Đã gửi
 # tr: Nội dung sẽ được gửi
 t-35086f9e = Nội dung sẽ được gửi
 
+# pt: O que você faz no app, o que ele faz sozinho, os ajustes e o estado do aparelho, nos relatos e quando ele cair. Sem nomes de música, buscas ou senhas. Fica ligado até você desligar.
+# tr: Những gì bạn làm trong ứng dụng, những gì ứng dụng tự làm, cài đặt và trạng thái thiết bị, trong các báo cáo và khi ứng dụng bị sập. Không có tên nhạc, nội dung tìm kiếm hay mật khẩu. Luôn bật cho đến khi bạn tắt.
+t-b942f4ab = Những gì bạn làm trong ứng dụng, những gì ứng dụng tự làm, cài đặt và trạng thái thiết bị, trong các báo cáo và khi ứng dụng bị sập. Không có tên nhạc, nội dung tìm kiếm hay mật khẩu. Luôn bật cho đến khi bạn tắt.
+
 # pt: Opinião
 # tr: Ý kiến
 t-e78a9b97 = Ý kiến
@@ -10040,10 +10060,6 @@ t-d7a01a66 = Đã sửa trong phiên bản { $v }
 # pt: Salvar em arquivo
 # tr: Lưu thành tệp
 t-78f2733d = Lưu thành tệp
-
-# pt: Seus últimos passos no app, nos relatos e quando ele cair. Fica ligado até você desligar.
-# tr: Các bước gần nhất của bạn trong ứng dụng, trong báo cáo và khi ứng dụng bị đóng. Giữ bật cho đến khi bạn tắt.
-t-753d4997 = Các bước gần nhất của bạn trong ứng dụng, trong báo cáo và khi ứng dụng bị đóng. Giữ bật cho đến khi bạn tắt.
 
 # pt: Sugerir uma ideia
 # tr: Gợi ý một ý tưởng
@@ -16728,18 +16744,6 @@ t-500b0e08 = Bỏ khỏi hàng đợi
 # pt: Tirar o bloco da fila
 # tr: Bỏ khối khỏi hàng đợi
 t-87570bdc = Bỏ khối khỏi hàng đợi
-
-# pt: palavra por palavra
-# tr: từng từ
-t-8c5e106e = từng từ
-
-# pt: sem tempos
-# tr: không có thời gian
-t-8851f3c0 = không có thời gian
-
-# pt: sincronizada
-# tr: đã đồng bộ
-t-36dd2766 = đã đồng bộ
 
 # pt: {a0} · {bits}{khz} kHz
 # tr: {a0} · {bits}{khz} kHz

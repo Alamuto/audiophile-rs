@@ -4700,6 +4700,18 @@ t-1c969a74 = Titãs - Epitáfio
 # tr: aradığınız o Japon baskısını buldum
 t-07ce1c1e = aradığınız o Japon baskısını buldum
 
+# pt: palavra por palavra
+# tr: kelime kelime
+t-8c5e106e = kelime kelime
+
+# pt: sem tempos
+# tr: zamanlama yok
+t-8851f3c0 = zamanlama yok
+
+# pt: sincronizada
+# tr: eşitlendi
+t-36dd2766 = eşitlendi
+
 # pt: Sincronizada
 # tr: Eşzamanlı
 t-31adee86 = Eşzamanlı
@@ -9941,6 +9953,10 @@ t-4302a4a0 = Gönder
 # tr: Anonim verileri gönder
 t-2a935cb9 = Anonim verileri gönder
 
+# pt: Faixas, álbuns e pessoas viram códigos, como faixa:a1b2c3. O mesmo código é sempre a mesma coisa, e não dá para voltar dele ao nome.
+# tr: Parçalar, albümler ve kişiler faixa:a1b2c3 gibi kodlara dönüşür. Aynı kod her zaman aynı şeydir ve koddan ada geri dönülemez.
+t-4583e5ab = Parçalar, albümler ve kişiler faixa:a1b2c3 gibi kodlara dönüşür. Aynı kod her zaman aynı şeydir ve koddan ada geri dönülemez.
+
 # pt: Foi isto que saiu do seu computador.
 # tr: Bilgisayarından çıkan şey budur.
 t-c7d86e67 = Bilgisayarından çıkan şey budur.
@@ -10005,6 +10021,10 @@ t-26134449 = Gönderilen
 # tr: Gönderilecek olanlar
 t-35086f9e = Gönderilecek olanlar
 
+# pt: O que você faz no app, o que ele faz sozinho, os ajustes e o estado do aparelho, nos relatos e quando ele cair. Sem nomes de música, buscas ou senhas. Fica ligado até você desligar.
+# tr: Uygulamada yaptıkların, uygulamanın kendi yaptıkları, ayarlar ve cihazın durumu; bildirimlerde ve uygulama çöktüğünde. Müzik adları, aramalar ve parolalar olmadan. Sen kapatana kadar açık kalır.
+t-b942f4ab = Uygulamada yaptıkların, uygulamanın kendi yaptıkları, ayarlar ve cihazın durumu; bildirimlerde ve uygulama çöktüğünde. Müzik adları, aramalar ve parolalar olmadan. Sen kapatana kadar açık kalır.
+
 # pt: Opinião
 # tr: Görüş
 t-e78a9b97 = Görüş
@@ -10040,10 +10060,6 @@ t-d7a01a66 = { $v } sürümünde çözüldü
 # pt: Salvar em arquivo
 # tr: Dosyaya kaydet
 t-78f2733d = Dosyaya kaydet
-
-# pt: Seus últimos passos no app, nos relatos e quando ele cair. Fica ligado até você desligar.
-# tr: Uygulamadaki son adımların, raporlar ve kapandığı zaman. Sen kapatana kadar açık kalır.
-t-753d4997 = Uygulamadaki son adımların, raporlar ve kapandığı zaman. Sen kapatana kadar açık kalır.
 
 # pt: Sugerir uma ideia
 # tr: Bir fikir öner
@@ -16728,18 +16744,6 @@ t-500b0e08 = Sıradan çıkar
 # pt: Tirar o bloco da fila
 # tr: Bloğu sıradan çıkar
 t-87570bdc = Bloğu sıradan çıkar
-
-# pt: palavra por palavra
-# tr: kelime kelime
-t-8c5e106e = kelime kelime
-
-# pt: sem tempos
-# tr: zamanlama yok
-t-8851f3c0 = zamanlama yok
-
-# pt: sincronizada
-# tr: eşitlendi
-t-36dd2766 = eşitlendi
 
 # pt: {a0} · {bits}{khz} kHz
 # tr: {a0} · {bits}{khz} kHz

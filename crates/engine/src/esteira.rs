@@ -537,7 +537,7 @@ impl Motor {
         }));
         let controle = e.controle();
         let (tx, rx) = std::sync::mpsc::channel();
-        std::thread::Builder::new().name("esteira".into()).spawn({
+        feedback::trilha::em_fundo("esteira", {
             let motor = self.clone();
             move || {
                 rodar(e, rx, motor.clone());

@@ -2,6 +2,7 @@
 //! suas reproduções. As da coleção tocam; as que faltam aparecem como "Não baixada", com "Baixar" (que pede
 //! à esteira, depois de confirmar) e "Baixar todas as que faltam", com progresso e "Cancelar".
 
+use crate::registro_ui::Ouvir as _;
 use std::rc::Rc;
 
 use crate::render::*;
@@ -248,18 +249,18 @@ impl Casca {
                     .text_color(v.tenue())
                     .child(direita),
             )
-            .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
+            .on_hover(ds.cx.ouvir(move |me, e: &bool, _, cx| {
                 me.alvo(&chave, "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();
             }))
             .on_mouse_down(
                 MouseButton::Right,
-                ds.cx.listener(move |me, e: &MouseDownEvent, _, cx| {
+                ds.cx.ouvir(move |me, e: &MouseDownEvent, _, cx| {
                     me.menu_da_faixa(fi, Vec::new(), f32::from(e.position.x), f32::from(e.position.y));
                     cx.notify();
                 }),
             )
-            .on_click(ds.cx.listener(move |me, _, w, cx| {
+            .on_click(ds.cx.ouvir(move |me, _, w, cx| {
                 me.executar(
                     &Acao::TocarIds {
                         ids: ids.to_vec(),
@@ -320,11 +321,11 @@ impl Casca {
                 .child(ico("download", 14.0, v.texto()))
                 .child(tipo(div(), t().tipo.callout).child(rotulo))
                 .botao_a11y(trf!("Baixar “{titulo}”", titulo = titulo.clone()))
-                .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
+                .on_hover(ds.cx.ouvir(move |me, e: &bool, _, cx| {
                     me.alvo(&format!("h_popb{pos}"), "snappy", if *e { 1.0 } else { 0.0 });
                     cx.notify();
                 }))
-                .on_click(ds.cx.listener(move |me, _, w, cx| {
+                .on_click(ds.cx.ouvir(move |me, _, w, cx| {
                     cx.stop_propagation();
                     me.executar(
                         &Acao::Pagina(AcaoPagina::BaixarPopular {
@@ -385,7 +386,7 @@ impl Casca {
                     ),
             )
             .child(botao)
-            .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
+            .on_hover(ds.cx.ouvir(move |me, e: &bool, _, cx| {
                 me.alvo(&chave, "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();
             }))

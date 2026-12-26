@@ -4,6 +4,7 @@
 
 pub(crate) mod desenho;
 
+use crate::registro_ui::{Ouvir as _, Rodar as _};
 use std::collections::HashSet;
 use std::path::PathBuf;
 use std::rc::Rc;
@@ -83,11 +84,16 @@ pub struct ProcurarUi {
 impl ProcurarUi {
     pub fn novo(window: &mut Window, cx: &mut Context<Casca>) -> Self {
         let campo = cx.new(|cx| InputState::new(window, cx).placeholder(tr!("Nome ou link")));
-        let _assinatura = cx.subscribe(&campo, |me: &mut Casca, _, ev: &InputEvent, cx| {
-            if matches!(ev, InputEvent::PressEnter { .. }) {
-                me.executar_procurar(&AcaoProcurar::Ir, cx);
-            }
-        });
+        let _assinatura = cx.escuta_texto(
+            "nome_ou_link",
+            &campo,
+            window,
+            |me: &mut Casca, _, ev: &InputEvent, window, cx| {
+                if matches!(ev, InputEvent::PressEnter { .. }) {
+                    me.executar(&crate::app::Acao::Procurar(AcaoProcurar::Ir), window, cx);
+                }
+            },
+        );
         Self {
             aba: Tipo::Baixar,
             campo,
@@ -210,7 +216,7 @@ impl Casca {
         let casa = self.motor.plugins();
         let k = Arc::new(AtomicBool::new(false));
         self.procurar.trabalhando = Some(k.clone());
-        cx.spawn(async move |this, cx| {
+        cx.tarefa(async move |this, cx| {
             cx.background_executor().timer(espera).await;
             if k.load(Ordering::Relaxed) {
                 return;
@@ -218,7 +224,7 @@ impl Casca {
             let k2 = k.clone();
             let r =
                 cx.background_executor()
-                    .spawn(async move {
+                    .rodar(async move {
                         match tarefa {
                         Tarefa::Musicas(q) => casa.procurar(&q, &k2).map(Resposta::Musicas),
                         Tarefa::Letras(c) => {

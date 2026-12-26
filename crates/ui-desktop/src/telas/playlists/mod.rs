@@ -7,6 +7,7 @@
 pub(crate) mod desenho;
 
 use crate::dialogos::Recado;
+use crate::registro_ui::{Ouvir as _, Rodar as _};
 use std::collections::{HashMap, HashSet};
 use std::path::PathBuf;
 use std::rc::Rc;
@@ -192,12 +193,17 @@ impl PlaylistsUi {
     pub fn novo(window: &mut Window, cx: &mut Context<Casca>) -> Self {
         let nome_lista = cx.new(|cx| InputState::new(window, cx).placeholder(tr!("Nome")));
         // R7.10: Enter no campo de nova playlist dentro do menu cria na hora
-        let assinatura_nome = cx.subscribe_in(
+        let assinatura_nome = cx.escuta_texto(
+            "nome_da_playlist",
             &nome_lista,
             window,
             |this: &mut Casca, _, ev: &InputEvent, window, cx| {
                 if matches!(ev, InputEvent::PressEnter { .. }) && this.listas.nova_no_menu {
-                    this.executar_lista(&crate::telas::playlists::AcaoLista::CriarNoMenu, window, cx);
+                    this.executar(
+                        &crate::app::Acao::Lista(crate::telas::playlists::AcaoLista::CriarNoMenu),
+                        window,
+                        cx,
+                    );
                     cx.notify();
                 }
             },
@@ -595,7 +601,7 @@ impl Casca {
             s.set_value(v, window, cx);
             s
         });
-        let sub = cx.subscribe_in(&e, window, |_: &mut Self, _, ev: &InputEvent, _, cx| {
+        let sub = cx.escuta_texto("regra", &e, window, |_: &mut Self, _, ev: &InputEvent, _, cx| {
             if matches!(ev, InputEvent::Change) {
                 cx.notify();
             }
@@ -733,7 +739,11 @@ impl Casca {
                 self.fazer_confirmado(&acao);
             }
             Some(Dialogo::Editar) => self.editor_salvar(window, cx),
-            Some(Dialogo::Imagens) => self.executar_imagens(&crate::telas::imagens::AcaoImagens::Usar, cx),
+            Some(Dialogo::Imagens) => self.executar(
+                &crate::app::Acao::Imagens(crate::telas::imagens::AcaoImagens::Usar),
+                window,
+                cx,
+            ),
             Some(Dialogo::PlanoDownloads) => self.downloads_confirmar_plano(window, cx),
             Some(Dialogo::Nomes) => self.nomes_confirmar(window, cx),
             Some(Dialogo::Fazer { acao, .. }) => {
@@ -793,9 +803,11 @@ impl Casca {
                     self.tocar_som(Som::Chegou);
                 }
             }
-            Some(Dialogo::Escolha(_)) => {
-                self.executar_aparelhos(&crate::telas::aparelhos::AcaoAparelhos::EscSalvar, window, cx)
-            }
+            Some(Dialogo::Escolha(_)) => self.executar(
+                &crate::app::Acao::Aparelhos(crate::telas::aparelhos::AcaoAparelhos::EscSalvar),
+                window,
+                cx,
+            ),
             Some(_) => self.confirmar_servico(window, cx),
             None => {}
         }
@@ -1350,7 +1362,7 @@ impl Casca {
                 (Some(i), _) => (i + 1).min(ordem.len() - 1),
             };
             if Some(j) != i {
-                self.executar_lista(&AcaoLista::Selecionar(ordem[j]), window, cx);
+                self.executar(&crate::app::Acao::Lista(AcaoLista::Selecionar(ordem[j])), window, cx);
                 self.cursor.remove(&Tela::Playlists);
             }
             return true;
@@ -1362,11 +1374,11 @@ impl Casca {
         let c = self.cursor.get(&Tela::Playlists).copied().unwrap_or(0).min(n - 1);
         match tecla {
             "enter" if self.cursor_visivel => {
-                self.executar_lista(
-                    &AcaoLista::Tocar {
+                self.executar(
+                    &crate::app::Acao::Lista(AcaoLista::Tocar {
                         aleatorio: false,
                         inicio: c,
-                    },
+                    }),
                     window,
                     cx,
                 );
@@ -1375,7 +1387,11 @@ impl Casca {
             "delete" if self.cursor_visivel => {
                 let guardada = self.listas.selecionada().is_some_and(|p| p.regras.trim().is_empty());
                 if guardada {
-                    self.executar_lista(&AcaoLista::RemoverPosicoes(vec![c]), window, cx);
+                    self.executar(
+                        &crate::app::Acao::Lista(AcaoLista::RemoverPosicoes(vec![c])),
+                        window,
+                        cx,
+                    );
                     let n = self.listas.itens.len();
                     if n > 0 {
                         self.cursor.insert(Tela::Playlists, c.min(n - 1));
@@ -1524,10 +1540,10 @@ impl Casca {
         }
         self.listas.procurando = Some(id);
         let motor = self.motor.clone();
-        cx.spawn(async move |this, cx| {
+        cx.tarefa(async move |this, cx| {
             let r = cx
                 .background_executor()
-                .spawn(async move { motor.substitutas(id, so.as_deref()) })
+                .rodar(async move { motor.substitutas(id, so.as_deref()) })
                 .await;
             let _ = this.update(cx, |me, cx| {
                 me.listas.procurando = None;
@@ -1601,10 +1617,10 @@ impl Casca {
         self.depois_de_mudar_faixas();
         self.tocar_som(Som::Enviado);
         let motor = self.motor.clone();
-        cx.spawn(async move |this, cx| {
+        cx.tarefa(async move |this, cx| {
             let r = cx
                 .background_executor()
-                .spawn(async move { motor.avaliar(&caminhos, n) })
+                .rodar(async move { motor.avaliar(&caminhos, n) })
                 .await;
             let _ = this.update(cx, |me, cx| {
                 match r {
@@ -1674,7 +1690,7 @@ impl Casca {
         let sugestao = nome_de_arquivo(&p.nome, formato).to_string_lossy().to_string();
         let rx = cx.prompt_for_new_path(&pasta_de_musica(), Some(&sugestao));
         let motor = self.motor.clone();
-        cx.spawn(async move |this, cx| {
+        cx.tarefa(async move |this, cx| {
             let Ok(Ok(Some(mut destino))) = rx.await else { return };
             if Formato::do_caminho(&destino).is_none() {
                 destino.set_extension(formato.extensao());
@@ -1717,11 +1733,11 @@ impl Casca {
         });
         let motor = self.motor.clone();
         let pasta = self.pasta_da_selecao();
-        cx.spawn(async move |this, cx| {
+        cx.tarefa(async move |this, cx| {
             let Ok(Ok(Some(arquivos))) = rx.await else { return };
             let r = cx
                 .background_executor()
-                .spawn(async move {
+                .rodar(async move {
                     arquivos
                         .iter()
                         .map(|a| (a.clone(), motor.importar_playlist(a, &c, pasta)))
@@ -1800,7 +1816,7 @@ impl Casca {
     fn exportar_avaliacoes(&mut self, cx: &mut Context<Self>) {
         let rx = cx.prompt_for_new_path(&pasta_de_musica(), Some("avaliacoes-audiophile.json"));
         let motor = self.motor.clone();
-        cx.spawn(async move |this, cx| {
+        cx.tarefa(async move |this, cx| {
             let Ok(Ok(Some(destino))) = rx.await else { return };
             let r = motor.exportar_avaliacoes(&destino);
             let _ = this.update(cx, |me, cx| {
@@ -1822,7 +1838,7 @@ impl Casca {
             prompt: Some(tr!("Restaurar").into()),
         });
         let motor = self.motor.clone();
-        cx.spawn(async move |this, cx| {
+        cx.tarefa(async move |this, cx| {
             let Ok(Ok(Some(arqs))) = rx.await else { return };
             let Some(origem) = arqs.into_iter().next() else { return };
             let r = motor.importar_avaliacoes(&origem);
@@ -1877,10 +1893,10 @@ impl Casca {
         };
         let caminho = r.caminho.clone();
         let motor = self.motor.clone();
-        let gravar = cx.background_executor().spawn(async move {
+        let gravar = cx.background_executor().rodar(async move {
             let _ = motor.registrar_ouvida(&r);
         });
-        cx.spawn(async move |this, cx| {
+        cx.tarefa(async move |this, cx| {
             gravar.await;
             let _ = this.update(cx, |me, cx| {
                 me.estatisticas_mudaram();
@@ -1908,7 +1924,7 @@ impl Casca {
             o.contada = true;
             let motor = self.motor.clone();
             let c = o.caminho.clone();
-            std::thread::spawn(move || {
+            let _ = engine::trilha::em_fundo("registrar-pulo", move || {
                 let _ = motor.registrar_pulo(&c);
             });
         }

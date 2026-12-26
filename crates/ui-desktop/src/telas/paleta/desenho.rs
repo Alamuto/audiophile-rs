@@ -1,5 +1,6 @@
 //! O desenho da paleta de comandos.
 
+use crate::registro_ui::Ouvir as _;
 use crate::render::*;
 
 impl Casca {
@@ -82,14 +83,14 @@ impl Casca {
                             ),
                     )
                     .children(it.atalho.map(|a| Self::kbd(a, v)))
-                    .on_mouse_move(ds.cx.listener(move |me, _: &MouseMoveEvent, _, cx| {
+                    .on_mouse_move(ds.cx.ouvir(move |me, _: &MouseMoveEvent, _, cx| {
                         if me.paleta.sel != i {
                             me.paleta.sel = i;
                             me.alvo("paleta_sel", "snappy", i as f32);
                             cx.notify();
                         }
                     }))
-                    .on_click(ds.cx.listener(move |me, _, w, cx| {
+                    .on_click(ds.cx.ouvir(move |me, _, w, cx| {
                         me.paleta.sel = i;
                         me.confirmar_paleta(w, cx);
                     }))
@@ -137,15 +138,15 @@ impl Casca {
         }
         let painel = div()
             .key_context("Paleta")
-            .on_action(ds.cx.listener(|me, _: &PaletaAcima, _, cx| {
+            .on_action(ds.cx.ouvir(|me, _: &PaletaAcima, _, cx| {
                 me.mover_sel(-1);
                 cx.notify();
             }))
-            .on_action(ds.cx.listener(|me, _: &PaletaAbaixo, _, cx| {
+            .on_action(ds.cx.ouvir(|me, _: &PaletaAbaixo, _, cx| {
                 me.mover_sel(1);
                 cx.notify();
             }))
-            .on_action(ds.cx.listener(|me, _: &PaletaFechar, w, cx| {
+            .on_action(ds.cx.ouvir(|me, _: &PaletaFechar, w, cx| {
                 me.fechar_paleta_com(w, cx);
                 cx.notify();
             }))
@@ -230,7 +231,7 @@ impl Casca {
                         .left_0()
                         .size_full()
                         .bg(hsla(com_alfa(v.p.scrim, pvc)))
-                        .on_click(ds.cx.listener(|me, _, w, cx| {
+                        .on_click(ds.cx.ouvir(|me, _, w, cx| {
                             me.fechar_paleta_com(w, cx);
                             cx.notify();
                         })),

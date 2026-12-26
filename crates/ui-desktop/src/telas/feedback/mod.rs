@@ -3,6 +3,7 @@
 
 pub(crate) mod desenho;
 
+use crate::registro_ui::{Ouvir as _, Rodar as _};
 use std::time::Duration;
 
 use engine::relato::{Andamento, Correio, ErroRelato, EstadoFeedback, Gravidade, Rascunho, Relato, Tipo};
@@ -171,14 +172,14 @@ impl Casca {
         if !self.feedback.ligado {
             return;
         }
-        cx.spawn(async move |this, cx| {
+        cx.tarefa(async move |this, cx| {
             loop {
                 let Ok(correio) = this.update(cx, |me, _| me.motor.correio()) else {
                     return;
                 };
                 let e = cx
                     .background_executor()
-                    .spawn(async move {
+                    .rodar(async move {
                         let _ = correio.entregar();
                         correio.atualizar();
                         correio.estado()
@@ -251,6 +252,45 @@ impl Casca {
         .to_vec()
     }
 
+    /// O estado da interface por inteiro, para o começo do registro.
+    fn detalhe_do_relato(&self) -> Vec<(String, String)> {
+        let i = &self.inst;
+        let mut v = vec![
+            (
+                "tela".to_owned(),
+                format!(
+                    "{} (antes: {})",
+                    self.tela.chave(),
+                    self.tela_anterior.map_or("-", Tela::chave)
+                ),
+            ),
+            (
+                "som".to_owned(),
+                format!(
+                    "{:?}, volume {:.0}, mudo {}, repetir {:?}, aleatório {}, crossfade {:.1} s, falhas {}",
+                    i.estado,
+                    i.volume * 100.0,
+                    i.mudo,
+                    i.repetir,
+                    i.aleatorio,
+                    i.crossfade_s,
+                    i.falhas
+                ),
+            ),
+            ("saída de som".to_owned(), engine::trilha::acao(&i.saida).1),
+            ("equalizador".to_owned(), format!("{:?}", i.equalizador)),
+            ("fila".to_owned(), self.tocando.fila_len.to_string()),
+            ("abas".to_owned(), self.abas.abertas().count().to_string()),
+            (
+                "coleção montada em (ms)".to_owned(),
+                self.colecao_ms.map_or("-".into(), |m| format!("{m:.0}")),
+            ),
+            ("coleção relendo".to_owned(), self.carregando.to_string()),
+        ];
+        v.extend(crate::registro_ui::janela_agora());
+        v
+    }
+
     fn rascunho(&self, cx: &Context<Self>) -> Rascunho {
         let f = &self.feedback;
         Rascunho {
@@ -268,6 +308,8 @@ impl Casca {
             com_musicas: f.com_musicas,
             registro: None,
             retrato: self.retrato(),
+            detalhe: self.detalhe_do_relato(),
+            legenda: Vec::new(),
             sistema: String::new(),
         }
     }
@@ -285,6 +327,8 @@ impl Casca {
             registro: self.feedback.queda.clone(),
             // o retrato é o de agora, não o da queda: só o que não muda de uma sessão para a outra
             retrato: Vec::new(),
+            detalhe: Vec::new(),
+            legenda: Vec::new(),
             sistema: String::new(),
         }
     }
@@ -296,10 +340,10 @@ impl Casca {
         }
         self.feedback.ocupado = true;
         let motor = self.motor.clone();
-        cx.spawn_in(window, async move |this, cx| {
+        cx.tarefa_em(window, async move |this, cx| {
             let r = cx
                 .background_executor()
-                .spawn(async move { motor.montar_relato(r) })
+                .rodar(async move { motor.montar_relato(r) })
                 .await;
             let _ = this.update_in(cx, |me, window, cx| {
                 me.feedback.ocupado = false;
@@ -340,11 +384,11 @@ impl Casca {
     fn guardar_e_entregar(&mut self, r: Relato, cx: &mut Context<Self>) {
         self.feedback.ocupado = true;
         let correio = self.motor.correio();
-        cx.spawn(async move |this, cx| {
+        cx.tarefa(async move |this, cx| {
             let id = r.id.clone();
             let (r, e) = cx
                 .background_executor()
-                .spawn(async move {
+                .rodar(async move {
                     let g = correio.guardar(&r);
                     if g.is_ok() {
                         let _ = correio.entregar();
@@ -391,10 +435,10 @@ impl Casca {
         let r = self.rascunho_queda();
         self.feedback.queda = None;
         let motor = self.motor.clone();
-        cx.spawn(async move |this, cx| {
+        cx.tarefa(async move |this, cx| {
             let r = cx
                 .background_executor()
-                .spawn(async move { motor.montar_relato(r) })
+                .rodar(async move { motor.montar_relato(r) })
                 .await;
             let _ = this.update(cx, |me, cx| {
                 match r {
@@ -421,7 +465,7 @@ impl Casca {
         let nome = format!("audiophile-relato-{}.txt", &p.relato.id[..8]);
         let pasta = dirs_documentos();
         let rx = cx.prompt_for_new_path(&pasta, Some(&nome));
-        cx.spawn(async move |this, cx| {
+        cx.tarefa(async move |this, cx| {
             let Ok(Ok(Some(p))) = rx.await else { return };
             let r = std::fs::write(&p, texto);
             let _ = this.update(cx, |me, cx| {

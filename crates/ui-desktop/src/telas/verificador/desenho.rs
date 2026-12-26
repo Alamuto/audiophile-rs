@@ -1,6 +1,7 @@
 //! A tela Verificador: a coleção conferida, ou os arquivos que a pessoa soltar, com o espectro inteiro e o que
 //! fazer com quem não passou.
 
+use crate::registro_ui::Ouvir as _;
 use core_pipeline::espectrograma::Espectrograma;
 
 use crate::render::*;
@@ -106,7 +107,7 @@ impl Casca {
                 .track_scroll(&self.verificador.rolagem)
                 .child(corpo)
                 .drag_over::<gpui_kit::ExternalPaths>(move |d, _, _, _| d.bg(hsla(com_alfa(acento, 0.05))))
-                .on_drop(ds.cx.listener(|me, p: &gpui_kit::ExternalPaths, w, cx| {
+                .on_drop(ds.cx.ouvir(|me, p: &gpui_kit::ExternalPaths, w, cx| {
                     me.executar(&a(AcaoVerificador::Abrir(p.paths().to_vec())), w, cx);
                 })),
         )
@@ -735,13 +736,13 @@ impl Casca {
                     .text_color(if marcada { v.ac() } else { v.fraco() })
                     .cursor_pointer()
                     .child(format!("{rotulo} · {}", i18n::milhar(n as u64)))
-                    .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
+                    .on_hover(ds.cx.ouvir(move |me, e: &bool, _, cx| {
                         me.alvo(&chave, "snappy", if *e { 1.0 } else { 0.0 });
                         cx.notify();
                     }))
                     .on_click(
                         ds.cx
-                            .listener(move |me, _, w, cx| me.executar(&a(AcaoVerificador::Filtrar(f)), w, cx)),
+                            .ouvir(move |me, _, w, cx| me.executar(&a(AcaoVerificador::Filtrar(f)), w, cx)),
                     ),
             );
         }
@@ -881,6 +882,7 @@ impl Casca {
                 ds,
                 a(AcaoVerificador::Tirar(i)),
             )
+            // registro-direto: só não deixa o clique passar para o que está embaixo
             .on_mouse_down(MouseButton::Left, |_, _, cx| cx.stop_propagation())
         });
         let caixa = self
@@ -892,6 +894,7 @@ impl Casca {
                 ds,
                 a(AcaoVerificador::Marcar(item.caminho.clone())),
             )
+            // registro-direto: só não deixa o clique passar para o que está embaixo
             .on_mouse_down(MouseButton::Left, |_, _, cx| cx.stop_propagation());
         div()
             .id(("verif_linha", i))
@@ -936,13 +939,13 @@ impl Casca {
                     .child(texto),
             )
             .children(tirar)
-            .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
+            .on_hover(ds.cx.ouvir(move |me, e: &bool, _, cx| {
                 me.alvo(&hk, "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();
             }))
             .on_click(
                 ds.cx
-                    .listener(move |me, _, w, cx| me.executar(&a(AcaoVerificador::Ver(i)), w, cx)),
+                    .ouvir(move |me, _, w, cx| me.executar(&a(AcaoVerificador::Ver(i)), w, cx)),
             )
     }
 }

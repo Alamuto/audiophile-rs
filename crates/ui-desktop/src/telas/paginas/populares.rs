@@ -2,6 +2,7 @@
 //! juntas com as suas reproduções. As que estão na coleção tocam; as que faltam podem ser pedidas à esteira
 //! (o mesmo caminho do "Pedir": plugins primeiro, depois o Soulseek, com as regras de qualidade e de destino).
 
+use crate::registro_ui::{Ouvir as _, Rodar as _};
 use std::cmp::Reverse;
 use std::collections::{HashMap, HashSet, VecDeque};
 use std::rc::Rc;
@@ -140,10 +141,10 @@ impl Casca {
         if self.paginas.populares.buscando.insert(chave.clone()) {
             let motor = self.motor.clone();
             let nome = nome.to_owned();
-            cx.spawn(async move |this, cx| {
+            cx.tarefa(async move |this, cx| {
                 let r = cx
                     .background_executor()
-                    .spawn(async move { motor.populares_do_artista(&nome) })
+                    .rodar(async move { motor.populares_do_artista(&nome) })
                     .await;
                 let _ = this.update(cx, |me, cx| {
                     me.paginas.populares.buscando.remove(&chave);
@@ -180,7 +181,7 @@ impl Casca {
             fila: pedidos.into(),
             feitas: 0,
         });
-        cx.spawn(async move |this, cx| {
+        cx.tarefa(async move |this, cx| {
             loop {
                 let seguir = this
                     .update(cx, |me, cx| {

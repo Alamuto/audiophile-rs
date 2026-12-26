@@ -5,6 +5,7 @@ pub(crate) mod desenho;
 use crate::app::Acao;
 use crate::app::Casca;
 use crate::app::Tela;
+use crate::registro_ui::Ouvir as _;
 use crate::render::ModoTema;
 use crate::sessao::Sessao;
 use crate::sons::Som;
@@ -33,12 +34,17 @@ pub struct PaletaUi {
 impl PaletaUi {
     pub fn novo(sessao: &Sessao, window: &mut Window, cx: &mut Context<Casca>) -> Self {
         let paleta = cx.new(|cx| InputState::new(window, cx).placeholder(tr!("Buscar ações, telas e faixas…")));
-        let assinatura = cx.subscribe_in(&paleta, window, |this: &mut Casca, _, ev: &InputEvent, _, cx| {
-            if matches!(ev, InputEvent::Change) {
-                this.atualizar_paleta(cx);
-                cx.notify();
-            }
-        });
+        let assinatura = cx.escuta_texto(
+            "paleta",
+            &paleta,
+            window,
+            |this: &mut Casca, _, ev: &InputEvent, _, cx| {
+                if matches!(ev, InputEvent::Change) {
+                    this.atualizar_paleta(cx);
+                    cx.notify();
+                }
+            },
+        );
         Self {
             aberta: false,
             campo: paleta,

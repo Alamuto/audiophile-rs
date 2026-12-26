@@ -5,6 +5,7 @@
 pub(crate) mod conferir;
 pub(crate) mod desenho;
 
+use crate::registro_ui::{Ouvir as _, Rodar as _};
 use std::collections::HashSet;
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
@@ -336,7 +337,7 @@ impl Casca {
                     multiple: true,
                     prompt: Some(tr!("Abrir").into()),
                 });
-                cx.spawn(async move |this, cx| {
+                cx.tarefa(async move |this, cx| {
                     let r = rx.await;
                     let _ = this.update(cx, |me, cx| {
                         me.escolhendo = false;
@@ -526,8 +527,8 @@ impl Casca {
     /// Põe os arquivos na lista (sem repetir), abre o primeiro novo e começa a conferir.
     fn verificador_por(&mut self, entradas: Vec<PathBuf>, cx: &mut Context<Self>) {
         self.verificador.procurando += 1;
-        cx.spawn(async move |this, cx| {
-            let v = cx.background_executor().spawn(async move { expandir(&entradas) }).await;
+        cx.tarefa(async move |this, cx| {
+            let v = cx.background_executor().rodar(async move { expandir(&entradas) }).await;
             let _ = this.update(cx, |me, cx| {
                 me.verificador.procurando -= 1;
                 let Some(primeiro) = v.first().cloned() else {
@@ -584,11 +585,11 @@ impl Casca {
         if ler_inteiro {
             self.verificador_ler_inteiro(caminho.clone(), cancelar.clone(), cx);
         }
-        cx.spawn(async move |this, cx| {
+        cx.tarefa(async move |this, cx| {
             let (c2, k2) = (caminho.clone(), cancelar.clone());
             let r = cx
                 .background_executor()
-                .spawn(async move { espectrograma::desenhar(&c2, COLUNAS, &k2) })
+                .rodar(async move { espectrograma::desenhar(&c2, COLUNAS, &k2) })
                 .await;
             let _ = this.update(cx, |me, cx| {
                 if cancelar.load(Ordering::Relaxed) {
@@ -625,10 +626,10 @@ impl Casca {
     /// Decodifica o arquivo aberto até o fim, para dizer se está danificado.
     fn verificador_ler_inteiro(&mut self, p: PathBuf, parar: Arc<AtomicBool>, cx: &mut Context<Self>) {
         let motor = self.motor.clone();
-        cx.spawn(async move |this, cx| {
+        cx.tarefa(async move |this, cx| {
             let r = cx
                 .background_executor()
-                .spawn(async move { motor.conferir_arquivo(&p, true, &parar) })
+                .rodar(async move { motor.conferir_arquivo(&p, true, &parar) })
                 .await;
             let _ = this.update(cx, |me, cx| {
                 if let Some(r) = r {
@@ -761,9 +762,9 @@ impl Casca {
         }
         self.verificador.recontar = false;
         let motor = self.motor.clone();
-        cx.spawn(async move |this, cx| {
+        cx.tarefa(async move |this, cx| {
             cx.background_executor()
-                .spawn(async move { drop(motor.conferencia_contar()) })
+                .rodar(async move { drop(motor.conferencia_contar()) })
                 .await;
             let _ = this.update(cx, |me, cx| {
                 me.verificador.contando = false;
@@ -819,7 +820,7 @@ impl Casca {
             return;
         }
         let motor = self.motor.clone();
-        cx.spawn(async move |this, cx| {
+        cx.tarefa(async move |this, cx| {
             loop {
                 let Ok(vez) = this.update(cx, |me, _| {
                     let ui = &mut me.verificador;
@@ -847,7 +848,7 @@ impl Casca {
                 let (c2, k2, motor) = (caminho.clone(), k.clone(), motor.clone());
                 let r = cx
                     .background_executor()
-                    .spawn(async move {
+                    .rodar(async move {
                         motor
                             .conferir_arquivo(&c2, true, &k2)
                             // sumiu: diz isso, em vez de tentar para sempre

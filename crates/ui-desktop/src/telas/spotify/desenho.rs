@@ -1,6 +1,7 @@
 //! A tela "Trazer do Spotify": os passos no Exportify, a prévia única e o andamento, com as dúvidas para conferir.
 //! A mesma tela traz uma playlist do YouTube: o começo é o campo do link, e o resto é igual.
 
+use crate::registro_ui::Ouvir as _;
 use std::sync::atomic::Ordering;
 use std::time::Duration;
 
@@ -199,11 +200,11 @@ impl Casca {
             .child(ico(icone, 13.0, if h > 0.5 { v.ac() } else { v.fraco() }))
             .botao_a11y(nome.to_owned())
             .child(nome.to_owned())
-            .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
+            .on_hover(ds.cx.ouvir(move |me, e: &bool, _, cx| {
                 me.alvo(&hk, "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();
             }))
-            .on_click(ds.cx.listener(move |me, _, w, cx| me.executar(&s(acao.clone()), w, cx)))
+            .on_click(ds.cx.ouvir(move |me, _, w, cx| me.executar(&s(acao.clone()), w, cx)))
     }
 
     // ------------------------------------------------------------------ os passos
@@ -327,7 +328,7 @@ impl Casca {
                 let acento = v.acento;
                 move |d, _, _, _| d.border_color(hsla(acento)).bg(hsla(com_alfa(acento, 0.08)))
             })
-            .on_drop(ds.cx.listener(|me, p: &gpui_kit::ExternalPaths, w, cx| {
+            .on_drop(ds.cx.ouvir(|me, p: &gpui_kit::ExternalPaths, w, cx| {
                 if let Some(a) = p.paths().first() {
                     me.executar(&s(AcaoSpotify::Ler(a.clone())), w, cx);
                 }
@@ -702,11 +703,11 @@ impl Casca {
                     .child(num(total)),
             )
             .botao_a11y(nome.to_owned())
-            .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
+            .on_hover(ds.cx.ouvir(move |me, e: &bool, _, cx| {
                 me.alvo(&hk, "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();
             }))
-            .on_click(ds.cx.listener(move |me, _, w, cx| me.executar(&acao, w, cx)))
+            .on_click(ds.cx.ouvir(move |me, _, w, cx| me.executar(&acao, w, cx)))
     }
 
     fn limites_spotify(&mut self, id: &'static str, atual: usize, ds: &mut Desenho) -> Div {

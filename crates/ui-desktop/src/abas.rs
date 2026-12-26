@@ -461,10 +461,10 @@ impl Casca {
         if let Some(i) = FIXAS.iter().position(|f| *f == t) {
             // outra aba, ou a mesma fixa longe da raiz: `Ativar` leva para lá
             if self.abas.ativa != i || self.tela != t {
-                self.executar_aba(&AcaoAba::Ativar(i), window, cx);
+                self.executar(&crate::app::Acao::Aba(AcaoAba::Ativar(i)), window, cx);
             }
         } else if e_ferramenta(t) {
-            self.executar_aba(&AcaoAba::Ferramenta(t), window, cx);
+            self.executar(&crate::app::Acao::Aba(AcaoAba::Ferramenta(t)), window, cx);
         } else {
             self.ir(t);
             self.sincronizar_filtro(window, cx);
@@ -497,7 +497,11 @@ impl Casca {
                 }
             }
         };
-        self.executar_lista(&crate::telas::playlists::AcaoLista::Selecionar(id), window, cx);
+        self.executar(
+            &crate::app::Acao::Lista(crate::telas::playlists::AcaoLista::Selecionar(id)),
+            window,
+            cx,
+        );
     }
 
     /// A playlist inteligente "Amei", se existir.

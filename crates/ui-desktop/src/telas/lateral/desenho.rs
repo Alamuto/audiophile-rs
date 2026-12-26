@@ -2,6 +2,7 @@
 //! (Fixados, Playlists, Álbuns, Artistas, Gêneros), a linha "Amei" no topo e o botão de abrir a
 //! Biblioteca em tela cheia. As telas que moravam aqui foram para as abas e para a barra de cima.
 
+use crate::registro_ui::Ouvir as _;
 use std::rc::Rc;
 use std::sync::Arc;
 
@@ -381,25 +382,25 @@ impl Casca {
                     .child(tr!("Sua biblioteca")),
             )
             .tooltip(|w, cx| Tooltip::new(tr!("Ir para o Início")).build(w, cx))
-            .on_hover(ds.cx.listener(|me, e: &bool, _, cx| {
+            .on_hover(ds.cx.ouvir(|me, e: &bool, _, cx| {
                 me.alvo("h_lat_titulo", "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();
             }))
             .on_mouse_down(
                 MouseButton::Left,
-                ds.cx.listener(|me, _, _, cx| {
+                ds.cx.ouvir(|me, _, _, cx| {
                     me.alvo("p_lat_titulo", "snappy", 0.98);
                     cx.notify();
                 }),
             )
             .on_mouse_up(
                 MouseButton::Left,
-                ds.cx.listener(|me, _, _, cx| {
+                ds.cx.ouvir(|me, _, _, cx| {
                     me.alvo("p_lat_titulo", "snappy", 1.0);
                     cx.notify();
                 }),
             )
-            .on_click(ds.cx.listener(|me, e: &ClickEvent, w, cx| {
+            .on_click(ds.cx.ouvir(|me, e: &ClickEvent, w, cx| {
                 me.executar(&Acao::Ir(Tela::Inicio), w, cx);
                 // com o mouse, o teclado volta para os atalhos do app
                 if !e.is_keyboard() {
@@ -407,7 +408,7 @@ impl Casca {
                 }
                 cx.notify();
             }))
-            .on_key_down(ds.cx.listener(|me, ev: &KeyDownEvent, w, cx| {
+            .on_key_down(ds.cx.ouvir(|me, ev: &KeyDownEvent, w, cx| {
                 if matches!(ev.keystroke.key.as_str(), "enter" | "space") {
                     cx.stop_propagation();
                     me.executar(&Acao::Ir(Tela::Inicio), w, cx);
@@ -492,7 +493,7 @@ impl Casca {
             .gap(px(10.0))
             .px(px(8.0))
             .rounded(px(t().raio.medium))
-            .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
+            .on_hover(ds.cx.ouvir(move |me, e: &bool, _, cx| {
                 me.alvo(&format!("h_lat{i}"), "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();
             }));
@@ -548,7 +549,7 @@ impl Casca {
                         },
                         sel,
                     ))
-                    .on_click(ds.cx.listener(|me, _, w, cx| {
+                    .on_click(ds.cx.ouvir(|me, _, w, cx| {
                         me.executar(&Acao::AbrirAmei, w, cx);
                         cx.notify();
                     }))
@@ -581,7 +582,7 @@ impl Casca {
                             .font_features(tnum())
                             .children(total.map(|n| n.to_string())),
                     )
-                    .on_click(ds.cx.listener(move |me, _, w, cx| {
+                    .on_click(ds.cx.ouvir(move |me, _, w, cx| {
                         me.executar(&Acao::Secao(k), w, cx);
                         cx.notify();
                     }))
@@ -589,7 +590,7 @@ impl Casca {
                     .when(k == "fixados" || k == "playlists", |d| {
                         let realce = v.ac_a(0.18);
                         d.drag_over::<ArrastoBib>(move |s, _, _, _| s.bg(realce))
-                            .on_drop(ds.cx.listener(move |me, a: &ArrastoBib, w, cx| {
+                            .on_drop(ds.cx.ouvir(move |me, a: &ArrastoBib, w, cx| {
                                 if k == "fixados" {
                                     if let Some(c) = a.fixar.clone() {
                                         me.executar(&Acao::FixarEm { chave: c, antes: None }, w, cx);
@@ -616,7 +617,7 @@ impl Casca {
                             .child(tr!("Arraste para cá para fixar")),
                     )
                     .drag_over::<ArrastoBib>(move |s, _, _, _| s.bg(realce))
-                    .on_drop(ds.cx.listener(move |me, a: &ArrastoBib, w, cx| {
+                    .on_drop(ds.cx.ouvir(move |me, a: &ArrastoBib, w, cx| {
                         if let Some(c) = a.fixar.clone() {
                             me.executar(&Acao::FixarEm { chave: c, antes: None }, w, cx);
                         }
@@ -652,7 +653,7 @@ impl Casca {
                     .bg(v.ac_a(0.07 * h))
                     .child(ico(if aberta { "folder-open" } else { "folder" }, 16.0, v.fraco()))
                     .child(tipo(div(), t().tipo.callout).flex_1().truncate().child(nome))
-                    .on_click(ds.cx.listener(move |me, _, w, cx| {
+                    .on_click(ds.cx.ouvir(move |me, _, w, cx| {
                         me.executar(&Acao::Lista(AcaoLista::AlternarPasta(id)), w, cx);
                         cx.notify();
                     }))
@@ -660,7 +661,7 @@ impl Casca {
                         let realce = v.ac_a(0.18);
                         move |s, _, _, _| s.bg(realce)
                     })
-                    .on_drop(ds.cx.listener(move |me, a: &ArrastoBib, w, cx| {
+                    .on_drop(ds.cx.ouvir(move |me, a: &ArrastoBib, w, cx| {
                         if let Some(pl) = a.playlist {
                             me.executar(
                                 &Acao::Lista(AcaoLista::MoverPara {
@@ -803,7 +804,7 @@ impl Casca {
             .on_drag(arrasto, |d, _, _, cx| cx.new(|_| d.clone()))
             .when(fixado, |d| {
                 d.drag_over::<ArrastoBib>(move |s, _, _, _| s.bg(realce))
-                    .on_drop(cx.listener(move |me, a: &ArrastoBib, w, cx| {
+                    .on_drop(cx.ouvir(move |me, a: &ArrastoBib, w, cx| {
                         if let Some(c) = a.fixar.clone() {
                             me.executar(
                                 &Acao::FixarEm {
@@ -822,7 +823,7 @@ impl Casca {
             .com_papel(Role::TreeItem, titulo_a11y)
             .aria_selected(sel)
             .bg(hsla(com_alfa(self.acento(), if sel { 0.14 } else { 0.07 * h })))
-            .on_click(cx.listener(move |me, ev: &ClickEvent, w, cx| {
+            .on_click(cx.ouvir(move |me, ev: &ClickEvent, w, cx| {
                 let Some(lugar) = l1.lugar(me) else {
                     return;
                 };
@@ -835,7 +836,7 @@ impl Casca {
             }))
             .on_mouse_down(
                 MouseButton::Right,
-                cx.listener(move |me, ev: &MouseDownEvent, _, cx| {
+                cx.ouvir(move |me, ev: &MouseDownEvent, _, cx| {
                     let Some(lugar) = l2.lugar(me) else {
                         return;
                     };
@@ -908,11 +909,11 @@ impl Casca {
                     .text_color(if ativa { V::h(v.sobre) } else { v.texto() })
                     .child(ico(tl.icone(), 14.0, if ativa { V::h(v.sobre) } else { v.fraco() }))
                     .child(tl.nome())
-                    .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
+                    .on_hover(ds.cx.ouvir(move |me, e: &bool, _, cx| {
                         me.alvo(&chave, "snappy", if *e { 1.0 } else { 0.0 });
                         cx.notify();
                     }))
-                    .on_click(ds.cx.listener(move |me, _, w, cx| {
+                    .on_click(ds.cx.ouvir(move |me, _, w, cx| {
                         me.executar(&Acao::Ir(tl), w, cx);
                         cx.notify();
                     })),

@@ -11,6 +11,7 @@
 //! publicado): `--registro-falso ARQ.json`, `--pasta-instalar DIR`, `--atalho ARQ.lnk` (repassados de um passo para o
 //! outro) e `--sem-perguntar`. O caminho do pacote até a pasta instalada é testado em `engine::atualizacoes`.
 
+use crate::registro_ui::{Ouvir as _, Rodar as _};
 use std::path::{Path, PathBuf};
 
 use engine::atualizacoes::{self as at, Estado};
@@ -346,10 +347,10 @@ impl Casca {
         }
         self.atualizacao = Atualizacao::Procurando;
         cx.notify();
-        cx.spawn(async move |this, cx| {
+        cx.tarefa(async move |this, cx| {
             let r = cx
                 .background_executor()
-                .spawn(async move { at::verificar(&cfg.endereco, cfg.pre_lancamentos) })
+                .rodar(async move { at::verificar(&cfg.endereco, cfg.pre_lancamentos) })
                 .await;
             let _ = this.update(cx, |me, cx| {
                 if let Ok(Estado::Nova(l)) = &r {
@@ -393,10 +394,10 @@ impl Casca {
         let dados = self.motor.locais().dados.clone();
         self.atualizacao = Atualizacao::Baixando;
         cx.notify();
-        cx.spawn(async move |this, cx| {
+        cx.tarefa(async move |this, cx| {
             let r = cx
                 .background_executor()
-                .spawn(async move { at::trazer(&p, &dados) })
+                .rodar(async move { at::trazer(&p, &dados) })
                 .await;
             let _ = this.update(cx, |me, cx| match r {
                 Ok(exe) => me.passar_para(&exe, cx),

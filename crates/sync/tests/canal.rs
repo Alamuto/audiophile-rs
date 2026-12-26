@@ -218,6 +218,7 @@ async fn fila_sem_rede_processa_uma_vez() {
     let ap = c.pareado("pixel").await;
     let ch = Chamada {
         fila: Some("fila-000000000001".into()),
+        rastro: None,
         feita: Some(
             std::time::SystemTime::now()
                 .duration_since(std::time::UNIX_EPOCH)
@@ -242,6 +243,7 @@ async fn fila_sem_rede_processa_uma_vez() {
     // erro definitivo também fica marcado
     let cancelar = Chamada {
         fila: Some("fila-000000000002".into()),
+        rastro: None,
         feita: ch.feita,
         op: Operacao::Cancelar {
             id: "nao-existe".into(),
@@ -254,6 +256,7 @@ async fn fila_sem_rede_processa_uma_vez() {
     c.hub.soulseek_fora.store(true, Ordering::SeqCst);
     let p3 = Chamada {
         fila: Some("fila-000000000003".into()),
+        rastro: None,
         ..ch.clone()
     };
     assert_eq!(codigo(ap.chamar_inteira(&p3).await), codigos::SOULSEEK);
@@ -262,17 +265,20 @@ async fn fila_sem_rede_processa_uma_vez() {
     // vencido (mais de 14 dias), ID inválido, operação que não muda nada
     let velho = Chamada {
         fila: Some("fila-000000000004".into()),
+        rastro: None,
         feita: Some(1),
         ..ch.clone()
     };
     assert_eq!(codigo(ap.chamar_inteira(&velho).await), codigos::VENCIDO);
     let curto = Chamada {
         fila: Some("x".into()),
+        rastro: None,
         ..ch.clone()
     };
     assert_eq!(codigo(ap.chamar_inteira(&curto).await), codigos::PEDIDO_INVALIDO);
     let leitura = Chamada {
         fila: Some("fila-000000000005".into()),
+        rastro: None,
         feita: ch.feita,
         op: Operacao::Estado,
     };

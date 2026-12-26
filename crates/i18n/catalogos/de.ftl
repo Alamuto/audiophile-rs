@@ -4700,6 +4700,18 @@ t-1c969a74 = Titãs - Epitáfio
 # tr: habe die japanische Pressung gefunden, die du gesucht hast
 t-07ce1c1e = habe die japanische Pressung gefunden, die du gesucht hast
 
+# pt: palavra por palavra
+# tr: Wort für Wort
+t-8c5e106e = Wort für Wort
+
+# pt: sem tempos
+# tr: ohne Zeiten
+t-8851f3c0 = ohne Zeiten
+
+# pt: sincronizada
+# tr: synchronisiert
+t-36dd2766 = synchronisiert
+
 # pt: Sincronizada
 # tr: Synchronisiert
 t-31adee86 = Synchronisiert
@@ -9941,6 +9953,10 @@ t-4302a4a0 = Senden
 # tr: Anonyme Daten senden
 t-2a935cb9 = Anonyme Daten senden
 
+# pt: Faixas, álbuns e pessoas viram códigos, como faixa:a1b2c3. O mesmo código é sempre a mesma coisa, e não dá para voltar dele ao nome.
+# tr: Titel, Alben und Personen werden zu Codes, etwa faixa:a1b2c3. Derselbe Code steht immer für dasselbe, und der Name lässt sich daraus nicht zurückgewinnen.
+t-4583e5ab = Titel, Alben und Personen werden zu Codes, etwa faixa:a1b2c3. Derselbe Code steht immer für dasselbe, und der Name lässt sich daraus nicht zurückgewinnen.
+
 # pt: Foi isto que saiu do seu computador.
 # tr: Das ist es, was deinen Computer verlassen hat.
 t-c7d86e67 = Das ist es, was deinen Computer verlassen hat.
@@ -10005,6 +10021,10 @@ t-26134449 = Gesendet
 # tr: Was gesendet wird
 t-35086f9e = Was gesendet wird
 
+# pt: O que você faz no app, o que ele faz sozinho, os ajustes e o estado do aparelho, nos relatos e quando ele cair. Sem nomes de música, buscas ou senhas. Fica ligado até você desligar.
+# tr: Was du in der App tust, was sie von selbst tut, die Einstellungen und der Zustand des Geräts, in Berichten und bei Abstürzen. Ohne Musiknamen, Suchen oder Passwörter. Bleibt an, bis du es ausschaltest.
+t-b942f4ab = Was du in der App tust, was sie von selbst tut, die Einstellungen und der Zustand des Geräts, in Berichten und bei Abstürzen. Ohne Musiknamen, Suchen oder Passwörter. Bleibt an, bis du es ausschaltest.
+
 # pt: Opinião
 # tr: Meinung
 t-e78a9b97 = Meinung
@@ -10040,10 +10060,6 @@ t-d7a01a66 = In Version { $v } gelöst
 # pt: Salvar em arquivo
 # tr: In Datei speichern
 t-78f2733d = In Datei speichern
-
-# pt: Seus últimos passos no app, nos relatos e quando ele cair. Fica ligado até você desligar.
-# tr: Deine letzten Schritte in der App, in den Berichten und wenn sie abstürzt. Bleibt an, bis du es ausschaltest.
-t-753d4997 = Deine letzten Schritte in der App, in den Berichten und wenn sie abstürzt. Bleibt an, bis du es ausschaltest.
 
 # pt: Sugerir uma ideia
 # tr: Eine Idee vorschlagen
@@ -16728,18 +16744,6 @@ t-500b0e08 = Aus der Warteschlange entfernen
 # pt: Tirar o bloco da fila
 # tr: Block aus der Warteschlange entfernen
 t-87570bdc = Block aus der Warteschlange entfernen
-
-# pt: palavra por palavra
-# tr: Wort für Wort
-t-8c5e106e = Wort für Wort
-
-# pt: sem tempos
-# tr: ohne Zeiten
-t-8851f3c0 = ohne Zeiten
-
-# pt: sincronizada
-# tr: synchronisiert
-t-36dd2766 = synchronisiert
 
 # pt: {a0} · {bits}{khz} kHz
 # tr: {a0} · {bits}{khz} kHz

@@ -4,6 +4,7 @@
 pub(crate) mod boas_vindas;
 pub(crate) mod desenho;
 
+use crate::registro_ui::{Ouvir as _, Rodar as _};
 use std::cell::Cell;
 use std::rc::Rc;
 use std::time::{Duration, Instant};
@@ -475,10 +476,10 @@ impl Casca {
         self.guia.sujo = false;
         self.guia.relendo = true;
         let motor = self.motor.clone();
-        cx.spawn(async move |this, cx| {
+        cx.tarefa(async move |this, cx| {
             let r = cx
                 .background_executor()
-                .spawn(async move { motor.guia_do_banco() })
+                .rodar(async move { motor.guia_do_banco() })
                 .await;
             let _ = this.update(cx, |me, cx| {
                 me.guia.relendo = false;
@@ -499,7 +500,7 @@ impl Casca {
             return;
         }
         self.guia.vigiando = true;
-        cx.spawn(async move |this, cx| {
+        cx.tarefa(async move |this, cx| {
             loop {
                 let vivo = this.update(cx, |me, cx| {
                     if me.tela != Tela::Guia && me.guia.acompanhando.is_none() {
@@ -987,7 +988,7 @@ impl Casca {
                 } else {
                     self.slsk.teste = TesteBusca::Nenhum;
                     self.slsk.testar = true;
-                    self.executar_slsk(&AcaoSlsk::Conectar, window, cx);
+                    self.executar(&crate::app::Acao::Slsk(AcaoSlsk::Conectar), window, cx);
                 }
             }
             AcaoGuia::LerPastas => {
@@ -996,7 +997,7 @@ impl Casca {
                     // a pasta voltou: a biblioteca relê e a esteira sobe de novo (ou diz que ela ainda falta)
                     self.colecao_mudou(cx);
                 } else {
-                    self.executar_slsk(&AcaoSlsk::Reescanear, window, cx);
+                    self.executar(&crate::app::Acao::Slsk(AcaoSlsk::Reescanear), window, cx);
                 }
             }
             AcaoGuia::TocarBaixada(id) => {
@@ -1022,7 +1023,7 @@ impl Casca {
                 self.slsk
                     .campo_busca
                     .update(cx, |s, cx| s.set_value(SUGESTAO, window, cx));
-                self.executar_slsk(&AcaoSlsk::Buscar, window, cx);
+                self.executar(&crate::app::Acao::Slsk(AcaoSlsk::Buscar), window, cx);
             }
             AcaoGuia::Topico(t) => {
                 self.guia.topico = (self.guia.topico != Some(*t)).then_some(*t);
@@ -1106,7 +1107,7 @@ impl Casca {
             // a entrada fica na aba Buscar: quem deixou outra aba aberta não acharia o botão
             Destino::Conta => {
                 self.ir_pela_aba(Tela::Soulseek, window, cx);
-                self.executar_slsk(&AcaoSlsk::Aba(Aba::Buscar), window, cx);
+                self.executar(&crate::app::Acao::Slsk(AcaoSlsk::Aba(Aba::Buscar)), window, cx);
             }
             Destino::Plugins => {
                 self.ir_pela_aba(Tela::Config, window, cx);
@@ -1115,11 +1116,11 @@ impl Casca {
             Destino::Musicas => {
                 self.ir_pela_aba(Tela::Plugins, window, cx);
                 let aba = crate::telas::procurar::AcaoProcurar::Aba(engine::plugins::Tipo::Baixar);
-                self.executar_procurar(&aba, cx);
+                self.executar(&crate::app::Acao::Procurar(aba.clone()), window, cx);
             }
             Destino::Buscar => {
                 self.ir_pela_aba(Tela::Soulseek, window, cx);
-                self.executar_slsk(&AcaoSlsk::Aba(Aba::Buscar), window, cx);
+                self.executar(&crate::app::Acao::Slsk(AcaoSlsk::Aba(Aba::Buscar)), window, cx);
             }
             Destino::Esteira => self.ir_pela_aba(Tela::Esteira, window, cx),
             Destino::Aparelhos => self.ir_pela_aba(Tela::Aparelhos, window, cx),

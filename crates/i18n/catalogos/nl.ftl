@@ -4700,6 +4700,18 @@ t-1c969a74 = Titãs - Epitáfio
 # tr: die Japanse persing gevonden waar je naar zocht
 t-07ce1c1e = die Japanse persing gevonden waar je naar zocht
 
+# pt: palavra por palavra
+# tr: woord voor woord
+t-8c5e106e = woord voor woord
+
+# pt: sem tempos
+# tr: zonder timing
+t-8851f3c0 = zonder timing
+
+# pt: sincronizada
+# tr: gesynchroniseerd
+t-36dd2766 = gesynchroniseerd
+
 # pt: Sincronizada
 # tr: Gesynchroniseerd
 t-31adee86 = Gesynchroniseerd
@@ -9941,6 +9953,10 @@ t-4302a4a0 = Versturen
 # tr: Anonieme gegevens versturen
 t-2a935cb9 = Anonieme gegevens versturen
 
+# pt: Faixas, álbuns e pessoas viram códigos, como faixa:a1b2c3. O mesmo código é sempre a mesma coisa, e não dá para voltar dele ao nome.
+# tr: Nummers, albums en personen worden codes, zoals faixa:a1b2c3. Dezelfde code is altijd hetzelfde, en de naam is er niet uit terug te halen.
+t-4583e5ab = Nummers, albums en personen worden codes, zoals faixa:a1b2c3. Dezelfde code is altijd hetzelfde, en de naam is er niet uit terug te halen.
+
 # pt: Foi isto que saiu do seu computador.
 # tr: Dit is wat je computer heeft verlaten.
 t-c7d86e67 = Dit is wat je computer heeft verlaten.
@@ -10005,6 +10021,10 @@ t-26134449 = Verstuurd
 # tr: Wat eruit gaat
 t-35086f9e = Wat eruit gaat
 
+# pt: O que você faz no app, o que ele faz sozinho, os ajustes e o estado do aparelho, nos relatos e quando ele cair. Sem nomes de música, buscas ou senhas. Fica ligado até você desligar.
+# tr: Wat je in de app doet, wat die zelf doet, de instellingen en de staat van het apparaat, in meldingen en bij een crash. Zonder muzieknamen, zoekopdrachten of wachtwoorden. Blijft aan tot je het uitzet.
+t-b942f4ab = Wat je in de app doet, wat die zelf doet, de instellingen en de staat van het apparaat, in meldingen en bij een crash. Zonder muzieknamen, zoekopdrachten of wachtwoorden. Blijft aan tot je het uitzet.
+
 # pt: Opinião
 # tr: Mening
 t-e78a9b97 = Mening
@@ -10040,10 +10060,6 @@ t-d7a01a66 = Opgelost in versie { $v }
 # pt: Salvar em arquivo
 # tr: Opslaan in bestand
 t-78f2733d = Opslaan in bestand
-
-# pt: Seus últimos passos no app, nos relatos e quando ele cair. Fica ligado até você desligar.
-# tr: Je laatste stappen in de app, in de rapporten en wanneer hij crasht. Blijft aan tot je hem uitzet.
-t-753d4997 = Je laatste stappen in de app, in de rapporten en wanneer hij crasht. Blijft aan tot je hem uitzet.
 
 # pt: Sugerir uma ideia
 # tr: Een idee voorstellen
@@ -16728,18 +16744,6 @@ t-500b0e08 = Uit de wachtrij halen
 # pt: Tirar o bloco da fila
 # tr: Het blok uit de wachtrij halen
 t-87570bdc = Het blok uit de wachtrij halen
-
-# pt: palavra por palavra
-# tr: woord voor woord
-t-8c5e106e = woord voor woord
-
-# pt: sem tempos
-# tr: zonder timing
-t-8851f3c0 = zonder timing
-
-# pt: sincronizada
-# tr: gesynchroniseerd
-t-36dd2766 = gesynchroniseerd
 
 # pt: {a0} · {bits}{khz} kHz
 # tr: {a0} · {bits}{khz} kHz

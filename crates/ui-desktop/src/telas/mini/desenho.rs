@@ -4,6 +4,7 @@
 //! A principal fica minimizada, sem quadros, então aqui não se usam as molas da casca: o hover é dos
 //! estilos do próprio GPUI, e o deslize anda pelos quadros da janela do mini.
 
+use crate::registro_ui::Ouvir as _;
 use crate::render::*;
 use crate::telas::mini::{ABA, FOLGA_ARRASTO, LADO_CAPA, LadoGaveta, REPOUSO};
 
@@ -33,9 +34,9 @@ impl Casca {
             .bg(v.sup())
             .font_family(t().tipo.familia.clone())
             .text_color(v.texto())
-            .on_hover(cx.listener(|me, e: &bool, _, _| me.mini_sobre(0, *e)))
-            .on_mouse_move(cx.listener(|me, _: &MouseMoveEvent, _, cx| me.mini_abrir_gaveta(cx)))
-            .capture_any_mouse_down(cx.listener(|me, _: &MouseDownEvent, _, cx| me.mini_tocou(cx)))
+            .on_hover(cx.ouvir(|me, e: &bool, _, _| me.mini_sobre(0, *e)))
+            .on_mouse_move(cx.ouvir(|me, _: &MouseMoveEvent, _, cx| me.mini_abrir_gaveta(cx)))
+            .capture_any_mouse_down(cx.ouvir(|me, _: &MouseDownEvent, _, cx| me.mini_tocou(cx)))
             .child(ouvir_mouse(
                 cx.entity(),
                 |_| {},
@@ -118,9 +119,9 @@ impl Casca {
                 LadoGaveta::Esquerda => d.pr(px(ABA)),
                 LadoGaveta::Direita => d.pl(px(ABA)),
             })
-            .on_hover(cx.listener(|me, e: &bool, _, _| me.mini_sobre(1, *e)))
-            .on_mouse_move(cx.listener(|me, _: &MouseMoveEvent, _, cx| me.mini_abrir_gaveta(cx)))
-            .capture_any_mouse_down(cx.listener(|me, _: &MouseDownEvent, _, cx| me.mini_tocou(cx)));
+            .on_hover(cx.ouvir(|me, e: &bool, _, _| me.mini_sobre(1, *e)))
+            .on_mouse_move(cx.ouvir(|me, _: &MouseMoveEvent, _, cx| me.mini_abrir_gaveta(cx)))
+            .capture_any_mouse_down(cx.ouvir(|me, _: &MouseDownEvent, _, cx| me.mini_tocou(cx)));
         let [formato, topo, trava, expandir] = self.mini_opcoes(&mut Desenho { v: &v, cx });
         if !formato_capa {
             // o nome da opção sob o mouse (uma dica flutuante taparia os botões desta janelinha), ou o álbum
@@ -300,14 +301,14 @@ impl Casca {
             .cursor_pointer()
             .child(ico(if tocando { "pause" } else { "play" }, 17.0, V::h(v.sobre_ui)))
             .botao_a11y(if tocando { tr!("Pausar") } else { tr!("Tocar") })
-            .on_click(ds.cx.listener(|me, _, w, cx| me.executar(&Acao::TocarPausar, w, cx)));
+            .on_click(ds.cx.ouvir(|me, _, w, cx| me.executar(&Acao::TocarPausar, w, cx)));
         [
             pular("mini_ant", "skip-back", tr!("Anterior"))
-                .on_click(ds.cx.listener(|me, _, w, cx| me.executar(&Acao::Anterior, w, cx)))
+                .on_click(ds.cx.ouvir(|me, _, w, cx| me.executar(&Acao::Anterior, w, cx)))
                 .into_any_element(),
             play.into_any_element(),
             pular("mini_prox", "skip-forward", tr!("Próxima"))
-                .on_click(ds.cx.listener(|me, _, w, cx| me.executar(&Acao::Proxima, w, cx)))
+                .on_click(ds.cx.ouvir(|me, _, w, cx| me.executar(&Acao::Proxima, w, cx)))
                 .into_any_element(),
         ]
     }
@@ -357,7 +358,7 @@ impl Casca {
                 .active(|s| s.opacity(0.6))
                 .child(ico(icone, 14.0, cor))
                 .botao_a11y(self.mini_nome_opcao(id))
-                .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
+                .on_hover(ds.cx.ouvir(move |me, e: &bool, _, cx| {
                     if *e {
                         me.mini.dica = Some(id);
                     } else if me.mini.dica == Some(id) {
@@ -367,12 +368,12 @@ impl Casca {
                 }))
         };
         let icone = if formato_capa { "picture-in-picture-2" } else { "square" };
-        let formato = opcao("mini_formato", icone, false).on_click(ds.cx.listener(move |me, _, _, cx| {
+        let formato = opcao("mini_formato", icone, false).on_click(ds.cx.ouvir(move |me, _, _, cx| {
             let novo = if formato_capa { "barra" } else { "capa" };
             let _ = me.motor.mudar_config(|c| c.tocando.mini_estilo = novo.into());
             cx.notify();
         }));
-        let topo = opcao("mini_topo", if no_topo { "pin" } else { "pin-off" }, no_topo).on_click(ds.cx.listener(
+        let topo = opcao("mini_topo", if no_topo { "pin" } else { "pin-off" }, no_topo).on_click(ds.cx.ouvir(
             |me, _, _, cx| {
                 let _ = me
                     .motor
@@ -380,7 +381,7 @@ impl Casca {
                 cx.notify();
             },
         ));
-        let trava = opcao("mini_trava", if travado { "lock" } else { "lock-open" }, travado).on_click(ds.cx.listener(
+        let trava = opcao("mini_trava", if travado { "lock" } else { "lock-open" }, travado).on_click(ds.cx.ouvir(
             |me, _, _, cx| {
                 let _ = me
                     .motor
@@ -389,7 +390,7 @@ impl Casca {
             },
         ));
         let expandir = opcao("mini_expandir", "maximize-2", false)
-            .on_click(ds.cx.listener(|me, _, w, cx| me.executar(&Acao::AlternarMini, w, cx)));
+            .on_click(ds.cx.ouvir(|me, _, w, cx| me.executar(&Acao::AlternarMini, w, cx)));
         [
             formato.into_any_element(),
             topo.into_any_element(),
@@ -418,7 +419,7 @@ impl Casca {
             .aria_max_numeric_value(dur.unwrap_or(0.0))
             .focavel()
             .arrasta_com_o_dedo(gpui_kit::acesso::ArrastoDoDedo::Horizontal)
-            .on_key_down(ds.cx.listener(|me, ev: &KeyDownEvent, w, cx| {
+            .on_key_down(ds.cx.ouvir(|me, ev: &KeyDownEvent, w, cx| {
                 if let (Some(d), Some(dur)) = (crate::acesso_ui::passo_da_tecla(ev), me.duracao()) {
                     cx.stop_propagation();
                     let s = (me.inst.posicao + f64::from(d) * 5.0).clamp(0.0, dur);
@@ -465,7 +466,7 @@ impl Casca {
             )
             .on_mouse_down(
                 MouseButton::Left,
-                ds.cx.listener(|me, ev: &MouseDownEvent, _, cx| {
+                ds.cx.ouvir(|me, ev: &MouseDownEvent, _, cx| {
                     if me.duracao().is_some() {
                         me.mini.arrasto = Some(fracao(&me.mini.trilha.get(), ev.position.x));
                         cx.notify();
@@ -494,7 +495,7 @@ impl Casca {
             .when(!self.motor.config().tocando.mini_travado, |d| d.cursor_grab())
             .on_mouse_down(
                 MouseButton::Left,
-                cx.listener(|me, ev: &MouseDownEvent, _, cx| {
+                cx.ouvir(|me, ev: &MouseDownEvent, _, cx| {
                     if me.motor.config().tocando.mini_travado {
                         me.mini_avisar_trava(cx);
                     } else {
@@ -531,7 +532,7 @@ impl Casca {
         self.mini_abrir_gaveta(cx);
         self.mini.pisca_trava = true;
         cx.notify();
-        cx.spawn(async move |me, cx| {
+        cx.tarefa(async move |me, cx| {
             cx.background_executor()
                 .timer(std::time::Duration::from_millis(900))
                 .await;

@@ -109,6 +109,67 @@ impl Modo {
     }
 }
 
+/// O serviço de um endereço, para o registro: nunca o endereço, que leva a música na consulta.
+pub fn servico(url: &str) -> &'static str {
+    const SERVICOS: [(&str, &str); 22] = [
+        ("musicbrainz.org", "musicbrainz"),
+        ("coverartarchive.org", "coverartarchive"),
+        ("archive.org", "archive"),
+        ("lrclib.net", "lrclib"),
+        ("audioscrobbler.com", "lastfm"),
+        ("last.fm", "lastfm"),
+        ("listenbrainz.org", "listenbrainz"),
+        ("acoustid.org", "acoustid"),
+        ("itunes.apple.com", "itunes"),
+        ("music.apple.com", "itunes"),
+        ("mzstatic.com", "itunes"),
+        ("wikipedia.org", "wikipedia"),
+        ("wikidata.org", "wikidata"),
+        ("wikimedia.org", "wikimedia"),
+        ("deezer.com", "deezer"),
+        ("spotify.com", "spotify"),
+        ("youtube.com", "youtube"),
+        ("github.com", "github"),
+        ("githubusercontent.com", "github"),
+        ("workers.dev", "receptor"),
+        ("127.0.0.1", "local"),
+        ("localhost", "local"),
+    ];
+    let host = url.split("://").nth(1).unwrap_or(url);
+    let host = host.split(['/', '?', '#']).next().unwrap_or("");
+    let host = host.rsplit('@').next().unwrap_or("");
+    let host = host.rsplit_once(':').map_or(host, |x| x.0).to_ascii_lowercase();
+    SERVICOS
+        .iter()
+        .find(|(d, _)| host == *d || host.strip_suffix(d).is_some_and(|r| r.ends_with('.')))
+        .map_or("outro", |x| x.1)
+}
+
+/// Faz o pedido e o registra: serviço, resposta e tempo. Todo pedido do app passa por aqui (`tools/dev/registro.py`
+/// confere).
+pub fn medir<E: std::fmt::Display>(
+    url: &str,
+    pedir: impl FnOnce() -> Result<ureq::http::Response<ureq::Body>, E>,
+) -> Result<ureq::http::Response<ureq::Body>, E> {
+    let t = Instant::now();
+    let r = pedir();
+    let ms = t.elapsed().as_millis() as u64;
+    let servico = servico(url);
+    match &r {
+        Ok(x) if x.status().is_client_error() || x.status().is_server_error() => {
+            // 404 é resposta comum ("não tenho esta letra"): fica no detalhe
+            if x.status().as_u16() == 404 {
+                tracing::debug!(servico, status = x.status().as_u16(), ms, "http");
+            } else {
+                tracing::warn!(servico, status = x.status().as_u16(), ms, "http");
+            }
+        }
+        Ok(x) => tracing::debug!(servico, status = x.status().as_u16(), ms, "http"),
+        Err(e) => tracing::warn!(servico, ms, erro = %e, "http"),
+    }
+    r
+}
+
 /// Intervalo mínimo entre requisições a um mesmo serviço, entre todas as linhas de execução.
 pub struct Ritmo {
     intervalo: Duration,
@@ -253,7 +314,7 @@ pub fn get(url: &str, consulta: &[(&str, &str)], cabecalhos: &[(&str, &str)]) ->
     for (k, v) in cabecalhos {
         req = req.header(*k, *v);
     }
-    ler(req.call()?)
+    ler(medir(url, || req.call())?)
 }
 
 /// GET esperando a vez do serviço.
@@ -265,7 +326,7 @@ pub fn get_com_ritmo(ritmo: &Ritmo, url: &str, consulta: &[(&str, &str)]) -> Res
 
 pub fn post_form(url: &str, form: &[(&str, &str)]) -> Res<Resposta> {
     guarda(url)?;
-    ler(agente().post(url).send_form(form.iter().copied())?)
+    ler(medir(url, || agente().post(url).send_form(form.iter().copied()))?)
 }
 
 pub fn post_json(url: &str, cabecalhos: &[(&str, &str)], corpo: &Value) -> Res<Resposta> {
@@ -274,7 +335,7 @@ pub fn post_json(url: &str, cabecalhos: &[(&str, &str)], corpo: &Value) -> Res<R
     for (k, v) in cabecalhos {
         req = req.header(*k, *v);
     }
-    ler(req.send_json(corpo)?)
+    ler(medir(url, || req.send_json(corpo))?)
 }
 
 /// Texto de um campo JSON (vazio se não houver).
@@ -330,6 +391,19 @@ pub use core_model::texto::comparavel as dobrar;
 #[cfg(test)]
 mod testes {
     use super::*;
+
+    #[test]
+    fn o_servico_sem_o_endereco() {
+        for (u, s) in [
+            ("https://ws.audioscrobbler.com/2.0/?artist=Elis", "lastfm"),
+            ("https://lrclib.net/api/get?track_name=x", "lrclib"),
+            ("https://naolrclib.net/", "outro"),
+            ("https://lrclib.net@outro.example/", "outro"),
+            ("http://127.0.0.1:99/x", "local"),
+        ] {
+            assert_eq!(servico(u), s, "{u}");
+        }
+    }
 
     #[test]
     fn titulo_limpo() {

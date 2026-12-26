@@ -1,5 +1,6 @@
 //! A tela Estatísticas: minutos ouvidos, os mais tocados do período e quando se ouve.
 
+use crate::registro_ui::Ouvir as _;
 use std::rc::Rc;
 
 use engine::estatisticas::Periodo;
@@ -298,11 +299,11 @@ impl Casca {
                     .cursor_pointer()
                     .bg(hsla(com_alfa(v.p.text, 0.05 * h)))
                     .botao_a11y(rotulo)
-                    .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
+                    .on_hover(ds.cx.ouvir(move |me, e: &bool, _, cx| {
                         me.alvo(&hk, "snappy", if *e { 1.0 } else { 0.0 });
                         cx.notify();
                     }))
-                    .on_click(ds.cx.listener(move |me, _, w, cx| {
+                    .on_click(ds.cx.ouvir(move |me, _, w, cx| {
                         let acao = match &destino {
                             Destino::Artista => Some(Acao::AbrirArtistaDoNome(nome.clone())),
                             // pela chave: a coleção pode ter mudado desde a conta

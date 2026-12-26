@@ -510,30 +510,28 @@ impl Direta for Fonte {
             v.cancelar.store(true, Ordering::Relaxed);
         }
         let eu = self.clone();
-        std::thread::Builder::new()
-            .name("plugin-baixar".into())
-            .spawn(move || {
-                let (a, pasta) = match eu.trabalhar(&e, &cancelar) {
-                    Ok(Fim::Chegou(quem, pasta)) => (Andamento::Chegou(quem, pasta.clone()), Some(pasta)),
-                    Ok(Fim::Parte(fonte, pasta, faltam)) => (
-                        Andamento::ChegouParte {
-                            fonte,
-                            pasta: pasta.clone(),
-                            faltam,
-                        },
-                        Some(pasta),
-                    ),
-                    Ok(Fim::Lista(l)) => (Andamento::Lista(l), None),
-                    Err(m) => (Andamento::Nada(m), None),
-                };
-                if !eu.mesa.contar(&e.pedido, &cancelar, a)
-                    && let Some(p) = pasta
-                {
-                    // cancelado no último instante: ninguém mais vai buscar
-                    let _ = std::fs::remove_dir_all(p);
-                }
-            })
-            .is_ok()
+        feedback::trilha::em_fundo("plugin-baixar", move || {
+            let (a, pasta) = match eu.trabalhar(&e, &cancelar) {
+                Ok(Fim::Chegou(quem, pasta)) => (Andamento::Chegou(quem, pasta.clone()), Some(pasta)),
+                Ok(Fim::Parte(fonte, pasta, faltam)) => (
+                    Andamento::ChegouParte {
+                        fonte,
+                        pasta: pasta.clone(),
+                        faltam,
+                    },
+                    Some(pasta),
+                ),
+                Ok(Fim::Lista(l)) => (Andamento::Lista(l), None),
+                Err(m) => (Andamento::Nada(m), None),
+            };
+            if !eu.mesa.contar(&e.pedido, &cancelar, a)
+                && let Some(p) = pasta
+            {
+                // cancelado no último instante: ninguém mais vai buscar
+                let _ = std::fs::remove_dir_all(p);
+            }
+        })
+        .is_ok()
     }
 
     fn ver(&self, pedido: &str) -> Option<Andamento> {

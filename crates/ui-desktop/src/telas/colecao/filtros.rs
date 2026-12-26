@@ -2,6 +2,7 @@
 //! Cada uma abre um menu com as opções que existem na lista (já filtrada pelo texto e pelos outros filtros),
 //! as mais comuns primeiro. Valem na tela Faixas da biblioteca e no chip "Faixas" do Início.
 
+use crate::registro_ui::Ouvir as _;
 use core_library::facetas::{Facetas, Qualidade, valores};
 use gpui_kit::ClickEvent;
 
@@ -213,11 +214,11 @@ impl Casca {
                     .text_color(cor_txt)
                     .child(div().min_w_0().truncate().child(rotulo))
                     .child(ico("chevron-down", 13.0, if ativa { cor_txt } else { v.fraco() }))
-                    .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
+                    .on_hover(ds.cx.ouvir(move |me, e: &bool, _, cx| {
                         me.alvo(&hk, "snappy", if *e { 1.0 } else { 0.0 });
                         cx.notify();
                     }))
-                    .on_click(ds.cx.listener(move |me, e: &ClickEvent, _, cx| {
+                    .on_click(ds.cx.ouvir(move |me, e: &ClickEvent, _, cx| {
                         let p = e.position();
                         let itens = me.opcoes_de(campo);
                         me.abrir_suspenso(itens, f32::from(p.x), f32::from(p.y) + 12.0, 300.0);
@@ -242,11 +243,11 @@ impl Casca {
                     .text_color(v.ac())
                     .child(ico("x", 13.0, v.ac()))
                     .child(tr!("Limpar filtros"))
-                    .on_hover(ds.cx.listener(|me, e: &bool, _, cx| {
+                    .on_hover(ds.cx.ouvir(|me, e: &bool, _, cx| {
                         me.alvo("h_faixas_f_limpar", "snappy", if *e { 1.0 } else { 0.0 });
                         cx.notify();
                     }))
-                    .on_click(ds.cx.listener(|me, _, w, cx| {
+                    .on_click(ds.cx.ouvir(|me, _, w, cx| {
                         me.executar(&Acao::Facetas(AcaoFacetas::Definir(Facetas::default())), w, cx);
                     })),
             );

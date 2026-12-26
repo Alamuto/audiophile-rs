@@ -2,6 +2,7 @@
 
 pub(crate) mod desenho;
 
+use crate::registro_ui::{Ouvir as _, Rodar as _};
 use std::rc::Rc;
 use std::sync::Arc;
 
@@ -154,10 +155,10 @@ impl Casca {
         }
         e.contando = true;
         let motor = self.motor.clone();
-        cx.spawn(async move |this, cx| {
+        cx.tarefa(async move |this, cx| {
             let r = cx
                 .background_executor()
-                .spawn(async move {
+                .rodar(async move {
                     let p = motor.estatisticas(chave.0, colecao.as_deref())?;
                     Ok::<_, engine::Erro>(montar(p, colecao.as_deref()))
                 })

@@ -2621,6 +2621,7 @@ name = "feedback"
 version = "2.6.0"
 dependencies = [
  "aho-corasick",
+ "blake3",
  "core-meta",
  "core-model",
  "getrandom 0.4.3",
@@ -9465,6 +9466,7 @@ dependencies = [
  "blake3",
  "core-model",
  "core-store",
+ "feedback",
  "flate2",
  "futures-util",
  "iroh",

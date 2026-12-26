@@ -83,9 +83,7 @@ pub struct PainelServicos {
 }
 
 pub(crate) fn iniciar(motor: Motor, rx: Receiver<Sinal>) {
-    std::thread::Builder::new()
-        .name("servicos".into())
-        .spawn(move || Trabalhador::novo(motor).rodar(rx))
+    feedback::trilha::em_fundo("servicos", move || Trabalhador::novo(motor).rodar(rx))
         .expect("linha de execução dos serviços");
 }
 

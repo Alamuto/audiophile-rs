@@ -279,7 +279,7 @@ impl Motor {
             return;
         }
         let motor = self.clone();
-        let r = std::thread::Builder::new().name("conferencia".into()).spawn(move || {
+        let r = feedback::trilha::em_fundo("conferencia", move || {
             let faltam = motor.conferencia_contar();
             // parou enquanto contava
             if motor.conferencia_estado().andando && motor.conferencia_rodar(faltam, false) {
@@ -401,16 +401,14 @@ impl Motor {
             return;
         }
         let motor = self.clone();
-        let _ = std::thread::Builder::new()
-            .name("conferencia-novas".into())
-            .spawn(move || {
-                // o app abre primeiro
-                std::thread::sleep(Duration::from_secs(5));
-                if motor.conferencia_estado().andando {
-                    motor.conferencia_comecar();
-                }
-                motor.conferencia_vigiar();
-            });
+        let _ = feedback::trilha::em_fundo("conferencia-novas", move || {
+            // o app abre primeiro
+            std::thread::sleep(Duration::from_secs(5));
+            if motor.conferencia_estado().andando {
+                motor.conferencia_comecar();
+            }
+            motor.conferencia_vigiar();
+        });
     }
 
     fn conferencia_vigiar(&self) {

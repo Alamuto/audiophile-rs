@@ -1,6 +1,7 @@
 //! A letra da faixa que toca: ler (ao lado, tags, banco), pedir e acompanhar.
 
 use crate::app::Casca;
+use crate::registro_ui::{Ouvir as _, Rodar as _};
 use core_meta::letras::{Letra, Origem};
 use gpui_kit::Context;
 use gpui_kit::ScrollHandle;
@@ -44,11 +45,11 @@ impl Casca {
             m.vel = 0.0;
             m.ir(0.0);
         }
-        cx.spawn(async move |this, cx| {
+        cx.tarefa(async move |this, cx| {
             let c2 = caminho.clone();
             let lida = cx
                 .background_executor()
-                .spawn(async move { core_meta::letras::ler(std::path::Path::new(&c2)) })
+                .rodar(async move { core_meta::letras::ler(std::path::Path::new(&c2)) })
                 .await;
             let _ = this.update(cx, |me, cx| {
                 if me.letra.atual.as_ref().is_some_and(|(c, _)| *c == caminho) {

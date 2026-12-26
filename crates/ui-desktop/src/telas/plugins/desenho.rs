@@ -1,5 +1,6 @@
 //! Configurações → Plugins.
 
+use crate::registro_ui::Ouvir as _;
 use engine::plugins::{Efeito, Plugin, Situacao};
 
 use crate::render::dialogos::Estilo;
@@ -141,7 +142,7 @@ impl Casca {
             .when(!recusado, |d| {
                 d.cursor_pointer()
                     .botao_a11y(f.nome.clone())
-                    .on_click(ds.cx.listener(move |me, _, w, cx| {
+                    .on_click(ds.cx.ouvir(move |me, _, w, cx| {
                         me.executar(&a(AcaoPlugins::Ligar(id.clone(), !ligado)), w, cx);
                     }))
             });
@@ -206,7 +207,7 @@ impl Casca {
                     .child(div().text_color(v.tenue()).child(nome.clone()))
                     .child(mostra.to_owned())
                     .child(ico("chevron-down", 12.0, v.tenue()))
-                    .on_click(ds.cx.listener(move |me, _, w, cx| me.executar(&acao, w, cx))),
+                    .on_click(ds.cx.ouvir(move |me, _, w, cx| me.executar(&acao, w, cx))),
             );
         }
         let nome = div()
@@ -334,7 +335,7 @@ impl Casca {
             .drag_over::<gpui_kit::ExternalPaths>(move |d, _, _, _| {
                 d.border_color(hsla(acento)).bg(hsla(com_alfa(acento, 0.08)))
             })
-            .on_drop(ds.cx.listener(|me, p: &gpui_kit::ExternalPaths, w, cx| {
+            .on_drop(ds.cx.ouvir(|me, p: &gpui_kit::ExternalPaths, w, cx| {
                 me.executar(&a(AcaoPlugins::AbrirVarios(p.paths().to_vec())), w, cx);
             }))
             .into_any_element();

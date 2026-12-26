@@ -2,6 +2,7 @@
 //! explora a coleção por categorias (Descobrir, Da sua coleção, Gêneros, Décadas); com texto, mostra
 //! os resultados em abas sublinhadas: Tudo, Faixas, Álbuns, Artistas, Playlists e Soulseek.
 
+use crate::registro_ui::Ouvir as _;
 use crate::render::*;
 use crate::telas::buscar::{ABA_CATALOGO, ABA_PLUGINS, ABA_SOULSEEK, ABAS, AcaoBusca, Categoria};
 use crate::telas::colecao::desenho::VAO;
@@ -206,13 +207,13 @@ impl Casca {
                     .child(ico("chevron-left", 18.0, v.fraco())),
             )
             .child(tr!("Explorar"))
-            .on_hover(ds.cx.listener(|me, e: &bool, _, cx| {
+            .on_hover(ds.cx.ouvir(|me, e: &bool, _, cx| {
                 me.alvo("h_bus_volta", "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();
             }))
             .on_click(
                 ds.cx
-                    .listener(|me, _, w, cx| me.executar(&Acao::Busca(AcaoBusca::Categoria(None)), w, cx)),
+                    .ouvir(|me, _, w, cx| me.executar(&Acao::Busca(AcaoBusca::Categoria(None)), w, cx)),
             );
         let mut corpo = div().flex().flex_col().gap(px(24.0));
         corpo = corpo.child(Self::entrar(
@@ -467,11 +468,11 @@ impl Casca {
                 .font_weight(peso(600.0))
                 .text_color(hsla(cor::misturar(v.p.text_muted, v.acento, 0.3 + 0.7 * h)))
                 .child(rotulo)
-                .on_hover(cx.listener(move |me, e: &bool, _, cx| {
+                .on_hover(cx.ouvir(move |me, e: &bool, _, cx| {
                     me.alvo(&hk, "snappy", if *e { 1.0 } else { 0.0 });
                     cx.notify();
                 }))
-                .on_click(cx.listener(move |me, _, w, cx| me.executar(&Acao::Busca(acao.clone()), w, cx)))
+                .on_click(cx.ouvir(move |me, _, w, cx| me.executar(&Acao::Busca(acao.clone()), w, cx)))
         };
         let mut itens = div().flex().flex_wrap().gap(px(8.0)).flex_1().min_w_0();
         for (i, q) in mostrar.into_iter().enumerate() {
@@ -486,32 +487,33 @@ impl Casca {
                 Acao::Busca(AcaoBusca::Esquecer(q.clone())),
             );
             let alvo = q.clone();
-            itens = itens.child(
-                tipo(div(), t().tipo.callout)
-                    .id(("bus_rec", i))
-                    .h(px(32.0))
-                    .pl(px(12.0))
-                    .pr(px(2.0))
-                    .rounded_full()
-                    .flex()
-                    .items_center()
-                    .gap(px(6.0))
-                    .cursor_pointer()
-                    .bg(hsla(cor::misturar(v.p.surface_raised, v.acento, 0.06 * h)))
-                    .border_1()
-                    .border_color(v.borda())
-                    .text_color(v.fraco())
-                    .child(ico("history", 13.0, v.tenue()))
-                    .child(div().max_w(px(260.0)).truncate().child(q))
-                    .child(esquecer)
-                    .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
-                        me.alvo(&hk, "snappy", if *e { 1.0 } else { 0.0 });
-                        cx.notify();
-                    }))
-                    .on_click(ds.cx.listener(move |me, _, w, cx| {
-                        me.executar(&Acao::Busca(AcaoBusca::Recente(alvo.clone())), w, cx)
-                    })),
-            );
+            itens =
+                itens.child(
+                    tipo(div(), t().tipo.callout)
+                        .id(("bus_rec", i))
+                        .h(px(32.0))
+                        .pl(px(12.0))
+                        .pr(px(2.0))
+                        .rounded_full()
+                        .flex()
+                        .items_center()
+                        .gap(px(6.0))
+                        .cursor_pointer()
+                        .bg(hsla(cor::misturar(v.p.surface_raised, v.acento, 0.06 * h)))
+                        .border_1()
+                        .border_color(v.borda())
+                        .text_color(v.fraco())
+                        .child(ico("history", 13.0, v.tenue()))
+                        .child(div().max_w(px(260.0)).truncate().child(q))
+                        .child(esquecer)
+                        .on_hover(ds.cx.ouvir(move |me, e: &bool, _, cx| {
+                            me.alvo(&hk, "snappy", if *e { 1.0 } else { 0.0 });
+                            cx.notify();
+                        }))
+                        .on_click(ds.cx.ouvir(move |me, _, w, cx| {
+                            me.executar(&Acao::Busca(AcaoBusca::Recente(alvo.clone())), w, cx)
+                        })),
+                );
         }
         let mut fim = div().flex().items_center().gap(px(16.0)).flex_none().h(px(32.0));
         if todas {
@@ -580,14 +582,13 @@ impl Casca {
                             .font_weight(peso(600.0))
                             .text_color(hsla(cor::misturar(v.p.text_muted, v.acento, 0.3 + 0.7 * h)))
                             .child(tr!("Ver tudo"))
-                            .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
+                            .on_hover(ds.cx.ouvir(move |me, e: &bool, _, cx| {
                                 me.alvo(&hk, "snappy", if *e { 1.0 } else { 0.0 });
                                 cx.notify();
                             }))
                             .on_click(
-                                ds.cx.listener(move |me, _, w, cx| {
-                                    me.executar(&Acao::Busca(AcaoBusca::Aba(aba)), w, cx)
-                                }),
+                                ds.cx
+                                    .ouvir(move |me, _, w, cx| me.executar(&Acao::Busca(AcaoBusca::Aba(aba)), w, cx)),
                             ),
                     ),
             )
@@ -677,11 +678,11 @@ impl Casca {
         let h = self.v(&hk, 0.0);
         cartao(h)
             .id(SharedString::from(format!("bus_{id}")))
-            .on_hover(cx.listener(move |me, e: &bool, _, cx| {
+            .on_hover(cx.ouvir(move |me, e: &bool, _, cx| {
                 me.alvo(&hk, "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();
             }))
-            .on_click(cx.listener(move |me, _, w, cx| {
+            .on_click(cx.ouvir(move |me, _, w, cx| {
                 me.executar(&acao, w, cx);
                 cx.notify();
             }))

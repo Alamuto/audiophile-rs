@@ -1,6 +1,7 @@
 //! "Tocando agora" (R2.4): capa, dados e caminho do sinal à esquerda; letra sincronizada ou fila à
 //! direita. Também a capa cheia (por cima de tudo) e o menu de contexto das faixas e álbuns.
 
+use crate::registro_ui::Ouvir as _;
 use std::rc::Rc;
 use std::time::{Duration, Instant};
 
@@ -122,14 +123,14 @@ impl Casca {
             .cursor_pointer()
             .truncate()
             .child(artistas(&a.artistas))
-            .on_hover(ds.cx.listener(|me, e: &bool, _, cx| {
+            .on_hover(ds.cx.ouvir(|me, e: &bool, _, cx| {
                 me.alvo("h_art_toc", "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();
             }))
             .on_click({
                 let n = artista_principal.clone();
                 ds.cx
-                    .listener(move |me, _, w, cx| me.executar(&Acao::AbrirArtistaDoNome(n.clone()), w, cx))
+                    .ouvir(move |me, _, w, cx| me.executar(&Acao::AbrirArtistaDoNome(n.clone()), w, cx))
             });
         let artista = Self::com_esteira(artista, Some(AlvoEsteira::Artista(artista_principal.clone())), ds.cx);
         let id_atual = a.id;
@@ -158,13 +159,13 @@ impl Casca {
                 .collect::<Vec<_>>()
                 .join(" · "),
             )
-            .on_hover(ds.cx.listener(|me, e: &bool, _, cx| {
+            .on_hover(ds.cx.ouvir(|me, e: &bool, _, cx| {
                 me.alvo("h_alb_toc", "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();
             }))
             .on_click(
                 ds.cx
-                    .listener(move |me, _, w, cx| me.executar(&Acao::AbrirAlbumDaFaixa(id_atual), w, cx)),
+                    .ouvir(move |me, _, w, cx| me.executar(&Acao::AbrirAlbumDaFaixa(id_atual), w, cx)),
             );
         let album = Self::com_esteira(album, Some(AlvoEsteira::AlbumDaFaixa(id_atual)), ds.cx);
 
@@ -215,10 +216,7 @@ impl Casca {
                     .shadow(sombra(4, true))
                     .cursor_pointer()
                     .child(self.capa(a.capa.as_deref(), lado, t().raio.large, v))
-                    .on_click(
-                        ds.cx
-                            .listener(|me, _, w, cx| me.executar(&Acao::AlternarCapaCheia, w, cx)),
-                    ),
+                    .on_click(ds.cx.ouvir(|me, _, w, cx| me.executar(&Acao::AlternarCapaCheia, w, cx))),
                 Some(AlvoEsteira::Faixa(id_atual)),
                 ds.cx,
             ))
@@ -481,10 +479,7 @@ impl Casca {
                     .font_weight(peso(if sel { 600.0 } else { 500.0 }))
                     .child(ico(icone, 14.0, if sel { v.ac() } else { v.tenue() }))
                     .child(nome)
-                    .on_click(
-                        ds.cx
-                            .listener(move |me, _, w, cx| me.executar(&Acao::Painel(pn), w, cx)),
-                    ),
+                    .on_click(ds.cx.ouvir(move |me, _, w, cx| me.executar(&Acao::Painel(pn), w, cx))),
             );
         }
         seg
@@ -499,7 +494,7 @@ impl Casca {
             return;
         }
         self.tocando.tique_agendado = true;
-        cx.spawn(async move |this, cx| {
+        cx.tarefa(async move |this, cx| {
             cx.background_executor().timer(passo).await;
             let _ = this.update(cx, |me, cx| {
                 me.tocando.tique_agendado = false;
@@ -588,7 +583,7 @@ impl Casca {
                 .child(ico(icone, 14.0, if ativo { v.ac() } else { v.fraco() }))
                 .tooltip(move |w, cx| Tooltip::new(dica).build(w, cx))
                 .botao_a11y(dica)
-                .on_click(cx.listener(move |me, _, w, cx| {
+                .on_click(cx.ouvir(move |me, _, w, cx| {
                     cx.stop_propagation();
                     me.executar(&Acao::Fila(acao.clone()), w, cx);
                 }))
@@ -663,7 +658,7 @@ impl Casca {
         }
         // soltar uma faixa no cabeçalho a põe no começo do bloco
         d.drag_over::<ArrastoFila>(move |s, _, _, _| s.bg(hsla(com_alfa([0.5, 0.5, 0.5, 1.0], 0.12))))
-            .on_drop(ds.cx.listener(move |me, a: &ArrastoFila, w, cx| {
+            .on_drop(ds.cx.ouvir(move |me, a: &ArrastoFila, w, cx| {
                 let para = if a.de < inicio {
                     inicio.saturating_sub(1)
                 } else {
@@ -719,7 +714,7 @@ impl Casca {
             .child(ico("x", 14.0, v.fraco()))
             .tooltip(|w, cx| Tooltip::new(tr!("Tirar da fila")).build(w, cx))
             .botao_a11y(tr!("Tirar da fila"))
-            .on_click(ds.cx.listener(move |me, _, w, cx| {
+            .on_click(ds.cx.ouvir(move |me, _, w, cx| {
                 cx.stop_propagation();
                 me.executar(&Acao::RemoverDaFila(i), w, cx);
             }));
@@ -776,19 +771,16 @@ impl Casca {
                 )
             })
             .child(remover)
-            .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
+            .on_hover(ds.cx.ouvir(move |me, e: &bool, _, cx| {
                 me.alvo(&format!("hq{i}"), "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();
             }))
-            .on_click(
-                ds.cx
-                    .listener(move |me, _, w, cx| me.executar(&Acao::IrNaFila(i), w, cx)),
-            )
+            .on_click(ds.cx.ouvir(move |me, _, w, cx| me.executar(&Acao::IrNaFila(i), w, cx)))
             .on_drag(arrasto, |d, _, _, cx| cx.new(|_| d.clone()))
             .drag_over::<ArrastoFila>(move |s, _, _, _| {
                 s.border_t_2().border_color(hsla(com_alfa([0.5, 0.5, 0.5, 1.0], 0.0)))
             })
-            .on_drop(ds.cx.listener(move |me, d: &ArrastoFila, w, cx| {
+            .on_drop(ds.cx.ouvir(move |me, d: &ArrastoFila, w, cx| {
                 me.executar(&Acao::MoverNaFila { de: d.de, para: i }, w, cx);
             }))
     }
@@ -890,11 +882,11 @@ impl Casca {
             .cursor_pointer()
             .child(ico(if tocando { "pause" } else { "play" }, 24.0, V::h(v.sobre_ui)))
             .botao_a11y(if tocando { tr!("Pausar") } else { tr!("Tocar") })
-            .on_hover(ds.cx.listener(|me, e: &bool, _, cx| {
+            .on_hover(ds.cx.ouvir(|me, e: &bool, _, cx| {
                 me.alvo("h_cc_play", "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();
             }))
-            .on_click(ds.cx.listener(|me, _, w, cx| me.executar(&Acao::TocarPausar, w, cx)));
+            .on_click(ds.cx.ouvir(|me, _, w, cx| me.executar(&Acao::TocarPausar, w, cx)));
         let b_fechar = self.botao_icone(
             "cc_fechar",
             Icone("minimize-2", 18.0),
@@ -946,7 +938,7 @@ impl Casca {
                 .botao_a11y(rotulo)
                 .on_click(
                     ds.cx
-                        .listener(move |me, _, w, cx| me.executar(&Acao::Barra(acao.clone()), w, cx)),
+                        .ouvir(move |me, _, w, cx| me.executar(&Acao::Barra(acao.clone()), w, cx)),
                 )
                 .into_any_element()
         })
@@ -981,7 +973,7 @@ impl Casca {
                 .size_full()
                 .opacity(k)
                 .occlude()
-                .on_mouse_move(ds.cx.listener(|me, _: &MouseMoveEvent, _, cx| {
+                .on_mouse_move(ds.cx.ouvir(|me, _: &MouseMoveEvent, _, cx| {
                     let antes = me.tocando.capa_cheia_mov.elapsed() >= Duration::from_secs(3);
                     me.tocando.capa_cheia_mov = Instant::now();
                     if antes {

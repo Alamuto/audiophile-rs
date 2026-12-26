@@ -42,6 +42,10 @@ pub struct Chamada {
     /// Quando a chamada foi feita no aparelho (segundos Unix); a fila sem rede vence em 14 dias.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub feita: Option<i64>,
+    /// `sessão.ação` do registro de quem chamou: o PC o repete no dele, e os dois relatos se encaixam. Um PC antigo
+    /// ignora.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub rastro: Option<String>,
     #[serde(flatten)]
     pub op: Operacao,
 }
@@ -51,6 +55,7 @@ impl Chamada {
         Self {
             fila: None,
             feita: None,
+            rastro: feedback::trilha::rastro(),
             op,
         }
     }
@@ -677,6 +682,7 @@ mod testes {
         let c = Chamada {
             fila: Some("abcdefabcdef".into()),
             feita: Some(5),
+            rastro: None,
             op: Operacao::Cancelar { id: "p1".into() },
         };
         let j = serde_json::to_value(&c).unwrap();

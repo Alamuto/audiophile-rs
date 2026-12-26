@@ -9,6 +9,7 @@ use crate::app::Casca;
 use crate::app::Detalhe;
 use crate::app::Tela;
 use crate::app::tipo_de_chave;
+use crate::registro_ui::{Ouvir as _, Rodar as _};
 use crate::sessao::Sessao;
 use core_library::colecao::{ColunaFaixa, OrdemAlbum, TipoArtista};
 use gpui_kit::AppContext;
@@ -56,13 +57,18 @@ pub struct ColecaoUi {
 impl ColecaoUi {
     pub fn novo(sessao: &Sessao, window: &mut Window, cx: &mut Context<Casca>) -> Self {
         let filtro = cx.new(|cx| InputState::new(window, cx).placeholder(tr!("Filtrar")));
-        let assinatura_filtro = cx.subscribe_in(&filtro, window, |this: &mut Casca, _, ev: &InputEvent, _, cx| {
-            if matches!(ev, InputEvent::Change) {
-                let q = this.colecao_ui.filtro.read(cx).value().to_string();
-                this.colecao_ui.filtros.insert(this.tela_do_filtro(), q);
-                cx.notify();
-            }
-        });
+        let assinatura_filtro = cx.escuta_texto(
+            "filtro",
+            &filtro,
+            window,
+            |this: &mut Casca, _, ev: &InputEvent, _, cx| {
+                if matches!(ev, InputEvent::Change) {
+                    let q = this.colecao_ui.filtro.read(cx).value().to_string();
+                    this.colecao_ui.filtros.insert(this.tela_do_filtro(), q);
+                    cx.notify();
+                }
+            },
+        );
         Self {
             ordem_albuns: OrdemAlbum::de_chave(&sessao.ordem_albuns).unwrap_or(OrdemAlbum::Recentes),
             tipo_artista: tipo_de_chave(&sessao.tipo_artista),
@@ -350,11 +356,11 @@ impl Casca {
         if self.colecao_ui.grades_pendentes.insert(hash.to_owned()) {
             let dir = self.dir_capas.clone();
             let h = hash.to_owned();
-            cx.spawn(async move |this, cx| {
+            cx.tarefa(async move |this, cx| {
                 let h2 = h.clone();
                 let r = cx
                     .background_executor()
-                    .spawn(async move { core_library::capas::garantir_grade(&dir, &h2) })
+                    .rodar(async move { core_library::capas::garantir_grade(&dir, &h2) })
                     .await;
                 let _ = this.update(cx, |me, cx| {
                     me.colecao_ui.grades_pendentes.remove(&h);

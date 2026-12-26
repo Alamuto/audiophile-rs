@@ -1,5 +1,6 @@
 //! O diálogo do editor de informações.
 
+use crate::registro_ui::Ouvir as _;
 use std::sync::atomic::Ordering;
 
 use core_pipeline::metadados::editor::Campo;
@@ -96,16 +97,16 @@ impl Casca {
                     .justify_center()
                     .child(ico("image-plus", 28.0, gpui_kit::white())),
             )
-            .on_hover(ds.cx.listener(|me, e: &bool, _, cx| {
+            .on_hover(ds.cx.ouvir(|me, e: &bool, _, cx| {
                 me.alvo("h_ed_capa", "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();
             }))
             .on_click(
                 ds.cx
-                    .listener(|me, _, w, cx| me.executar(&a(AcaoEditor::CapaEscolher), w, cx)),
+                    .ouvir(|me, _, w, cx| me.executar(&a(AcaoEditor::CapaEscolher), w, cx)),
             )
             .drag_over::<gpui_kit::ExternalPaths>(move |d, _, _, _| d.border_color(hsla(acento)))
-            .on_drop(ds.cx.listener(|me, p: &gpui_kit::ExternalPaths, w, cx| {
+            .on_drop(ds.cx.ouvir(|me, p: &gpui_kit::ExternalPaths, w, cx| {
                 if let Some(x) = p.paths().first() {
                     me.executar(&a(AcaoEditor::CapaDe(x.clone())), w, cx);
                 }
@@ -176,7 +177,7 @@ impl Casca {
                             .child(div().min_w_0().truncate().child(trf!("Antes: {a0}", a0 = era)))
                             .on_click(
                                 ds.cx
-                                    .listener(move |me, _, w, cx| me.executar(&a(AcaoEditor::Voltar(c)), w, cx)),
+                                    .ouvir(move |me, _, w, cx| me.executar(&a(AcaoEditor::Voltar(c)), w, cx)),
                             ),
                     )
                 });

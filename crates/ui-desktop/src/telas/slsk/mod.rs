@@ -9,6 +9,7 @@ pub(crate) mod cfg_desenho;
 pub(crate) mod desenho;
 
 use crate::dialogos::Recado;
+use crate::registro_ui::{Ouvir as _, Rodar as _};
 use engine::soulseek::MotivoEspera;
 use std::collections::{BTreeMap, HashMap, VecDeque};
 use std::path::PathBuf;
@@ -936,7 +937,7 @@ impl Casca {
         match self.motor.soulseek_ligar() {
             Ok(rx) => {
                 self.slsk.rx = Some(rx.clone());
-                cx.spawn(async move |this, cx| {
+                cx.tarefa(async move |this, cx| {
                     while let Ok(primeiro) = rx.recv().await {
                         let vivo = this.update(cx, |me, cx| {
                             me.slsk_evento(primeiro, cx);
@@ -1274,11 +1275,11 @@ impl Casca {
         }
         self.slsk.laudos.insert(id, None);
         let motor = self.motor.clone();
-        cx.spawn(async move |this, cx| {
+        cx.tarefa(async move |this, cx| {
             let alvo = arquivo.clone();
             let l = cx
                 .background_executor()
-                .spawn(async move {
+                .rodar(async move {
                     let nunca = std::sync::atomic::AtomicBool::new(false);
                     motor.conferir_arquivo(&alvo, false, &nunca)
                 })
@@ -1421,13 +1422,13 @@ impl Casca {
             AcaoSlsk::BuscarTermo(t) => {
                 let t = t.clone();
                 self.slsk.campo_busca.update(cx, |s, cx| s.set_value(t, window, cx));
-                self.executar_slsk(&AcaoSlsk::Buscar, window, cx);
+                self.executar(&crate::app::Acao::Slsk(AcaoSlsk::Buscar), window, cx);
             }
             AcaoSlsk::BuscarNoUsuario(u) => {
                 let u = u.clone();
                 self.slsk.modo_busca = ModoBusca::Usuario;
                 self.slsk.campo_usuario.update(cx, |s, cx| s.set_value(u, window, cx));
-                self.executar_slsk(&AcaoSlsk::Aba(Aba::Buscar), window, cx);
+                self.executar(&crate::app::Acao::Slsk(AcaoSlsk::Aba(Aba::Buscar)), window, cx);
             }
             AcaoSlsk::ModoBusca(m) => {
                 self.slsk.modo_busca = *m;
@@ -1569,7 +1570,7 @@ impl Casca {
             }
             AcaoSlsk::Navegar(u) => {
                 self.slsk_abrir_usuario(u.clone());
-                self.executar_slsk(&AcaoSlsk::Aba(Aba::Usuarios), window, cx);
+                self.executar(&crate::app::Acao::Slsk(AcaoSlsk::Aba(Aba::Usuarios)), window, cx);
             }
             AcaoSlsk::AbrirUsuario => {
                 let u = self.slsk.campo_usuario.read(cx).value().trim().to_owned();
@@ -1744,7 +1745,7 @@ impl Casca {
                     multiple: true,
                     prompt: Some(tr!("Compartilhar no Soulseek").into()),
                 });
-                cx.spawn(async move |this, cx| {
+                cx.tarefa(async move |this, cx| {
                     let Ok(Ok(Some(pastas))) = rx.await else { return };
                     let _ = this.update(cx, |me, cx| {
                         me.slsk_cfg(|c| {
@@ -1798,7 +1799,7 @@ impl Casca {
                     multiple: false,
                     prompt: Some(tr!("Pasta dos downloads").into()),
                 });
-                cx.spawn(async move |this, cx| {
+                cx.tarefa(async move |this, cx| {
                     let Ok(Ok(Some(mut pastas))) = rx.await else { return };
                     let Some(p) = pastas.pop() else { return };
                     let _ = this.update(cx, |me, cx| {
@@ -1826,9 +1827,9 @@ impl Casca {
             }
             AcaoSlsk::AbrirWishlist => {
                 self.ir(Tela::Soulseek);
-                self.executar_slsk(&AcaoSlsk::Aba(Aba::Buscar), window, cx);
+                self.executar(&crate::app::Acao::Slsk(AcaoSlsk::Aba(Aba::Buscar)), window, cx);
                 self.slsk.ver_desejos = false;
-                self.executar_slsk(&AcaoSlsk::VerDesejos, window, cx);
+                self.executar(&crate::app::Acao::Slsk(AcaoSlsk::VerDesejos), window, cx);
             }
             AcaoSlsk::AdicionarDesejo => {
                 let termo = self.slsk.campo_desejo.read(cx).value().trim().to_owned();
@@ -1850,7 +1851,7 @@ impl Casca {
                     .iter()
                     .any(|d| d.termo == termo)
                 {
-                    self.executar_slsk(&AcaoSlsk::RemoverDesejo(termo), window, cx);
+                    self.executar(&crate::app::Acao::Slsk(AcaoSlsk::RemoverDesejo(termo)), window, cx);
                 } else {
                     self.adicionar_desejo(termo);
                 }
@@ -1968,7 +1969,7 @@ impl Casca {
             return;
         };
         self.slsk.teste = TesteBusca::Andando(token);
-        cx.spawn(async move |this, cx| {
+        cx.tarefa(async move |this, cx| {
             cx.background_executor().timer(ESPERA_TESTE).await;
             let _ = this.update(cx, |me, cx| {
                 // respondeu, ou já é outro teste
@@ -2059,9 +2060,11 @@ impl Casca {
             return false;
         }
         match tecla {
-            "enter" if b => self.executar_slsk(&AcaoSlsk::Buscar, window, cx),
-            "enter" if u && self.slsk.aba == Aba::Usuarios => self.executar_slsk(&AcaoSlsk::AbrirUsuario, window, cx),
-            "enter" if u => self.executar_slsk(&AcaoSlsk::Buscar, window, cx),
+            "enter" if b => self.executar(&crate::app::Acao::Slsk(AcaoSlsk::Buscar), window, cx),
+            "enter" if u && self.slsk.aba == Aba::Usuarios => {
+                self.executar(&crate::app::Acao::Slsk(AcaoSlsk::AbrirUsuario), window, cx)
+            }
+            "enter" if u => self.executar(&crate::app::Acao::Slsk(AcaoSlsk::Buscar), window, cx),
             "escape" => window.focus(&self.foco, cx),
             _ => {}
         }

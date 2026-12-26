@@ -142,7 +142,8 @@ def um_processo(exe, pasta, t):
         if c not in feitos:
             linhas.append({"cenario": cenario["nome"], "caso": c, "sem_resposta": True,
                            "falhou": f"não deu resultado (o processo saiu com {p.returncode})"})
-    shutil.rmtree(perfil, ignore_errors=True)
+    if not t.get("manter"):
+        shutil.rmtree(perfil, ignore_errors=True)
     s = time.time() - t0
     for l in linhas:
         l["_processo"] = nome
@@ -320,6 +321,8 @@ def rodar(cenarios, modo, opcoes, a, nome_modo):
     # os demorados primeiro (as sequências, os gestos nos diálogos, as bibliotecas grandes): o tempo total é o do mais lento
     trabalhos.sort(key=lambda t: -(t["opcoes"].get("passos", 0) * 1000 + t["cenario"]["faixas"]
                                    + 40_000 * any("dialogos" in k for k in t["casos"])))
+    for t in trabalhos:
+        t["manter"] = a.manter
     with ThreadPoolExecutor(a.juntos) as ex:
         res = list(ex.map(lambda t: um_processo(exe, pasta, t), trabalhos))
     linhas = [l for _, _, ls in res for l in ls]

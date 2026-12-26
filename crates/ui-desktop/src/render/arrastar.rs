@@ -49,6 +49,7 @@ impl Casca {
             texto: V::h(v.sobre_ui),
             ativo: self.arrasto_faixas.clone(),
         };
+        // registro-direto: só desenha o que vai no ponteiro; o soltar é que age, e registra
         el.on_drag(d, |d, _, _, cx| {
             d.ativo.set(true);
             cx.new(|_| d.clone())
@@ -108,7 +109,7 @@ impl Casca {
                             .text_color(v.tenue())
                             .child(n.to_string()),
                     )
-                    .on_drop(ds.cx.listener(move |me, d: &ArrastoFaixas, w, cx| {
+                    .on_drop(ds.cx.ouvir(move |me, d: &ArrastoFaixas, w, cx| {
                         me.arrasto_faixas.set(false);
                         me.executar(
                             &crate::telas::playlists::desenho::l(AcaoLista::AdicionarA {
@@ -137,7 +138,7 @@ impl Casca {
             .drag_over::<ArrastoFaixas>(move |s, _, _, _| s.bg(realce).border_color(borda))
             .child(ico("list-plus", 16.0, v.fraco()))
             .child(tr!("Nova playlist"))
-            .on_drop(ds.cx.listener(|me, d: &ArrastoFaixas, w, cx| {
+            .on_drop(ds.cx.ouvir(|me, d: &ArrastoFaixas, w, cx| {
                 me.arrasto_faixas.set(false);
                 me.executar(
                     &crate::telas::playlists::desenho::l(AcaoLista::NovaPlaylist {

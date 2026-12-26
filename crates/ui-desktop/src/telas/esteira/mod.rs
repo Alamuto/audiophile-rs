@@ -4,6 +4,7 @@
 
 pub(crate) mod desenho;
 
+use crate::registro_ui::{Ouvir as _, Rodar as _};
 use std::collections::BTreeSet;
 use std::path::PathBuf;
 use std::time::{Duration, Instant};
@@ -209,10 +210,10 @@ impl Casca {
         self.esteira.sujo = false;
         let motor = self.motor.clone();
         let sel = self.esteira.sel.clone();
-        cx.spawn(async move |this, cx| {
+        cx.tarefa(async move |this, cx| {
             let r = cx
                 .background_executor()
-                .spawn(async move {
+                .rodar(async move {
                     let pedidos = motor.pedidos(LIMITE)?;
                     let linha = match &sel {
                         Some(id) => motor.linha_do_tempo(id).unwrap_or_default(),
@@ -253,7 +254,7 @@ impl Casca {
     }
 
     fn esteira_reler_depois(&mut self, cx: &mut Context<Self>) {
-        cx.spawn(async move |this, cx| {
+        cx.tarefa(async move |this, cx| {
             cx.background_executor().timer(RELER).await;
             let _ = this.update(cx, |me, cx| {
                 if me.tela == Tela::Esteira && !me.esteira.carregando {
@@ -397,7 +398,7 @@ impl Casca {
                     multiple: false,
                     prompt: Some(tr!("Coleção da esteira").into()),
                 });
-                cx.spawn(async move |this, cx| {
+                cx.tarefa(async move |this, cx| {
                     let r = rx.await;
                     let _ = this.update(cx, |me, cx| {
                         me.escolhendo = false;
@@ -452,7 +453,7 @@ impl Casca {
                         .into(),
                     ),
                 });
-                cx.spawn(async move |this, cx| {
+                cx.tarefa(async move |this, cx| {
                     let Ok(Ok(Some(pastas))) = rx.await else { return };
                     let Some(pasta) = pastas.into_iter().next() else { return };
                     let _ = this.update(cx, |me, cx| {
@@ -567,7 +568,7 @@ impl Casca {
                     multiple: false,
                     prompt: Some(tr!("Pasta da saída extra (ex.: o arquivo em MP3)").into()),
                 });
-                cx.spawn(async move |this, cx| {
+                cx.tarefa(async move |this, cx| {
                     let Ok(Ok(Some(pastas))) = rx.await else { return };
                     let Some(pasta) = pastas.into_iter().next() else { return };
                     let _ = this.update(cx, |me, cx| {
@@ -648,10 +649,10 @@ impl Casca {
         };
         self.avisar(trf!("Perfil “{nome}” rodando", nome = nome), false);
         let n = nome.clone();
-        cx.spawn(async move |this, cx| {
+        cx.tarefa(async move |this, cx| {
             let r = cx
                 .background_executor()
-                .spawn(async move {
+                .rodar(async move {
                     let mut c = std::process::Command::new(exe);
                     c.args(["converter", "--profile", &n])
                         .stdin(std::process::Stdio::null())
@@ -696,10 +697,10 @@ impl Casca {
             return false;
         }
         // a resposta chega quando o pedido existe (a busca na rede leva alguns segundos)
-        cx.spawn(async move |this, cx| {
+        cx.tarefa(async move |this, cx| {
             let r = cx
                 .background_executor()
-                .spawn(async move {
+                .rodar(async move {
                     rx.recv_timeout(Duration::from_secs(120))
                         .unwrap_or_else(|_| Err(tr!("a esteira não respondeu").into()))
                 })
@@ -755,7 +756,11 @@ impl Casca {
                         false,
                     );
                     self.ir(Tela::Soulseek);
-                    self.executar_slsk(&crate::telas::slsk::AcaoSlsk::BuscarTermo(consulta), window, cx);
+                    self.executar(
+                        &crate::app::Acao::Slsk(crate::telas::slsk::AcaoSlsk::BuscarTermo(consulta)),
+                        window,
+                        cx,
+                    );
                 }
             }
             _ => self.recusar(trf!("{falta}: ligue a esteira e conecte ao Soulseek", falta = falta)),
@@ -822,11 +827,11 @@ impl Casca {
         self.alvo("dialogo", "smooth", 1.0);
         let _ = window;
         let motor = self.motor.clone();
-        cx.spawn(async move |this, cx| {
+        cx.tarefa(async move |this, cx| {
             let a = artista.clone();
             let r = cx
                 .background_executor()
-                .spawn(async move {
+                .rodar(async move {
                     use core_pipeline::busca::faltando::{MusicBrainz, albuns_que_faltam};
                     core_meta::musicbrainz::definir_contato(&motor.config().esteira.contato_musicbrainz);
                     let tenho = |x: &str, y: &str| motor.ja_tenho(x, y, "").is_ok_and(|j| j.na_colecao);
@@ -865,7 +870,11 @@ impl Casca {
             self.fechar_dialogo(window, cx);
             self.esteira_pronta_para(&[], window, cx);
             self.ir(Tela::Soulseek);
-            self.executar_slsk(&crate::telas::slsk::AcaoSlsk::BuscarTermo(consulta), window, cx);
+            self.executar(
+                &crate::app::Acao::Slsk(crate::telas::slsk::AcaoSlsk::BuscarTermo(consulta)),
+                window,
+                cx,
+            );
             return;
         }
         let titulo = a.titulo.clone();

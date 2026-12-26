@@ -1,6 +1,7 @@
 //! Telas do diálogo "Serviços e integração" e dos passos de cada conta.
 
 use crate::dialogos::Recado;
+use crate::registro_ui::Ouvir as _;
 use std::cell::RefCell;
 use std::time::Instant;
 
@@ -143,12 +144,12 @@ impl Casca {
                     }),
             )
             .child(sw)
-            .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
+            .on_hover(ds.cx.ouvir(move |me, e: &bool, _, cx| {
                 me.alvo(&format!("h_{id}"), "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();
             }))
             .when(habilitado, |d| {
-                d.on_click(ds.cx.listener(move |me, _, w, cx| {
+                d.on_click(ds.cx.ouvir(move |me, _, w, cx| {
                     me.executar(&s(AcaoServico::Alternar(o)), w, cx);
                     cx.notify();
                 }))
@@ -637,13 +638,13 @@ impl Casca {
             .cursor_pointer()
             .child(rotulo.to_owned())
             .child(ico("arrow-up-right", 11.0, v.ac()))
-            .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
+            .on_hover(ds.cx.ouvir(move |me, e: &bool, _, cx| {
                 me.alvo(&format!("h_{id}"), "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();
             }))
             .on_click(
                 ds.cx
-                    .listener(move |me, _, w, cx| me.executar(&s(AcaoServico::AbrirUrl(url.clone())), w, cx)),
+                    .ouvir(move |me, _, w, cx| me.executar(&s(AcaoServico::AbrirUrl(url.clone())), w, cx)),
             )
     }
 

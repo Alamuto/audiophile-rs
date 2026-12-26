@@ -302,6 +302,7 @@ pub fn rodar(
                 let (interromper, parar, em_voo, limite, memo) = (&interromper, &parar, &em_voo, &limite, &memo);
                 let (chamadas, reaproveitadas, pico_total) = (&chamadas, &reaproveitadas, &pico_total);
                 let da_faixa = &da_faixa;
+                // registro-direto: vive só dentro desta rodada, que registra cada chamada de plugin
                 std::thread::Builder::new()
                     .name("verificacoes-plugin".into())
                     .spawn_scoped(s, move || {

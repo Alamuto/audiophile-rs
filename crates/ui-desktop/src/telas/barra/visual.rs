@@ -1,6 +1,7 @@
 //! Efeitos da barra de reprodução (R2.7c): a onda da linha do tempo e o visualizador do som
 //! (Dopamine: `showWaveProgress`, `showAudioVisualizer`, `audioVisualizerStyle`).
 
+use crate::registro_ui::Ouvir as _;
 use std::f32::consts::TAU;
 use std::time::Duration;
 
@@ -119,11 +120,11 @@ impl Casca {
                 )
                 .botao_a11y(dica.clone())
                 .tooltip(move |w, cx| Tooltip::new(dica.clone()).build(w, cx))
-                .on_hover(ds.cx.listener(|me, e: &bool, _, cx| {
+                .on_hover(ds.cx.ouvir(|me, e: &bool, _, cx| {
                     me.alvo("h_vis", "snappy", if *e { 1.0 } else { 0.0 });
                     cx.notify();
                 }))
-                .on_click(ds.cx.listener(|me, _, _, cx| {
+                .on_click(ds.cx.ouvir(|me, _, _, cx| {
                     let atual = me.motor.config().interface.visualizador_estilo.clone();
                     let i = ESTILOS_VIS.iter().position(|(k, _)| *k == atual).unwrap_or(0);
                     let novo = ESTILOS_VIS[(i + 1) % ESTILOS_VIS.len()].0.to_string();

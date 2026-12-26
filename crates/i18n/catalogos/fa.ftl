@@ -4700,6 +4700,18 @@ t-1c969a74 = Titãs - Epitáfio
 # tr: آن نسخه ژاپنی که دنبالش بودید را پیدا کردم
 t-07ce1c1e = آن نسخه ژاپنی که دنبالش بودید را پیدا کردم
 
+# pt: palavra por palavra
+# tr: کلمه به کلمه
+t-8c5e106e = کلمه به کلمه
+
+# pt: sem tempos
+# tr: بدون زمان‌بندی
+t-8851f3c0 = بدون زمان‌بندی
+
+# pt: sincronizada
+# tr: همگام‌شده
+t-36dd2766 = همگام‌شده
+
 # pt: Sincronizada
 # tr: هماهنگ
 t-31adee86 = هماهنگ
@@ -9941,6 +9953,10 @@ t-4302a4a0 = ارسال
 # tr: ارسال داده‌های ناشناس
 t-2a935cb9 = ارسال داده‌های ناشناس
 
+# pt: Faixas, álbuns e pessoas viram códigos, como faixa:a1b2c3. O mesmo código é sempre a mesma coisa, e não dá para voltar dele ao nome.
+# tr: قطعه‌ها، آلبوم‌ها و افراد به کد تبدیل می‌شوند، مانند faixa:a1b2c3. کد یکسان همیشه همان چیز است و نمی‌توان از آن به نام رسید.
+t-4583e5ab = قطعه‌ها، آلبوم‌ها و افراد به کد تبدیل می‌شوند، مانند faixa:a1b2c3. کد یکسان همیشه همان چیز است و نمی‌توان از آن به نام رسید.
+
 # pt: Foi isto que saiu do seu computador.
 # tr: این همان چیزی است که از رایانهٔ شما خارج شده است.
 t-c7d86e67 = این همان چیزی است که از رایانهٔ شما خارج شده است.
@@ -10005,6 +10021,10 @@ t-26134449 = ارسال‌شده
 # tr: آنچه ارسال خواهد شد
 t-35086f9e = آنچه ارسال خواهد شد
 
+# pt: O que você faz no app, o que ele faz sozinho, os ajustes e o estado do aparelho, nos relatos e quando ele cair. Sem nomes de música, buscas ou senhas. Fica ligado até você desligar.
+# tr: کارهایی که در برنامه می‌کنید، کارهایی که خودش می‌کند، تنظیمات و وضعیت دستگاه، در گزارش‌ها و هنگام از کار افتادن آن. بدون نام موسیقی، جست‌وجوها یا گذرواژه‌ها. تا وقتی خاموشش نکنید روشن می‌ماند.
+t-b942f4ab = کارهایی که در برنامه می‌کنید، کارهایی که خودش می‌کند، تنظیمات و وضعیت دستگاه، در گزارش‌ها و هنگام از کار افتادن آن. بدون نام موسیقی، جست‌وجوها یا گذرواژه‌ها. تا وقتی خاموشش نکنید روشن می‌ماند.
+
 # pt: Opinião
 # tr: نظر
 t-e78a9b97 = نظر
@@ -10040,10 +10060,6 @@ t-d7a01a66 = در نسخهٔ { $v } حل شد
 # pt: Salvar em arquivo
 # tr: ذخیره در فایل
 t-78f2733d = ذخیره در فایل
-
-# pt: Seus últimos passos no app, nos relatos e quando ele cair. Fica ligado até você desligar.
-# tr: آخرین مراحل شما در برنامه، در گزارش‌ها و وقتی که بسته می‌شود. تا وقتی خاموشش نکنید روشن می‌ماند.
-t-753d4997 = آخرین مراحل شما در برنامه، در گزارش‌ها و وقتی که بسته می‌شود. تا وقتی خاموشش نکنید روشن می‌ماند.
 
 # pt: Sugerir uma ideia
 # tr: ارائهٔ یک ایده
@@ -16728,18 +16744,6 @@ t-500b0e08 = حذف از صف
 # pt: Tirar o bloco da fila
 # tr: حذف بلوک از صف
 t-87570bdc = حذف بلوک از صف
-
-# pt: palavra por palavra
-# tr: کلمه به کلمه
-t-8c5e106e = کلمه به کلمه
-
-# pt: sem tempos
-# tr: بدون زمان‌بندی
-t-8851f3c0 = بدون زمان‌بندی
-
-# pt: sincronizada
-# tr: همگام‌شده
-t-36dd2766 = همگام‌شده
 
 # pt: {a0} · {bits}{khz} kHz
 # tr: {a0} · {bits}{khz} kHz

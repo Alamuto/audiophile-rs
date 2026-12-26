@@ -120,6 +120,7 @@ impl Fila {
             chamada: Chamada {
                 fila: Some(id.clone()),
                 feita: Some(agora()),
+                rastro: feedback::trilha::rastro(),
                 op,
             },
             erro: None,
@@ -526,6 +527,37 @@ impl Cliente {
 
     /// Manda uma chamada e espera a resposta.
     pub async fn chamar_inteira(&self, c: &Chamada) -> Result<Value, ErroRemoto> {
+        let t = std::time::Instant::now();
+        let r = self.chamar_ja(c).await;
+        // o que pede a cada poucos segundos se junta na trilha; o que falhou fica nos passos
+        use feedback::trilha::{self, Tipo, Valor};
+        let (nome, dados) = trilha::acao(&c.op);
+        let mut campos = vec![
+            ("qual", Valor::Limpo(nome)),
+            ("dados", Valor::Limpo(dados)),
+            ("caminho", self.caminho().await.into()),
+            ("ms", t.elapsed().into()),
+        ];
+        let mut tipo = Tipo::App;
+        match &r {
+            Ok(v) => {
+                campos.push(("res", "ok".into()));
+                if let (Operacao::Eu, Some(k)) = (&c.op, v["codigos"].as_str()) {
+                    feedback::codigo::do_pc(k);
+                }
+            }
+            Err(e) => {
+                tipo = Tipo::Aviso;
+                campos.push(("res", "falhou".into()));
+                campos.push(("codigo", Valor::chave(&e.codigo)));
+                campos.push(("motivo", Valor::de_fora(&e.mensagem)));
+            }
+        }
+        trilha::registrar(tipo, "pc.chamada", &campos);
+        r
+    }
+
+    async fn chamar_ja(&self, c: &Chamada) -> Result<Value, ErroRemoto> {
         let tinha = self.viva().is_some();
         let r = match self.uma_vez(c).await {
             // a conexão guardada morreu no meio (o fluxo abriu, mas a resposta não veio): de novo,

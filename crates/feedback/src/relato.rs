@@ -17,6 +17,8 @@ pub const RECEPTOR: &str = "https://audiophile-feedback.audiophiliac.workers.dev
 /// Do registro vai o fim, até este tamanho (o receptor gratuito tem pouco tempo de processador por pedido).
 const REGISTRO_MAX: usize = 400 * 1024;
 const CAMPO_MAX: usize = 4000;
+/// Campos do retrato que o receptor aceita.
+const RETRATO_MAX: usize = 40;
 /// Relatos por dia, desta instalação (o receptor também conta).
 const POR_DIA: usize = 10;
 /// Quantos envios a lista "Meus envios" lembra.
@@ -89,6 +91,10 @@ pub struct Rascunho {
     pub registro: Option<String>,
     /// Estado das partes do app que só a interface conhece.
     pub retrato: Vec<(Cow<'static, str>, String)>,
+    /// O estado inteiro (configurações diferentes do padrão, serviços, filas), no começo do registro.
+    pub detalhe: Vec<(String, String)>,
+    /// Código → música, para quem deixou os nomes irem: só os códigos que aparecem no registro saem.
+    pub legenda: Vec<(String, String)>,
     /// Sistema e aparelho, quando quem chama sabe melhor (o celular). Vazio = o deste computador.
     pub sistema: String,
 }
@@ -162,6 +168,9 @@ pub fn endereco_valido(url: &str) -> bool {
     }
 }
 
+/// O segredo dos códigos antes da última troca, para o "Desfazer" (só nesta sessão).
+static ANTES: Mutex<Option<[u8; 32]>> = Mutex::new(None);
+
 fn agora() -> i64 {
     jiff::Timestamp::now().as_second()
 }
@@ -229,6 +238,43 @@ fn fim_de(t: &str, max: usize) -> &str {
     r.find('\n').map_or(r, |n| &r[n + 1..])
 }
 
+/// O registro que vai: o estado do app, os erros agrupados e a trilha, no limite do receptor.
+fn montar_registro(
+    a: &mut Anonimo,
+    queda: Option<&str>,
+    detalhe: &[(String, String)],
+    legenda: &[(String, String)],
+) -> String {
+    use std::fmt::Write as _;
+    // a limpeza do envio troca nomes por códigos e pode aumentar um pouco o texto
+    let folga = REGISTRO_MAX / 20;
+    let mut topo = String::new();
+    for (n, t) in detalhe {
+        let _ = writeln!(topo, "# {n}: {}", t.replace('\n', " "));
+    }
+    let topo = &topo[..topo.floor_char_boundary(REGISTRO_MAX / 6)];
+    let bruto = trilha::para_relato(REGISTRO_MAX - folga - topo.len() - 8 * 1024, queda);
+    let mut s = topo.to_owned();
+    for l in trilha::resumo_dos_erros(&bruto, 30) {
+        let _ = writeln!(s, "# {l}");
+    }
+    // com os nomes das músicas liberados, caminhos, contas e segredos continuam saindo
+    let mut nomes = 0;
+    for (c, n) in legenda.iter().filter(|(c, _)| bruto.contains(c.as_str())) {
+        let _ = writeln!(s, "# {c} = {}", n.replace('\n', " "));
+        nomes += 1;
+        if nomes >= 60 {
+            break;
+        }
+    }
+    s.push_str(&bruto);
+    let s = a.registro(&s);
+    if s.len() <= REGISTRO_MAX {
+        return s;
+    }
+    fim_de(&s, REGISTRO_MAX).to_owned()
+}
+
 impl Relato {
     /// Monta, já sem dados pessoais. `Err` se a conferência final ainda achar algum.
     pub fn montar(r: Rascunho, c: &Conhecidos, instalacao: &str, idioma: &str) -> Result<Self, ErroRelato> {
@@ -247,11 +293,21 @@ impl Relato {
                 .collect()
         };
         let cp = campos(&mut a, r.campos);
-        let rt = campos(&mut a, if r.com_dados { r.retrato } else { Vec::new() });
+        let mut detalhe = r.detalhe;
+        let mut retrato = if r.com_dados { r.retrato } else { Vec::new() };
+        // o receptor aceita até 40: o que passa disso vai no começo do registro
+        if retrato.len() > RETRATO_MAX {
+            let sobra = retrato.split_off(RETRATO_MAX);
+            detalhe.splice(0..0, sobra.into_iter().map(|(n, t)| (n.into_owned(), t)));
+        }
+        let rt = campos(&mut a, retrato);
         let registro = if r.com_dados && matches!(r.tipo, Tipo::Problema | Tipo::Queda) {
-            let bruto = r.registro.unwrap_or_else(trilha::texto);
-            // com os nomes das músicas liberados, caminhos, contas e segredos continuam saindo
-            a.registro(fim_de(&bruto, REGISTRO_MAX))
+            montar_registro(
+                &mut a,
+                r.registro.as_deref(),
+                &detalhe,
+                if r.com_musicas { &r.legenda } else { &[] },
+            )
         } else {
             String::new()
         };
@@ -273,8 +329,8 @@ impl Relato {
             contato: r.contato.trim().chars().take(200).collect(),
             campos: cp,
             retrato: rt,
-            passos: trilha::linha_do_tempo(&registro, 25),
-            registro: fim_de(&registro, REGISTRO_MAX).to_owned(),
+            passos: trilha::linha_do_tempo(&registro, 50),
+            registro,
         };
         // a última porta, com o texto pronto
         let textos = rel
@@ -433,11 +489,18 @@ impl Correio {
     /// O código de antes de um [`novo_codigo`](Self::novo_codigo) desfeito.
     pub fn voltar_codigo(&self, antes: &str) {
         let _ = self.mudar(|e| antes.clone_into(&mut e.instalacao));
+        if let Some(s) = ANTES.trava().take() {
+            crate::codigo::voltar(s);
+            trilha::descortar();
+        }
     }
 
-    /// Troca o código desta instalação: os próximos relatos não se ligam aos de antes.
+    /// Troca o código desta instalação: os próximos relatos não se ligam aos de antes, nem pelos códigos das músicas
+    /// nem pelo registro, que recomeça.
     pub fn novo_codigo(&self) {
         let _ = self.mudar(|e| e.instalacao = aleatorio(8));
+        trilha::cortar();
+        *ANTES.trava() = Some(crate::codigo::trocar());
     }
 
     pub fn cartao_visto(&self) {
@@ -690,6 +753,8 @@ mod testes {
                  10.0.0.7 tocando Elis senha s3nh4!\n18/12 10:02:13.000 AVISO [sync] falhou\n"
                     .into(),
             ),
+            detalhe: vec![],
+            legenda: vec![],
             retrato: vec![("Soulseek".into(), "conectado como beltrana".into())],
             sistema: String::new(),
         }
@@ -705,6 +770,7 @@ mod testes {
 
     #[test]
     fn nada_pessoal_sai_e_a_previa_mostra_tudo() {
+        let _um = crate::trilha::UM.trava();
         let r = Relato::montar(rascunho(Tipo::Problema), &semeados(), "abc", "pt-BR").unwrap();
         let mut sem_contato = r.clone();
         sem_contato.contato.clear();
@@ -736,6 +802,7 @@ mod testes {
 
     #[test]
     fn musicas_so_com_a_caixa_marcada() {
+        let _um = crate::trilha::UM.trava();
         let mut r = rascunho(Tipo::Problema);
         r.com_musicas = true;
         let r = Relato::montar(r, &semeados(), "abc", "pt-BR").unwrap();
@@ -745,6 +812,7 @@ mod testes {
     /// A chave única: desligada, nem o registro nem o estado do app saem, seja qual for o relato.
     #[test]
     fn sem_a_chave_so_vai_o_que_a_pessoa_escreveu() {
+        let _um = crate::trilha::UM.trava();
         for tipo in [Tipo::Problema, Tipo::Ideia, Tipo::Opiniao] {
             let mut r = rascunho(tipo);
             r.com_dados = false;
@@ -761,6 +829,7 @@ mod testes {
 
     #[test]
     fn registro_grande_perde_o_comeco() {
+        let _um = crate::trilha::UM.trava();
         let t = "linha de teste é\n".repeat(60_000);
         let f = fim_de(&t, 1000);
         assert!(f.len() <= 1000 && f.starts_with("linha"));
@@ -810,6 +879,7 @@ mod testes {
 
     #[test]
     fn fila_sem_internet_entrega_e_andamento() {
+        let _um = crate::trilha::UM.trava();
         let d = std::env::temp_dir().join(format!("relato_{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&d);
         assert!(!Correio::novo(&d, "http://exemplo.com").ligado(), "só https fora daqui");

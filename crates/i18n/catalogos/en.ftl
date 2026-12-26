@@ -4697,6 +4697,18 @@ t-1c969a74 = Titãs - Epitáfio
 # tr: found that Japanese pressing you were looking for
 t-07ce1c1e = found that Japanese pressing you were looking for
 
+# pt: palavra por palavra
+# tr: word by word
+t-8c5e106e = word by word
+
+# pt: sem tempos
+# tr: no timing
+t-8851f3c0 = no timing
+
+# pt: sincronizada
+# tr: synced
+t-36dd2766 = synced
+
 # pt: Sincronizada
 # tr: Synced
 t-31adee86 = Synced
@@ -9938,6 +9950,10 @@ t-4302a4a0 = Send
 # tr: Send anonymous data
 t-2a935cb9 = Send anonymous data
 
+# pt: Faixas, álbuns e pessoas viram códigos, como faixa:a1b2c3. O mesmo código é sempre a mesma coisa, e não dá para voltar dele ao nome.
+# tr: Tracks, albums and people become codes, like faixa:a1b2c3. The same code is always the same thing, and it can't be turned back into the name.
+t-4583e5ab = Tracks, albums and people become codes, like faixa:a1b2c3. The same code is always the same thing, and it can't be turned back into the name.
+
 # pt: Foi isto que saiu do seu computador.
 # tr: This is what left your computer.
 t-c7d86e67 = This is what left your computer.
@@ -10002,6 +10018,10 @@ t-26134449 = What was sent
 # tr: What will go out
 t-35086f9e = What will go out
 
+# pt: O que você faz no app, o que ele faz sozinho, os ajustes e o estado do aparelho, nos relatos e quando ele cair. Sem nomes de música, buscas ou senhas. Fica ligado até você desligar.
+# tr: What you do in the app, what it does on its own, its settings and the state of the device, in reports and when it crashes. No music names, searches or passwords. Stays on until you turn it off.
+t-b942f4ab = What you do in the app, what it does on its own, its settings and the state of the device, in reports and when it crashes. No music names, searches or passwords. Stays on until you turn it off.
+
 # pt: Opinião
 # tr: Opinion
 t-e78a9b97 = Opinion
@@ -10037,10 +10057,6 @@ t-d7a01a66 = Solved in version { $v }
 # pt: Salvar em arquivo
 # tr: Save to a file
 t-78f2733d = Save to a file
-
-# pt: Seus últimos passos no app, nos relatos e quando ele cair. Fica ligado até você desligar.
-# tr: Your last steps in the app, with your reports and when it crashes. Stays on until you turn it off.
-t-753d4997 = Your last steps in the app, with your reports and when it crashes. Stays on until you turn it off.
 
 # pt: Sugerir uma ideia
 # tr: Suggest an idea
@@ -16725,18 +16741,6 @@ t-500b0e08 = Remove from the queue
 # pt: Tirar o bloco da fila
 # tr: Remove the block from the queue
 t-87570bdc = Remove the block from the queue
-
-# pt: palavra por palavra
-# tr: word by word
-t-8c5e106e = word by word
-
-# pt: sem tempos
-# tr: no timing
-t-8851f3c0 = no timing
-
-# pt: sincronizada
-# tr: synced
-t-36dd2766 = synced
 
 # pt: {a0} · {bits}{khz} kHz
 # tr: {a0} · {bits}{khz} kHz

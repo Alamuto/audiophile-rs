@@ -3,6 +3,7 @@
 //! esquecido na coleção. As prateleiras são calculadas uma vez por coleção (e por dia, para o
 //! sorteio de "redescobrir" mudar de um dia para o outro).
 
+use crate::registro_ui::Ouvir as _;
 use std::collections::HashMap;
 use std::rc::Rc;
 
@@ -225,11 +226,11 @@ impl Casca {
                         d.child(ico(icone, 14.0, if ativa { V::h(v.sobre) } else { v.fraco() }))
                     })
                     .child(i18n::tr(nome))
-                    .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
+                    .on_hover(ds.cx.ouvir(move |me, e: &bool, _, cx| {
                         me.alvo(&hk, "snappy", if *e { 1.0 } else { 0.0 });
                         cx.notify();
                     }))
-                    .on_click(ds.cx.listener(move |me, _, w, cx| {
+                    .on_click(ds.cx.ouvir(move |me, _, w, cx| {
                         me.executar(&Acao::Inicio(AcaoInicio::Filtro(chave)), w, cx);
                     })),
             );
@@ -509,11 +510,11 @@ impl Casca {
                             .truncate()
                             .child(sub),
                     )
-                    .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
+                    .on_hover(ds.cx.ouvir(move |me, e: &bool, _, cx| {
                         me.alvo(&chave, "snappy", if *e { 1.0 } else { 0.0 });
                         cx.notify();
                     }))
-                    .on_click(ds.cx.listener(move |me, _, w, cx| {
+                    .on_click(ds.cx.ouvir(move |me, _, w, cx| {
                         let lugar = crate::abas::Lugar {
                             tela: Tela::Playlists,
                             detalhe: None,
@@ -563,11 +564,11 @@ impl Casca {
                 .child(ico(icone, 16.0, v.texto()))
                 .tooltip(move |w, cx| Tooltip::new(dica).build(w, cx))
                 .botao_a11y(dica)
-                .on_hover(cx.listener(move |me, e: &bool, _, cx| {
+                .on_hover(cx.ouvir(move |me, e: &bool, _, cx| {
                     me.alvo(&hk, "snappy", if *e { 1.0 } else { 0.0 });
                     cx.notify();
                 }))
-                .on_click(cx.listener(move |me, _, w, cx| me.executar(&Acao::Inicio(a.clone()), w, cx)))
+                .on_click(cx.ouvir(move |me, _, w, cx| me.executar(&Acao::Inicio(a.clone()), w, cx)))
         };
         if editando {
             if pos > 0 {
@@ -794,11 +795,11 @@ impl Casca {
                             .text_color(hsla(cor::misturar(v.p.text, v.acento, 0.6 * h)))
                             .child(nome.clone()),
                     )
-                    .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
+                    .on_hover(ds.cx.ouvir(move |me, e: &bool, _, cx| {
                         me.alvo(&chave, "snappy", if *e { 1.0 } else { 0.0 });
                         cx.notify();
                     }))
-                    .on_click(ds.cx.listener(move |me, _, w, cx| {
+                    .on_click(ds.cx.ouvir(move |me, _, w, cx| {
                         me.executar(&Acao::AbrirArtistaDoNome(n.clone()), w, cx);
                     })),
             );
@@ -886,18 +887,18 @@ impl Casca {
                             )
                             .child(artista),
                     )
-                    .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
+                    .on_hover(ds.cx.ouvir(move |me, e: &bool, _, cx| {
                         me.alvo(&chave, "snappy", if *e { 1.0 } else { 0.0 });
                         cx.notify();
                     }))
                     .on_mouse_down(
                         MouseButton::Right,
-                        ds.cx.listener(move |me, e: &MouseDownEvent, _, cx| {
+                        ds.cx.ouvir(move |me, e: &MouseDownEvent, _, cx| {
                             me.menu_da_faixa(fi, Vec::new(), f32::from(e.position.x), f32::from(e.position.y));
                             cx.notify();
                         }),
                     )
-                    .on_click(ds.cx.listener(move |me, _, w, cx| {
+                    .on_click(ds.cx.ouvir(move |me, _, w, cx| {
                         me.executar(
                             &Acao::TocarIds {
                                 ids: ids.to_vec(),
@@ -954,11 +955,11 @@ impl Casca {
                         ),
                 )
                 .child(ico("chevron-right", 18.0, v.fraco()))
-                .on_hover(ds.cx.listener(|me, e: &bool, _, cx| {
+                .on_hover(ds.cx.ouvir(|me, e: &bool, _, cx| {
                     me.alvo("h_continuar", "snappy", if *e { 1.0 } else { 0.0 });
                     cx.notify();
                 }))
-                .on_click(ds.cx.listener(|me, _, _, cx| {
+                .on_click(ds.cx.ouvir(|me, _, _, cx| {
                     me.ir(Tela::Tocando);
                     cx.notify();
                 })),

@@ -2,6 +2,7 @@
 //! Parecidas). O álbum em duas colunas fica em `colecao.rs` (`detalhe_album`). Aqui também mora o
 //! jeito de desenhar abas sublinhadas, que a Buscar usa.
 
+use crate::registro_ui::Ouvir as _;
 use crate::render::*;
 use crate::telas::colecao::desenho::{VAO, plural};
 
@@ -101,11 +102,11 @@ impl Casca {
                             .rounded_full()
                             .bg(v.ac()),
                     )
-                    .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
+                    .on_hover(ds.cx.ouvir(move |me, e: &bool, _, cx| {
                         me.alvo(&hk, "snappy", if *e { 1.0 } else { 0.0 });
                         cx.notify();
                     }))
-                    .on_click(ds.cx.listener(move |me, _, w, cx| me.executar(&acao(i), w, cx))),
+                    .on_click(ds.cx.ouvir(move |me, _, w, cx| me.executar(&acao(i), w, cx))),
             );
         }
         linha
@@ -136,11 +137,11 @@ impl Casca {
                         .font_weight(peso(600.0))
                         .text_color(hsla(cor::misturar(v.p.text_muted, v.acento, 0.3 + 0.7 * h)))
                         .child(tr!("Ver tudo"))
-                        .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
+                        .on_hover(ds.cx.ouvir(move |me, e: &bool, _, cx| {
                             me.alvo(&hk, "snappy", if *e { 1.0 } else { 0.0 });
                             cx.notify();
                         }))
-                        .on_click(ds.cx.listener(move |me, _, w, cx| me.executar(&acao, w, cx))),
+                        .on_click(ds.cx.ouvir(move |me, _, w, cx| me.executar(&acao, w, cx))),
                 )
             })
     }
@@ -512,13 +513,13 @@ impl Casca {
                             ),
                     ),
             )
-            .on_hover(ds.cx.listener(|me, e: &bool, _, cx| {
+            .on_hover(ds.cx.ouvir(|me, e: &bool, _, cx| {
                 me.alvo("h_destaque", "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();
             }))
             .on_click(
                 ds.cx
-                    .listener(move |me, _, w, cx| me.executar(&Acao::AbrirAlbum(ai), w, cx)),
+                    .ouvir(move |me, _, w, cx| me.executar(&Acao::AbrirAlbum(ai), w, cx)),
             )
     }
 
@@ -587,11 +588,11 @@ impl Casca {
             .cursor_pointer()
             .child(ico("list-plus", 15.0, v.texto()))
             .child(tr!("Playlist e mais…"))
-            .on_hover(ds.cx.listener(|me, e: &bool, _, cx| {
+            .on_hover(ds.cx.ouvir(|me, e: &bool, _, cx| {
                 me.alvo("h_sel_mais", "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();
             }))
-            .on_click(ds.cx.listener(move |me, _, _, cx| {
+            .on_click(ds.cx.ouvir(move |me, _, _, cx| {
                 let (x, y) = me.mouse;
                 me.menu_de_faixas(tr!("Seleção").to_owned(), &sel_menu, None, x, y);
                 cx.notify();
@@ -828,11 +829,11 @@ impl Casca {
             .text_color(hsla(cor::misturar(v.p.text_muted, v.acento, h)))
             .when(h > 0.5, |d| d.underline())
             .child(texto.to_owned())
-            .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
+            .on_hover(ds.cx.ouvir(move |me, e: &bool, _, cx| {
                 me.alvo(&hk, "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();
             }))
-            .on_click(ds.cx.listener(move |me, _, w, cx| me.executar(&acao, w, cx)))
+            .on_click(ds.cx.ouvir(move |me, _, w, cx| me.executar(&acao, w, cx)))
     }
 
     /// A letra inteira, sem acompanhar a música (a que acompanha fica no "tocando agora").

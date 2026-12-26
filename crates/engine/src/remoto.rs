@@ -134,35 +134,33 @@ impl Motor {
         let mut rx = self.assinar();
         let fraco = Arc::downgrade(&remoto);
         let motor = self.clone();
-        std::thread::Builder::new()
-            .name("aparelhos-eventos".into())
-            .spawn(move || {
-                use tokio::sync::broadcast::error::TryRecvError;
-                while !parar.load(Ordering::Relaxed) {
-                    match rx.try_recv() {
-                        Ok(ev) => {
-                            let Some(r) = fraco.upgrade() else { break };
-                            if let Some(dados) = evento_para_aparelho(&motor, &ev) {
-                                r.servidor.publicar(&dados);
-                            }
-                            // pedido convertido, ou aparelhos mudaram: quem deve receber?
-                            // (Pronto chega como `SemCelular` no contrato)
-                            if matches!(
-                                ev,
-                                Event::RequestChanged {
-                                    state: core_model::RequestState::SemCelular,
-                                    ..
-                                } | Event::DevicesChanged
-                            ) {
-                                motor.sincronia_avaliar();
-                            }
+        feedback::trilha::em_fundo("aparelhos-eventos", move || {
+            use tokio::sync::broadcast::error::TryRecvError;
+            while !parar.load(Ordering::Relaxed) {
+                match rx.try_recv() {
+                    Ok(ev) => {
+                        let Some(r) = fraco.upgrade() else { break };
+                        if let Some(dados) = evento_para_aparelho(&motor, &ev) {
+                            r.servidor.publicar(&dados);
                         }
-                        Err(TryRecvError::Lagged(_)) => {}
-                        Err(TryRecvError::Closed) => break,
-                        Err(TryRecvError::Empty) => std::thread::sleep(Duration::from_millis(100)),
+                        // pedido convertido, ou aparelhos mudaram: quem deve receber?
+                        // (Pronto chega como `SemCelular` no contrato)
+                        if matches!(
+                            ev,
+                            Event::RequestChanged {
+                                state: core_model::RequestState::SemCelular,
+                                ..
+                            } | Event::DevicesChanged
+                        ) {
+                            motor.sincronia_avaliar();
+                        }
                     }
+                    Err(TryRecvError::Lagged(_)) => {}
+                    Err(TryRecvError::Closed) => break,
+                    Err(TryRecvError::Empty) => std::thread::sleep(Duration::from_millis(100)),
                 }
-            })?;
+            }
+        })?;
         self.vigiar_o_sono(remoto.parar.clone());
         *self.0.remoto.trava() = Some(remoto);
         self.avisar(Event::DevicesChanged);

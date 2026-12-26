@@ -1,5 +1,6 @@
 //! O diálogo de pastas e nomes (Configurações › Coleção) e a linha das capas guardadas (Avançado).
 
+use crate::registro_ui::Ouvir as _;
 use gpui_kit::{Div, SharedString, div, px};
 
 use crate::app::{Acao, Casca};
@@ -35,7 +36,7 @@ impl Casca {
             .cursor_pointer()
             .hover(move |s| s.bg(fundo))
             .child(i18n::traduzir(rotulo).to_string())
-            .on_click(ds.cx.listener(move |me, _, w, cx| me.executar(&a(acao.clone()), w, cx)))
+            .on_click(ds.cx.ouvir(move |me, _, w, cx| me.executar(&a(acao.clone()), w, cx)))
     }
 
     fn linha_exemplo(p: &Previa, v: &V) -> Div {

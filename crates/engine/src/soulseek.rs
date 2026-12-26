@@ -64,17 +64,15 @@ impl Motor {
         let original = c.eventos();
         let (tx, rx) = async_channel::unbounded();
         let eu = self.clone();
-        std::thread::Builder::new()
-            .name("soulseek-eventos".into())
-            .spawn(move || {
-                while let Ok(ev) = original.recv_blocking() {
-                    eu.0.espelho.trava().ver(&ev);
-                    eu.esteira_do_soulseek(&ev);
-                    if tx.send_blocking(ev).is_err() {
-                        break;
-                    }
+        feedback::trilha::em_fundo("soulseek-eventos", move || {
+            while let Ok(ev) = original.recv_blocking() {
+                eu.0.espelho.trava().ver(&ev);
+                eu.esteira_do_soulseek(&ev);
+                if tx.send_blocking(ev).is_err() {
+                    break;
                 }
-            })?;
+            }
+        })?;
         *self.0.soulseek_eventos.trava() = Some(rx.clone());
         *g = Some(c);
         Ok(rx)

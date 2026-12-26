@@ -2,6 +2,7 @@
 //! serviços (scrobbling, Discord, downloads em segundo plano), e recebe o que o motor descobre
 //! (letras, artistas, capas, estado dos serviços).
 
+use crate::registro_ui::Ouvir as _;
 use std::collections::HashMap;
 use std::collections::HashSet;
 use std::rc::Rc;
@@ -86,7 +87,7 @@ impl Casca {
         sistema::minimizar_para_bandeja(cfg.sistema.minimizar_para_bandeja && cfg.sistema.icone_na_bandeja);
 
         self.sistema = Some(Sistema::iniciar(&OpcoesSistema::de(&cfg.sistema), tx));
-        cx.spawn_in(window, async move |this, cx| {
+        cx.tarefa_em(window, async move |this, cx| {
             while let Ok(c) = rx.recv().await {
                 let vivo = this.update_in(cx, |me, w, cx| {
                     me.comando_sistema(c, w, cx);
@@ -102,7 +103,7 @@ impl Casca {
         // o que o motor descobre (o barramento é do tokio: uma linha de execução repassa)
         let mut ev = self.motor.assinar();
         let (etx, erx) = async_channel::unbounded();
-        let _ = std::thread::Builder::new().name("eventos-ui".into()).spawn(move || {
+        let _ = engine::trilha::em_fundo("eventos-ui", move || {
             loop {
                 match ev.blocking_recv() {
                     Ok(e) => {
@@ -115,7 +116,7 @@ impl Casca {
                 }
             }
         });
-        cx.spawn_in(window, async move |this, cx| {
+        cx.tarefa_em(window, async move |this, cx| {
             while let Ok(e) = erx.recv().await {
                 if this.update_in(cx, |me, w, cx| me.evento_motor(e, w, cx)).is_err() {
                     break;
@@ -178,6 +179,19 @@ impl Casca {
     }
 
     fn comando_sistema(&mut self, c: ComandoSistema, window: &mut Window, cx: &mut Context<Self>) {
+        let _de = crate::registro_ui::vem_de(crate::registro_ui::sistema_disse());
+        self.comando_sistema_de(c, window, cx);
+    }
+
+    fn comando_sistema_de(&mut self, c: ComandoSistema, window: &mut Window, cx: &mut Context<Self>) {
+        let (qual, _) = engine::trilha::acao(&c);
+        engine::trilha::passo(
+            "sistema.comando",
+            &[
+                ("qual", engine::trilha::Valor::Limpo(qual)),
+                ("de", crate::registro_ui::de_quem().into()),
+            ],
+        );
         match c {
             ComandoSistema::TocarPausar => self.executar(&Acao::TocarPausar, window, cx),
             ComandoSistema::Tocar => {
@@ -273,7 +287,8 @@ impl Casca {
                 cx.notify();
             }
             Event::SpotifyChanged { library } => self.spotify_mudou(library, cx),
-            Event::RemoteCommand { device, command } => {
+            Event::RemoteCommand { device: _, command } => {
+                let _de = crate::registro_ui::vem_de("celular");
                 let c = match command {
                     Command::Play => Some(ComandoSistema::Tocar),
                     Command::Pause => Some(ComandoSistema::Pausar),
@@ -287,9 +302,8 @@ impl Casca {
                     // busca e cancelamento o motor resolve sozinho
                     Command::Search { .. } | Command::CancelRequest { .. } => None,
                 };
-                tracing::debug!("controle remoto de {device}");
                 if let Some(c) = c {
-                    self.comando_sistema(c, window, cx);
+                    self.comando_sistema_de(c, window, cx);
                 }
                 cx.notify();
             }

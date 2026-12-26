@@ -147,9 +147,7 @@ pub struct Sons {
 impl Sons {
     pub fn novo() -> Self {
         let (tx, rx) = channel();
-        let _ = std::thread::Builder::new()
-            .name("sons-interface".into())
-            .spawn(move || tocador(rx));
+        let _ = engine::trilha::em_fundo("sons-interface", move || tocador(rx));
         Self {
             tx,
             ultimo: HashMap::new(),

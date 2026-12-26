@@ -1,5 +1,6 @@
 //! O sino: a lista do que aconteceu no app, da mais nova para a mais velha, por dia. Cada linha leva ao lugar dela.
 
+use crate::registro_ui::Ouvir as _;
 use crate::render::*;
 use crate::telas::esteira::Filtro;
 use crate::telas::notificacoes::{self as nu, AcaoNotif, PAGINA, Tipo, Tom};
@@ -271,14 +272,14 @@ impl Casca {
                         })),
                 )
                 .child(fechar)
-                .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
+                .on_hover(ds.cx.ouvir(move |me, e: &bool, _, cx| {
                     me.alvo(&hk, "snappy", if *e { 1.0 } else { 0.0 });
                     cx.notify();
                 }))
                 .when(abre, |d| {
                     d.cursor_pointer().botao_a11y(dito.join(". ")).on_click(
                         ds.cx
-                            .listener(move |me, _, w, cx| me.executar(&n(AcaoNotif::Abrir(id)), w, cx)),
+                            .ouvir(move |me, _, w, cx| me.executar(&n(AcaoNotif::Abrir(id)), w, cx)),
                     )
                 }),
         )

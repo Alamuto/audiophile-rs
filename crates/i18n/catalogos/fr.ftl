@@ -4700,6 +4700,18 @@ t-1c969a74 = Titãs - Epitáfio
 # tr: j'ai trouvé ce pressage japonais que tu cherchais
 t-07ce1c1e = j'ai trouvé ce pressage japonais que tu cherchais
 
+# pt: palavra por palavra
+# tr: mot par mot
+t-8c5e106e = mot par mot
+
+# pt: sem tempos
+# tr: sans synchronisation
+t-8851f3c0 = sans synchronisation
+
+# pt: sincronizada
+# tr: synchronisées
+t-36dd2766 = synchronisées
+
 # pt: Sincronizada
 # tr: Synchronisées
 t-31adee86 = Synchronisées
@@ -9941,6 +9953,10 @@ t-4302a4a0 = Envoyer
 # tr: Envoyer des données anonymes
 t-2a935cb9 = Envoyer des données anonymes
 
+# pt: Faixas, álbuns e pessoas viram códigos, como faixa:a1b2c3. O mesmo código é sempre a mesma coisa, e não dá para voltar dele ao nome.
+# tr: Les titres, les albums et les personnes deviennent des codes, comme faixa:a1b2c3. Le même code désigne toujours la même chose, et on ne peut pas en retrouver le nom.
+t-4583e5ab = Les titres, les albums et les personnes deviennent des codes, comme faixa:a1b2c3. Le même code désigne toujours la même chose, et on ne peut pas en retrouver le nom.
+
 # pt: Foi isto que saiu do seu computador.
 # tr: Voici ce qui a quitté ton ordinateur.
 t-c7d86e67 = Voici ce qui a quitté ton ordinateur.
@@ -10005,6 +10021,10 @@ t-26134449 = Ce qui a été envoyé
 # tr: Ce qui va partir
 t-35086f9e = Ce qui va partir
 
+# pt: O que você faz no app, o que ele faz sozinho, os ajustes e o estado do aparelho, nos relatos e quando ele cair. Sem nomes de música, buscas ou senhas. Fica ligado até você desligar.
+# tr: Ce que vous faites dans l’app, ce qu’elle fait toute seule, les réglages et l’état de l’appareil, dans les rapports et quand elle plante. Sans noms de musique, recherches ni mots de passe. Reste activé jusqu’à ce que vous le désactiviez.
+t-b942f4ab = Ce que vous faites dans l’app, ce qu’elle fait toute seule, les réglages et l’état de l’appareil, dans les rapports et quand elle plante. Sans noms de musique, recherches ni mots de passe. Reste activé jusqu’à ce que vous le désactiviez.
+
 # pt: Opinião
 # tr: Avis
 t-e78a9b97 = Avis
@@ -10040,10 +10060,6 @@ t-d7a01a66 = Résolu dans la version { $v }
 # pt: Salvar em arquivo
 # tr: Enregistrer dans un fichier
 t-78f2733d = Enregistrer dans un fichier
-
-# pt: Seus últimos passos no app, nos relatos e quando ele cair. Fica ligado até você desligar.
-# tr: Vos dernières étapes dans l'app, dans les rapports et quand elle plante. Reste activé jusqu'à ce que vous le désactiviez.
-t-753d4997 = Vos dernières étapes dans l'app, dans les rapports et quand elle plante. Reste activé jusqu'à ce que vous le désactiviez.
 
 # pt: Sugerir uma ideia
 # tr: Proposer une idée
@@ -16728,18 +16744,6 @@ t-500b0e08 = Retirer de la file
 # pt: Tirar o bloco da fila
 # tr: Retirer le bloc de la file
 t-87570bdc = Retirer le bloc de la file
-
-# pt: palavra por palavra
-# tr: mot par mot
-t-8c5e106e = mot par mot
-
-# pt: sem tempos
-# tr: sans synchronisation
-t-8851f3c0 = sans synchronisation
-
-# pt: sincronizada
-# tr: synchronisées
-t-36dd2766 = synchronisées
 
 # pt: {a0} · {bits}{khz} kHz
 # tr: {a0} · {bits}{khz} kHz

@@ -5,6 +5,7 @@
 
 pub(crate) mod desenho;
 
+use crate::registro_ui::{Ouvir as _, Rodar as _};
 use std::cell::RefCell;
 use std::collections::{BTreeSet, HashMap};
 use std::path::PathBuf;
@@ -650,10 +651,10 @@ impl Casca {
         let n = o.n;
         let motor = self.motor.clone();
         if let Fase::PedeVolta(t) = std::mem::replace(&mut o.fase, Fase::Voltando) {
-            cx.spawn(async move |this, cx| {
+            cx.tarefa(async move |this, cx| {
                 let r = cx
                     .background_executor()
-                    .spawn(async move { motor.devolver_repetidas(&t).map_err(|e| e.to_string()) })
+                    .rodar(async move { motor.devolver_repetidas(&t).map_err(|e| e.to_string()) })
                     .await;
                 let _ = this.update(cx, |me, cx| me.repetidas_voltou(n, r, cx));
             })
@@ -662,10 +663,10 @@ impl Casca {
         }
         o.fase = Fase::Fazendo(false);
         let (fica, saem, nota, amada) = (o.fica.clone(), o.saem.clone(), o.nota, o.amada_nova);
-        cx.spawn(async move |this, cx| {
+        cx.tarefa(async move |this, cx| {
             let r = cx
                 .background_executor()
-                .spawn(async move {
+                .rodar(async move {
                     motor
                         .ficar_com_uma(&fica, &saem, nota, amada, &AtomicBool::new(false))
                         .map_err(|e| e.to_string())
@@ -992,14 +993,14 @@ impl Casca {
         let nome = format!("audiophile.{}", f.extensao());
         let rx = cx.prompt_for_new_path(&crate::telas::playlists::pasta_de_musica(), Some(&nome));
         let motor = self.motor.clone();
-        cx.spawn(async move |this, cx| {
+        cx.tarefa(async move |this, cx| {
             let Ok(Ok(Some(mut p))) = rx.await else { return };
             if Formato::do_caminho(&p).is_none() {
                 p.set_extension(f.extensao());
             }
             let r = cx
                 .background_executor()
-                .spawn(async move { motor.exportar_colecao(&c, &p) })
+                .rodar(async move { motor.exportar_colecao(&c, &p) })
                 .await;
             let _ = this.update(cx, |me, cx| {
                 match r {
@@ -1060,10 +1061,10 @@ impl Casca {
         self.avisar(tr!("Procurando uma letra melhor…"), false);
         let motor = self.motor.clone();
         let c = caminho.to_owned();
-        cx.spawn(async move |this, cx| {
+        cx.tarefa(async move |this, cx| {
             let r = cx
                 .background_executor()
-                .spawn(async move { motor.melhorar_letra(&pedido, true, &std::sync::atomic::AtomicBool::new(false)) })
+                .rodar(async move { motor.melhorar_letra(&pedido, true, &std::sync::atomic::AtomicBool::new(false)) })
                 .await;
             let _ = this.update(cx, |me, cx| {
                 use engine::letras::Resultado;
@@ -1104,10 +1105,10 @@ impl Casca {
             return;
         };
         let (p, caminho) = (PathBuf::from(caminho), caminho.to_owned());
-        cx.spawn(async move |this, cx| {
+        cx.tarefa(async move |this, cx| {
             let r = cx
                 .background_executor()
-                .spawn(async move {
+                .rodar(async move {
                     let r = core_pipeline::metadados::editor::gravar_letra(&p, &texto);
                     // o `.lrc` ao lado manda na leitura: um antigo esconderia a letra nova
                     let lado = p.with_extension("lrc");

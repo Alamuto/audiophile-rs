@@ -7,6 +7,7 @@
 //!   aparecer em `EstadoVis`; a ilha `Visualizador` lê o espectro do player e pinta as barras por cima,
 //!   pedindo os próprios quadros. A casca só redesenha quando algo dela muda.
 
+use crate::registro_ui::Ouvir as _;
 use std::cell::RefCell;
 use std::rc::Rc;
 use std::sync::Arc;
@@ -90,7 +91,7 @@ impl Visualizador {
             return;
         }
         self.agendado = true;
-        cx.spawn(async move |this, cx| {
+        cx.tarefa(async move |this, cx| {
             cx.background_executor().timer(passo).await;
             let _ = this.update(cx, |me, cx| {
                 me.agendado = false;

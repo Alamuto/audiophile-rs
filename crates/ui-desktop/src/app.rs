@@ -3,6 +3,7 @@
 
 use crate::aparencia::ModoTema;
 use crate::menu_ctx::MenuCtx;
+use crate::registro_ui::{Ouvir as _, Rodar as _};
 use crate::telas::colecao::Vistas;
 use crate::telas::tocando::Painel;
 use std::cell::Cell;
@@ -844,11 +845,11 @@ impl Casca {
         self.carregando = true;
         let motor = self.motor.clone();
         let tipo = self.colecao_ui.tipo_artista;
-        cx.spawn(async move |this, cx| {
+        cx.tarefa(async move |this, cx| {
             let ini = Instant::now();
             let c = cx
                 .background_executor()
-                .spawn(async move {
+                .rodar(async move {
                     let c = motor.colecao()?;
                     let por_id = c.faixas.iter().enumerate().map(|(i, f)| (f.id, i)).collect();
                     let ordens = crate::telas::lateral::desenho::OrdensLateral::novas(&c, tipo);
@@ -1060,7 +1061,6 @@ impl Casca {
                 m.ir(1.0);
             }
         }
-        engine::trilha::passo(&format!("tela {}", tela.chave()));
         if self.tela == Tela::Notificacoes {
             self.notificacoes.novas.clear();
         }
@@ -1096,11 +1096,8 @@ impl Casca {
 
     // ------------------------------------------------------------------ player
 
-    pub fn executar(&mut self, a: &Acao, window: &mut Window, cx: &mut Context<Self>) {
-        // a trilha dos relatos: só o nome da ação, nunca o conteúdo
-        engine::trilha::passo(&engine::trilha::nome_da_acao(a));
-        #[cfg(feature = "bancada")]
-        crate::bancada::anotar_acao(a);
+    /// O corpo de [`Casca::executar`] (em `registro_ui.rs`, que registra a ação).
+    pub(crate) fn executar_ja(&mut self, a: &Acao, window: &mut Window, cx: &mut Context<Self>) {
         match a {
             Acao::Feedback(a) => self.executar_feedback(a, window, cx),
             Acao::Spotify(a) => self.executar_spotify(a, window, cx),
@@ -1370,6 +1367,7 @@ impl Casca {
 
     pub fn definir_volume(&mut self, v: f32) {
         let v = v.clamp(0.0, 1.0);
+        engine::trilha::continuo("volume.mudou", "", &[("para", ((v * 100.0) as i32).into())]);
         self.player.definir_volume(v);
         if self.inst.mudo && v > 0.0 {
             self.player.definir_mudo(false);
@@ -1385,11 +1383,14 @@ impl Casca {
     }
 
     /// O app não fez porque falta algo da pessoa ("Digite um pouco mais"): responde ao clique dela e não fica guardado.
+    #[track_caller]
     pub fn recusar(&mut self, texto: impl Into<String>) {
+        engine::trilha::marcar("recusada", engine::trilha::onde(std::panic::Location::caller()));
         self.mostrar_aviso(texto, None, true);
     }
 
     /// Um aviso de algo feito na hora, com "Desfazer" (no lugar de pedir confirmação antes).
+    #[track_caller]
     pub fn avisar_com_desfazer(&mut self, texto: impl Into<String>, desfazer: Acao) {
         self.avisar_com_detalhe(texto, None, false);
         if let Some(a) = self.aviso.as_mut() {
@@ -1408,13 +1409,18 @@ impl Casca {
     }
 
     /// Só o aviso na tela: quem chama já pôs (ou não quer) isto nas notificações.
+    #[track_caller]
     pub fn mostrar_aviso(&mut self, texto: impl Into<String>, detalhe: Option<String>, erro: bool) {
+        use engine::trilha::{self, Valor};
         let texto = texto.into();
+        // o texto traduzido pode ter um nome: o lugar do código diz qual aviso é
+        let onde = trilha::onde(std::panic::Location::caller());
+        let motivo = Valor::de_fora(detalhe.as_deref().unwrap_or_default());
         if erro {
-            match &detalhe {
-                Some(d) => tracing::warn!("aviso na tela: {texto} ({d})"),
-                None => tracing::warn!("aviso na tela: {texto}"),
-            }
+            trilha::marcar("falhou", onde.clone());
+            trilha::aviso("tela.erro", &[("onde", onde), ("motivo", motivo)]);
+        } else {
+            trilha::evento("tela.aviso", &[("onde", onde)]);
         }
         let mut mola = Mola::de("smooth", 0.0);
         mola.ir(1.0);
@@ -1540,7 +1546,7 @@ impl Casca {
         if self.abrir_pendentes.len() > 1 {
             return;
         }
-        cx.spawn(async move |this, cx| {
+        cx.tarefa(async move |this, cx| {
             cx.background_executor().timer(Duration::from_millis(600)).await;
             let _ = this.update(cx, |me, cx| {
                 let mut v = std::mem::take(&mut me.abrir_pendentes);
@@ -1592,7 +1598,7 @@ impl Casca {
     /// segundo, grava a sessão e recolhe o aviso.
     fn bombear(&mut self, cx: &mut Context<Self>) {
         let rx = self.rx.clone();
-        cx.spawn(async move |this, cx| {
+        cx.tarefa(async move |this, cx| {
             while let Ok(primeiro) = rx.recv().await {
                 let vivo = this.update(cx, |me, cx| {
                     if me.drenar(Some(primeiro), cx) {
@@ -1605,10 +1611,13 @@ impl Casca {
             }
         })
         .detach();
-        cx.spawn(async move |this, cx| {
+        cx.tarefa(async move |this, cx| {
             loop {
+                let antes = Instant::now();
                 cx.background_executor().timer(Duration::from_millis(1000)).await;
+                let atraso = antes.elapsed().saturating_sub(Duration::from_millis(1000));
                 let vivo = this.update(cx, |me, cx| {
+                    me.pulso(atraso);
                     if me.sessao_mudou && me.salvo_em.elapsed() > Duration::from_secs(5) {
                         me.salvar_em_fundo();
                     }
@@ -1670,6 +1679,7 @@ impl Casca {
         let mut so_posicao = !eventos.is_empty();
         for e in eventos {
             mudou = true;
+            self.viu_audio(&e);
             so_posicao &= matches!(e, EventoAudio::Posicao { .. });
             match e {
                 EventoAudio::Faixa(Some(info)) => {

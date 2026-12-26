@@ -2,6 +2,7 @@
 //! que não têm letra nenhuma. Roda por trás, com progresso, "Cancelar" e o resumo no fim. A procura é do
 //! motor (`engine::letras`): plugins de letra primeiro, depois o LRCLIB; nada vai para os arquivos.
 
+use crate::registro_ui::Ouvir as _;
 use std::sync::Arc;
 use std::sync::atomic::Ordering;
 use std::time::Duration;
@@ -56,12 +57,9 @@ impl Casca {
                 let motor = self.motor.clone();
                 let so = *so_sem_letra;
                 let p2 = p.clone();
-                std::thread::Builder::new()
-                    .name("letras".into())
-                    .spawn(move || motor.procurar_letras(so, &p2))
-                    .ok();
+                engine::trilha::em_fundo("letras", move || motor.procurar_letras(so, &p2)).ok();
                 // a tela acompanha o andamento até acabar
-                cx.spawn(async move |this, cx| {
+                cx.tarefa(async move |this, cx| {
                     loop {
                         cx.background_executor().timer(Duration::from_millis(400)).await;
                         let fim = p.fim.load(Ordering::Relaxed);

@@ -3,6 +3,7 @@
 
 pub(crate) mod desenho;
 
+use crate::registro_ui::{Ouvir as _, Rodar as _};
 use std::path::Path;
 use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
@@ -116,10 +117,10 @@ impl Casca {
         let motor = self.motor.clone();
         // um álbum sem capa não tem "a de agora"
         let tem_atual = capa.is_some() || matches!(alvo, Alvo::Foto(_));
-        cx.spawn(async move |this, cx| {
+        cx.tarefa(async move |this, cx| {
             let v = cx
                 .background_executor()
-                .spawn(async move {
+                .rodar(async move {
                     motor.limpar_opcoes_de_imagem();
                     match &alvo {
                         Alvo::Capa(d) => motor.capas_do_disco(d, capa.as_deref()),
@@ -151,11 +152,11 @@ impl Casca {
         let (vez, alvo, motor, k) = (e.vez, e.alvo.clone(), self.motor.clone(), e.cancelar.clone());
         let com_plugins = !motor.plugins().ativos(engine::plugins::Tipo::Dados).is_empty();
         let alvo2 = alvo.clone();
-        cx.spawn(async move |this, cx| {
+        cx.tarefa(async move |this, cx| {
             let m = motor.clone();
             let achadas = cx
                 .background_executor()
-                .spawn(async move {
+                .rodar(async move {
                     // o MusicBrainz responde "devagar" (503) com frequência: espera e tenta mais duas vezes
                     let mut r = Err(core_meta::http::ErroRede::Conexao(String::new()));
                     for espera in [0, 4, 10] {
@@ -178,7 +179,7 @@ impl Casca {
             });
             for c in lista {
                 let m = motor.clone();
-                let r = cx.background_executor().spawn(async move { m.baixar_opcao(&c) }).await;
+                let r = cx.background_executor().rodar(async move { m.baixar_opcao(&c) }).await;
                 let segue = this.update(cx, |me, cx| {
                     let aberto = matches!(me.dialogos.dialogo, Some(Dialogo::Imagens)) && !me.dialogos.dialogo_fechando;
                     let Some(e) = me.imagens.as_mut().filter(|e| e.vez == vez && aberto) else {
@@ -211,7 +212,7 @@ impl Casca {
                 }
                 let v = cx
                     .background_executor()
-                    .spawn(async move {
+                    .rodar(async move {
                         match &alvo2 {
                             Alvo::Capa(d) => motor.capas_dos_plugins(d, &k),
                             Alvo::Foto(nome) => motor.fotos_dos_plugins(nome, &k),
@@ -246,7 +247,7 @@ impl Casca {
             multiple: false,
             prompt: Some(tr!("Abrir").into()),
         });
-        cx.spawn(async move |this, cx| {
+        cx.tarefa(async move |this, cx| {
             let r = rx.await;
             let _ = this.update(cx, |me, cx| {
                 me.escolhendo = false;

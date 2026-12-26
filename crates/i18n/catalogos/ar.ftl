@@ -4700,6 +4700,18 @@ t-1c969a74 = Titãs - Epitáfio
 # tr: وجدتُ تلك النسخة اليابانية التي كنت تبحث عنها
 t-07ce1c1e = وجدتُ تلك النسخة اليابانية التي كنت تبحث عنها
 
+# pt: palavra por palavra
+# tr: كلمة بكلمة
+t-8c5e106e = كلمة بكلمة
+
+# pt: sem tempos
+# tr: بلا توقيت
+t-8851f3c0 = بلا توقيت
+
+# pt: sincronizada
+# tr: متزامنة
+t-36dd2766 = متزامنة
+
 # pt: Sincronizada
 # tr: متزامنة
 t-31adee86 = متزامنة
@@ -9941,6 +9953,10 @@ t-4302a4a0 = إرسال
 # tr: إرسال البيانات المجهولة
 t-2a935cb9 = إرسال البيانات المجهولة
 
+# pt: Faixas, álbuns e pessoas viram códigos, como faixa:a1b2c3. O mesmo código é sempre a mesma coisa, e não dá para voltar dele ao nome.
+# tr: تتحول المقاطع والألبومات والأشخاص إلى رموز، مثل faixa:a1b2c3. الرمز نفسه يعني دائمًا الشيء نفسه، ولا يمكن الرجوع منه إلى الاسم.
+t-4583e5ab = تتحول المقاطع والألبومات والأشخاص إلى رموز، مثل faixa:a1b2c3. الرمز نفسه يعني دائمًا الشيء نفسه، ولا يمكن الرجوع منه إلى الاسم.
+
 # pt: Foi isto que saiu do seu computador.
 # tr: هذا ما غادر حاسوبك.
 t-c7d86e67 = هذا ما غادر حاسوبك.
@@ -10005,6 +10021,10 @@ t-26134449 = تم الإرسال
 # tr: ما سيُرسل
 t-35086f9e = ما سيُرسل
 
+# pt: O que você faz no app, o que ele faz sozinho, os ajustes e o estado do aparelho, nos relatos e quando ele cair. Sem nomes de música, buscas ou senhas. Fica ligado até você desligar.
+# tr: ما تفعله في التطبيق، وما يفعله من تلقاء نفسه، والإعدادات وحالة الجهاز، في التقارير وعند تعطّله. بلا أسماء موسيقى أو عمليات بحث أو كلمات مرور. يبقى مفعّلًا حتى توقفه.
+t-b942f4ab = ما تفعله في التطبيق، وما يفعله من تلقاء نفسه، والإعدادات وحالة الجهاز، في التقارير وعند تعطّله. بلا أسماء موسيقى أو عمليات بحث أو كلمات مرور. يبقى مفعّلًا حتى توقفه.
+
 # pt: Opinião
 # tr: رأي
 t-e78a9b97 = رأي
@@ -10040,10 +10060,6 @@ t-d7a01a66 = تم الحل في الإصدار { $v }
 # pt: Salvar em arquivo
 # tr: حفظ في ملف
 t-78f2733d = حفظ في ملف
-
-# pt: Seus últimos passos no app, nos relatos e quando ele cair. Fica ligado até você desligar.
-# tr: آخر خطواتك في التطبيق، وفي التقارير، وعند تعطّله. تبقى مفعّلة حتى تعطّلها.
-t-753d4997 = آخر خطواتك في التطبيق، وفي التقارير، وعند تعطّله. تبقى مفعّلة حتى تعطّلها.
 
 # pt: Sugerir uma ideia
 # tr: اقتراح فكرة
@@ -16728,18 +16744,6 @@ t-500b0e08 = إزالة من قائمة الانتظار
 # pt: Tirar o bloco da fila
 # tr: إزالة المقطع من قائمة الانتظار
 t-87570bdc = إزالة المقطع من قائمة الانتظار
-
-# pt: palavra por palavra
-# tr: كلمة بكلمة
-t-8c5e106e = كلمة بكلمة
-
-# pt: sem tempos
-# tr: بلا توقيت
-t-8851f3c0 = بلا توقيت
-
-# pt: sincronizada
-# tr: متزامنة
-t-36dd2766 = متزامنة
 
 # pt: {a0} · {bits}{khz} kHz
 # tr: {a0} · {bits}{khz} kHz

@@ -6,6 +6,7 @@ pub(crate) mod dormir;
 pub(crate) mod desenho;
 pub(crate) mod visual;
 
+use crate::registro_ui::{Ouvir as _, Rodar as _};
 use gpui_kit::Bounds;
 use gpui_kit::Pixels;
 use std::cell::Cell;
@@ -387,11 +388,11 @@ impl Casca {
         }
         self.barra.onda = Some((caminho.clone(), None));
         let cache = self.motor.locais().dados.join("ondas");
-        cx.spawn(async move |this, cx| {
+        cx.tarefa(async move |this, cx| {
             let c2 = caminho.clone();
             let o = cx
                 .background_executor()
-                .spawn(async move { core_audio::onda::obter(&cache, Path::new(&c2), &AtomicBool::new(false)).ok() })
+                .rodar(async move { core_audio::onda::obter(&cache, Path::new(&c2), &AtomicBool::new(false)).ok() })
                 .await;
             let _ = this.update(cx, |me, cx| {
                 if me.barra.onda.as_ref().is_some_and(|(c, _)| *c == caminho) {

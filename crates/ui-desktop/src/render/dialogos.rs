@@ -125,11 +125,11 @@ impl Casca {
                     .child(ico(it.icone, 15.0, cor))
                     .child(div().flex_1().min_w_0().truncate().child(it.rotulo.clone()))
                     .when(it.marcado, |d| d.child(ico("check", 14.0, v.ac())))
-                    .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
+                    .on_hover(ds.cx.ouvir(move |me, e: &bool, _, cx| {
                         me.alvo(&chave, "snappy", if *e { 1.0 } else { 0.0 });
                         cx.notify();
                     }))
-                    .on_click(ds.cx.listener(move |me, _, w, cx| {
+                    .on_click(ds.cx.ouvir(move |me, _, w, cx| {
                         me.fechar_suspenso();
                         me.executar(&acao, w, cx);
                     })),
@@ -144,7 +144,7 @@ impl Casca {
                 .size_full()
                 .on_mouse_down(
                     MouseButton::Left,
-                    ds.cx.listener(|me, e: &MouseDownEvent, _, cx| {
+                    ds.cx.ouvir(|me, e: &MouseDownEvent, _, cx| {
                         me.fechar_suspenso();
                         // num diálogo, o clique que fecha o menu não aciona também o que está embaixo
                         if me.dialogos.dialogo.is_some() && e.position.y >= me.altura_barra_titulo() {
@@ -155,7 +155,7 @@ impl Casca {
                 )
                 .on_mouse_down(
                     MouseButton::Right,
-                    ds.cx.listener(|me, _, _, cx| {
+                    ds.cx.ouvir(|me, _, _, cx| {
                         me.fechar_suspenso();
                         cx.notify();
                     }),
@@ -217,25 +217,25 @@ impl Casca {
                     .blur_radius(px(14.0 + 6.0 * h)),
             ]),
         };
-        d.on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
+        d.on_hover(ds.cx.ouvir(move |me, e: &bool, _, cx| {
             me.alvo(&format!("h_{id}"), "snappy", if *e { 1.0 } else { 0.0 });
             cx.notify();
         }))
         .on_mouse_down(
             MouseButton::Left,
-            ds.cx.listener(move |me, _, _, cx| {
+            ds.cx.ouvir(move |me, _, _, cx| {
                 me.alvo(&format!("p_{id}"), "snappy", 0.96);
                 cx.notify();
             }),
         )
         .on_mouse_up(
             MouseButton::Left,
-            ds.cx.listener(move |me, _, _, cx| {
+            ds.cx.ouvir(move |me, _, _, cx| {
                 me.alvo(&format!("p_{id}"), "snappy", 1.0);
                 cx.notify();
             }),
         )
-        .on_click(ds.cx.listener(move |me, _, w, cx| me.executar(&acao, w, cx)))
+        .on_click(ds.cx.ouvir(move |me, _, w, cx| me.executar(&acao, w, cx)))
     }
 
     pub(crate) fn campo(
@@ -384,7 +384,8 @@ impl Casca {
             .shadow(sombra(4, escuro))
             .occlude()
             // antes de qualquer peça do diálogo
-            .capture_any_mouse_down(ds.cx.listener(Self::aperto_no_dialogo))
+            .capture_any_mouse_down(ds.cx.ouvir(Self::aperto_no_dialogo))
+            // registro-direto: só não deixa o clique passar para o que está embaixo
             .on_mouse_down(MouseButton::Left, |_, _, cx| cx.stop_propagation())
             // sem corpo rolável próprio, o diálogo inteiro rola dentro do cartão (nada passa da borda)
             .child(
@@ -463,19 +464,19 @@ impl Casca {
                         .right_0()
                         .bottom_0()
                         .occlude()
-                        .capture_any_mouse_down(ds.cx.listener(Self::aperto_no_dialogo))
+                        .capture_any_mouse_down(ds.cx.ouvir(Self::aperto_no_dialogo))
                         .on_mouse_down(
                             MouseButton::Left,
                             ds.cx
-                                .listener(|me, e: &MouseDownEvent, _, _| me.dialogos.guarda.apertou_fora(e.position)),
+                                .ouvir(|me, e: &MouseDownEvent, _, _| me.dialogos.guarda.apertou_fora(e.position)),
                         )
                         .on_mouse_move(
                             ds.cx
-                                .listener(|me, e: &MouseMoveEvent, _, _| me.dialogos.guarda.moveu_fora(e.position)),
+                                .ouvir(|me, e: &MouseMoveEvent, _, _| me.dialogos.guarda.moveu_fora(e.position)),
                         )
                         .on_mouse_up(
                             MouseButton::Left,
-                            ds.cx.listener(|me, e: &MouseUpEvent, w, cx| {
+                            ds.cx.ouvir(|me, e: &MouseUpEvent, w, cx| {
                                 let clicou = me.dialogos.guarda.soltou_fora(e.position);
                                 if clicou && me.dialogos.dialogo.as_ref().is_some_and(|d| d.regra().1) {
                                     me.fechar_dialogo(w, cx);

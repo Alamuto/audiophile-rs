@@ -3,6 +3,7 @@
 
 pub(crate) mod desenho;
 
+use crate::registro_ui::{Ouvir as _, Rodar as _};
 use std::collections::HashMap;
 use std::time::{Duration, Instant};
 
@@ -191,10 +192,10 @@ impl Casca {
         self.aparelhos.carregando = true;
         self.aparelhos.sujo = false;
         let motor = self.motor.clone();
-        cx.spawn(async move |this, cx| {
+        cx.tarefa(async move |this, cx| {
             let r = cx
                 .background_executor()
-                .spawn(async move {
+                .rodar(async move {
                     let mut lista = motor.aparelhos_lista();
                     lista.sort_by(|a, b| ordem(a.estado).cmp(&ordem(b.estado)).then(b.visto.cmp(&a.visto)));
                     let andamento: HashMap<String, Andamento> =
@@ -293,7 +294,7 @@ impl Casca {
     }
 
     fn aparelhos_reler_depois(&mut self, cx: &mut Context<Self>) {
-        cx.spawn(async move |this, cx| {
+        cx.tarefa(async move |this, cx| {
             cx.background_executor().timer(RELER).await;
             let _ = this.update(cx, |me, cx| {
                 if me.tela == Tela::Aparelhos && !me.aparelhos.carregando {
@@ -632,10 +633,10 @@ impl Casca {
                 // o que sai do aparelho é contado antes, fora da linha da interface (lê a pasta dos prontos)
                 ed.conferindo = true;
                 let (motor, s) = (self.motor.clone(), ed.s.clone());
-                cx.spawn_in(window, async move |this, cx| {
+                cx.tarefa_em(window, async move |this, cx| {
                     let previa = cx
                         .background_executor()
-                        .spawn(async move { motor.previa_da_escolha(&ap, &s) })
+                        .rodar(async move { motor.previa_da_escolha(&ap, &s) })
                         .await;
                     let _ = this.update_in(cx, |me, window, cx| {
                         let Some(Dialogo::Escolha(ed)) = me.dialogos.dialogo.as_mut() else {

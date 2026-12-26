@@ -1,5 +1,6 @@
 //! Tela de configurações (R2.7): seções à esquerda, cartões à direita, busca que atravessa tudo.
 
+use crate::registro_ui::Ouvir as _;
 use crate::render::demo::medir;
 use crate::render::dialogos::Estilo;
 use crate::render::*;
@@ -270,11 +271,11 @@ impl Casca {
                     .font_weight(peso(if sel { 620.0 } else { 520.0 }))
                     .child(ico(s.icone(), 16.0, if sel { v.ac() } else { v.tenue() }))
                     .child(div().min_w_0().truncate().child(s.nome()))
-                    .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
+                    .on_hover(ds.cx.ouvir(move |me, e: &bool, _, cx| {
                         me.alvo(&format!("h_nav_cfg{i}"), "snappy", if *e { 1.0 } else { 0.0 });
                         cx.notify();
                     }))
-                    .on_click(ds.cx.listener(move |me, _, w, cx| {
+                    .on_click(ds.cx.ouvir(move |me, _, w, cx| {
                         // escolher uma seção limpa a busca
                         me.config.busca.update(cx, |b, cx| b.set_value("", w, cx));
                         me.executar(&c(AcaoConfig::Secao(s)), w, cx);
@@ -390,7 +391,7 @@ impl Casca {
             )
             // o controle nunca passa da linha: desce para baixo do rótulo e, se ainda não couber, encolhe
             .when_some(controle, |d, e| d.child(div().flex_none().max_w_full().child(e)))
-            .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
+            .on_hover(ds.cx.ouvir(move |me, e: &bool, _, cx| {
                 me.alvo(&format!("h_{id}"), "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();
             }))
@@ -400,7 +401,7 @@ impl Casca {
                     .aria_toggled(if l { Toggled::True } else { Toggled::False })
             })
             .when_some(acao, |d, a| {
-                d.on_click(ds.cx.listener(move |me, _, w, cx| me.executar(&a, w, cx)))
+                d.on_click(ds.cx.ouvir(move |me, _, w, cx| me.executar(&a, w, cx)))
             })
             .into_any_element();
         Linha {
@@ -483,7 +484,7 @@ impl Casca {
                     .when(habilitado, |d| {
                         d.focavel()
                             .arrasta_com_o_dedo(gpui_kit::acesso::ArrastoDoDedo::Horizontal)
-                            .on_key_down(ds.cx.listener(move |me, ev: &KeyDownEvent, w, cx| {
+                            .on_key_down(ds.cx.ouvir(move |me, ev: &KeyDownEvent, w, cx| {
                                 if let Some(d) = crate::acesso_ui::passo_da_tecla(ev) {
                                     cx.stop_propagation();
                                     me.executar(&c(AcaoConfig::Passo(aj, d as i32)), w, cx);
@@ -517,14 +518,14 @@ impl Casca {
                             .bg(hsla(v.p.text))
                             .shadow(sombra(2, self.escuro())),
                     )
-                    .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
+                    .on_hover(ds.cx.ouvir(move |me, e: &bool, _, cx| {
                         me.alvo(&format!("h_{id}"), "snappy", if *e { 1.0 } else { 0.0 });
                         cx.notify();
                     }))
                     .when(habilitado, |d| {
                         d.on_mouse_down(
                             MouseButton::Left,
-                            ds.cx.listener(move |me, ev: &MouseDownEvent, _, cx| {
+                            ds.cx.ouvir(move |me, ev: &MouseDownEvent, _, cx| {
                                 cx.stop_propagation();
                                 me.config.arrastando_ajuste = Some(aj);
                                 if let Some(b) = me.config.ajuste_bounds.get(&aj).map(|b| b.get()) {
@@ -534,7 +535,7 @@ impl Casca {
                                 cx.notify();
                             }),
                         )
-                        .on_scroll(ds.cx.listener(
+                        .on_scroll(ds.cx.ouvir(
                             move |me, ev: &gpui_kit::ScrollEvent, w, cx| {
                                 // com o dedo, passar por cima rola a tela
                                 if w.last_input_was_touch() {
@@ -722,7 +723,7 @@ impl Casca {
         let grafico = grafico
             .on_mouse_down(
                 MouseButton::Left,
-                ds.cx.listener(|me, e: &MouseDownEvent, _, cx| {
+                ds.cx.ouvir(|me, e: &MouseDownEvent, _, cx| {
                     cx.stop_propagation();
                     me.clique_eq(e.position, false, e.click_count);
                     cx.notify();
@@ -730,13 +731,13 @@ impl Casca {
             )
             .on_mouse_down(
                 MouseButton::Right,
-                ds.cx.listener(|me, e: &MouseDownEvent, _, cx| {
+                ds.cx.ouvir(|me, e: &MouseDownEvent, _, cx| {
                     cx.stop_propagation();
                     me.clique_eq(e.position, true, 1);
                     cx.notify();
                 }),
             )
-            .on_scroll(ds.cx.listener(|me, e: &gpui_kit::ScrollEvent, w, cx| {
+            .on_scroll(ds.cx.ouvir(|me, e: &gpui_kit::ScrollEvent, w, cx| {
                 if w.last_input_was_touch() {
                     return;
                 }
@@ -777,7 +778,7 @@ impl Casca {
                         .cursor_pointer()
                         .hover(|st| st.bg(hsla(com_alfa(v.p.text, 0.10))))
                         .child(ico(icone, 13.0, v.fraco()))
-                        .on_click(cx.listener(move |me, _, w, cx| {
+                        .on_click(cx.ouvir(move |me, _, w, cx| {
                             me.executar(&Acao::Config(AcaoConfig::Eq(AcaoEq::Passo(sel, cp, s))), w, cx);
                         }))
                 };
@@ -808,7 +809,7 @@ impl Casca {
                     )
                     .child(passo((id, 1), "plus", 1, cx))
                     // a roda do mouse em cima do campo também muda
-                    .on_scroll(cx.listener(move |me, e: &gpui_kit::ScrollEvent, w, cx| {
+                    .on_scroll(cx.ouvir(move |me, e: &gpui_kit::ScrollEvent, w, cx| {
                         let d = f32::from(e.delta.pixel_delta(px(20.0)).y);
                         if d != 0.0 {
                             cx.stop_propagation();
@@ -950,7 +951,7 @@ impl Casca {
                     .font_weight(peso(if sel { 600.0 } else { 500.0 }))
                     .child(ico(icone, 14.0, if sel { v.ac() } else { v.tenue() }))
                     .child(div().flex_1().min_w_0().child(*nome))
-                    .on_click(ds.cx.listener(move |me, _, w, cx| me.executar(&acao, w, cx))),
+                    .on_click(ds.cx.ouvir(move |me, _, w, cx| me.executar(&acao, w, cx))),
             );
         }
         d
@@ -1040,7 +1041,7 @@ impl Casca {
                         d.child(ico(icone, 14.0, if sel { v.ac() } else { v.tenue() }))
                     })
                     .child(nome.clone())
-                    .on_click(ds.cx.listener(move |me, _, w, cx| me.executar(&acao, w, cx))),
+                    .on_click(ds.cx.ouvir(move |me, _, w, cx| me.executar(&acao, w, cx))),
             );
         }
         // nunca passa do contêiner
@@ -1074,11 +1075,11 @@ impl Casca {
                     .child(texto),
             )
             .child(ico("chevron-down", 14.0, v.tenue()))
-            .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
+            .on_hover(ds.cx.ouvir(move |me, e: &bool, _, cx| {
                 me.alvo(&format!("h_{id}"), "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();
             }))
-            .on_click(ds.cx.listener(move |me, e: &gpui_kit::ClickEvent, w, cx| {
+            .on_click(ds.cx.ouvir(move |me, e: &gpui_kit::ClickEvent, w, cx| {
                 cx.stop_propagation();
                 me.ponto_menu = (f32::from(e.position().x), f32::from(e.position().y));
                 me.executar(&acao, w, cx);
@@ -1132,7 +1133,7 @@ impl Casca {
                             .child(ico("x", 12.0, v.tenue()))
                             .on_click(
                                 ds.cx
-                                    .listener(move |me, _, w, cx| me.executar(&c(AcaoConfig::TirarItem(l, i)), w, cx)),
+                                    .ouvir(move |me, _, w, cx| me.executar(&c(AcaoConfig::TirarItem(l, i)), w, cx)),
                             ),
                     ),
             );
@@ -1156,7 +1157,7 @@ impl Casca {
                 .child(tr!("Adicionar"))
                 .on_click(
                     ds.cx
-                        .listener(move |me, _, w, cx| me.executar(&c(AcaoConfig::NovoItem(l)), w, cx)),
+                        .ouvir(move |me, _, w, cx| me.executar(&c(AcaoConfig::NovoItem(l)), w, cx)),
                 ),
         )
     }
@@ -1579,11 +1580,11 @@ impl Casca {
                     .child(bola)
                     .botao_a11y(nome.clone())
                     .tooltip(move |w, cx| gpui_kit::component::tooltip::Tooltip::new(nome.clone()).build(w, cx))
-                    .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
+                    .on_hover(ds.cx.ouvir(move |me, e: &bool, _, cx| {
                         me.alvo(&format!("h_ac{i}"), "snappy", if *e { 1.0 } else { 0.0 });
                         cx.notify();
                     }))
-                    .on_click(ds.cx.listener(move |me, _, w, cx| {
+                    .on_click(ds.cx.ouvir(move |me, _, w, cx| {
                         me.executar(&c(AcaoConfig::Acento(chave_acao.clone())), w, cx);
                     })),
             );
@@ -1858,11 +1859,11 @@ impl Casca {
                             .child(sub),
                     ),
             )
-            .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
+            .on_hover(ds.cx.ouvir(move |me, e: &bool, _, cx| {
                 me.alvo(&format!("h_pk{i}"), "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();
             }))
-            .on_click(ds.cx.listener(move |me, _, w, cx| {
+            .on_click(ds.cx.ouvir(move |me, _, w, cx| {
                 me.executar(&c(AcaoConfig::Pacote(pasta.clone())), w, cx);
             }))
     }
@@ -2569,11 +2570,11 @@ impl Casca {
                     .cursor_pointer()
                     .when(ligada, |d| d.child(ico("check", 13.0, v.ac())))
                     .child(i18n::tr(rotulo))
-                    .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
+                    .on_hover(ds.cx.ouvir(move |me, e: &bool, _, cx| {
                         me.alvo(&format!("h_colf{i}"), "snappy", if *e { 1.0 } else { 0.0 });
                         cx.notify();
                     }))
-                    .on_click(ds.cx.listener(move |me, _, w, cx| {
+                    .on_click(ds.cx.ouvir(move |me, _, w, cx| {
                         me.executar(&c(AcaoConfig::Alternar(Chave::Coluna(k))), w, cx);
                     })),
             );
@@ -2828,7 +2829,7 @@ impl Casca {
             // o menu abre embaixo do botão, no ponto do clique
             .on_mouse_down(
                 MouseButton::Left,
-                ds.cx.listener(|me, e: &MouseDownEvent, _, _| {
+                ds.cx.ouvir(|me, e: &MouseDownEvent, _, _| {
                     me.ponto_menu = (f32::from(e.position.x), f32::from(e.position.y));
                 }),
             );
@@ -2869,7 +2870,7 @@ impl Casca {
                         .bg(hsla(com_alfa(borda, 0.06)))
                 }
             })
-            .on_drop(ds.cx.listener(|me, p: &gpui_kit::ExternalPaths, w, cx| {
+            .on_drop(ds.cx.ouvir(|me, p: &gpui_kit::ExternalPaths, w, cx| {
                 if let Some(arq) = p.paths().first() {
                     me.executar(&c(AcaoConfig::AutoEqDe(arq.clone())), w, cx);
                 }

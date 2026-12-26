@@ -4,6 +4,7 @@
 pub(crate) mod desenho;
 
 use crate::dialogos::Recado;
+use crate::registro_ui::Ouvir as _;
 use std::collections::{BTreeMap, HashSet};
 use std::time::{Duration, Instant};
 
@@ -145,7 +146,7 @@ fn pediu(p: &core_pipeline::pedidos::Pedido, usuario: &str, caminho: &str) -> bo
 impl Casca {
     /// O laço que acompanha a fila. Uma vez, na abertura.
     pub fn downloads_vigiar(&mut self, window: &mut Window, cx: &mut Context<Self>) {
-        cx.spawn_in(window, async move |this, cx| {
+        cx.tarefa_em(window, async move |this, cx| {
             loop {
                 cx.background_executor().timer(PASSO).await;
                 if this

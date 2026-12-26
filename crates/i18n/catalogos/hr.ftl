@@ -4700,6 +4700,18 @@ t-1c969a74 = Titãs - Epitáfio
 # tr: pronašao sam ono japansko izdanje koje ste tražili
 t-07ce1c1e = pronašao sam ono japansko izdanje koje ste tražili
 
+# pt: palavra por palavra
+# tr: riječ po riječ
+t-8c5e106e = riječ po riječ
+
+# pt: sem tempos
+# tr: bez vremena
+t-8851f3c0 = bez vremena
+
+# pt: sincronizada
+# tr: sinkronizirano
+t-36dd2766 = sinkronizirano
+
 # pt: Sincronizada
 # tr: Sinkroniziran
 t-31adee86 = Sinkroniziran
@@ -9941,6 +9953,10 @@ t-4302a4a0 = Pošalji
 # tr: Šalji anonimne podatke
 t-2a935cb9 = Šalji anonimne podatke
 
+# pt: Faixas, álbuns e pessoas viram códigos, como faixa:a1b2c3. O mesmo código é sempre a mesma coisa, e não dá para voltar dele ao nome.
+# tr: Pjesme, albumi i osobe postaju kodovi, poput faixa:a1b2c3. Isti kod uvijek je ista stvar, a iz njega se ne može doznati ime.
+t-4583e5ab = Pjesme, albumi i osobe postaju kodovi, poput faixa:a1b2c3. Isti kod uvijek je ista stvar, a iz njega se ne može doznati ime.
+
 # pt: Foi isto que saiu do seu computador.
 # tr: Ovo je ono što je napustilo tvoje računalo.
 t-c7d86e67 = Ovo je ono što je napustilo tvoje računalo.
@@ -10005,6 +10021,10 @@ t-26134449 = Poslano
 # tr: Što će biti poslano
 t-35086f9e = Što će biti poslano
 
+# pt: O que você faz no app, o que ele faz sozinho, os ajustes e o estado do aparelho, nos relatos e quando ele cair. Sem nomes de música, buscas ou senhas. Fica ligado até você desligar.
+# tr: Što radiš u aplikaciji, što ona radi sama, postavke i stanje uređaja, u prijavama i kada se sruši. Bez naziva glazbe, pretraga i lozinki. Ostaje uključeno dok ne isključiš.
+t-b942f4ab = Što radiš u aplikaciji, što ona radi sama, postavke i stanje uređaja, u prijavama i kada se sruši. Bez naziva glazbe, pretraga i lozinki. Ostaje uključeno dok ne isključiš.
+
 # pt: Opinião
 # tr: Mišljenje
 t-e78a9b97 = Mišljenje
@@ -10040,10 +10060,6 @@ t-d7a01a66 = Riješeno u verziji { $v }
 # pt: Salvar em arquivo
 # tr: Spremi u datoteku
 t-78f2733d = Spremi u datoteku
-
-# pt: Seus últimos passos no app, nos relatos e quando ele cair. Fica ligado até você desligar.
-# tr: Tvoji posljednji koraci u aplikaciji, u izvješćima i kad se sruši. Ostaje uključeno dok ne isključiš.
-t-753d4997 = Tvoji posljednji koraci u aplikaciji, u izvješćima i kad se sruši. Ostaje uključeno dok ne isključiš.
 
 # pt: Sugerir uma ideia
 # tr: Predloži ideju
@@ -16728,18 +16744,6 @@ t-500b0e08 = Ukloni iz reda
 # pt: Tirar o bloco da fila
 # tr: Ukloni blok iz reda
 t-87570bdc = Ukloni blok iz reda
-
-# pt: palavra por palavra
-# tr: riječ po riječ
-t-8c5e106e = riječ po riječ
-
-# pt: sem tempos
-# tr: bez vremena
-t-8851f3c0 = bez vremena
-
-# pt: sincronizada
-# tr: sinkronizirano
-t-36dd2766 = sinkronizirano
 
 # pt: {a0} · {bits}{khz} kHz
 # tr: {a0} · {bits}{khz} kHz

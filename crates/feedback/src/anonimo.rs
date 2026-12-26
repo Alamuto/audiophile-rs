@@ -76,6 +76,17 @@ pub struct Anonimo {
     tipos: Vec<&'static str>,
     codigos: HashMap<(&'static str, String), usize>,
     contagem: HashMap<&'static str, usize>,
+    /// Códigos com o segredo daqui ([`crate::codigo`]), os mesmos em todo o registro, em vez de `<ip-1>`.
+    chaveado: bool,
+    /// A linha de agora nasceu limpa.
+    do_programa: bool,
+}
+
+/// IPs, identificadores longos e e-mails de uma linha que está nascendo.
+pub(crate) fn enderecos_em_codigo(t: &str) -> String {
+    let mut a = Anonimo::novo(&Conhecidos::default());
+    a.chaveado = true;
+    a.numeros(&sem_emails(t))
 }
 
 impl Anonimo {
@@ -108,10 +119,15 @@ impl Anonimo {
             tipos,
             codigos: HashMap::new(),
             contagem: HashMap::new(),
+            chaveado: false,
+            do_programa: false,
         }
     }
 
     fn codigo(&mut self, tipo: &'static str, valor: &str) -> String {
+        if self.chaveado {
+            return crate::codigo::de(tipo, &valor.to_lowercase()).to_string();
+        }
         let cont = &mut self.contagem;
         let n = *self.codigos.entry((tipo, valor.to_lowercase())).or_insert_with(|| {
             let n = cont.entry(tipo).or_insert(0);
@@ -126,6 +142,8 @@ impl Anonimo {
         let mut s = String::with_capacity(texto.len());
         for l in texto.lines() {
             // os caminhos primeiro: um nome trocado no meio deles esconderia onde acabam
+            // no formato de agora o texto é do programa: uma palavra comum dele não é o nome de uma música
+            self.do_programa = l.starts_with("# ") || l.split(' ').nth(3).is_some_and(crate::limpo::rastro_ok);
             let l = self.caminhos(&sem_emails(l));
             let l = self.citados(&l);
             let l = self.conhecidos(&l, true);
@@ -173,6 +191,14 @@ impl Anonimo {
             let letra = |c: Option<char>| c.is_some_and(char::is_alphanumeric);
             // depois de "<": é o tipo de um código já posto ("<caminho-1>"), não um nome
             if tipo != "segredo" && (letra(antes) || letra(depois) || (antes == Some('<') && depois == Some('-'))) {
+                continue;
+            }
+            if tipo == "música"
+                && self.do_programa
+                && m_texto(t, &m)
+                    .bytes()
+                    .all(|c| c.is_ascii_lowercase() || c == b'_' || c == b'.')
+            {
                 continue;
             }
             s.push_str(&t[copiado..m.start()]);

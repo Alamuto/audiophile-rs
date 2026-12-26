@@ -4700,6 +4700,18 @@ t-1c969a74 = Titãs - Epitáfio
 # tr: min ew çapa japonî dît ku te digerand
 t-07ce1c1e = min ew çapa japonî dît ku te digerand
 
+# pt: palavra por palavra
+# tr: peyv bi peyv
+t-8c5e106e = peyv bi peyv
+
+# pt: sem tempos
+# tr: bê dem
+t-8851f3c0 = bê dem
+
+# pt: sincronizada
+# tr: hevgirtî
+t-36dd2766 = hevgirtî
+
 # pt: Sincronizada
 # tr: Hevdemkirî
 t-31adee86 = Hevdemkirî
@@ -9941,6 +9953,10 @@ t-4302a4a0 = Bişîne
 # tr: Daneyên nenas bişîne
 t-2a935cb9 = Daneyên nenas bişîne
 
+# pt: Faixas, álbuns e pessoas viram códigos, como faixa:a1b2c3. O mesmo código é sempre a mesma coisa, e não dá para voltar dele ao nome.
+# tr: Stran, album û kes dibin kod, wek faixa:a1b2c3. Heman kod her tim heman tişt e û ji kodê nav nayê zanîn.
+t-4583e5ab = Stran, album û kes dibin kod, wek faixa:a1b2c3. Heman kod her tim heman tişt e û ji kodê nav nayê zanîn.
+
 # pt: Foi isto que saiu do seu computador.
 # tr: Ev e tiştê ku ji komputera te derket.
 t-c7d86e67 = Ev e tiştê ku ji komputera te derket.
@@ -10005,6 +10021,10 @@ t-26134449 = Hat şandin
 # tr: Çi dê bê şandin
 t-35086f9e = Çi dê bê şandin
 
+# pt: O que você faz no app, o que ele faz sozinho, os ajustes e o estado do aparelho, nos relatos e quando ele cair. Sem nomes de música, buscas ou senhas. Fica ligado até você desligar.
+# tr: Tiştên ku tu di sepanê de dikî, tiştên ku ew bi xwe dike, mîheng û rewşa cîhazê, di raporan de û dema ku ew têk diçe. Bê navên muzîkê, lêgerîn û şîfreyan. Heta ku tu wê negirî vekirî dimîne.
+t-b942f4ab = Tiştên ku tu di sepanê de dikî, tiştên ku ew bi xwe dike, mîheng û rewşa cîhazê, di raporan de û dema ku ew têk diçe. Bê navên muzîkê, lêgerîn û şîfreyan. Heta ku tu wê negirî vekirî dimîne.
+
 # pt: Opinião
 # tr: Raman
 t-e78a9b97 = Raman
@@ -10040,10 +10060,6 @@ t-d7a01a66 = Di guhertoya { $v } de çareser bû
 # pt: Salvar em arquivo
 # tr: Di pelekê de tomar bike
 t-78f2733d = Di pelekê de tomar bike
-
-# pt: Seus últimos passos no app, nos relatos e quando ele cair. Fica ligado até você desligar.
-# tr: Gavên te yên dawî di sepanê de, di raporan de û dema ku ew digire. Heta ku tu wê neçalak bikî, çalak dimîne.
-t-753d4997 = Gavên te yên dawî di sepanê de, di raporan de û dema ku ew digire. Heta ku tu wê neçalak bikî, çalak dimîne.
 
 # pt: Sugerir uma ideia
 # tr: Ramanekê pêşniyar bike
@@ -16728,18 +16744,6 @@ t-500b0e08 = Ji rêzê derxe
 # pt: Tirar o bloco da fila
 # tr: Blokê ji rêzê derxe
 t-87570bdc = Blokê ji rêzê derxe
-
-# pt: palavra por palavra
-# tr: peyv bi peyv
-t-8c5e106e = peyv bi peyv
-
-# pt: sem tempos
-# tr: bê dem
-t-8851f3c0 = bê dem
-
-# pt: sincronizada
-# tr: hevgirtî
-t-36dd2766 = hevgirtî
 
 # pt: {a0} · {bits}{khz} kHz
 # tr: {a0} · {bits}{khz} kHz

@@ -1,5 +1,6 @@
 //! O painel da letra: a lista que acompanha a música, linha a linha e palavra a palavra.
 
+use crate::registro_ui::Ouvir as _;
 use crate::render::*;
 use crate::telas::tocando::letra::LetraCarregada;
 use core_meta::letras::{self, Letra};
@@ -215,7 +216,7 @@ impl Casca {
             .flex()
             .flex_col()
             .child(div().h(px(espaco)).flex_none())
-            .on_scroll(ds.cx.listener(|me, _: &ScrollEvent, _, cx| {
+            .on_scroll(ds.cx.ouvir(|me, _: &ScrollEvent, _, cx| {
                 me.letra.manual_ate = Some(Instant::now() + PAUSA_MANUAL);
                 cx.notify();
             }));
@@ -312,13 +313,13 @@ impl Casca {
                     .font_weight(peso(600.0))
                     .cursor_pointer()
                     .child(conteudo)
-                    .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
+                    .on_hover(ds.cx.ouvir(move |me, e: &bool, _, cx| {
                         me.alvo(&format!("hl{i}"), "snappy", if *e { 1.0 } else { 0.0 });
                         cx.notify();
                     }))
                     .on_click(
                         ds.cx
-                            .listener(move |me, _, w, cx| me.executar(&Acao::BuscarPara(inicio), w, cx)),
+                            .ouvir(move |me, _, w, cx| me.executar(&Acao::BuscarPara(inicio), w, cx)),
                     ),
             );
         }
@@ -375,11 +376,11 @@ impl Casca {
                             .cursor_pointer()
                             .child(ico("locate-fixed", 14.0, V::h(v.sobre_ui)))
                             .child(tr!("Voltar à linha atual"))
-                            .on_hover(ds.cx.listener(|me, e: &bool, _, cx| {
+                            .on_hover(ds.cx.ouvir(|me, e: &bool, _, cx| {
                                 me.alvo("h_seguir", "snappy", if *e { 1.0 } else { 0.0 });
                                 cx.notify();
                             }))
-                            .on_click(ds.cx.listener(|me, _, w, cx| me.executar(&Acao::SeguirLetra, w, cx))),
+                            .on_click(ds.cx.ouvir(|me, _, w, cx| me.executar(&Acao::SeguirLetra, w, cx))),
                     ),
             );
         }

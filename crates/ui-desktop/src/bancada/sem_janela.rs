@@ -332,6 +332,8 @@ pub fn iniciar(p: &Pedido) -> Result<Bancada, String> {
     if p.soulseek_falso {
         soulseek_falso(&locais)?;
     }
+    // o registro de verdade, no perfil de teste: tools/dev/registro-prova.py confere o que cada clique deixou nele
+    let _ = engine::trilha::ligar(&locais.logs());
     let motor = engine::Motor::abrir(locais).map_err(|e| e.to_string())?;
     // "ligar aparelhos" na exploração: o servidor só no loopback (docs/TESTES.md, "Só loopback")
     motor.usar_rede_aparelhos(sync::ponto::Rede::Loopback);
@@ -533,6 +535,7 @@ pub fn rodar(arquivo: &str) -> i32 {
         _ => varrer(&mut b, &p),
     }
     escrever(json!({"cenario": p.cenario.nome, "fim": true, "total_ms": t0.elapsed().as_millis()}));
+    engine::trilha::gravar_ja();
     // sair sem desmontar: o motor e as linhas de execução dele não precisam fechar com cuidado aqui
     std::process::exit(0)
 }

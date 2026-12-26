@@ -2,6 +2,7 @@
 //! (liga/desliga, número, texto), mais pessoas bloqueadas, estatísticas, imagem do perfil e o
 //! ausente automático. Os textos gravam ao apertar Enter ou ao sair do campo.
 
+use crate::registro_ui::Ouvir as _;
 use std::time::{Duration, Instant};
 
 use engine::soulseek::cliente::config::{ConfigSoulseek, Estatisticas, QuemBaixa};
@@ -430,43 +431,57 @@ impl Casca {
                 s.set_value(valor, window, cx);
                 s
             });
-            let sub = cx.subscribe_in(&e, window, move |me: &mut Self, _, ev: &InputEvent, _, cx| match ev {
-                InputEvent::PressEnter { .. } | InputEvent::Blur => {
-                    me.slsk_gravar_texto(t, cx);
-                    cx.notify();
-                }
-                InputEvent::Change => cx.notify(),
-                InputEvent::Focus => {}
-            });
+            let sub = cx.escuta_texto(
+                "config_do_soulseek",
+                &e,
+                window,
+                move |me: &mut Self, _, ev: &InputEvent, _, cx| match ev {
+                    InputEvent::PressEnter { .. } | InputEvent::Blur => {
+                        me.slsk_gravar_texto(t, cx);
+                        cx.notify();
+                    }
+                    InputEvent::Change => cx.notify(),
+                    InputEvent::Focus => {}
+                },
+            );
             self.slsk.campos_cfg.push((t, e));
             self.slsk.assinaturas.push(sub);
         }
         for c in crate::telas::slsk::CampoFiltro::TODOS {
             let e = cx.new(|cx| InputState::new(window, cx).placeholder(c.dica()));
-            let sub = cx.subscribe_in(&e, window, move |me: &mut Self, ent, ev: &InputEvent, _, cx| {
-                if let InputEvent::Change = ev {
-                    let valor = ent.read(cx).value().to_string();
-                    let sel = me.slsk.busca_sel;
-                    if let Some(b) = me.slsk.buscas.get_mut(sel)
-                        && c.ler(&b.filtros) != valor
-                    {
-                        *c.campo(&mut b.filtros) = valor;
+            let sub = cx.escuta_texto(
+                "filtro_da_busca",
+                &e,
+                window,
+                move |me: &mut Self, ent, ev: &InputEvent, _, cx| {
+                    if let InputEvent::Change = ev {
+                        let valor = ent.read(cx).value().to_string();
+                        let sel = me.slsk.busca_sel;
+                        if let Some(b) = me.slsk.buscas.get_mut(sel)
+                            && c.ler(&b.filtros) != valor
+                        {
+                            *c.campo(&mut b.filtros) = valor;
+                        }
+                        cx.notify();
                     }
-                    cx.notify();
-                }
-            });
+                },
+            );
             self.slsk.campos_filtro.push((c, e));
             self.slsk.assinaturas.push(sub);
         }
         let e = self.slsk.campo_bloqueio.clone();
-        let sub = cx.subscribe_in(&e, window, |me: &mut Self, _, ev: &InputEvent, w, cx| {
+        let sub = cx.escuta_texto("bloqueio", &e, window, |me: &mut Self, _, ev: &InputEvent, w, cx| {
             if let InputEvent::PressEnter { .. } = ev {
-                me.executar_cfg(&AcaoCfg::BloquearDigitado(false), w, cx);
+                me.executar(
+                    &crate::app::Acao::Slsk(crate::telas::slsk::AcaoSlsk::Cfg(AcaoCfg::BloquearDigitado(false))),
+                    w,
+                    cx,
+                );
             }
         });
         self.slsk.assinaturas.push(sub);
         let e = self.slsk.campo_desejo.clone();
-        let sub = cx.subscribe_in(&e, window, |me: &mut Self, _, ev: &InputEvent, w, cx| {
+        let sub = cx.escuta_texto("desejo", &e, window, |me: &mut Self, _, ev: &InputEvent, w, cx| {
             if let InputEvent::PressEnter { .. } = ev {
                 me.executar(
                     &crate::app::Acao::Slsk(crate::telas::slsk::AcaoSlsk::AdicionarDesejo),
@@ -533,7 +548,7 @@ impl Casca {
                     multiple: false,
                     prompt: Some(tr!("Imagem do perfil").into()),
                 });
-                cx.spawn(async move |this, cx| {
+                cx.tarefa(async move |this, cx| {
                     let Ok(Ok(Some(mut v))) = rx.await else { return };
                     let Some(p) = v.pop() else { return };
                     let _ = this.update(cx, |me, cx| {
@@ -614,7 +629,11 @@ impl Casca {
                     return;
                 }
                 self.slsk.campo_bloqueio.update(cx, |s, cx| s.set_value("", window, cx));
-                self.executar_cfg(&AcaoCfg::Bloquear(nome, *banir, true), window, cx);
+                self.executar(
+                    &crate::app::Acao::Slsk(crate::telas::slsk::AcaoSlsk::Cfg(AcaoCfg::Bloquear(nome, *banir, true))),
+                    window,
+                    cx,
+                );
             }
             AcaoCfg::NivelPasta(de, i, para) => {
                 let (de, i, para) = (*de, *i, *para);

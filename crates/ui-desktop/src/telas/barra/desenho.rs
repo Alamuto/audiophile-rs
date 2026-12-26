@@ -1,5 +1,6 @@
 //! O desenho da barra de reprodução, das ilhas dela (progresso) e da letra flutuante.
 
+use crate::registro_ui::Ouvir as _;
 use crate::render::*;
 use crate::telas::barra::visual;
 
@@ -125,7 +126,7 @@ impl Casca {
                 cx,
             )
             .when_some(acao, |d, a| {
-                d.on_click(cx.listener(move |me, _, w, cx| me.executar(&a, w, cx)))
+                d.on_click(cx.ouvir(move |me, _, w, cx| me.executar(&a, w, cx)))
             })
         };
         let linha2 = div()
@@ -223,7 +224,7 @@ impl Casca {
                         .child(self.capa(capa_hash.as_deref(), 52.0, t().raio.small, v))
                         .tooltip(|w, cx| Tooltip::new(tr!("Abrir Tocando agora")).build(w, cx))
                         .botao_a11y(tr!("Abrir Tocando agora"))
-                        .on_click(ds.cx.listener(|me, _, _, cx| {
+                        .on_click(ds.cx.ouvir(|me, _, _, cx| {
                             me.ir(Tela::Tocando);
                             cx.notify();
                         })),
@@ -273,25 +274,25 @@ impl Casca {
             } else {
                 tr!("Tocar (Espaço)")
             })
-            .on_hover(ds.cx.listener(|me, e: &bool, _, cx| {
+            .on_hover(ds.cx.ouvir(|me, e: &bool, _, cx| {
                 me.alvo("h_play", "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();
             }))
             .on_mouse_down(
                 MouseButton::Left,
-                ds.cx.listener(|me, _, _, cx| {
+                ds.cx.ouvir(|me, _, _, cx| {
                     me.alvo("p_play", "snappy", 0.9);
                     cx.notify();
                 }),
             )
             .on_mouse_up(
                 MouseButton::Left,
-                ds.cx.listener(|me, _, _, cx| {
+                ds.cx.ouvir(|me, _, _, cx| {
                     me.alvo("p_play", "snappy", 1.0);
                     cx.notify();
                 }),
             )
-            .on_click(ds.cx.listener(|me, _, w, cx| me.executar(&Acao::TocarPausar, w, cx)));
+            .on_click(ds.cx.ouvir(|me, _, w, cx| me.executar(&Acao::TocarPausar, w, cx)));
         let repetir_icone = if self.inst.repetir == Repetir::Uma {
             "repeat-1"
         } else {
@@ -416,7 +417,7 @@ impl Casca {
             .aria_max_numeric_value(dur.unwrap_or(0.0))
             .focavel()
             .arrasta_com_o_dedo(gpui_kit::acesso::ArrastoDoDedo::Horizontal)
-            .on_key_down(ds.cx.listener(|me, ev: &KeyDownEvent, w, cx| {
+            .on_key_down(ds.cx.ouvir(|me, ev: &KeyDownEvent, w, cx| {
                 if let (Some(d), Some(dur)) = (crate::acesso_ui::passo_da_tecla(ev), me.duracao()) {
                     cx.stop_propagation();
                     let s = (me.inst.posicao + f64::from(d) * 5.0).clamp(0.0, dur);
@@ -496,13 +497,13 @@ impl Casca {
                         .shadow(sombra(2, true)),
                 )
             })
-            .on_hover(ds.cx.listener(|me, e: &bool, _, cx| {
+            .on_hover(ds.cx.ouvir(|me, e: &bool, _, cx| {
                 me.alvo("h_busca", "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();
             }))
             .on_mouse_down(
                 MouseButton::Left,
-                ds.cx.listener(|me, ev: &MouseDownEvent, _, cx| {
+                ds.cx.ouvir(|me, ev: &MouseDownEvent, _, cx| {
                     if me.duracao().is_some() {
                         me.barra.arrastando_busca = Some(fracao(&me.barra.busca_bounds.get(), ev.position.x));
                         cx.notify();
@@ -607,7 +608,7 @@ impl Casca {
                 .child(texto)
                 .botao_a11y(dica.clone())
                 .tooltip(move |w, cx| Tooltip::new(dica.clone()).build(w, cx))
-                .on_click(ds.cx.listener(|me, _, _, cx| {
+                .on_click(ds.cx.ouvir(|me, _, _, cx| {
                     me.ir(Tela::Tocando);
                     cx.notify();
                 }))
@@ -702,7 +703,7 @@ impl Casca {
                 .aria_min_numeric_value(0.0)
                 .aria_max_numeric_value(100.0)
                 .focavel()
-                .on_key_down(ds.cx.listener(|me, ev: &KeyDownEvent, _, cx| {
+                .on_key_down(ds.cx.ouvir(|me, ev: &KeyDownEvent, _, cx| {
                     if let Some(d) = crate::acesso_ui::passo_da_tecla(ev) {
                         cx.stop_propagation();
                         me.definir_volume(me.inst.volume + d * 0.05);
@@ -739,13 +740,13 @@ impl Casca {
                         .rounded_full()
                         .bg(hsla(v.p.text)),
                 )
-                .on_hover(ds.cx.listener(|me, e: &bool, _, cx| {
+                .on_hover(ds.cx.ouvir(|me, e: &bool, _, cx| {
                     me.alvo("h_vol", "snappy", if *e { 1.0 } else { 0.0 });
                     cx.notify();
                 }))
                 .on_mouse_down(
                     MouseButton::Left,
-                    ds.cx.listener(|me, ev: &MouseDownEvent, _, cx| {
+                    ds.cx.ouvir(|me, ev: &MouseDownEvent, _, cx| {
                         me.barra.arrastando_volume = true;
                         let f = fracao(&me.barra.volume_bounds.get(), ev.position.x);
                         me.definir_volume(f);
@@ -753,7 +754,7 @@ impl Casca {
                     }),
                 )
                 .arrasta_com_o_dedo(gpui_kit::acesso::ArrastoDoDedo::Horizontal)
-                .on_scroll(ds.cx.listener(|me, ev: &gpui_kit::ScrollEvent, w, cx| {
+                .on_scroll(ds.cx.ouvir(|me, ev: &gpui_kit::ScrollEvent, w, cx| {
                     // passar o dedo por cima rolando a tela não é girar a roda
                     if w.last_input_was_touch() {
                         return;
@@ -948,7 +949,7 @@ impl Casca {
                                 .botao_a11y(tr!("Fechar"))
                                 .cursor_pointer()
                                 .child(ico("x", 14.0, v.fraco()))
-                                .on_click(ds.cx.listener(|me, _, w, cx| {
+                                .on_click(ds.cx.ouvir(|me, _, w, cx| {
                                     me.executar(&Acao::Barra(crate::telas::barra::AcaoBarra::Letra), w, cx)
                                 })),
                         ),

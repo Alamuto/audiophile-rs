@@ -340,7 +340,7 @@ fn salvo_escrito(l: &str) -> Option<PathBuf> {
 }
 
 fn ler_saida(s: impl Read + Send + 'static, tx: SyncSender<String>) {
-    std::thread::spawn(move || {
+    let _ = feedback::trilha::em_fundo("plugin-saida", move || {
         let mut r = BufReader::new(s);
         let mut b = Vec::new();
         // \r também termina uma linha: é como as barras de progresso se redesenham

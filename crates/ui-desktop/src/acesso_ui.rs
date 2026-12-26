@@ -2,6 +2,7 @@
 //! barra de rolagem, o alto contraste e o teclado na tela. O que vale para qualquer elemento está em
 //! `vendor/gpui-pre/src/acesso.rs`; aqui se decide o quê e quando.
 
+use crate::registro_ui::Ouvir as _;
 use std::cell::Cell;
 use std::time::{Duration, Instant};
 
@@ -414,7 +415,7 @@ impl Casca {
             self.acesso.coberto = 0.0;
         }
         // numa tarefa: as chamadas ao sistema podem entregar mensagens à janela, com o app já livre
-        cx.spawn_in(window, async move |este, cx| {
+        cx.tarefa_em(window, async move |este, cx| {
             crate::sistema::teclado_na_tela(hwnd, quer);
             if !quer {
                 return;

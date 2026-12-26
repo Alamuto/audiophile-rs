@@ -1,6 +1,7 @@
 //! A tela da esteira (R4.8): o caminho do que foi baixado até o celular. Acompanhar cada pedido, escolher candidato, ver o laudo
 //! (integridade e espectro), aprovar a revisão de metadados e a linha do tempo.
 
+use crate::registro_ui::Ouvir as _;
 use core_pipeline::busca::{Candidato, Confianca};
 use core_pipeline::estados::Estado;
 use core_pipeline::esteira::{espera_soulseek, vem_direto};
@@ -338,13 +339,13 @@ impl Casca {
                                 .child(n.to_string()),
                         )
                     })
-                    .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
+                    .on_hover(ds.cx.ouvir(move |me, e: &bool, _, cx| {
                         me.alvo(&chave, "snappy", if *e { 1.0 } else { 0.0 });
                         cx.notify();
                     }))
                     .on_click(
                         ds.cx
-                            .listener(move |me, _, w, cx| me.executar(&Acao::Esteira(AcaoEsteira::Filtro(f)), w, cx)),
+                            .ouvir(move |me, _, w, cx| me.executar(&Acao::Esteira(AcaoEsteira::Filtro(f)), w, cx)),
                     ),
             );
         }
@@ -546,11 +547,11 @@ impl Casca {
                                 .child(div().h_full().w(relative(f)).rounded_full().bg(v.ac())),
                         )
                     })
-                    .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
+                    .on_hover(ds.cx.ouvir(move |me, e: &bool, _, cx| {
                         me.alvo(&chave, "snappy", if *e { 1.0 } else { 0.0 });
                         cx.notify();
                     }))
-                    .on_click(ds.cx.listener(move |me, _, w, cx| {
+                    .on_click(ds.cx.ouvir(move |me, _, w, cx| {
                         me.executar(&Acao::Esteira(AcaoEsteira::Selecionar(id.clone())), w, cx)
                     })),
             );
@@ -1030,11 +1031,11 @@ impl Casca {
                                     .child(ico("download", 14.0, v.ac()))
                                     .child(tr!("Baixar")),
                             )
-                            .on_click(ds.cx.listener(move |me, _, w, cx| {
+                            .on_click(ds.cx.ouvir(move |me, _, w, cx| {
                                 me.executar(&Acao::Esteira(AcaoEsteira::Escolher(id_p.clone(), id_c.clone())), w, cx)
                             }))
                     })
-                    .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
+                    .on_hover(ds.cx.ouvir(move |me, e: &bool, _, cx| {
                         me.alvo(&chave, "snappy", if *e { 1.0 } else { 0.0 });
                         cx.notify();
                     })),
@@ -1247,11 +1248,11 @@ impl Casca {
                                 )
                                 .child(linhas),
                         )
-                        .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
+                        .on_hover(ds.cx.ouvir(move |me, e: &bool, _, cx| {
                             me.alvo(&chave, "snappy", if *e { 1.0 } else { 0.0 });
                             cx.notify();
                         }))
-                        .on_click(ds.cx.listener(move |me, _, w, cx| {
+                        .on_click(ds.cx.ouvir(move |me, _, w, cx| {
                             me.executar(&Acao::Esteira(AcaoEsteira::MarcarRevisao(i)), w, cx)
                         })),
                 );

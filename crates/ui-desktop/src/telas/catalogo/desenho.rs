@@ -1,5 +1,6 @@
 //! A aba Catálogo da busca, o cartão de um link e o que a pessoa guardou.
 
+use crate::registro_ui::Ouvir as _;
 use engine::salvos::{Album, Artista};
 
 use crate::render::dialogos::Estilo;
@@ -67,7 +68,7 @@ impl Casca {
             .flex()
             .items_center()
             .gap(px(12.0))
-            .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
+            .on_hover(ds.cx.ouvir(move |me, e: &bool, _, cx| {
                 me.alvo(&hk, "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();
             }))

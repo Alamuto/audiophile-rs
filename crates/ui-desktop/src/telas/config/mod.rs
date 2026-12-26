@@ -6,6 +6,7 @@
 pub(crate) mod desenho;
 
 use crate::dialogos::Recado;
+use crate::registro_ui::{Ouvir as _, Rodar as _};
 use gpui_kit::AppContext;
 use gpui_kit::Bounds;
 use gpui_kit::Entity;
@@ -1036,7 +1037,7 @@ impl Casca {
                     multiple: false,
                     prompt: Some(tr!("Pasta da coleção").into()),
                 });
-                cx.spawn(async move |this, cx| {
+                cx.tarefa(async move |this, cx| {
                     let r = rx.await;
                     let _ = this.update(cx, |me, cx| {
                         me.escolhendo = false;
@@ -1084,7 +1085,7 @@ impl Casca {
                     multiple: true,
                     prompt: Some(tr!("Adicionar à coleção").into()),
                 });
-                cx.spawn(async move |this, cx| {
+                cx.tarefa(async move |this, cx| {
                     let Ok(Ok(Some(pastas))) = rx.await else { return };
                     let _ = this.update(cx, |me, cx| {
                         let mut novas = 0;
@@ -1232,7 +1233,7 @@ impl Casca {
                     multiple: false,
                     prompt: Some(tr!("Importar").into()),
                 });
-                cx.spawn(async move |this, cx| {
+                cx.tarefa(async move |this, cx| {
                     let Ok(Ok(Some(arqs))) = rx.await else { return };
                     let Some(arq) = arqs.into_iter().next() else { return };
                     let _ = this.update(cx, |me, cx| {
@@ -1300,10 +1301,10 @@ impl Casca {
                     .unwrap_or(0);
                 let nome = format!("diagnostico-{s}.zip");
                 let saida = motor.locais().dados.join(nome);
-                cx.spawn(async move |this, cx| {
+                cx.tarefa(async move |this, cx| {
                     let r = cx
                         .background_executor()
-                        .spawn(async move { engine::diagnostico::gerar(&motor, &saida) })
+                        .rodar(async move { engine::diagnostico::gerar(&motor, &saida) })
                         .await;
                     let _ = this.update(cx, |me, cx| {
                         match r {
@@ -1343,10 +1344,10 @@ impl Casca {
                     return;
                 }
                 let guid = guid.clone();
-                cx.spawn(async move |este, cx| {
+                cx.tarefa(async move |este, cx| {
                     let r = cx
                         .background_executor()
-                        .spawn(async move { sync::ipv6::ligar(&guid) })
+                        .rodar(async move { sync::ipv6::ligar(&guid) })
                         .await;
                     let _ = este.update(cx, |a, cx| {
                         a.config.ipv6_ligando = false;
@@ -1971,8 +1972,8 @@ impl Casca {
         self.atualizando = true;
         self.varredura = Some((String::new(), 0, 0));
         let motor = self.motor.clone();
-        cx.spawn(async move |this, cx| {
-            let r = cx.background_executor().spawn(async move { motor.indexar() }).await;
+        cx.tarefa(async move |this, cx| {
+            let r = cx.background_executor().rodar(async move { motor.indexar() }).await;
             let _ = this.update(cx, |me, cx| {
                 me.varredura = None;
                 me.atualizando = false;
@@ -2067,7 +2068,7 @@ impl Casca {
                 // aplica no canal já aberto, fora da linha da interface (fala com a rede)
                 if self.motor.remoto().is_some() {
                     let m = self.motor.clone();
-                    std::thread::spawn(move || {
+                    let _ = engine::trilha::em_fundo("relay-proprio", move || {
                         if let Err(e) = m.remoto_ligar() {
                             tracing::warn!(erro = %e, "relay próprio");
                         }
@@ -2195,10 +2196,10 @@ impl Casca {
         }
         self.config.migracao_rodando = true;
         let locais = self.motor.locais().clone();
-        cx.spawn(async move |this, cx| {
+        cx.tarefa(async move |this, cx| {
             let r = cx
                 .background_executor()
-                .spawn(async move {
+                .rodar(async move {
                     engine::migracao::simular(&locais, &engine::migracao::Origens::achar()).map_err(|e| e.to_string())
                 })
                 .await;

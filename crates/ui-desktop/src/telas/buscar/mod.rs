@@ -4,6 +4,7 @@
 
 pub(crate) mod desenho;
 
+use crate::registro_ui::Ouvir as _;
 use crate::sessao::Sessao;
 use core_library::colecao::Colecao;
 use gpui_kit::AppContext;
@@ -33,15 +34,20 @@ pub struct BuscarUi {
 impl BuscarUi {
     pub fn novo(sessao: &Sessao, window: &mut Window, cx: &mut Context<Casca>) -> Self {
         let busca = cx.new(|cx| InputState::new(window, cx).placeholder(tr!("O que você quer ouvir?")));
-        let assinatura_busca = cx.subscribe_in(&busca, window, |this: &mut Casca, campo, ev: &InputEvent, _, cx| {
-            if matches!(ev, InputEvent::PressEnter { .. }) {
-                let q = campo.read(cx).value().to_string();
-                this.lembrar_busca(&q);
-            }
-            if matches!(ev, InputEvent::Change | InputEvent::PressEnter { .. }) {
-                cx.notify();
-            }
-        });
+        let assinatura_busca = cx.escuta_texto(
+            "busca",
+            &busca,
+            window,
+            |this: &mut Casca, campo, ev: &InputEvent, _, cx| {
+                if matches!(ev, InputEvent::PressEnter { .. }) {
+                    let q = campo.read(cx).value().to_string();
+                    this.lembrar_busca(&q);
+                }
+                if matches!(ev, InputEvent::Change | InputEvent::PressEnter { .. }) {
+                    cx.notify();
+                }
+            },
+        );
         Self {
             campo: busca,
             _assinatura: assinatura_busca,
@@ -245,7 +251,11 @@ impl Casca {
                 }
                 self.lembrar_busca(&q);
                 self.ir_pela_aba(Tela::Soulseek, window, cx);
-                self.executar_slsk(&crate::telas::slsk::AcaoSlsk::BuscarTermo(q), window, cx);
+                self.executar(
+                    &crate::app::Acao::Slsk(crate::telas::slsk::AcaoSlsk::BuscarTermo(q)),
+                    window,
+                    cx,
+                );
             }
             AcaoBusca::Recente(q) => {
                 self.lembrar_busca(q);

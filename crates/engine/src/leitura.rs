@@ -22,7 +22,7 @@ impl Partes {
     /// conexão morta, ela só sai com o prazo do corpo, que o agente precisa ter.
     pub(crate) fn de(mut r: impl Read + Send + 'static, parado: Duration) -> Self {
         let (tx, rx) = sync_channel(4);
-        std::thread::spawn(move || {
+        let _ = feedback::trilha::em_fundo("leitura", move || {
             loop {
                 let mut b = vec![0u8; PEDACO];
                 let lido = match r.read(&mut b) {

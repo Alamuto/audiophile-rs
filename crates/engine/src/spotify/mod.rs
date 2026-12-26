@@ -605,13 +605,11 @@ impl Motor {
     /// [`Motor::spotify_completar`] numa linha à parte: a varredura não espera o banco das telas.
     pub fn spotify_completar_atras(&self) {
         let m = self.clone();
-        let r = std::thread::Builder::new()
-            .name("spotify-completar".into())
-            .spawn(move || {
-                if let Err(e) = m.spotify_completar() {
-                    warn!(erro = %e, "Spotify: completar as listas");
-                }
-            });
+        let r = feedback::trilha::em_fundo("spotify-completar", move || {
+            if let Err(e) = m.spotify_completar() {
+                warn!(erro = %e, "Spotify: completar as listas");
+            }
+        });
         if let Err(e) = r {
             warn!(erro = %e, "Spotify: completar as listas");
         }

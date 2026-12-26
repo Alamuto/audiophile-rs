@@ -304,6 +304,8 @@ mod testes {
             com_musicas: false,
             registro: Some(String::new()),
             retrato: Vec::new(),
+            detalhe: Vec::new(),
+            legenda: Vec::new(),
             sistema: String::new(),
         };
         let t = m.montar_relato(rascunho(true)).unwrap().previa();

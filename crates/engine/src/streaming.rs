@@ -638,8 +638,7 @@ impl Motor {
             resultado: None,
         };
         let origem = origem.to_path_buf();
-        let linha = std::thread::Builder::new().name("ouvir-converter".into());
-        let feito = linha.spawn(move || {
+        let feito = feedback::trilha::em_fundo("ouvir-converter", move || {
             let t0 = Instant::now();
             let c = curso.crescendo.clone();
             let r = sem_panico(|| converter(&origem, esc, &mut dec, &c)).and_then(|r| r.map_err(|e| e.to_string()));
@@ -675,8 +674,7 @@ impl Motor {
             return;
         }
         let m = self.clone();
-        let linha = std::thread::Builder::new().name("ouvir-preparar".into());
-        let r = linha.spawn(move || {
+        let r = feedback::trilha::em_fundo("ouvir-preparar", move || {
             loop {
                 let proxima = m.st().preparar.trava().pop_front();
                 let Some((id, q)) = proxima else {
@@ -892,7 +890,7 @@ impl Motor {
     /// Uma linha própria segura o PC acordado: o pedido ao Windows vale enquanto a linha que o fez vive.
     pub(crate) fn vigiar_o_sono(&self, parar: Arc<AtomicBool>) {
         let m = self.clone();
-        let _ = std::thread::Builder::new().name("pc-acordado".into()).spawn(move || {
+        let _ = feedback::trilha::em_fundo("pc-acordado", move || {
             let mut a = crate::curadoria::Acordado::default();
             let mut n = 0u32;
             while !parar.load(Ordering::Relaxed) {

@@ -8,6 +8,7 @@ pub(crate) mod desenho;
 pub(crate) mod letras_massa;
 
 use crate::dialogos::Recado;
+use crate::registro_ui::{Ouvir as _, Rodar as _};
 use gpui_kit::Entity;
 use std::time::{Duration, Instant};
 
@@ -296,10 +297,10 @@ impl Casca {
                 }
                 self.dialogos.recado = Some(Recado::Andamento(tr!("Falando com o Last.fm…").into()));
                 let motor = self.motor.clone();
-                cx.spawn_in(window, async move |this, cx| {
+                cx.tarefa_em(window, async move |this, cx| {
                     let r = cx
                         .background_executor()
-                        .spawn(async move { motor.lastfm_comecar(&chave, &segredo) })
+                        .rodar(async move { motor.lastfm_comecar(&chave, &segredo) })
                         .await;
                     let _ = this.update_in(cx, |me, _w, cx| {
                         match r {
@@ -342,10 +343,10 @@ impl Casca {
                 }
                 self.dialogos.recado = Some(Recado::Andamento(tr!("Conferindo o token…").into()));
                 let motor = self.motor.clone();
-                cx.spawn_in(window, async move |this, cx| {
+                cx.tarefa_em(window, async move |this, cx| {
                     let r = cx
                         .background_executor()
-                        .spawn(async move { motor.listenbrainz_entrar(&token) })
+                        .rodar(async move { motor.listenbrainz_entrar(&token) })
                         .await;
                     let _ = this.update_in(cx, |me, _w, cx| {
                         match r {
@@ -423,7 +424,7 @@ impl Casca {
 
     /// Pergunta ao Last.fm, a cada 2,5 s, se a pessoa já autorizou no navegador.
     fn esperar_lastfm(&mut self, cx: &mut Context<Self>) {
-        cx.spawn(async move |this, cx| {
+        cx.tarefa(async move |this, cx| {
             loop {
                 cx.background_executor().timer(Duration::from_millis(2500)).await;
                 let Ok(Some((token, desde, motor))) = this.update(cx, |me, _| {
@@ -447,7 +448,7 @@ impl Casca {
                 }
                 let r = cx
                     .background_executor()
-                    .spawn(async move { motor.lastfm_concluir(&token) })
+                    .rodar(async move { motor.lastfm_concluir(&token) })
                     .await;
                 let fim = this.update(cx, |me, cx| {
                     if me.servicos.lastfm_espera.is_none() {

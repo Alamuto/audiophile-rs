@@ -1,6 +1,7 @@
 //! Retorno R9, item 24: "Sobre o álbum", a história curta do álbum (Wikipédia, achada pelo MusicBrainz
 //! e pelo Wikidata). Buscada quando a página do álbum abre, uma vez por álbum; sem fonte, nada aparece.
 
+use crate::registro_ui::{Ouvir as _, Rodar as _};
 use std::rc::Rc;
 
 use engine::historia::Historia;
@@ -26,10 +27,10 @@ impl Casca {
         self.paginas.historias.insert(chave.clone(), None);
         let motor = self.motor.clone();
         let (ar, al) = (artista.to_owned(), album.to_owned());
-        cx.spawn(async move |this, cx| {
+        cx.tarefa(async move |this, cx| {
             let r = cx
                 .background_executor()
-                .spawn(async move { engine::historia::buscar(&motor, &ar, &al) })
+                .rodar(async move { engine::historia::buscar(&motor, &ar, &al) })
                 .await;
             let _ = this.update(cx, |me, cx| {
                 match r {

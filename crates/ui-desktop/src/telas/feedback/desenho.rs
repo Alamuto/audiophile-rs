@@ -1,6 +1,7 @@
 //! A aba Feedback: relatar um problema, sugerir, opinar, o que já foi enviado, a prévia do que sai e o convite
 //! depois de uma queda.
 
+use crate::registro_ui::Ouvir as _;
 use engine::relato::{Andamento, Envio, Gravidade, Tipo};
 use gpui_kit::component::input::Textarea;
 
@@ -239,11 +240,11 @@ impl Casca {
             })
             .text_color(if ativa { V::h(v.sobre) } else { v.texto() })
             .child(nome.to_owned())
-            .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
+            .on_hover(ds.cx.ouvir(move |me, e: &bool, _, cx| {
                 me.alvo(&hk, "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();
             }))
-            .on_click(ds.cx.listener(move |me, _, w, cx| me.executar(&f(acao.clone()), w, cx)))
+            .on_click(ds.cx.ouvir(move |me, _, w, cx| me.executar(&f(acao.clone()), w, cx)))
     }
 
     fn notas_feedback(&mut self, ds: &mut Desenho) -> Div {
@@ -269,13 +270,13 @@ impl Casca {
                         20.0,
                         if n <= nota { v.ac() } else { v.tenue() },
                     ))
-                    .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
+                    .on_hover(ds.cx.ouvir(move |me, e: &bool, _, cx| {
                         me.alvo(&hk, "snappy", if *e { 1.0 } else { 0.0 });
                         cx.notify();
                     }))
                     .on_click(
                         ds.cx
-                            .listener(move |me, _, w, cx| me.executar(&f(AcaoFeedback::Nota(n)), w, cx)),
+                            .ouvir(move |me, _, w, cx| me.executar(&f(AcaoFeedback::Nota(n)), w, cx)),
                     ),
             );
         }
@@ -375,18 +376,18 @@ impl Casca {
                     .child(ico("x", 14.0, v.fraco()))
                     .botao_a11y(tr!("Tirar da lista"))
                     .tooltip(|w, cx| Tooltip::new(tr!("Tirar da lista")).build(w, cx))
-                    .on_click(ds.cx.listener(move |me, _, w, cx| {
+                    .on_click(ds.cx.ouvir(move |me, _, w, cx| {
                         cx.stop_propagation();
                         me.executar(&f(AcaoFeedback::Esquecer(id_tirar.clone())), w, cx);
                     })),
             )
-            .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
+            .on_hover(ds.cx.ouvir(move |me, e: &bool, _, cx| {
                 me.alvo(&hk, "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();
             }))
             .on_click(
                 ds.cx
-                    .listener(move |me, _, w, cx| me.executar(&f(AcaoFeedback::Ver(id_ver.clone())), w, cx)),
+                    .ouvir(move |me, _, w, cx| me.executar(&f(AcaoFeedback::Ver(id_ver.clone())), w, cx)),
             )
     }
 
@@ -427,7 +428,7 @@ impl Casca {
                 id,
                 "send",
                 tr!("Enviar dados anônimos"),
-                tr!("Seus últimos passos no app, nos relatos e quando ele cair. Fica ligado até você desligar."),
+                tr!("O que você faz no app, o que ele faz sozinho, os ajustes e o estado do aparelho, nos relatos e quando ele cair. Sem nomes de música, buscas ou senhas. Fica ligado até você desligar."),
             ),
             Some(sw),
             Some(f(AcaoFeedback::Dados)),
@@ -456,7 +457,18 @@ impl Casca {
                  entre < > estão no lugar de nomes, arquivos e endereços."
             )
         };
-        let h = (altura - 330.0).clamp(160.0, 420.0);
+        let sub = if enviado {
+            sub.to_string()
+        } else {
+            format!(
+                "{sub} {}",
+                tr!(
+                    "Faixas, álbuns e pessoas viram códigos, como faixa:a1b2c3. O mesmo código é sempre a mesma coisa, \
+                     e não dá para voltar dele ao nome."
+                )
+            )
+        };
+        let h = (altura - 375.0).clamp(160.0, 420.0);
         let caixa = div()
             .mt(px(16.0))
             .h(px(h))

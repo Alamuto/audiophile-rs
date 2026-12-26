@@ -34,11 +34,11 @@ impl Casca {
                 ))
                 .tooltip(|w, cx| Tooltip::new(tr!("Voltar (Alt ←)")).build(w, cx))
                 .botao_a11y(tr!("Voltar (Alt ←)"))
-                .on_hover(ds.cx.listener(|me, e: &bool, _, cx| {
+                .on_hover(ds.cx.ouvir(|me, e: &bool, _, cx| {
                     me.alvo("h_topo_voltar", "snappy", if *e { 1.0 } else { 0.0 });
                     cx.notify();
                 }))
-                .on_click(ds.cx.listener(|me, _, w, cx| {
+                .on_click(ds.cx.ouvir(|me, _, w, cx| {
                     me.voltar_completo(w, cx);
                     cx.notify();
                 }))
@@ -192,7 +192,7 @@ impl Casca {
                 v.ac_a(0.07 * h)
             })
             .when(ativa, |d| d.border_1().border_color(hsla(com_alfa(v.p.outline, 0.8))))
-            .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
+            .on_hover(ds.cx.ouvir(move |me, e: &bool, _, cx| {
                 me.alvo(&format!("h_aba{i}"), "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();
             }));
@@ -207,7 +207,7 @@ impl Casca {
                         .min_w_0()
                         .child(Entrada::nova(&self.buscar.campo, v).limpavel()),
                 )
-                .on_click(ds.cx.listener(|me, _, w, cx| {
+                .on_click(ds.cx.ouvir(|me, _, w, cx| {
                     me.buscar.campo.update(cx, |s, cx| s.focus(w, cx));
                 }));
         }
@@ -234,11 +234,11 @@ impl Casca {
                         .child(ico("x", 12.0, cor_t))
                         .tooltip(|w, cx| Tooltip::new(tr!("Fechar (Ctrl W)")).build(w, cx))
                         .botao_a11y(tr!("Fechar (Ctrl W)"))
-                        .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
+                        .on_hover(ds.cx.ouvir(move |me, e: &bool, _, cx| {
                             me.alvo(&format!("h_aba_x{i}"), "snappy", if *e { 1.0 } else { 0.0 });
                             cx.notify();
                         }))
-                        .on_click(ds.cx.listener(move |me, _, w, cx| {
+                        .on_click(ds.cx.ouvir(move |me, _, w, cx| {
                             cx.stop_propagation();
                             me.executar(&Acao::Aba(AcaoAba::Fechar(i)), w, cx);
                             cx.notify();
@@ -252,7 +252,7 @@ impl Casca {
                 };
                 Tooltip::new(atalho).build(w, cx)
             })
-            .on_click(ds.cx.listener(move |me, _, w, cx| {
+            .on_click(ds.cx.ouvir(move |me, _, w, cx| {
                 me.executar(&Acao::Aba(AcaoAba::Ativar(i)), w, cx);
                 if me.tela == Tela::Buscar {
                     me.buscar.campo.update(cx, |s, cx| s.focus(w, cx));
@@ -309,11 +309,11 @@ impl Casca {
             })
             .tooltip(move |w, cx| Tooltip::new(dica).build(w, cx))
             .botao_a11y(dica)
-            .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
+            .on_hover(ds.cx.ouvir(move |me, e: &bool, _, cx| {
                 me.alvo(&format!("h_{id}"), "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();
             }))
-            .on_click(ds.cx.listener(move |me, _, w, cx| {
+            .on_click(ds.cx.ouvir(move |me, _, w, cx| {
                 f(me, w, cx);
                 cx.notify();
             }))

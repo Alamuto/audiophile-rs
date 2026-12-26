@@ -4,6 +4,7 @@
 pub(crate) mod desenho;
 
 use crate::dialogos::Recado;
+use crate::registro_ui::{Ouvir as _, Rodar as _};
 use std::path::Path;
 
 use core_library::colecao::Faixa;
@@ -192,10 +193,10 @@ impl Casca {
         }
         self.nomes_ui.medindo = true;
         let motor = self.motor.clone();
-        cx.spawn(async move |this, cx| {
+        cx.tarefa(async move |this, cx| {
             let r = cx
                 .background_executor()
-                .spawn(async move { motor.capas_guardadas(false) })
+                .rodar(async move { motor.capas_guardadas(false) })
                 .await;
             let _ = this.update(cx, |me, cx| {
                 me.nomes_ui.medindo = false;
@@ -212,10 +213,10 @@ impl Casca {
         }
         self.nomes_ui.medindo = true;
         let motor = self.motor.clone();
-        cx.spawn(async move |this, cx| {
+        cx.tarefa(async move |this, cx| {
             let r = cx
                 .background_executor()
-                .spawn(async move { motor.capas_guardadas(true) })
+                .rodar(async move { motor.capas_guardadas(true) })
                 .await;
             let _ = this.update(cx, |me, cx| {
                 me.nomes_ui.medindo = false;

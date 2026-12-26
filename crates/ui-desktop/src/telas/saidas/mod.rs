@@ -3,6 +3,7 @@
 
 pub(crate) mod desenho;
 
+use crate::registro_ui::{Ouvir as _, Rodar as _};
 use std::collections::HashMap;
 use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
@@ -105,7 +106,11 @@ impl Casca {
                 let ligar = !s.manter_em_dia;
                 if ligar && !s.ligada {
                     // manter em dia é da saída ligada
-                    self.executar_esteira(&crate::telas::esteira::AcaoEsteira::LigarSaida(*i), _window, cx);
+                    self.executar(
+                        &crate::app::Acao::Esteira(crate::telas::esteira::AcaoEsteira::LigarSaida(*i)),
+                        _window,
+                        cx,
+                    );
                 }
                 if let Err(e) = self.motor.saida_manter_em_dia(*i, ligar) {
                     self.avisar(i18n::trf!("Não gravou a configuração: {e}", e = e), true);
@@ -131,10 +136,10 @@ impl Casca {
         let (p2, l2) = (parar.clone(), lidas);
         let fim = Arc::new(AtomicBool::new(false));
         let fim2 = fim.clone();
-        cx.spawn(async move |this, cx| {
+        cx.tarefa(async move |this, cx| {
             let r = cx
                 .background_executor()
-                .spawn(async move {
+                .rodar(async move {
                     motor.saida_conferir(&chave, &p2, &|n, de| {
                         l2.0.store(n, Ordering::Relaxed);
                         l2.1.store(de, Ordering::Relaxed);
@@ -156,7 +161,7 @@ impl Casca {
         })
         .detach();
         // o "lendo 300 de 1.150" anda enquanto lê
-        cx.spawn(async move |this, cx| {
+        cx.tarefa(async move |this, cx| {
             while !fim.load(Ordering::Relaxed) {
                 cx.background_executor().timer(Duration::from_millis(200)).await;
                 if this.update(cx, |_, cx| cx.notify()).is_err() {
@@ -213,9 +218,9 @@ impl Casca {
         self.saidas_ui.vistas.insert(s.chave.clone(), (c, Instant::now()));
         self.saidas_ui.contando = Some(s.chave.clone());
         let motor = self.motor.clone();
-        cx.spawn(async move |this, cx| {
+        cx.tarefa(async move |this, cx| {
             cx.background_executor()
-                .spawn(async move {
+                .rodar(async move {
                     let _ = motor.saida_conferir(&s.chave, &AtomicBool::new(false), &|_, _| {});
                 })
                 .await;

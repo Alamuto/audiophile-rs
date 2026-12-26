@@ -1,6 +1,7 @@
 //! A tela Aparelhos (R5.5): o canal, o QR de pareamento, os aparelhos (pendentes, permitidos e
 //! revogados), as permissões de cada um, o que vai para ele e quanto já chegou. E o diálogo da escolha.
 
+use crate::registro_ui::Ouvir as _;
 use core_model::Permission;
 use sync::aparelhos::{Aparelho, EstadoAparelho, nome_permissao};
 
@@ -386,11 +387,11 @@ impl Casca {
             .cursor_pointer()
             .child(ico(icone, 14.0, frente))
             .child(rotulo.to_owned())
-            .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
+            .on_hover(ds.cx.ouvir(move |me, e: &bool, _, cx| {
                 me.alvo(&chave, "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();
             }))
-            .on_click(ds.cx.listener(move |me, _, w, cx| me.executar(&acao, w, cx)))
+            .on_click(ds.cx.ouvir(move |me, _, w, cx| me.executar(&acao, w, cx)))
     }
 
     /// Ficha liga/desliga com id dinâmico (permissões, artistas, playlists).
@@ -420,11 +421,11 @@ impl Casca {
             .font_weight(peso(if ligada { 600.0 } else { 500.0 }))
             .child(ico(if ligada { "check" } else { "circle" }, 12.0, frente))
             .child(rotulo.to_owned())
-            .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
+            .on_hover(ds.cx.ouvir(move |me, e: &bool, _, cx| {
                 me.alvo(&h_chave, "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();
             }))
-            .on_click(ds.cx.listener(move |me, _, w, cx| me.executar(&acao, w, cx)))
+            .on_click(ds.cx.ouvir(move |me, _, w, cx| me.executar(&acao, w, cx)))
     }
 
     fn lista_aparelhos(&mut self, ds: &mut Desenho) -> Div {
@@ -470,13 +471,13 @@ impl Casca {
                         tr!("aparelho revogado"),
                         tr!("aparelhos revogados"),
                     ))
-                    .on_hover(ds.cx.listener(|me, e: &bool, _, cx| {
+                    .on_hover(ds.cx.ouvir(|me, e: &bool, _, cx| {
                         me.alvo("h_ap_revogados", "snappy", if *e { 1.0 } else { 0.0 });
                         cx.notify();
                     }))
                     .on_click(
                         ds.cx
-                            .listener(|me, _, w, cx| me.executar(&a(AcaoAparelhos::VerRevogados), w, cx)),
+                            .ouvir(|me, _, w, cx| me.executar(&a(AcaoAparelhos::VerRevogados), w, cx)),
                     ),
             );
             if ver {
@@ -856,11 +857,11 @@ impl Casca {
                     ))),
             )
             .child(sw)
-            .on_hover(ds.cx.listener(|me, e: &bool, _, cx| {
+            .on_hover(ds.cx.ouvir(|me, e: &bool, _, cx| {
                 me.alvo("h_esc_tudo", "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();
             }))
-            .on_click(ds.cx.listener(move |me, _, w, cx| me.executar(&a(AcaoAparelhos::EscTudo(!s.tudo)), w, cx)));
+            .on_click(ds.cx.ouvir(move |me, _, w, cx| me.executar(&a(AcaoAparelhos::EscTudo(!s.tudo)), w, cx)));
         let s = match self.dialogos.dialogo.as_ref() {
             Some(Dialogo::Escolha(ed)) => ed.s.clone(),
             _ => return div(),

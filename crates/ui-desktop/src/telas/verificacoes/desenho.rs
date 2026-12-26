@@ -1,6 +1,7 @@
 //! A tela Verificações: o painel de "Verificar agora" e da agenda, os resultados pendentes (versões melhores,
 //! dados e metadados, letras) com filtros e ações em massa, e as trocas feitas, com desfazer.
 
+use crate::registro_ui::Ouvir as _;
 use std::sync::atomic::Ordering;
 
 use engine::verificacoes::agenda::Agenda;
@@ -60,12 +61,12 @@ impl Casca {
         }
         d.botao_a11y(rotulo.clone())
             .child(rotulo)
-            .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
+            .on_hover(ds.cx.ouvir(move |me, e: &bool, _, cx| {
                 me.alvo(&chave, "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();
             }))
             .on_mouse_down(MouseButton::Left, |_, _, cx| cx.stop_propagation())
-            .on_click(ds.cx.listener(move |me, _, w, cx| {
+            .on_click(ds.cx.ouvir(move |me, _, w, cx| {
                 cx.stop_propagation();
                 me.executar(&acao, w, cx);
             }))
@@ -380,7 +381,7 @@ impl Casca {
                 .child(chave)
                 .on_click(
                     ds.cx
-                        .listener(move |me, _, w, cx| me.executar(&a(AcaoVerif::Ligar(tp)), w, cx)),
+                        .ouvir(move |me, _, w, cx| me.executar(&a(AcaoVerif::Ligar(tp)), w, cx)),
                 );
             let auto = self.ficha_verif(("verif_sozinho", i), sozinho, ligada, ds, a(AcaoVerif::Sozinho(tp)));
             cartao = cartao.child(
@@ -505,7 +506,7 @@ impl Casca {
             .child(ico(if ligada { "check" } else { "sparkles" }, 12.0, frente))
             .child(if ligada { tr!("Automático") } else { tr!("Só sugerir") })
             .botao_a11y(tr!("Automático ou só sugerir"))
-            .on_click(ds.cx.listener(move |me, _, w, cx| me.executar(&acao, w, cx)))
+            .on_click(ds.cx.ouvir(move |me, _, w, cx| me.executar(&acao, w, cx)))
     }
 
     fn verif_resultados(&mut self, mut corpo: Div, p: f32, ds: &mut Desenho) -> Div {

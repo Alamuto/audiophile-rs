@@ -4700,6 +4700,18 @@ t-1c969a74 = Titãs - Epitáfio
 # tr: 探していた日本盤のプレスを見つけました
 t-07ce1c1e = 探していた日本盤のプレスを見つけました
 
+# pt: palavra por palavra
+# tr: 単語ごと
+t-8c5e106e = 単語ごと
+
+# pt: sem tempos
+# tr: 同期なし
+t-8851f3c0 = 同期なし
+
+# pt: sincronizada
+# tr: 同期済み
+t-36dd2766 = 同期済み
+
 # pt: Sincronizada
 # tr: 同期あり
 t-31adee86 = 同期あり
@@ -9941,6 +9953,10 @@ t-4302a4a0 = 送信
 # tr: 匿名データを送信
 t-2a935cb9 = 匿名データを送信
 
+# pt: Faixas, álbuns e pessoas viram códigos, como faixa:a1b2c3. O mesmo código é sempre a mesma coisa, e não dá para voltar dele ao nome.
+# tr: 曲、アルバム、人は faixa:a1b2c3 のようなコードになります。同じコードは常に同じものを指し、コードから名前には戻せません。
+t-4583e5ab = 曲、アルバム、人は faixa:a1b2c3 のようなコードになります。同じコードは常に同じものを指し、コードから名前には戻せません。
+
 # pt: Foi isto que saiu do seu computador.
 # tr: これがコンピューターから送られた内容です。
 t-c7d86e67 = これがコンピューターから送られた内容です。
@@ -10005,6 +10021,10 @@ t-26134449 = 送信済み
 # tr: 送信される内容
 t-35086f9e = 送信される内容
 
+# pt: O que você faz no app, o que ele faz sozinho, os ajustes e o estado do aparelho, nos relatos e quando ele cair. Sem nomes de música, buscas ou senhas. Fica ligado até você desligar.
+# tr: アプリでの操作、アプリが自動で行ったこと、設定、端末の状態を、報告とクラッシュ時に送ります。曲名、検索内容、パスワードは含みません。オフにするまで有効です。
+t-b942f4ab = アプリでの操作、アプリが自動で行ったこと、設定、端末の状態を、報告とクラッシュ時に送ります。曲名、検索内容、パスワードは含みません。オフにするまで有効です。
+
 # pt: Opinião
 # tr: 意見
 t-e78a9b97 = 意見
@@ -10040,10 +10060,6 @@ t-d7a01a66 = バージョン { $v } で解決
 # pt: Salvar em arquivo
 # tr: ファイルに保存
 t-78f2733d = ファイルに保存
-
-# pt: Seus últimos passos no app, nos relatos e quando ele cair. Fica ligado até você desligar.
-# tr: アプリでの直近の操作、報告、そして落ちたときの記録です。オフにするまでオンのままです。
-t-753d4997 = アプリでの直近の操作、報告、そして落ちたときの記録です。オフにするまでオンのままです。
 
 # pt: Sugerir uma ideia
 # tr: アイデアを提案する
@@ -16728,18 +16744,6 @@ t-500b0e08 = キューから削除
 # pt: Tirar o bloco da fila
 # tr: ブロックをキューから削除
 t-87570bdc = ブロックをキューから削除
-
-# pt: palavra por palavra
-# tr: 単語ごと
-t-8c5e106e = 単語ごと
-
-# pt: sem tempos
-# tr: 同期なし
-t-8851f3c0 = 同期なし
-
-# pt: sincronizada
-# tr: 同期済み
-t-36dd2766 = 同期済み
 
 # pt: {a0} · {bits}{khz} kHz
 # tr: {a0} · {bits}{khz} kHz

@@ -472,7 +472,38 @@ impl Nucleo {
 
     /// Uma chamada curta (pergunta e resposta).
     async fn chamada(self: &Arc<Self>, id: &str, c: Chamada) -> Result<Value, ErroRemoto> {
-        let op_nome = c.op.nome();
+        use feedback::trilha::{self, Valor};
+        let (nome, dados) = trilha::acao(&c.op);
+        // o número da ação no celular vem da rede: só entra se for isso mesmo
+        let rastro = c.rastro.clone().filter(|r| feedback::limpo::rastro_ok(r));
+        let op = trilha::comecar_do_app(
+            "celular.pediu",
+            &[
+                ("qual", Valor::Limpo(nome)),
+                ("dados", Valor::Limpo(dados)),
+                ("aparelho", trilha::cod("aparelho", id).into()),
+                ("rastro", rastro.map_or(Valor::Fixo("-"), Valor::Limpo)),
+            ],
+        );
+        let _d = trilha::Dentro::de(Some(op));
+        let r = trilha::na_op(self.responder(id, c));
+        drop(_d);
+        let r = r.await;
+        match &r {
+            Ok(_) => trilha::terminar(op, "", &[]),
+            Err(e) => trilha::terminar(
+                op,
+                "falhou",
+                &[
+                    ("codigo", Valor::chave(&e.codigo)),
+                    ("motivo", Valor::de_fora(&e.mensagem)),
+                ],
+            ),
+        }
+        r
+    }
+
+    async fn responder(self: &Arc<Self>, id: &str, c: Chamada) -> Result<Value, ErroRemoto> {
         if let Operacao::Saude = c.op {
             return Ok(json!({ "ok": true, "api": VERSAO, "nome_pc": self.nome }));
         }
@@ -490,6 +521,8 @@ impl Nucleo {
                               // o que este PC sabe fazer além do protocolo de base (o aparelho não tenta o que
                               // um PC antigo não entenderia)
                               "versao": env!("CARGO_PKG_VERSION"),
+                              // os códigos das faixas no registro dos dois (docs/REGISTRO.md): não abre nada
+                              "codigos": feedback::codigo::para_o_celular(),
                               // a versão do protocolo: o aparelho avisa "atualize" se não for a dele
                               "api": VERSAO,
                               "recursos": RECURSOS }),
@@ -545,9 +578,13 @@ impl Nucleo {
         let hub = self.hub.clone();
         let a2 = a.clone();
         let op = c.op.clone();
-        let r = tokio::task::spawn_blocking(move || hub.atender(&a2, op))
-            .await
-            .map_err(interno)?;
+        let acao = feedback::trilha::op();
+        let r = tokio::task::spawn_blocking(move || {
+            let _d = feedback::trilha::Dentro::de(acao);
+            hub.atender(&a2, op)
+        })
+        .await
+        .map_err(interno)?;
         if let Some(fila) = &c.fila
             && r.as_ref().err().is_none_or(|e| !e.repetir)
         {
@@ -556,7 +593,6 @@ impl Nucleo {
                 warn!("fila: não marquei {fila}: {e}");
             }
         }
-        debug!("{op_nome} de {}: {}", a.nome, if r.is_ok() { "ok" } else { "erro" });
         r
     }
 

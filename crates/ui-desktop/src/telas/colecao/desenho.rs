@@ -2,6 +2,7 @@
 //! artista e gênero por cima. Listas longas são virtuais (`uniform_list`): só o que aparece é
 //! desenhado, e as capas das grades vêm de miniaturas de 256 px num cache com limite.
 
+use crate::registro_ui::{Ouvir as _, Rodar as _};
 use std::rc::Rc;
 use std::time::Instant;
 
@@ -353,7 +354,7 @@ impl Casca {
                     .text_color(if sel { v.texto() } else { v.fraco() })
                     .font_weight(peso(if sel { 600.0 } else { 500.0 }))
                     .child(*nome)
-                    .on_click(ds.cx.listener(move |me, _, w, cx| me.executar(&acao(o), w, cx))),
+                    .on_click(ds.cx.ouvir(move |me, _, w, cx| me.executar(&acao(o), w, cx))),
             );
         }
         seg
@@ -553,14 +554,11 @@ impl Casca {
             .child(ico("arrow-up-down", 15.0, v.fraco()))
             .child(self.colecao_ui.ordem_albuns.nome())
             .child(ico(if aberto { "chevron-up" } else { "chevron-down" }, 14.0, v.tenue()))
-            .on_hover(ds.cx.listener(|me, e: &bool, _, cx| {
+            .on_hover(ds.cx.ouvir(|me, e: &bool, _, cx| {
                 me.alvo("h_ordem", "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();
             }))
-            .on_click(
-                ds.cx
-                    .listener(|me, _, w, cx| me.executar(&Acao::AlternarMenuOrdem, w, cx)),
-            )
+            .on_click(ds.cx.ouvir(|me, _, w, cx| me.executar(&Acao::AlternarMenuOrdem, w, cx)))
     }
 
     /// O menu de ordem, por cima da grade (cresce do botão).
@@ -606,13 +604,13 @@ impl Casca {
                     .font_weight(peso(if sel { 600.0 } else { 450.0 }))
                     .child(o.nome())
                     .when(sel, |d| d.child(ico("check", 15.0, v.ac())))
-                    .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
+                    .on_hover(ds.cx.ouvir(move |me, e: &bool, _, cx| {
                         me.alvo(&chave, "snappy", if *e { 1.0 } else { 0.0 });
                         cx.notify();
                     }))
                     .on_click(
                         ds.cx
-                            .listener(move |me, _, w, cx| me.executar(&Acao::OrdemAlbuns(o), w, cx)),
+                            .ouvir(move |me, _, w, cx| me.executar(&Acao::OrdemAlbuns(o), w, cx)),
                     ),
             );
         }
@@ -736,11 +734,11 @@ impl Casca {
             .cursor_pointer()
             .aria_label(trf!("Tocar {a0}", a0 = a.titulo))
             .child(ico("play", 18.0, V::h(v.sobre_ui)))
-            .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
+            .on_hover(ds.cx.ouvir(move |me, e: &bool, _, cx| {
                 me.alvo(&format!("hp{ai}"), "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();
             }))
-            .on_click(ds.cx.listener(move |me, _, w, cx| {
+            .on_click(ds.cx.ouvir(move |me, _, w, cx| {
                 cx.stop_propagation();
                 me.executar(
                     &Acao::TocarAlbum {
@@ -808,20 +806,20 @@ impl Casca {
                             .child(sub),
                     ),
             )
-            .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
+            .on_hover(ds.cx.ouvir(move |me, e: &bool, _, cx| {
                 me.alvo(&format!("ha{ai}"), "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();
             }))
             .on_mouse_down(
                 MouseButton::Right,
-                ds.cx.listener(move |me, e: &MouseDownEvent, _, cx| {
+                ds.cx.ouvir(move |me, e: &MouseDownEvent, _, cx| {
                     me.menu_do_album(ai, f32::from(e.position.x), f32::from(e.position.y));
                     cx.notify();
                 }),
             )
             .on_click(
                 ds.cx
-                    .listener(move |me, _, w, cx| me.executar(&Acao::AbrirAlbum(ai), w, cx)),
+                    .ouvir(move |me, _, w, cx| me.executar(&Acao::AbrirAlbum(ai), w, cx)),
             )
     }
 
@@ -860,11 +858,11 @@ impl Casca {
                     .child(ico("chevron-left", 18.0, v.fraco())),
             )
             .child(rotulo.to_owned())
-            .on_hover(ds.cx.listener(|me, e: &bool, _, cx| {
+            .on_hover(ds.cx.ouvir(|me, e: &bool, _, cx| {
                 me.alvo("h_voltar", "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();
             }))
-            .on_click(ds.cx.listener(|me, _, w, cx| me.executar(&Acao::Voltar, w, cx)))
+            .on_click(ds.cx.ouvir(|me, _, w, cx| me.executar(&Acao::Voltar, w, cx)))
     }
 
     pub(crate) fn selo(texto: impl Into<SharedString>, destaque: bool, v: &V) -> Div {
@@ -925,11 +923,11 @@ impl Casca {
             // "Vários artistas" não tem página: é só texto
             .when_some(artista_idx, |d, i| {
                 d.cursor_pointer()
-                    .on_hover(ds.cx.listener(|me, e: &bool, _, cx| {
+                    .on_hover(ds.cx.ouvir(|me, e: &bool, _, cx| {
                         me.alvo("h_art", "snappy", if *e { 1.0 } else { 0.0 });
                         cx.notify();
                     }))
-                    .on_click(ds.cx.listener(move |me, _, w, cx| {
+                    .on_click(ds.cx.ouvir(move |me, _, w, cx| {
                         me.tela = Tela::Artistas;
                         me.alvo("indicador", "smooth", Tela::Artistas.ordem() as f32);
                         me.executar(&Acao::AbrirArtista(TipoArtista::Album, i), w, cx);
@@ -1008,11 +1006,11 @@ impl Casca {
                     .text_color(v.texto())
                     .when(gi.is_some(), |d| d.cursor_pointer())
                     .child(g.clone())
-                    .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
+                    .on_hover(ds.cx.ouvir(move |me, e: &bool, _, cx| {
                         me.alvo(&hk, "snappy", if *e { 1.0 } else { 0.0 });
                         cx.notify();
                     }))
-                    .on_click(ds.cx.listener(move |me, _, w, cx| {
+                    .on_click(ds.cx.ouvir(move |me, _, w, cx| {
                         if let Some(gi) = gi {
                             me.executar(&Acao::AbrirGenero(gi), w, cx);
                         }
@@ -1195,7 +1193,7 @@ impl Casca {
                         .cursor_pointer()
                         .hover(|s| s.text_color(v.ac()))
                         .child(trf!("Fonte: {a0} · abrir", a0 = fonte))
-                        .on_click(ds.cx.listener(move |_, _, _, cx| cx.open_url(&url))),
+                        .on_click(ds.cx.ouvir(move |_, _, _, cx| cx.open_url(&url))),
                 ),
         )
     }
@@ -1277,7 +1275,7 @@ impl Casca {
                     .justify_center()
                     .botao_a11y(tr!("Tocar"))
                     .child(num)
-                    .on_click(ds.cx.listener(move |me, _, w, cx| {
+                    .on_click(ds.cx.ouvir(move |me, _, w, cx| {
                         cx.stop_propagation();
                         me.executar(
                             &Acao::TocarIds {
@@ -1328,13 +1326,13 @@ impl Casca {
                     .text_color(v.fraco())
                     .child(tempo(f.duracao_ms as f64 / 1000.0)),
             )
-            .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
+            .on_hover(ds.cx.ouvir(move |me, e: &bool, _, cx| {
                 me.alvo(&format!("hf{fi}"), "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();
             }))
             .on_mouse_down(
                 MouseButton::Right,
-                ds.cx.listener(move |me, e: &MouseDownEvent, _, cx| {
+                ds.cx.ouvir(move |me, e: &MouseDownEvent, _, cx| {
                     let (x, y) = (f32::from(e.position.x), f32::from(e.position.y));
                     if me.colecao_ui.sel.len() > 1 && me.colecao_ui.sel.contains(&fi) {
                         let sel = me.selecao_do_album(fi);
@@ -1345,7 +1343,7 @@ impl Casca {
                     cx.notify();
                 }),
             )
-            .on_click(ds.cx.listener(move |me, e: &ClickEvent, w, cx| {
+            .on_click(ds.cx.ouvir(move |me, e: &ClickEvent, w, cx| {
                 // um clique seleciona (Ctrl soma, Shift estende); dois cliques tocam
                 let m = e.modifiers();
                 if e.click_count() >= 2 && !m.control && !m.shift {
@@ -1389,11 +1387,11 @@ impl Casca {
         let dir = self.dir_capas.clone();
         let h = hash.to_owned();
         let croma = t().croma_min;
-        cx.spawn(async move |this, cx| {
+        cx.tarefa(async move |this, cx| {
             let h2 = h.clone();
             let d = cx
                 .background_executor()
-                .spawn(async move { crate::capa::derivar(&dir, &h2, croma) })
+                .rodar(async move { crate::capa::derivar(&dir, &h2, croma) })
                 .await;
             let _ = this.update(cx, |me, cx| {
                 me.derivados.insert(h, d);
@@ -1578,11 +1576,11 @@ impl Casca {
             )))
             .child(rotulo.to_owned())
             .when(externo, |d| d.child(ico("arrow-up-right", 11.0, v.tenue())))
-            .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
+            .on_hover(ds.cx.ouvir(move |me, e: &bool, _, cx| {
                 me.alvo(&format!("h_{id}"), "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();
             }))
-            .on_click(ds.cx.listener(move |me, _, _, cx| {
+            .on_click(ds.cx.ouvir(move |me, _, _, cx| {
                 match &url {
                     Some(u) => cx.open_url(u),
                     None => {
@@ -1708,17 +1706,17 @@ impl Casca {
                     .opacity(h)
                     .child(ico("chevron-right", 18.0, v.tenue())),
             )
-            .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
+            .on_hover(ds.cx.ouvir(move |me, e: &bool, _, cx| {
                 me.alvo(&format!("hr{ai}"), "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();
             }))
             .on_click(
                 ds.cx
-                    .listener(move |me, _, w, cx| me.executar(&Acao::AbrirArtista(tipo_a, ai), w, cx)),
+                    .ouvir(move |me, _, w, cx| me.executar(&Acao::AbrirArtista(tipo_a, ai), w, cx)),
             )
             .on_mouse_down(
                 MouseButton::Right,
-                ds.cx.listener(move |me, e: &MouseDownEvent, _, cx| {
+                ds.cx.ouvir(move |me, e: &MouseDownEvent, _, cx| {
                     if let Some(c) = me.colecao.clone() {
                         let a = &c.artistas(tipo_a)[ai];
                         me.menu_de_faixas(
@@ -1851,17 +1849,17 @@ impl Casca {
             .h(px(ALTURA_GENERO))
             .cursor_pointer()
             .child(cartao)
-            .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
+            .on_hover(ds.cx.ouvir(move |me, e: &bool, _, cx| {
                 me.alvo(&format!("hg{gi}"), "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();
             }))
             .on_click(
                 ds.cx
-                    .listener(move |me, _, w, cx| me.executar(&Acao::AbrirGenero(gi), w, cx)),
+                    .ouvir(move |me, _, w, cx| me.executar(&Acao::AbrirGenero(gi), w, cx)),
             )
             .on_mouse_down(
                 MouseButton::Right,
-                ds.cx.listener(move |me, e: &MouseDownEvent, _, cx| {
+                ds.cx.ouvir(move |me, e: &MouseDownEvent, _, cx| {
                     if let Some(c) = me.colecao.clone() {
                         let g = &c.generos[gi];
                         me.menu_de_faixas(
@@ -2007,13 +2005,13 @@ impl Casca {
         if direita {
             d = d.justify_end();
         }
-        d.on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
+        d.on_hover(ds.cx.ouvir(move |me, e: &bool, _, cx| {
             me.alvo(&format!("hcol{}", col.chave()), "snappy", if *e { 1.0 } else { 0.0 });
             cx.notify();
         }))
         .on_click(
             ds.cx
-                .listener(move |me, _, w, cx| me.executar(&Acao::OrdenarFaixas(col), w, cx)),
+                .ouvir(move |me, _, w, cx| me.executar(&Acao::OrdenarFaixas(col), w, cx)),
         )
     }
 
@@ -2110,7 +2108,7 @@ impl Casca {
         }
         let cab = div().id("cab_faixas").child(cab).on_mouse_down(
             MouseButton::Right,
-            ds.cx.listener(|me, e: &MouseDownEvent, _, cx| {
+            ds.cx.ouvir(|me, e: &MouseDownEvent, _, cx| {
                 me.menu_colunas(f32::from(e.position.x), f32::from(e.position.y));
                 cx.notify();
             }),
@@ -2255,7 +2253,7 @@ impl Casca {
                     .justify_center()
                     .botao_a11y(tr!("Tocar"))
                     .child(num)
-                    .on_click(ds.cx.listener(move |me, _, w, cx| {
+                    .on_click(ds.cx.ouvir(move |me, _, w, cx| {
                         cx.stop_propagation();
                         me.executar(
                             &Acao::TocarIds {
@@ -2341,13 +2339,13 @@ impl Casca {
                     }
                 },
             ))
-            .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
+            .on_hover(ds.cx.ouvir(move |me, e: &bool, _, cx| {
                 me.alvo(&format!("ht{fi}"), "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();
             }))
             .on_mouse_down(
                 MouseButton::Right,
-                ds.cx.listener(move |me, e: &MouseDownEvent, _, cx| {
+                ds.cx.ouvir(move |me, e: &MouseDownEvent, _, cx| {
                     let (x, y) = (f32::from(e.position.x), f32::from(e.position.y));
                     if me.colecao_ui.sel.len() > 1 && me.colecao_ui.sel.contains(&fi) {
                         // na ordem da lista
@@ -2365,7 +2363,7 @@ impl Casca {
                     cx.notify();
                 }),
             )
-            .on_click(ds.cx.listener(move |me, e: &ClickEvent, w, cx| {
+            .on_click(ds.cx.ouvir(move |me, e: &ClickEvent, w, cx| {
                 // Ctrl soma ou tira da seleção, Shift estende desde a última clicada
                 let m = e.modifiers();
                 if m.control || m.platform {
@@ -2549,11 +2547,11 @@ impl Casca {
             .font_weight(peso(if ultimo { 600.0 } else { 450.0 }))
             .when(!ultimo, |d| d.cursor_pointer())
             .child(nome)
-            .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
+            .on_hover(ds.cx.ouvir(move |me, e: &bool, _, cx| {
                 me.alvo(&format!("htr{i}"), "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();
             }))
-            .on_click(ds.cx.listener(move |me, _, w, cx| {
+            .on_click(ds.cx.ouvir(move |me, _, w, cx| {
                 if !ultimo {
                     me.executar(&Acao::AbrirPasta(destino.clone()), w, cx);
                 }
@@ -2612,18 +2610,18 @@ impl Casca {
                     .opacity(0.3 + 0.7 * h)
                     .child(ico("chevron-right", 18.0, v.tenue())),
             )
-            .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
+            .on_hover(ds.cx.ouvir(move |me, e: &bool, _, cx| {
                 me.alvo(&format!("hpa{i}"), "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();
             }))
             .on_click({
                 let dir = dir.clone();
                 ds.cx
-                    .listener(move |me, _, w, cx| me.executar(&Acao::AbrirPasta(Some(dir.clone())), w, cx))
+                    .ouvir(move |me, _, w, cx| me.executar(&Acao::AbrirPasta(Some(dir.clone())), w, cx))
             })
             .on_mouse_down(
                 MouseButton::Right,
-                ds.cx.listener(move |me, e: &MouseDownEvent, _, cx| {
+                ds.cx.ouvir(move |me, e: &MouseDownEvent, _, cx| {
                     if let Some(c) = me.colecao.clone() {
                         // tudo que está dentro da pasta, em qualquer nível, na ordem dos caminhos
                         let prefixo = format!("{}{}", dir.trim_end_matches(['\\', '/']), std::path::MAIN_SEPARATOR);

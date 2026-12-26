@@ -529,10 +529,7 @@ impl Motor {
         let (tx, rx) = std::sync::mpsc::channel();
         *g = Some(tx);
         let motor = self.clone();
-        std::thread::Builder::new()
-            .name("saidas".into())
-            .spawn(move || rodar(&motor, &rx))
-            .expect("linha de execução das saídas");
+        feedback::trilha::em_fundo("saidas", move || rodar(&motor, &rx)).expect("linha de execução das saídas");
     }
 
     /// Faz o trabalho pendente de uma saída até acabar, parar ou dar errado.

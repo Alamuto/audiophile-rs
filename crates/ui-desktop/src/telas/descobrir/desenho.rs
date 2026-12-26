@@ -1,5 +1,6 @@
 //! O desenho da aba Descobrir: o feed de prévias, uma faixa por vez.
 
+use crate::registro_ui::Ouvir as _;
 use crate::render::*;
 use crate::telas::barra::visual;
 
@@ -39,13 +40,13 @@ impl Casca {
                         d.child(ico("sparkles", 14.0, if ativa { V::h(v.sobre) } else { v.fraco() }))
                     })
                     .child(nome)
-                    .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
+                    .on_hover(ds.cx.ouvir(move |me, e: &bool, _, cx| {
                         me.alvo(&hk, "snappy", if *e { 1.0 } else { 0.0 });
                         cx.notify();
                     }))
                     .on_click(
                         ds.cx
-                            .listener(move |me, _, w, cx| me.executar(&Acao::Descobrir(D::Genero(g.clone())), w, cx)),
+                            .ouvir(move |me, _, w, cx| me.executar(&Acao::Descobrir(D::Genero(g.clone())), w, cx)),
                     ),
             );
         }
@@ -181,11 +182,11 @@ impl Casca {
                         .child(ico(icone, 22.0, if ativo { V::h(v.sobre) } else { v.texto() }))
                         .botao_a11y(rotulo)
                         .tooltip(move |w, cx| Tooltip::new(rotulo).build(w, cx))
-                        .on_hover(cx.listener(move |me, e: &bool, _, cx| {
+                        .on_hover(cx.ouvir(move |me, e: &bool, _, cx| {
                             me.alvo(&hk, "snappy", if *e { 1.0 } else { 0.0 });
                             cx.notify();
                         }))
-                        .on_click(cx.listener(move |me, _, w, cx| me.executar(&acao, w, cx))),
+                        .on_click(cx.ouvir(move |me, _, w, cx| me.executar(&acao, w, cx))),
                 )
                 .child(tipo(div(), t().tipo.caption).text_color(v.fraco()).child(rotulo))
         };
@@ -312,7 +313,7 @@ impl Casca {
             })
             .on_click(
                 ds.cx
-                    .listener(|me, _, w, cx| me.executar(&Acao::Descobrir(D::Alternar), w, cx)),
+                    .ouvir(|me, _, w, cx| me.executar(&Acao::Descobrir(D::Alternar), w, cx)),
             );
         let generos_txt = f.generos.join(" · ");
         let linha_info = [
@@ -368,7 +369,7 @@ impl Casca {
             .child(navegar.flex_none())
             .child(cartao)
             .child(acoes.flex_none())
-            .on_scroll(ds.cx.listener(|me, ev: &gpui_kit::ScrollEvent, w, cx| {
+            .on_scroll(ds.cx.ouvir(|me, ev: &gpui_kit::ScrollEvent, w, cx| {
                 // a roda sobre o palco troca a faixa (não rola a página)
                 cx.stop_propagation();
                 let d = f32::from(ev.delta.pixel_delta(px(20.0)).y);

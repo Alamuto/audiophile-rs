@@ -4700,6 +4700,18 @@ t-1c969a74 = Titãs - Epitáfio
 # tr: מצאתי את ההוצאה היפנית שחיפשת
 t-07ce1c1e = מצאתי את ההוצאה היפנית שחיפשת
 
+# pt: palavra por palavra
+# tr: מילה אחר מילה
+t-8c5e106e = מילה אחר מילה
+
+# pt: sem tempos
+# tr: בלי תזמון
+t-8851f3c0 = בלי תזמון
+
+# pt: sincronizada
+# tr: מסונכרן
+t-36dd2766 = מסונכרן
+
 # pt: Sincronizada
 # tr: מסונכרנות
 t-31adee86 = מסונכרנות
@@ -9941,6 +9953,10 @@ t-4302a4a0 = שליחה
 # tr: שליחת נתונים אנונימיים
 t-2a935cb9 = שליחת נתונים אנונימיים
 
+# pt: Faixas, álbuns e pessoas viram códigos, como faixa:a1b2c3. O mesmo código é sempre a mesma coisa, e não dá para voltar dele ao nome.
+# tr: רצועות, אלבומים ואנשים הופכים לקודים, כמו faixa:a1b2c3. אותו קוד הוא תמיד אותו דבר, ואי אפשר לחזור ממנו לשם.
+t-4583e5ab = רצועות, אלבומים ואנשים הופכים לקודים, כמו faixa:a1b2c3. אותו קוד הוא תמיד אותו דבר, ואי אפשר לחזור ממנו לשם.
+
 # pt: Foi isto que saiu do seu computador.
 # tr: זה מה שיצא מהמחשב.
 t-c7d86e67 = זה מה שיצא מהמחשב.
@@ -10005,6 +10021,10 @@ t-26134449 = נשלח
 # tr: מה ייצא
 t-35086f9e = מה ייצא
 
+# pt: O que você faz no app, o que ele faz sozinho, os ajustes e o estado do aparelho, nos relatos e quando ele cair. Sem nomes de música, buscas ou senhas. Fica ligado até você desligar.
+# tr: מה שאתם עושים באפליקציה, מה שהיא עושה בעצמה, ההגדרות ומצב המכשיר, בדיווחים וכשהיא קורסת. בלי שמות מוזיקה, חיפושים או סיסמאות. נשאר פעיל עד שתכבו.
+t-b942f4ab = מה שאתם עושים באפליקציה, מה שהיא עושה בעצמה, ההגדרות ומצב המכשיר, בדיווחים וכשהיא קורסת. בלי שמות מוזיקה, חיפושים או סיסמאות. נשאר פעיל עד שתכבו.
+
 # pt: Opinião
 # tr: דעה
 t-e78a9b97 = דעה
@@ -10040,10 +10060,6 @@ t-d7a01a66 = נפתר בגרסה { $v }
 # pt: Salvar em arquivo
 # tr: שמירה לקובץ
 t-78f2733d = שמירה לקובץ
-
-# pt: Seus últimos passos no app, nos relatos e quando ele cair. Fica ligado até você desligar.
-# tr: הצעדים האחרונים באפליקציה, בדיווחים ומתי שהיא קורסת. נשאר פעיל עד שתכבו.
-t-753d4997 = הצעדים האחרונים באפליקציה, בדיווחים ומתי שהיא קורסת. נשאר פעיל עד שתכבו.
 
 # pt: Sugerir uma ideia
 # tr: להציע רעיון
@@ -16728,18 +16744,6 @@ t-500b0e08 = הסרה מהתור
 # pt: Tirar o bloco da fila
 # tr: הסרת הבלוק מהתור
 t-87570bdc = הסרת הבלוק מהתור
-
-# pt: palavra por palavra
-# tr: מילה אחר מילה
-t-8c5e106e = מילה אחר מילה
-
-# pt: sem tempos
-# tr: בלי תזמון
-t-8851f3c0 = בלי תזמון
-
-# pt: sincronizada
-# tr: מסונכרן
-t-36dd2766 = מסונכרן
 
 # pt: {a0} · {bits}{khz} kHz
 # tr: {a0} · {bits}{khz} kHz

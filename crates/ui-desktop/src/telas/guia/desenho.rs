@@ -1,6 +1,7 @@
 //! O tutorial (AFAZERES §4): a lista dos cinco passos com as dúvidas rápidas, o cartão que acompanha a pessoa nas
 //! outras telas, o destaque do botão certo, as ajudas curtas e os convites (boas-vindas e Início).
 
+use crate::registro_ui::Ouvir as _;
 use std::time::Duration;
 
 use engine::guia::{Fatos, Passo, Situacao};
@@ -286,13 +287,13 @@ impl Casca {
                 16.0,
                 v.tenue(),
             ))
-            .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
+            .on_hover(ds.cx.ouvir(move |me, e: &bool, _, cx| {
                 me.alvo(&hk, "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();
             }))
             .on_click(
                 ds.cx
-                    .listener(move |me, _, w, cx| me.executar(&g(AcaoGuia::Passo(q)), w, cx)),
+                    .ouvir(move |me, _, w, cx| me.executar(&g(AcaoGuia::Passo(q)), w, cx)),
             );
         let mut d = div().flex().flex_col().child(cabeca);
         if aberto {
@@ -486,11 +487,11 @@ impl Casca {
             .when(!icone.is_empty(), |d| d.child(ico(icone, 15.0, c)))
             .botao_a11y(rotulo.to_owned())
             .child(rotulo.to_owned())
-            .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
+            .on_hover(ds.cx.ouvir(move |me, e: &bool, _, cx| {
                 me.alvo(&hk, "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();
             }))
-            .on_click(ds.cx.listener(move |me, _, w, cx| me.executar(&acao, w, cx)))
+            .on_click(ds.cx.ouvir(move |me, _, w, cx| me.executar(&acao, w, cx)))
     }
 
     /// A ajuda curta no lugar da dúvida.
@@ -576,13 +577,13 @@ impl Casca {
                     16.0,
                     v.tenue(),
                 ))
-                .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
+                .on_hover(ds.cx.ouvir(move |me, e: &bool, _, cx| {
                     me.alvo(&hk, "snappy", if *e { 1.0 } else { 0.0 });
                     cx.notify();
                 }))
                 .on_click(
                     ds.cx
-                        .listener(move |me, _, w, cx| me.executar(&g(AcaoGuia::Topico(topico)), w, cx)),
+                        .ouvir(move |me, _, w, cx| me.executar(&g(AcaoGuia::Topico(topico)), w, cx)),
                 );
             let mut item = div()
                 .when(i > 0, |d| d.border_t_1().border_color(v.borda()))
@@ -750,11 +751,11 @@ impl Casca {
             .bg(hsla(com_alfa(v.p.text, 0.08 * hx)))
             .botao_a11y(tr!("Fechar"))
             .child(ico("x", 14.0, v.fraco()))
-            .on_hover(ds.cx.listener(|me, e: &bool, _, cx| {
+            .on_hover(ds.cx.ouvir(|me, e: &bool, _, cx| {
                 me.alvo("h_guia_a_x", "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();
             }))
-            .on_click(ds.cx.listener(|me, _, w, cx| me.executar(&g(AcaoGuia::Largar), w, cx)));
+            .on_click(ds.cx.ouvir(|me, _, w, cx| me.executar(&g(AcaoGuia::Largar), w, cx)));
         // numa janela estreita, o aviso do canto direito não fica por cima
         let aviso = self.aviso.as_ref().is_some_and(|a| a.mola.alvo > 0.0);
         let lado = LARGURA_ACOMP.min(largura - esquerda - 40.0);
@@ -816,7 +817,7 @@ impl Casca {
                                 .flex_col()
                                 .cursor_pointer()
                                 .botao_a11y(tr!("Voltar ao tutorial"))
-                                .on_click(ds.cx.listener(|me, _, w, cx| me.executar(&g(AcaoGuia::Abrir), w, cx)))
+                                .on_click(ds.cx.ouvir(|me, _, w, cx| me.executar(&g(AcaoGuia::Abrir), w, cx)))
                                 .child(tipo(div(), t().tipo.caption).text_color(v.tenue()).child(trf!(
                                     "Passo {a} de {b}",
                                     a = i + 1,

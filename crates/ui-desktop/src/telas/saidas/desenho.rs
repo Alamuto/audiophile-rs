@@ -1,5 +1,6 @@
 //! As saídas extras em Configurações › Esteira e a lista de "Converter o que falta".
 
+use crate::registro_ui::Ouvir as _;
 use std::sync::atomic::Ordering;
 
 use engine::saidas::{Fase, Item, Situacao, Tipo};
@@ -624,11 +625,11 @@ impl Casca {
                         if marcada { v.ac() } else { v.tenue() },
                     ))
                     .child(rotulo)
-                    .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
+                    .on_hover(ds.cx.ouvir(move |me, e: &bool, _, cx| {
                         me.alvo(&chave, "snappy", if *e { 1.0 } else { 0.0 });
                         cx.notify();
                     }))
-                    .on_click(ds.cx.listener(move |me, _, w, cx| {
+                    .on_click(ds.cx.ouvir(move |me, _, w, cx| {
                         me.executar(&s(AcaoSaida::Escolher(i, converter)), w, cx);
                     })),
             );

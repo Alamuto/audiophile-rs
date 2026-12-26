@@ -4700,6 +4700,18 @@ t-1c969a74 = Titãs - Epitáfio
 # tr: encontrei aquela edição japonesa que procurava
 t-07ce1c1e = encontrei aquela edição japonesa que procurava
 
+# pt: palavra por palavra
+# tr: palavra a palavra
+t-8c5e106e = palavra a palavra
+
+# pt: sem tempos
+# tr: sem tempos
+t-8851f3c0 = sem tempos
+
+# pt: sincronizada
+# tr: sincronizada
+t-36dd2766 = sincronizada
+
 # pt: Sincronizada
 # tr: Sincronizada
 t-31adee86 = Sincronizada
@@ -9941,6 +9953,10 @@ t-4302a4a0 = Enviar
 # tr: Enviar dados anónimos
 t-2a935cb9 = Enviar dados anónimos
 
+# pt: Faixas, álbuns e pessoas viram códigos, como faixa:a1b2c3. O mesmo código é sempre a mesma coisa, e não dá para voltar dele ao nome.
+# tr: Faixas, álbuns e pessoas tornam-se códigos, como faixa:a1b2c3. O mesmo código é sempre a mesma coisa, e não dá para voltar dele ao nome.
+t-4583e5ab = Faixas, álbuns e pessoas tornam-se códigos, como faixa:a1b2c3. O mesmo código é sempre a mesma coisa, e não dá para voltar dele ao nome.
+
 # pt: Foi isto que saiu do seu computador.
 # tr: Isto foi o que saiu do seu computador.
 t-c7d86e67 = Isto foi o que saiu do seu computador.
@@ -10005,6 +10021,10 @@ t-26134449 = O que foi enviado
 # tr: O que vai sair
 t-35086f9e = O que vai sair
 
+# pt: O que você faz no app, o que ele faz sozinho, os ajustes e o estado do aparelho, nos relatos e quando ele cair. Sem nomes de música, buscas ou senhas. Fica ligado até você desligar.
+# tr: O que faz na aplicação, o que ela faz sozinha, as definições e o estado do dispositivo, nos relatos e quando ela falhar. Sem nomes de música, pesquisas ou palavras-passe. Fica ligado até o desligar.
+t-b942f4ab = O que faz na aplicação, o que ela faz sozinha, as definições e o estado do dispositivo, nos relatos e quando ela falhar. Sem nomes de música, pesquisas ou palavras-passe. Fica ligado até o desligar.
+
 # pt: Opinião
 # tr: Opinião
 t-e78a9b97 = Opinião
@@ -10040,10 +10060,6 @@ t-d7a01a66 = Resolvido na versão { $v }
 # pt: Salvar em arquivo
 # tr: Guardar em ficheiro
 t-78f2733d = Guardar em ficheiro
-
-# pt: Seus últimos passos no app, nos relatos e quando ele cair. Fica ligado até você desligar.
-# tr: Os seus últimos passos na aplicação, nos relatórios e quando ela se fecha sozinha. Fica ativo até o desligar.
-t-753d4997 = Os seus últimos passos na aplicação, nos relatórios e quando ela se fecha sozinha. Fica ativo até o desligar.
 
 # pt: Sugerir uma ideia
 # tr: Sugerir uma ideia
@@ -16728,18 +16744,6 @@ t-500b0e08 = Remover da fila
 # pt: Tirar o bloco da fila
 # tr: Remover o bloco da fila
 t-87570bdc = Remover o bloco da fila
-
-# pt: palavra por palavra
-# tr: palavra a palavra
-t-8c5e106e = palavra a palavra
-
-# pt: sem tempos
-# tr: sem tempos
-t-8851f3c0 = sem tempos
-
-# pt: sincronizada
-# tr: sincronizada
-t-36dd2766 = sincronizada
 
 # pt: {a0} · {bits}{khz} kHz
 # tr: {a0} · {bits}{khz} kHz

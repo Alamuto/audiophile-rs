@@ -210,7 +210,8 @@ pub fn gerar(motor: &Motor, saida: &Path) -> Result<PathBuf, ErroDiagnostico> {
             .map(|e| e.path())
             .filter(|p| {
                 p.file_name()
-                    .is_some_and(|n| n.to_string_lossy().starts_with(crate::logs::PREFIXO))
+                    .map(|n| n.to_string_lossy())
+                    .is_some_and(|n| n.starts_with(crate::logs::PREFIXO) || n.ends_with(".txt"))
             })
             .collect();
         logs.sort();

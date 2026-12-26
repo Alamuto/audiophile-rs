@@ -1,6 +1,7 @@
 //! Tela do Soulseek (R3.6): buscar, downloads, envios e usuários (navegar e perfil), e o diálogo
 //! de entrar. Listas longas são virtuais; tudo que muda anda em mola.
 
+use crate::registro_ui::Ouvir as _;
 use std::collections::HashMap;
 use std::rc::Rc;
 use std::time::Duration;
@@ -263,11 +264,11 @@ impl Casca {
                         })
                         .build(w, cx)
                     })
-                    .on_hover(ds.cx.listener(|me, e: &bool, _, cx| {
+                    .on_hover(ds.cx.ouvir(|me, e: &bool, _, cx| {
                         me.alvo("h_slsk_pilula", "snappy", if *e { 1.0 } else { 0.0 });
                         cx.notify();
                     }))
-                    .on_click(ds.cx.listener(|me, _, w, cx| {
+                    .on_click(ds.cx.ouvir(|me, _, w, cx| {
                         me.executar(
                             &s(AcaoSlsk::Cfg(crate::telas::slsk::cfg::AcaoCfg::AlternarAusente)),
                             w,
@@ -491,13 +492,13 @@ impl Casca {
                                 .child(formatar_num(n as u64)),
                         )
                     })
-                    .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
+                    .on_hover(ds.cx.ouvir(move |me, e: &bool, _, cx| {
                         me.alvo(&format!("h_slsk_aba{i}"), "snappy", if *e { 1.0 } else { 0.0 });
                         cx.notify();
                     }))
                     .on_click(
                         ds.cx
-                            .listener(move |me, _, w, cx| me.executar(&s(AcaoSlsk::Aba(a)), w, cx)),
+                            .ouvir(move |me, _, w, cx| me.executar(&s(AcaoSlsk::Aba(a)), w, cx)),
                     ),
             );
         }
@@ -541,12 +542,12 @@ impl Casca {
             .child(ico(icone, 15.0, cor_i))
             .tooltip(move |w, cx| Tooltip::new(dica).build(w, cx))
             .botao_a11y(dica)
-            .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
+            .on_hover(ds.cx.ouvir(move |me, e: &bool, _, cx| {
                 me.alvo(&chave, "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();
             }))
             .on_mouse_down(MouseButton::Left, |_, _, cx| cx.stop_propagation())
-            .on_click(ds.cx.listener(move |me, _, w, cx| {
+            .on_click(ds.cx.ouvir(move |me, _, w, cx| {
                 cx.stop_propagation();
                 me.executar(&acao, w, cx);
             }))
@@ -586,11 +587,11 @@ impl Casca {
             .font_weight(peso(if ligada { 600.0 } else { 500.0 }))
             .child(ico(if ligada { "check" } else { icone }, 14.0, frente))
             .child(rotulo.to_owned())
-            .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
+            .on_hover(ds.cx.ouvir(move |me, e: &bool, _, cx| {
                 me.alvo(&format!("h_{id}"), "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();
             }))
-            .on_click(ds.cx.listener(move |me, _, w, cx| me.executar(&acao, w, cx)))
+            .on_click(ds.cx.ouvir(move |me, _, w, cx| me.executar(&acao, w, cx)))
     }
 
     pub(crate) fn campo_slsk(
@@ -796,30 +797,31 @@ impl Casca {
                 let chave = format!("h_slsk_hist{i}");
                 let hv = self.v(&chave, 0.0);
                 let termo = h.clone();
-                fila = fila.child(
-                    tipo(div(), t().tipo.callout)
-                        .id(("slsk_hist", i))
-                        .h(px(30.0))
-                        .px(px(12.0))
-                        .rounded_full()
-                        .flex()
-                        .items_center()
-                        .gap(px(6.0))
-                        .cursor_pointer()
-                        .bg(hsla(cor::misturar(v.p.surface_raised, v.acento, 0.08 * hv)))
-                        .border_1()
-                        .border_color(v.borda())
-                        .text_color(v.texto())
-                        .child(ico("history", 13.0, v.tenue()))
-                        .child(h)
-                        .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
-                            me.alvo(&chave, "snappy", if *e { 1.0 } else { 0.0 });
-                            cx.notify();
-                        }))
-                        .on_click(ds.cx.listener(move |me, _, w, cx| {
-                            me.executar(&s(AcaoSlsk::BuscarTermo(termo.clone())), w, cx)
-                        })),
-                );
+                fila =
+                    fila.child(
+                        tipo(div(), t().tipo.callout)
+                            .id(("slsk_hist", i))
+                            .h(px(30.0))
+                            .px(px(12.0))
+                            .rounded_full()
+                            .flex()
+                            .items_center()
+                            .gap(px(6.0))
+                            .cursor_pointer()
+                            .bg(hsla(cor::misturar(v.p.surface_raised, v.acento, 0.08 * hv)))
+                            .border_1()
+                            .border_color(v.borda())
+                            .text_color(v.texto())
+                            .child(ico("history", 13.0, v.tenue()))
+                            .child(h)
+                            .on_hover(ds.cx.ouvir(move |me, e: &bool, _, cx| {
+                                me.alvo(&chave, "snappy", if *e { 1.0 } else { 0.0 });
+                                cx.notify();
+                            }))
+                            .on_click(ds.cx.ouvir(move |me, _, w, cx| {
+                                me.executar(&s(AcaoSlsk::BuscarTermo(termo.clone())), w, cx)
+                            })),
+                    );
             }
             d = d
                 .child(
@@ -978,7 +980,7 @@ impl Casca {
                     )
                     .child(buscar)
                     .child(tirar)
-                    .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
+                    .on_hover(ds.cx.ouvir(move |me, e: &bool, _, cx| {
                         me.alvo(&chave, "snappy", if *e { 1.0 } else { 0.0 });
                         cx.notify();
                     })),
@@ -1081,13 +1083,13 @@ impl Casca {
                     )
                     .when_some(estrela, |d, e| d.child(e.size(px(26.0))))
                     .child(fechar.size(px(26.0)))
-                    .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
+                    .on_hover(ds.cx.ouvir(move |me, e: &bool, _, cx| {
                         me.alvo(&chave, "snappy", if *e { 1.0 } else { 0.0 });
                         cx.notify();
                     }))
                     .on_click(
                         ds.cx
-                            .listener(move |me, _, w, cx| me.executar(&s(AcaoSlsk::SelBusca(i)), w, cx)),
+                            .ouvir(move |me, _, w, cx| me.executar(&s(AcaoSlsk::SelBusca(i)), w, cx)),
                     ),
             );
         }
@@ -1479,7 +1481,7 @@ impl Casca {
             .items_center()
             .gap(px(14.0))
             .rounded(px(t().raio.medium))
-            .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
+            .on_hover(ds.cx.ouvir(move |me, e: &bool, _, cx| {
                 me.alvo(&chave, "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();
             }));
@@ -1497,7 +1499,7 @@ impl Casca {
         };
         let base = base.on_mouse_down(
             MouseButton::Right,
-            ds.cx.listener(move |me, e: &MouseDownEvent, _, cx| {
+            ds.cx.ouvir(move |me, e: &MouseDownEvent, _, cx| {
                 let mut itens = Vec::new();
                 if let Some((ri, nome)) = &menu_arquivo {
                     itens.push(ItemSuspenso::novo(
@@ -1606,9 +1608,11 @@ impl Casca {
                             .child(navegar)
                             .child(baixar),
                     )
-                    .on_click(ds.cx.listener(move |me, _, w, cx| {
-                        me.executar(&s(AcaoSlsk::Recolher(u1.clone(), p1.clone())), w, cx)
-                    }))
+                    .on_click(
+                        ds.cx.ouvir(move |me, _, w, cx| {
+                            me.executar(&s(AcaoSlsk::Recolher(u1.clone(), p1.clone())), w, cx)
+                        }),
+                    )
             }
             LinhaRes::Arquivo(ri) => {
                 let r: &Resultado = &b.resultados[*ri];
@@ -2278,7 +2282,7 @@ impl Casca {
                     }),
             )
             .child(acoes.opacity(0.55 + 0.45 * h.max(if t.estado.terminada() { 0.0 } else { 0.6 })))
-            .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
+            .on_hover(ds.cx.ouvir(move |me, e: &bool, _, cx| {
                 me.alvo(&chave_h, "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();
             }))
@@ -2350,13 +2354,13 @@ impl Casca {
                         d.child(div().size(px(7.0)).rounded_full().bg(cor_status(st, v)))
                     })
                     .child(fechar.size(px(26.0)))
-                    .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
+                    .on_hover(ds.cx.ouvir(move |me, e: &bool, _, cx| {
                         me.alvo(&chave, "snappy", if *e { 1.0 } else { 0.0 });
                         cx.notify();
                     }))
                     .on_click(
                         ds.cx
-                            .listener(move |me, _, w, cx| me.executar(&s(AcaoSlsk::SelUsuario(i)), w, cx)),
+                            .ouvir(move |me, _, w, cx| me.executar(&s(AcaoSlsk::SelUsuario(i)), w, cx)),
                     ),
             );
         }
@@ -2831,13 +2835,13 @@ impl Casca {
                         .child(formatar_num(n as u64)),
                 )
             })
-            .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
+            .on_hover(ds.cx.ouvir(move |me, e: &bool, _, cx| {
                 me.alvo(&chave, "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();
             }))
             .on_click(
                 ds.cx
-                    .listener(move |me, _, w, cx| me.executar(&s(AcaoSlsk::SelPasta(pi)), w, cx)),
+                    .ouvir(move |me, _, w, cx| me.executar(&s(AcaoSlsk::SelPasta(pi)), w, cx)),
             )
     }
 
@@ -3046,7 +3050,7 @@ impl Casca {
                     .child(bytes(a.tamanho)),
             )
             .child(div().w(px(32.0)).flex_none().flex().justify_end().child(acao))
-            .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
+            .on_hover(ds.cx.ouvir(move |me, e: &bool, _, cx| {
                 me.alvo(&chave, "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();
             }))

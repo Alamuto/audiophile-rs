@@ -3,6 +3,7 @@
 
 pub(crate) mod desenho;
 
+use crate::registro_ui::{Ouvir as _, Rodar as _};
 use std::collections::HashSet;
 use std::rc::Rc;
 use std::time::{Duration, Instant};
@@ -67,7 +68,7 @@ impl Casca {
         q.clone_into(&mut self.catalogo_ui.q);
         self.catalogo_ui.achados = None;
         let (motor, q) = (self.motor.clone(), q.to_owned());
-        cx.spawn(async move |this, cx| {
+        cx.tarefa(async move |this, cx| {
             cx.background_executor().timer(PAUSA).await;
             let vale = this.update(cx, |me, _| me.catalogo_ui.q == q).unwrap_or(false);
             if !vale {
@@ -76,7 +77,7 @@ impl Casca {
             let q2 = q.clone();
             let r = cx
                 .background_executor()
-                .spawn(async move { motor.procurar_no_catalogo(&q2) })
+                .rodar(async move { motor.procurar_no_catalogo(&q2) })
                 .await;
             let _ = this.update(cx, |me, cx| {
                 if me.catalogo_ui.q == q {
@@ -101,10 +102,10 @@ impl Casca {
 
     fn catalogo_novidades(&mut self, cx: &mut Context<Self>) {
         let motor = self.motor.clone();
-        cx.spawn(async move |this, cx| {
+        cx.tarefa(async move |this, cx| {
             let novos: Vec<(String, String)> = cx
                 .background_executor()
-                .spawn(async move {
+                .rodar(async move {
                     // as novas entram no começo da lista
                     let n = motor.conferir_novidades();
                     let v = motor.salvos().novidades.into_iter().take(n);
@@ -210,11 +211,11 @@ impl Casca {
     fn ler_playlist_do_link(&mut self, link: &str, cx: &mut Context<Self>) {
         let link = links::limpar(link);
         self.avisar(tr!("Lendo a playlist…"), false);
-        cx.spawn(async move |this, cx| {
+        cx.tarefa(async move |this, cx| {
             let l = link.clone();
             let r = cx
                 .background_executor()
-                .spawn(async move { links::ver_playlist(&l) })
+                .rodar(async move { links::ver_playlist(&l) })
                 .await;
             let _ = this.update(cx, |me, cx| {
                 me.depois_de_ler_playlist(link, r, cx);

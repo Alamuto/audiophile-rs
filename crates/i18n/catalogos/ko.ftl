@@ -4700,6 +4700,18 @@ t-1c969a74 = Titãs - Epitáfio
 # tr: 찾으시던 일본 프레싱을 찾았어요
 t-07ce1c1e = 찾으시던 일본 프레싱을 찾았어요
 
+# pt: palavra por palavra
+# tr: 단어별
+t-8c5e106e = 단어별
+
+# pt: sem tempos
+# tr: 시간 정보 없음
+t-8851f3c0 = 시간 정보 없음
+
+# pt: sincronizada
+# tr: 동기화됨
+t-36dd2766 = 동기화됨
+
 # pt: Sincronizada
 # tr: 동기화됨
 t-31adee86 = 동기화됨
@@ -9941,6 +9953,10 @@ t-4302a4a0 = 보내기
 # tr: 익명 데이터 보내기
 t-2a935cb9 = 익명 데이터 보내기
 
+# pt: Faixas, álbuns e pessoas viram códigos, como faixa:a1b2c3. O mesmo código é sempre a mesma coisa, e não dá para voltar dele ao nome.
+# tr: 곡, 앨범, 사람은 faixa:a1b2c3 같은 코드가 됩니다. 같은 코드는 항상 같은 것을 가리키며, 코드에서 이름을 되찾을 수 없습니다.
+t-4583e5ab = 곡, 앨범, 사람은 faixa:a1b2c3 같은 코드가 됩니다. 같은 코드는 항상 같은 것을 가리키며, 코드에서 이름을 되찾을 수 없습니다.
+
 # pt: Foi isto que saiu do seu computador.
 # tr: 이것이 컴퓨터 밖으로 나간 내용이에요.
 t-c7d86e67 = 이것이 컴퓨터 밖으로 나간 내용이에요.
@@ -10005,6 +10021,10 @@ t-26134449 = 보낸 내용
 # tr: 보낼 내용
 t-35086f9e = 보낼 내용
 
+# pt: O que você faz no app, o que ele faz sozinho, os ajustes e o estado do aparelho, nos relatos e quando ele cair. Sem nomes de música, buscas ou senhas. Fica ligado até você desligar.
+# tr: 앱에서 하는 일, 앱이 스스로 하는 일, 설정과 기기 상태를 보고서와 앱이 비정상 종료될 때 보냅니다. 음악 이름, 검색어, 비밀번호는 없습니다. 끌 때까지 켜져 있습니다.
+t-b942f4ab = 앱에서 하는 일, 앱이 스스로 하는 일, 설정과 기기 상태를 보고서와 앱이 비정상 종료될 때 보냅니다. 음악 이름, 검색어, 비밀번호는 없습니다. 끌 때까지 켜져 있습니다.
+
 # pt: Opinião
 # tr: 의견
 t-e78a9b97 = 의견
@@ -10040,10 +10060,6 @@ t-d7a01a66 = 버전 { $v }에서 해결됨
 # pt: Salvar em arquivo
 # tr: 파일로 저장
 t-78f2733d = 파일로 저장
-
-# pt: Seus últimos passos no app, nos relatos e quando ele cair. Fica ligado até você desligar.
-# tr: 앱에서의 최근 단계, 보고서, 그리고 앱이 꺼질 때의 기록이에요. 끌 때까지 켜져 있어요.
-t-753d4997 = 앱에서의 최근 단계, 보고서, 그리고 앱이 꺼질 때의 기록이에요. 끌 때까지 켜져 있어요.
 
 # pt: Sugerir uma ideia
 # tr: 아이디어 제안하기
@@ -16728,18 +16744,6 @@ t-500b0e08 = 대기열에서 빼기
 # pt: Tirar o bloco da fila
 # tr: 블록을 대기열에서 빼기
 t-87570bdc = 블록을 대기열에서 빼기
-
-# pt: palavra por palavra
-# tr: 단어별
-t-8c5e106e = 단어별
-
-# pt: sem tempos
-# tr: 시간 정보 없음
-t-8851f3c0 = 시간 정보 없음
-
-# pt: sincronizada
-# tr: 동기화됨
-t-36dd2766 = 동기화됨
 
 # pt: {a0} · {bits}{khz} kHz
 # tr: {a0} · {bits}{khz} kHz

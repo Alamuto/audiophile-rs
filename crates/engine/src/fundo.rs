@@ -60,10 +60,7 @@ const NAO_ARTISTAS: &[&str] = &[
 ];
 
 pub(crate) fn iniciar(motor: Motor, rx: Receiver<Pedido>) {
-    std::thread::Builder::new()
-        .name("fundo".into())
-        .spawn(move || Fundo::novo(motor).rodar(rx))
-        .expect("linha de execução dos downloads");
+    feedback::trilha::em_fundo("fundo", move || Fundo::novo(motor).rodar(rx)).expect("linha de execução dos downloads");
 }
 
 use crate::letras::agora_s;

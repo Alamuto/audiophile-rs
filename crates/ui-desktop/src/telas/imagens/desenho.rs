@@ -1,5 +1,6 @@
 //! O diálogo "Trocar capa" / "Trocar foto" e o botão que aparece sobre a imagem na página do álbum e do artista.
 
+use crate::registro_ui::Ouvir as _;
 use engine::imagens::{Opcao, Origem};
 use gpui_kit::{AnyElement, ClickEvent, Div, ExternalPaths, ObjectFit, SharedString, Stateful, div, img, px};
 
@@ -46,7 +47,7 @@ impl Casca {
                 .tooltip(move |w, cx| Tooltip::new(dica).build(w, cx))
                 .botao_a11y(dica)
                 .on_mouse_down(MouseButton::Left, |_, _, cx| cx.stop_propagation())
-                .on_click(ds.cx.listener(move |me, _, w, cx| {
+                .on_click(ds.cx.ouvir(move |me, _, w, cx| {
                     cx.stop_propagation();
                     me.executar(&a(acao.clone()), w, cx);
                 })),
@@ -119,11 +120,11 @@ impl Casca {
                     .child(legenda.clone()),
             )
             .botao_a11y(legenda)
-            .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
+            .on_hover(ds.cx.ouvir(move |me, e: &bool, _, cx| {
                 me.alvo(&chave, "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();
             }))
-            .on_click(ds.cx.listener(move |me, e: &ClickEvent, w, cx| {
+            .on_click(ds.cx.ouvir(move |me, e: &ClickEvent, w, cx| {
                 me.executar(&a(AcaoImagens::Marcar(i)), w, cx);
                 if e.click_count() == 2 {
                     me.executar(&a(AcaoImagens::Usar), w, cx);
@@ -237,7 +238,7 @@ impl Casca {
             .id("img_dialogo")
             .flex()
             .flex_col()
-            .on_drop(ds.cx.listener(|me, p: &ExternalPaths, _, cx| {
+            .on_drop(ds.cx.ouvir(|me, p: &ExternalPaths, _, cx| {
                 if let Some(p) = p.paths().first() {
                     me.imagens_soltar(p);
                 }

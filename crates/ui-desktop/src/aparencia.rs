@@ -2,6 +2,7 @@
 
 use crate::app::Casca;
 use crate::cor::{self, Cor};
+use crate::registro_ui::{Ouvir as _, Rodar as _};
 use crate::tokens::{Papeis, t};
 use gpui_kit::Subscription;
 use gpui_kit::{App, Context, Window};
@@ -220,11 +221,11 @@ impl Casca {
         }
         let dir = self.dir_capas.clone();
         let croma = t().croma_min;
-        cx.spawn(async move |this, cx| {
+        cx.tarefa(async move |this, cx| {
             let h = hash.clone();
             let d = cx
                 .background_executor()
-                .spawn(async move { crate::capa::derivar(&dir, &h, croma) })
+                .rodar(async move { crate::capa::derivar(&dir, &h, croma) })
                 .await;
             let _ = this.update(cx, |me, cx| {
                 me.derivados.insert(hash.clone(), d.clone());

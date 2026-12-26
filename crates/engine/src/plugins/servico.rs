@@ -107,7 +107,7 @@ pub(super) fn pelo_endereco(endereco: &str, resposta: Option<&RespostaStatus>) -
         total: Some(Duration::from_secs(15)),
         ..Default::default()
     };
-    let mut r = match modo.get(endereco).call() {
+    let mut r = match core_meta::http::medir(endereco, || modo.get(endereco).call()) {
         Ok(r) => r,
         Err(e) => return Saude::Fora(e.to_string()),
     };

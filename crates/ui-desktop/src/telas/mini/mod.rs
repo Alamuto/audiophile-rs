@@ -11,6 +11,7 @@
 
 pub(crate) mod desenho;
 
+use crate::registro_ui::Ouvir as _;
 use std::rc::Rc;
 use std::time::{Duration, Instant};
 
@@ -524,7 +525,7 @@ impl Casca {
         if vigiando {
             return;
         }
-        cx.spawn(async move |me, cx| {
+        cx.tarefa(async move |me, cx| {
             let mut fora: Option<Instant> = None;
             loop {
                 cx.background_executor().timer(Duration::from_millis(60)).await;

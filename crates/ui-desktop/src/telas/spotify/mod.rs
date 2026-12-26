@@ -3,6 +3,7 @@
 
 pub(crate) mod desenho;
 
+use crate::registro_ui::{Ouvir as _, Rodar as _};
 use gpui_kit::AppContext;
 use gpui_kit::Entity;
 use gpui_kit::Subscription;
@@ -124,12 +125,17 @@ impl SpotifyUi {
     pub fn novo(window: &mut Window, cx: &mut Context<Casca>) -> Self {
         let link_youtube =
             cx.new(|cx| InputState::new(window, cx).placeholder("https://music.youtube.com/playlist?list=…"));
-        let assinatura_youtube = cx.subscribe_in(
+        let assinatura_youtube = cx.escuta_texto(
+            "link_de_playlist",
             &link_youtube,
             window,
             |this: &mut Casca, _, ev: &InputEvent, window, cx| {
                 if matches!(ev, InputEvent::PressEnter { .. }) {
-                    this.executar_spotify(&crate::telas::spotify::AcaoSpotify::LerYouTube, window, cx);
+                    this.executar(
+                        &crate::app::Acao::Spotify(crate::telas::spotify::AcaoSpotify::LerYouTube),
+                        window,
+                        cx,
+                    );
                 }
             },
         );
@@ -253,10 +259,10 @@ impl Casca {
         self.spotify.sujo = false;
         self.spotify.relendo = true;
         let motor = self.motor.clone();
-        cx.spawn(async move |this, cx| {
+        cx.tarefa(async move |this, cx| {
             let q = cx
                 .background_executor()
-                .spawn(async move {
+                .rodar(async move {
                     let andamento = motor.spotify_andamento().ok()?;
                     Some(Quadro {
                         conferir: motor.spotify_a_conferir(A_CONFERIR).ok()?,
@@ -284,7 +290,7 @@ impl Casca {
             return;
         }
         self.spotify.vigiando = true;
-        cx.spawn(async move |this, cx| {
+        cx.tarefa(async move |this, cx| {
             let mut volta = 0u32;
             loop {
                 cx.background_executor().timer(OLHAR).await;
@@ -308,7 +314,7 @@ impl Casca {
                 };
                 let (vistos, achado) = cx
                     .background_executor()
-                    .spawn(async move {
+                    .rodar(async move {
                         let a = spotify::pasta_downloads().and_then(|p| spotify::procurar_em(&p, desde, &mut vistos));
                         (vistos, a)
                     })
@@ -381,10 +387,10 @@ impl Casca {
         self.spotify.leitura += 1;
         let leitura = self.spotify.leitura;
         let motor = self.motor.clone();
-        cx.spawn(async move |this, cx| {
+        cx.tarefa(async move |this, cx| {
             let r = cx
                 .background_executor()
-                .spawn(async move {
+                .rodar(async move {
                     fazer(&motor, &|feitos, total| {
                         passos.0.store(feitos, Ordering::Relaxed);
                         passos.1.store(total, Ordering::Relaxed);
@@ -437,10 +443,10 @@ impl Casca {
         let (motor, trazer) = (self.motor.clone(), self.spotify.trazer.clone());
         let (baixar, limite) = (self.spotify.baixar, self.spotify.limite);
         let youtube = p.fonte == spotify::Fonte::YouTube;
-        cx.spawn(async move |this, cx| {
+        cx.tarefa(async move |this, cx| {
             let r = cx
                 .background_executor()
-                .spawn(async move {
+                .rodar(async move {
                     motor.spotify_mudar_fila(Fila { pausada: false, limite })?;
                     motor.spotify_aplicar(&p, &trazer, baixar)
                 })
@@ -576,7 +582,7 @@ impl Casca {
                     multiple: false,
                     prompt: Some(tr!("Abrir").into()),
                 });
-                cx.spawn(async move |this, cx| {
+                cx.tarefa(async move |this, cx| {
                     let r = rx.await;
                     let _ = this.update(cx, |me, cx| {
                         me.escolhendo = false;
@@ -683,10 +689,10 @@ impl Casca {
                     return;
                 }
                 let (motor, sugeridas) = (self.motor.clone(), *sugeridas);
-                cx.spawn(async move |this, cx| {
+                cx.tarefa(async move |this, cx| {
                     let r = cx
                         .background_executor()
-                        .spawn(async move { motor.spotify_decidir_todas(sugeridas) })
+                        .rodar(async move { motor.spotify_decidir_todas(sugeridas) })
                         .await;
                     let _ = this.update(cx, |me, cx| {
                         me.spotify.decidindo = false;

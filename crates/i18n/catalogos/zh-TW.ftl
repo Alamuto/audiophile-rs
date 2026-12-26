@@ -4700,6 +4700,18 @@ t-1c969a74 = Titãs - Epitáfio
 # tr: 找到你一直在找的那張日本壓片了
 t-07ce1c1e = 找到你一直在找的那張日本壓片了
 
+# pt: palavra por palavra
+# tr: 逐字
+t-8c5e106e = 逐字
+
+# pt: sem tempos
+# tr: 無時間軸
+t-8851f3c0 = 無時間軸
+
+# pt: sincronizada
+# tr: 已同步
+t-36dd2766 = 已同步
+
 # pt: Sincronizada
 # tr: 已同步
 t-31adee86 = 已同步
@@ -9941,6 +9953,10 @@ t-4302a4a0 = 傳送
 # tr: 傳送匿名資料
 t-2a935cb9 = 傳送匿名資料
 
+# pt: Faixas, álbuns e pessoas viram códigos, como faixa:a1b2c3. O mesmo código é sempre a mesma coisa, e não dá para voltar dele ao nome.
+# tr: 曲目、專輯和人會變成代碼，例如 faixa:a1b2c3。同一個代碼永遠指同一樣東西，且無法由代碼還原出名稱。
+t-4583e5ab = 曲目、專輯和人會變成代碼，例如 faixa:a1b2c3。同一個代碼永遠指同一樣東西，且無法由代碼還原出名稱。
+
 # pt: Foi isto que saiu do seu computador.
 # tr: 這就是離開你電腦的內容。
 t-c7d86e67 = 這就是離開你電腦的內容。
@@ -10005,6 +10021,10 @@ t-26134449 = 已送出的內容
 # tr: 將會送出的內容
 t-35086f9e = 將會送出的內容
 
+# pt: O que você faz no app, o que ele faz sozinho, os ajustes e o estado do aparelho, nos relatos e quando ele cair. Sem nomes de música, buscas ou senhas. Fica ligado até você desligar.
+# tr: 你在應用程式中的操作、應用程式自行做的事、設定和裝置狀態，會隨回報以及應用程式當機時傳送。不含音樂名稱、搜尋內容或密碼。在你關閉之前一直開啟。
+t-b942f4ab = 你在應用程式中的操作、應用程式自行做的事、設定和裝置狀態，會隨回報以及應用程式當機時傳送。不含音樂名稱、搜尋內容或密碼。在你關閉之前一直開啟。
+
 # pt: Opinião
 # tr: 意見
 t-e78a9b97 = 意見
@@ -10040,10 +10060,6 @@ t-d7a01a66 = 已在版本 { $v } 中解決
 # pt: Salvar em arquivo
 # tr: 儲存為檔案
 t-78f2733d = 儲存為檔案
-
-# pt: Seus últimos passos no app, nos relatos e quando ele cair. Fica ligado até você desligar.
-# tr: 你在應用程式中的最近操作、回報，以及閃退時的情況。開啟後會一直保持，直到你手動關閉。
-t-753d4997 = 你在應用程式中的最近操作、回報，以及閃退時的情況。開啟後會一直保持，直到你手動關閉。
 
 # pt: Sugerir uma ideia
 # tr: 提出點子
@@ -16728,18 +16744,6 @@ t-500b0e08 = 從佇列移除
 # pt: Tirar o bloco da fila
 # tr: 從佇列移除此區塊
 t-87570bdc = 從佇列移除此區塊
-
-# pt: palavra por palavra
-# tr: 逐字
-t-8c5e106e = 逐字
-
-# pt: sem tempos
-# tr: 無時間軸
-t-8851f3c0 = 無時間軸
-
-# pt: sincronizada
-# tr: 已同步
-t-36dd2766 = 已同步
 
 # pt: {a0} · {bits}{khz} kHz
 # tr: {a0} · {bits}{khz} kHz

@@ -47,6 +47,7 @@ mod layout;
 mod menu_ctx;
 mod mola;
 mod pacote;
+mod registro_ui;
 mod reindexar;
 mod render;
 mod sessao;
@@ -138,7 +139,7 @@ fn main() {
     if instalado {
         // o pacote baixado e a cópia extraída já não servem (a cópia pode estar saindo: espera um pouco)
         let pasta = locais.dados.join("atualizacoes");
-        std::thread::spawn(move || {
+        let _ = engine::trilha::em_fundo("limpar-atualizacao", move || {
             std::thread::sleep(std::time::Duration::from_secs(5));
             let _ = std::fs::remove_dir_all(pasta);
         });
@@ -177,13 +178,28 @@ fn main() {
     let (motor, logs) = abrir_motor(locais, canal);
     // depois de abrir: a queda da sessão anterior, lida uma vez só, precisa de um app aberto para ser mostrada
     let queda = engine::trilha::ligar(&onde_logs);
+    engine::trilha::passo(
+        "app.abriu",
+        &[
+            ("versao", env!("CARGO_PKG_VERSION").into()),
+            ("portatil", portatil.into()),
+            ("caiu_antes", queda.is_some().into()),
+            ("com_arquivo", solto.is_some().into()),
+        ],
+    );
+    engine::vigia::ligar(std::time::Duration::from_millis(2500));
     // antes de qualquer janela ou do painel de mídia: o Windows guarda a identidade na primeira vez
     sistema::registrar_identidade((!portatil).then(|| motor.locais().dados.clone()).as_deref());
     // a galeria da bancada no pseudo-idioma longo (docs/BANCADA.md): só com o canal, num perfil de teste
     // com o canal da bancada, "ligar aparelhos" fica no loopback (docs/TESTES.md, "Só loopback")
     #[cfg(feature = "bancada")]
     if canal {
-        motor.usar_rede_aparelhos(sync::ponto::Rede::Loopback);
+        // `--so-relay`: parear com o emulador. Só conexões de saída: nenhuma porta aberta, o firewall não pergunta
+        motor.usar_rede_aparelhos(if std::env::args().any(|a| a == "--so-relay") {
+            sync::ponto::Rede::SoRelay
+        } else {
+            sync::ponto::Rede::Loopback
+        });
     }
     #[cfg(feature = "bancada")]
     if canal && std::env::var_os("AUDIOPHILE_BANCADA_LONGO").is_some() {

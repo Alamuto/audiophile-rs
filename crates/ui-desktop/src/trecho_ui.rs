@@ -2,6 +2,7 @@
 //! [`PREVIA`], como no Descobrir. Toca num player à parte: o da fila só pausa e volta, então itens, posição, segundo,
 //! repetição, aleatório, histórico e a sessão gravada nunca ficam sabendo do trecho.
 
+use crate::registro_ui::{Ouvir as _, Rodar as _};
 use std::path::{Path, PathBuf};
 use std::time::{Duration, Instant};
 
@@ -173,8 +174,8 @@ impl Casca {
         });
         let cache = self.motor.locais().dados.join("ondas");
         let (c, p) = (cache.clone(), caminho.to_path_buf());
-        cx.spawn(async move |this, cx| {
-            let r = cx.background_executor().spawn(async move { preparar(&c, &p) }).await;
+        cx.tarefa(async move |this, cx| {
+            let r = cx.background_executor().rodar(async move { preparar(&c, &p) }).await;
             let _ = this.update(cx, |me, cx| {
                 me.comecar_trecho(vez, r, cx);
                 cx.notify();
@@ -184,7 +185,7 @@ impl Casca {
         let vizinhas: Vec<PathBuf> = vizinhas.iter().filter(|v| *v != caminho).take(4).cloned().collect();
         if !vizinhas.is_empty() {
             cx.background_executor()
-                .spawn(async move {
+                .rodar(async move {
                     for v in vizinhas {
                         let _ = ler_onda(&cache, &v);
                     }
@@ -235,7 +236,7 @@ impl Casca {
         self.trecho.player = Some(Player::novo(saida, move |e| {
             let _ = tx.try_send(e);
         }));
-        cx.spawn(async move |this, cx| {
+        cx.tarefa(async move |this, cx| {
             while let Ok(e) = rx.recv().await {
                 if this.update(cx, |me, cx| me.evento_do_trecho(e, cx)).is_err() {
                     break;

@@ -5,6 +5,7 @@
 
 pub(crate) mod desenho;
 
+use crate::registro_ui::{Ouvir as _, Rodar as _};
 use std::sync::Arc;
 use std::sync::atomic::Ordering;
 use std::time::{Duration, Instant};
@@ -146,11 +147,8 @@ impl Casca {
         let p = Arc::new(Progresso::default());
         self.verificacoes_ui.rodando = Some(p.clone());
         let (motor, p2) = (self.motor.clone(), p.clone());
-        std::thread::Builder::new()
-            .name("verificacoes".into())
-            .spawn(move || motor.verificar(&p2))
-            .ok();
-        cx.spawn(async move |this, cx| {
+        engine::trilha::em_fundo("verificacoes", move || motor.verificar(&p2)).ok();
+        cx.tarefa(async move |this, cx| {
             loop {
                 cx.background_executor().timer(Duration::from_millis(500)).await;
                 let fim = p.fim.load(Ordering::Relaxed);
@@ -200,8 +198,8 @@ impl Casca {
         }
         self.verificacoes_ui.fazendo.extend(ids.iter().cloned());
         let motor = self.motor.clone();
-        cx.spawn(async move |this, cx| {
-            let r = cx.background_executor().spawn(async move { f(&motor) }).await;
+        cx.tarefa(async move |this, cx| {
+            let r = cx.background_executor().rodar(async move { f(&motor) }).await;
             let _ = this.update(cx, |me, cx| {
                 me.verificacoes_ui.fazendo.retain(|x| !ids.contains(x));
                 me.verificacoes_reler();

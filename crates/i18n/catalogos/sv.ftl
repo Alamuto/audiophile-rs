@@ -4700,6 +4700,18 @@ t-1c969a74 = Titãs - Epitáfio
 # tr: hittade den där japanska pressningen du letade efter
 t-07ce1c1e = hittade den där japanska pressningen du letade efter
 
+# pt: palavra por palavra
+# tr: ord för ord
+t-8c5e106e = ord för ord
+
+# pt: sem tempos
+# tr: utan tidsangivelser
+t-8851f3c0 = utan tidsangivelser
+
+# pt: sincronizada
+# tr: synkad
+t-36dd2766 = synkad
+
 # pt: Sincronizada
 # tr: Synkad
 t-31adee86 = Synkad
@@ -9941,6 +9953,10 @@ t-4302a4a0 = Skicka
 # tr: Skicka anonyma data
 t-2a935cb9 = Skicka anonyma data
 
+# pt: Faixas, álbuns e pessoas viram códigos, como faixa:a1b2c3. O mesmo código é sempre a mesma coisa, e não dá para voltar dele ao nome.
+# tr: Låtar, album och personer blir koder, som faixa:a1b2c3. Samma kod är alltid samma sak, och det går inte att få fram namnet ur den.
+t-4583e5ab = Låtar, album och personer blir koder, som faixa:a1b2c3. Samma kod är alltid samma sak, och det går inte att få fram namnet ur den.
+
 # pt: Foi isto que saiu do seu computador.
 # tr: Det här är vad som lämnade din dator.
 t-c7d86e67 = Det här är vad som lämnade din dator.
@@ -10005,6 +10021,10 @@ t-26134449 = Skickat
 # tr: Det som ska skickas
 t-35086f9e = Det som ska skickas
 
+# pt: O que você faz no app, o que ele faz sozinho, os ajustes e o estado do aparelho, nos relatos e quando ele cair. Sem nomes de música, buscas ou senhas. Fica ligado até você desligar.
+# tr: Vad du gör i appen, vad den gör på egen hand, inställningarna och enhetens tillstånd, i rapporter och när den kraschar. Inga musiknamn, sökningar eller lösenord. Är på tills du stänger av det.
+t-b942f4ab = Vad du gör i appen, vad den gör på egen hand, inställningarna och enhetens tillstånd, i rapporter och när den kraschar. Inga musiknamn, sökningar eller lösenord. Är på tills du stänger av det.
+
 # pt: Opinião
 # tr: Åsikt
 t-e78a9b97 = Åsikt
@@ -10040,10 +10060,6 @@ t-d7a01a66 = Löst i version { $v }
 # pt: Salvar em arquivo
 # tr: Spara till fil
 t-78f2733d = Spara till fil
-
-# pt: Seus últimos passos no app, nos relatos e quando ele cair. Fica ligado até você desligar.
-# tr: Dina senaste steg i appen, i rapporterna och när den kraschar. Förblir på tills du stänger av det.
-t-753d4997 = Dina senaste steg i appen, i rapporterna och när den kraschar. Förblir på tills du stänger av det.
 
 # pt: Sugerir uma ideia
 # tr: Föreslå en idé
@@ -16728,18 +16744,6 @@ t-500b0e08 = Ta bort från kön
 # pt: Tirar o bloco da fila
 # tr: Ta bort blocket från kön
 t-87570bdc = Ta bort blocket från kön
-
-# pt: palavra por palavra
-# tr: ord för ord
-t-8c5e106e = ord för ord
-
-# pt: sem tempos
-# tr: utan tidsangivelser
-t-8851f3c0 = utan tidsangivelser
-
-# pt: sincronizada
-# tr: synkad
-t-36dd2766 = synkad
 
 # pt: {a0} · {bits}{khz} kHz
 # tr: {a0} · {bits}{khz} kHz

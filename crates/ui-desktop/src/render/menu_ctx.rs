@@ -418,11 +418,11 @@ impl Casca {
                 } else {
                     tr!("Mais opções")
                 })
-                .on_hover(ds.cx.listener(|me, e: &bool, _, cx| {
+                .on_hover(ds.cx.ouvir(|me, e: &bool, _, cx| {
                     me.alvo("hm_voltar", "snappy", if *e { 1.0 } else { 0.0 });
                     cx.notify();
                 }))
-                .on_click(ds.cx.listener(move |me, _, w, cx| {
+                .on_click(ds.cx.ouvir(move |me, _, w, cx| {
                     me.executar(&voltar, w, cx);
                 }))
                 .into_any_element()
@@ -520,13 +520,13 @@ impl Casca {
                             })
                             .cursor_pointer()
                             .child(tr!("Criar"))
-                            .on_hover(ds.cx.listener(|me, e: &bool, _, cx| {
+                            .on_hover(ds.cx.ouvir(|me, e: &bool, _, cx| {
                                 me.alvo("hm_criar", "snappy", if *e { 1.0 } else { 0.0 });
                                 cx.notify();
                             }))
                             .on_click(
                                 ds.cx
-                                    .listener(|me, _, w, cx| me.executar(&Acao::Lista(AcaoLista::CriarNoMenu), w, cx)),
+                                    .ouvir(|me, _, w, cx| me.executar(&Acao::Lista(AcaoLista::CriarNoMenu), w, cx)),
                             ),
                     ),
             );
@@ -589,11 +589,11 @@ impl Casca {
                     .child(ico(icone, 15.0, if h > 0.5 { v.ac() } else { v.fraco() }))
                     .child(div().flex_1().min_w_0().truncate().child(rotulo))
                     .when(seta, |d| d.child(ico("chevron-right", 14.0, v.tenue())))
-                    .on_hover(ds.cx.listener(move |me, e: &bool, _, cx| {
+                    .on_hover(ds.cx.ouvir(move |me, e: &bool, _, cx| {
                         me.alvo(&chave, "snappy", if *e { 1.0 } else { 0.0 });
                         cx.notify();
                     }))
-                    .on_click(ds.cx.listener(move |me, _, w, cx| {
+                    .on_click(ds.cx.ouvir(move |me, _, w, cx| {
                         me.executar(&acao, w, cx);
                         if fecha {
                             me.executar(&Acao::FecharMenu, w, cx);
@@ -611,11 +611,11 @@ impl Casca {
                 .size_full()
                 .on_mouse_down(
                     MouseButton::Left,
-                    ds.cx.listener(|me, _, w, cx| me.executar(&Acao::FecharMenu, w, cx)),
+                    ds.cx.ouvir(|me, _, w, cx| me.executar(&Acao::FecharMenu, w, cx)),
                 )
                 .on_mouse_down(
                     MouseButton::Right,
-                    ds.cx.listener(|me, _, w, cx| me.executar(&Acao::FecharMenu, w, cx)),
+                    ds.cx.ouvir(|me, _, w, cx| me.executar(&Acao::FecharMenu, w, cx)),
                 )
                 .child(caixa)
                 .into_any_element(),

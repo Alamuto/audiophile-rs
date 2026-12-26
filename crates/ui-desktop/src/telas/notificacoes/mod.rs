@@ -4,6 +4,7 @@
 
 pub(crate) mod desenho;
 
+use crate::registro_ui::{Ouvir as _, Rodar as _};
 use std::collections::{BTreeSet, HashSet};
 use std::time::{Duration, Instant};
 
@@ -718,10 +719,10 @@ impl Casca {
         self.notificacoes.desde = agora();
         self.notificacoes.fora = self.motor.config().notificacoes.fora.clone();
         let motor = self.motor.clone();
-        cx.spawn(async move |this, cx| {
+        cx.tarefa(async move |this, cx| {
             let v = cx
                 .background_executor()
-                .spawn(async move { motor.com_banco(|b| b.notificacoes()) })
+                .rodar(async move { motor.com_banco(|b| b.notificacoes()) })
                 .await;
             let _ = this.update(cx, |me, cx| {
                 let v = v.unwrap_or_else(|e| {
@@ -755,10 +756,10 @@ impl Casca {
             self.notificacoes.gravando = true;
             self.notificacoes.esperar = None;
             let motor = self.motor.clone();
-            cx.spawn(async move |this, cx| {
+            cx.tarefa(async move |this, cx| {
                 let (v, sairam, r) = cx
                     .background_executor()
-                    .spawn(async move {
+                    .rodar(async move {
                         let r = gravar(&motor, &v, &sairam);
                         (v, sairam, r)
                     })
@@ -825,10 +826,10 @@ impl Casca {
         self.notificacoes.olhando = true;
         let ids = std::mem::take(&mut self.notificacoes.pedidos);
         let (motor, desde) = (self.motor.clone(), self.notificacoes.desde);
-        cx.spawn(async move |this, cx| {
+        cx.tarefa(async move |this, cx| {
             let v = cx
                 .background_executor()
-                .spawn(async move {
+                .rodar(async move {
                     ids.into_iter()
                         .filter_map(|id| {
                             let p = motor.pedido(&format!("{id:012x}")).ok().flatten()?;
@@ -1158,10 +1159,10 @@ impl Casca {
             Alvo::Soulseek(a) => self.abrir_aviso(&a, window, cx),
             Alvo::Pedido(id) => {
                 let motor = self.motor.clone();
-                cx.spawn_in(window, async move |this, cx| {
+                cx.tarefa_em(window, async move |this, cx| {
                     let p = cx
                         .background_executor()
-                        .spawn(async move { motor.pedido(&id).ok().flatten() })
+                        .rodar(async move { motor.pedido(&id).ok().flatten() })
                         .await;
                     let _ = this.update_in(cx, |me, window, cx| {
                         me.abrir_pedido_ou_album(p, window, cx);

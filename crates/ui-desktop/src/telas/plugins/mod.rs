@@ -2,6 +2,7 @@
 
 pub(crate) mod desenho;
 
+use crate::registro_ui::{Ouvir as _, Rodar as _};
 use std::path::{Path, PathBuf};
 use std::time::{Duration, Instant};
 
@@ -274,7 +275,7 @@ impl Casca {
                     multiple: true,
                     prompt: Some(tr!("Abrir").into()),
                 });
-                cx.spawn(async move |this, cx| {
+                cx.tarefa(async move |this, cx| {
                     let r = rx.await;
                     let _ = this.update(cx, |me, cx| {
                         me.escolhendo = false;
@@ -335,7 +336,11 @@ impl Casca {
             AcaoPlugins::ConferirTodos => {
                 let q = self.plugins_quadro();
                 for p in q.plugins.iter().filter(|p| pode_conferir(p)) {
-                    self.executar_plugins(&AcaoPlugins::Conferir(p.ficha.id.clone()), window, cx);
+                    self.executar(
+                        &crate::app::Acao::Plugins(AcaoPlugins::Conferir(p.ficha.id.clone())),
+                        window,
+                        cx,
+                    );
                 }
             }
             AcaoPlugins::Conferir(id) => {
@@ -347,10 +352,10 @@ impl Casca {
                     return;
                 }
                 let (casa, id) = (self.motor.plugins(), id.clone());
-                cx.spawn(async move |this, cx| {
+                cx.tarefa(async move |this, cx| {
                     let r = cx
                         .background_executor()
-                        .spawn(async move { casa.conferir(&p, &std::sync::atomic::AtomicBool::new(false)) })
+                        .rodar(async move { casa.conferir(&p, &std::sync::atomic::AtomicBool::new(false)) })
                         .await;
                     let _ = this.update(cx, |me, cx| {
                         me.plugins.conferindo.remove(&id);
@@ -403,7 +408,7 @@ impl Casca {
                     multiple: false,
                     prompt: Some(tr!("Abrir").into()),
                 });
-                cx.spawn(async move |this, cx| {
+                cx.tarefa(async move |this, cx| {
                     let r = rx.await;
                     let _ = this.update(cx, |me, cx| {
                         me.escolhendo = false;
@@ -481,11 +486,11 @@ impl Casca {
             return;
         }
         let casa = self.motor.plugins();
-        cx.spawn(async move |this, cx| {
+        cx.tarefa(async move |this, cx| {
             let p2 = p.clone();
             let r = cx
                 .background_executor()
-                .spawn(async move {
+                .rodar(async move {
                     if instalar {
                         casa.instalar_navegador(&p2)
                     } else {
@@ -561,8 +566,8 @@ impl Casca {
             return;
         }
         let casa = self.motor.plugins();
-        cx.spawn(async move |this, cx| {
-            let lidos = cx.background_executor().spawn(async move {
+        cx.tarefa(async move |this, cx| {
+            let lidos = cx.background_executor().rodar(async move {
                 v.into_iter()
                     .map(|p| {
                         let r = casa.espiar(&p).map_err(|e| e.to_string());
@@ -613,9 +618,9 @@ impl Casca {
             return;
         }
         let casa = self.motor.plugins();
-        cx.spawn(async move |this, cx| {
+        cx.tarefa(async move |this, cx| {
             // um por vez: a instalação usa a mesma pasta de passagem
-            let r = cx.background_executor().spawn(async move {
+            let r = cx.background_executor().rodar(async move {
                 v.iter()
                     .map(|p| {
                         let nome = p.file_name().unwrap_or_default().to_string_lossy().into_owned();
@@ -648,9 +653,9 @@ impl Casca {
             return;
         }
         let (casa, p) = (self.motor.plugins(), p.to_path_buf());
-        cx.spawn(async move |this, cx| {
+        cx.tarefa(async move |this, cx| {
             let p2 = p.clone();
-            let r = cx.background_executor().spawn(async move { casa.espiar(&p2) }).await;
+            let r = cx.background_executor().rodar(async move { casa.espiar(&p2) }).await;
             let _ = this.update(cx, |me, cx| {
                 me.plugins.trabalhando = false;
                 match r {
@@ -678,10 +683,10 @@ impl Casca {
             return;
         }
         let (casa, p) = (self.motor.plugins(), p.to_path_buf());
-        cx.spawn(async move |this, cx| {
+        cx.tarefa(async move |this, cx| {
             let r = cx
                 .background_executor()
-                .spawn(async move { casa.instalar(&p, true) })
+                .rodar(async move { casa.instalar(&p, true) })
                 .await;
             let _ = this.update(cx, |me, cx| {
                 me.plugins.trabalhando = false;

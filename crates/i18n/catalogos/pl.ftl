@@ -4700,6 +4700,18 @@ t-1c969a74 = Titãs - Epitáfio
 # tr: znalazłem tę japońską edycję, której szukałeś
 t-07ce1c1e = znalazłem tę japońską edycję, której szukałeś
 
+# pt: palavra por palavra
+# tr: słowo po słowie
+t-8c5e106e = słowo po słowie
+
+# pt: sem tempos
+# tr: bez czasów
+t-8851f3c0 = bez czasów
+
+# pt: sincronizada
+# tr: zsynchronizowano
+t-36dd2766 = zsynchronizowano
+
 # pt: Sincronizada
 # tr: Zsynchronizowany
 t-31adee86 = Zsynchronizowany
@@ -9941,6 +9953,10 @@ t-4302a4a0 = Wyślij
 # tr: Wysyłaj anonimowe dane
 t-2a935cb9 = Wysyłaj anonimowe dane
 
+# pt: Faixas, álbuns e pessoas viram códigos, como faixa:a1b2c3. O mesmo código é sempre a mesma coisa, e não dá para voltar dele ao nome.
+# tr: Utwory, albumy i osoby zmieniają się w kody, na przykład faixa:a1b2c3. Ten sam kod to zawsze to samo i nie da się z niego odtworzyć nazwy.
+t-4583e5ab = Utwory, albumy i osoby zmieniają się w kody, na przykład faixa:a1b2c3. Ten sam kod to zawsze to samo i nie da się z niego odtworzyć nazwy.
+
 # pt: Foi isto que saiu do seu computador.
 # tr: To jest to, co opuściło twój komputer.
 t-c7d86e67 = To jest to, co opuściło twój komputer.
@@ -10005,6 +10021,10 @@ t-26134449 = Wysłane
 # tr: Co zostanie wysłane
 t-35086f9e = Co zostanie wysłane
 
+# pt: O que você faz no app, o que ele faz sozinho, os ajustes e o estado do aparelho, nos relatos e quando ele cair. Sem nomes de música, buscas ou senhas. Fica ligado até você desligar.
+# tr: To, co robisz w aplikacji, co robi ona sama, ustawienia i stan urządzenia, w zgłoszeniach i po awarii. Bez nazw muzyki, wyszukiwań i haseł. Pozostaje włączone, dopóki tego nie wyłączysz.
+t-b942f4ab = To, co robisz w aplikacji, co robi ona sama, ustawienia i stan urządzenia, w zgłoszeniach i po awarii. Bez nazw muzyki, wyszukiwań i haseł. Pozostaje włączone, dopóki tego nie wyłączysz.
+
 # pt: Opinião
 # tr: Opinia
 t-e78a9b97 = Opinia
@@ -10040,10 +10060,6 @@ t-d7a01a66 = Rozwiązane w wersji { $v }
 # pt: Salvar em arquivo
 # tr: Zapisz do pliku
 t-78f2733d = Zapisz do pliku
-
-# pt: Seus últimos passos no app, nos relatos e quando ele cair. Fica ligado até você desligar.
-# tr: Twoje ostatnie kroki w aplikacji, w zgłoszeniach i przy awarii. Pozostaje włączone, dopóki go nie wyłączysz.
-t-753d4997 = Twoje ostatnie kroki w aplikacji, w zgłoszeniach i przy awarii. Pozostaje włączone, dopóki go nie wyłączysz.
 
 # pt: Sugerir uma ideia
 # tr: Zaproponuj pomysł
@@ -16728,18 +16744,6 @@ t-500b0e08 = Usuń z kolejki
 # pt: Tirar o bloco da fila
 # tr: Usuń blok z kolejki
 t-87570bdc = Usuń blok z kolejki
-
-# pt: palavra por palavra
-# tr: słowo po słowie
-t-8c5e106e = słowo po słowie
-
-# pt: sem tempos
-# tr: bez czasów
-t-8851f3c0 = bez czasów
-
-# pt: sincronizada
-# tr: zsynchronizowano
-t-36dd2766 = zsynchronizowano
 
 # pt: {a0} · {bits}{khz} kHz
 # tr: {a0} · {bits}{khz} kHz

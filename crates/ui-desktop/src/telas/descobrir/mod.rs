@@ -5,6 +5,7 @@
 
 pub(crate) mod desenho;
 
+use crate::registro_ui::{Ouvir as _, Rodar as _};
 use std::collections::{HashMap, HashSet};
 use std::path::Path;
 use std::sync::Arc;
@@ -180,11 +181,11 @@ impl Casca {
         }
         self.descobrir.ondas.entry(caminho.clone()).or_insert(None);
         let cache = self.motor.locais().dados.join("ondas");
-        cx.spawn(async move |this, cx| {
+        cx.tarefa(async move |this, cx| {
             let c2 = caminho.clone();
             let o = cx
                 .background_executor()
-                .spawn(async move { ler_onda(&cache, Path::new(&c2)) })
+                .rodar(async move { ler_onda(&cache, Path::new(&c2)) })
                 .await
                 .map(Arc::new);
             let _ = this.update(cx, |me, cx| {

@@ -69,7 +69,7 @@ impl Sessao {
     /// gravação mais nova (a do fechar, por exemplo) nunca é coberta por uma mais velha que termine depois.
     pub fn gravar_em_fundo(self, dados: PathBuf) {
         let n = ORDEM.fetch_add(1, Ordering::SeqCst) + 1;
-        std::thread::spawn(move || {
+        let _ = engine::trilha::em_fundo("gravar-sessao", move || {
             if let Err(e) = self.gravar_na_ordem(&dados, n) {
                 tracing::warn!(erro = %e, "sessão");
             }

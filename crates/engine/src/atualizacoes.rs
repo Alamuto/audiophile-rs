@@ -260,7 +260,7 @@ fn abrir(url: &str, corpo: Duration, aceitar: Option<&str>) -> Result<ureq::http
     if let Some(a) = aceitar {
         p = p.header("Accept", a);
     }
-    let r = p.call()?;
+    let r = core_meta::http::medir(url, || p.call())?;
     if r.status().is_client_error() || r.status().is_server_error() {
         return Err(ureq::Error::StatusCode(r.status().as_u16()));
     }
