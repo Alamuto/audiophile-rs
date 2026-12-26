@@ -104,14 +104,16 @@ pub struct Problema {
 }
 
 /// Os problemas que fazem o caso falhar: rolagem sem barra, barra por cima de texto, botão sem nome para o leitor de
-/// tela ou fora do Tab, alvo pequeno no modo toque e texto com pouco contraste.
-pub const GRAVES: [&str; 6] = [
+/// tela ou fora do Tab, alvo pequeno no modo toque, texto com pouco contraste e dois elementos com o mesmo id (dividem
+/// o clique, o foco e a rolagem).
+pub const GRAVES: [&str; 7] = [
     "sem_barra",
     "barra_cobre",
     "sem_nome",
     "sem_teclado",
     "alvo_pequeno",
     "pouco_contraste",
+    "id_repetido",
 ];
 
 /// O que a tela mostra agora.
@@ -226,6 +228,25 @@ impl Arvore {
         }
         // cada texto vai para o menor elemento interativo que o contém e foi pintado antes dele
         let mut problemas = Vec::new();
+        let mut ids: std::collections::HashMap<&str, usize> = Default::default();
+        for (k, no) in nos
+            .iter()
+            .enumerate()
+            .filter(|(_, n)| !n.id.is_empty() && !vazia(&n.visivel))
+        {
+            if let Some(&antes) = ids.get(no.id.as_str()) {
+                if nos[antes].limites != no.limites {
+                    problemas.push(Problema {
+                        tipo: "id_repetido".into(),
+                        onde: elementos[k].nome.clone(),
+                        texto: String::new(),
+                        area: elementos[k].area,
+                    });
+                }
+            } else {
+                ids.insert(&no.id, k);
+            }
+        }
         let mut encurtados = 0;
         let mut soltos: Vec<(usize, &Texto)> = Vec::new();
         for (i, t) in q.textos.iter().enumerate() {
@@ -383,6 +404,7 @@ impl Arvore {
 
     /// Acha um elemento. `alvo`: `#N` (índice), o nome interno inteiro, o fim dele (`aba-3`, `casca.aba-3`),
     /// `texto=Configurações` (o texto contém, sem diferença de maiúsculas) ou `texto==Sair` (igual).
+    /// `~aba-3`: ele mesmo ou, se não está à vista, o fim do nome sem os números, para um roteiro feito noutra biblioteca (a linha 7 vira a que houver).
     /// Entre vários, fica o visível, que aceita ações, não coberto e pintado por último.
     pub fn achar(&self, alvo: &str) -> Result<&Elemento, String> {
         if let Some(n) = alvo.strip_prefix('#').and_then(|n| n.parse::<usize>().ok()) {
@@ -399,6 +421,25 @@ impl Arvore {
                 .iter()
                 .filter(|e| e.texto.to_lowercase().contains(&t))
                 .collect()
+        } else if let Some(n) = alvo.strip_prefix('~') {
+            let sem = |s: &str| s.chars().filter(|c| !c.is_ascii_digit()).collect::<String>();
+            let (igual, fim) = (sem(n), format!(".{}", sem(n)));
+            let exato: Vec<_> = self
+                .elementos
+                .iter()
+                .filter(|e| e.nome == n && e.visivel[2] >= 0.5 && e.visivel[3] >= 0.5)
+                .collect();
+            if exato.is_empty() {
+                self.elementos
+                    .iter()
+                    .filter(|e| {
+                        let nome = sem(&e.nome);
+                        nome == igual || nome.ends_with(&fim)
+                    })
+                    .collect()
+            } else {
+                exato
+            }
         } else {
             let exato: Vec<_> = self.elementos.iter().filter(|e| e.nome == alvo).collect();
             if exato.is_empty() {
@@ -491,9 +532,36 @@ pub enum Acao {
     Teclas {
         teclas: String,
     },
+    /// Clica num lugar da janela (o passo de um relato que não se sabe em que elemento foi).
+    Ponto {
+        x: f32,
+        y: f32,
+        #[serde(default)]
+        direito: bool,
+        #[serde(default)]
+        duplo: bool,
+    },
 }
 
 impl Acao {
+    /// O nome do gesto, como no JSON.
+    pub fn gesto(&self) -> &'static str {
+        match self {
+            Acao::Clicar { duplo: false, .. } => "clicar",
+            Acao::Clicar { .. } => "duplo",
+            Acao::ClicarDireito { .. } => "clicar_direito",
+            Acao::Pairar { .. } => "pairar",
+            Acao::Rolar { .. } => "rolar",
+            Acao::Arrastar { .. } => "arrastar",
+            Acao::Tocar { .. } => "tocar",
+            Acao::Deslizar { .. } => "deslizar",
+            Acao::Segurar { .. } => "segurar",
+            Acao::Digitar { .. } => "digitar",
+            Acao::Teclas { .. } => "teclas",
+            Acao::Ponto { .. } => "ponto",
+        }
+    }
+
     pub fn alvo(&self) -> Option<&str> {
         match self {
             Acao::Clicar { alvo, .. }
@@ -505,7 +573,7 @@ impl Acao {
             | Acao::Segurar { alvo }
             | Acao::Arrastar { alvo, .. } => Some(alvo),
             Acao::Digitar { alvo, .. } => alvo.as_deref(),
-            Acao::Teclas { .. } => None,
+            Acao::Teclas { .. } | Acao::Ponto { .. } => None,
         }
     }
 }
@@ -573,6 +641,15 @@ pub fn passos(arv: &Arvore, acao: &Acao) -> Result<Vec<Passo>, String> {
         Ok(e)
     };
     Ok(match acao {
+        Acao::Ponto { x, y, direito, duplo } => clique(
+            point(px(*x), px(*y)),
+            if *direito {
+                MouseButton::Right
+            } else {
+                MouseButton::Left
+            },
+            if *duplo { 2 } else { 1 },
+        ),
         Acao::Clicar { alvo, duplo } => clique(centro(achar(alvo)?), MouseButton::Left, if *duplo { 2 } else { 1 }),
         Acao::ClicarDireito { alvo } => clique(centro(achar(alvo)?), MouseButton::Right, 1),
         Acao::Pairar { alvo } => vec![mover(centro(achar(alvo)?), None)],
@@ -687,6 +764,21 @@ pub fn anotar_acao(a: &impl std::fmt::Debug) {
         }
         v.push(nome);
     });
+}
+
+/// A última marca posta no registro.
+static MARCA: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
+
+/// Uma linha `bancada.marca n=…` no registro: o juiz (tools/dev/juiz.py) sabe por ela que linhas são de que caso e de
+/// que gesto. É um passo porque as linhas do app que se repetem são caladas.
+pub fn marcar(o_que: &'static str) -> u64 {
+    let n = MARCA.fetch_add(1, std::sync::atomic::Ordering::Relaxed) + 1;
+    engine::trilha::passo("bancada.marca", &[("n", n.into()), ("o_que", o_que.into())]);
+    n
+}
+
+pub fn ultima_marca() -> u64 {
+    MARCA.load(std::sync::atomic::Ordering::Relaxed)
 }
 
 /// As ações desde a última chamada.

@@ -19,9 +19,7 @@ import sys
 AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, AQUI)
 import bancada  # noqa: E402
-
-LINHA = re.compile(r"^\d\d/\d\d [\d:.]{12} (PASSO|FEITO|app|AVISO|ERRO|QUEDA) (\w+\.\d+) (\S+)(.*)$")
-CODIGO = re.compile(r"\b[a-z]+:[a-z0-9_-]{6}")
+import juiz  # noqa: E402
 
 
 def nomes_de(perfil):
@@ -57,29 +55,24 @@ def main():
         for f in (log, os.path.join(os.path.dirname(log), "passos.txt")):
             t = open(f, encoding="utf8", errors="replace").read()
             linhas += t.count("\n")
-            limpo = CODIGO.sub(" ", t).lower()
+            limpo = juiz.CODIGO.sub(" ", t).lower()
             palavras = set(re.findall(r"[\w'’-]+", limpo))
             for n in nomes:
                 # um nome de uma palavra só conta como palavra inteira
                 if (n in palavras) if re.fullmatch(r"[\w'’-]+", n) else (n in limpo):
                     vazou[n] += 1
-        for l in open(log, encoding="utf8", errors="replace"):
-            m = LINHA.match(l)
-            if not m:
-                continue
-            tipo, _, nome, resto = m.groups()
-            op = re.search(r" op=(\d+)$", resto.rstrip())
-            if tipo == "PASSO" and op:
+        for l in juiz.ler_pasta(os.path.dirname(log)):
+            if l.tipo == "PASSO" and l.op:
                 # outro passo da mesma ação (o ajuste que ela mudou) não é uma ação nova
-                if op[1] in vistas:
+                if l.op in vistas:
                     continue
-                vistas.add(op[1])
-                acoes[nome] += 1
-                abertas[op[1]] = nome
-                if " de=" not in resto:
-                    sem_de.add(nome)
-            elif tipo == "FEITO" and op and " res=" in resto and "res=andando" not in resto:
-                abertas.pop(op[1], None)
+                vistas.add(l.op)
+                acoes[l.nome] += 1
+                abertas[l.op] = l.nome
+                if "de" not in l.campos:
+                    sem_de.add(l.nome)
+            elif l.tipo == "FEITO" and l.op and l.campos.get("res", "andando") != "andando":
+                abertas.pop(l.op, None)
         sem_fim.update(abertas.values())
     print(f"registro: {perfis} perfis, {linhas} linhas, {len(acoes)} ações diferentes, {sum(acoes.values())} feitas")
     print("  nomes da biblioteca no registro:", dict(vazou.most_common(20)) or "nenhum")

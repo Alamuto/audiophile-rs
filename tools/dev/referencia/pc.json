@@ -1,0 +1,111 @@
+{
+ "erros": {
+  "AVISO Plugins.InstalarVarios res=falhou motivo=plugins/mod.rs": [
+   "disco cheio, vazia",
+   "normal"
+  ],
+  "AVISO Repetidas.SugeridasJa res=falhou motivo=repetidas/mod.rs": [
+   "normal"
+  ],
+  "AVISO Slsk.Buscar res=recusada motivo=slsk/mod.rs": [
+   "normal"
+  ],
+  "AVISO audio.erro motivo=erro do sistema 123": [
+   "normal"
+  ],
+  "AVISO audio.erro motivo=erro do sistema 3": [
+   "normal"
+  ],
+  "AVISO banco.erro onde=fluxos_conferencia.rs": [
+   "disco cheio, vazia"
+  ],
+  "AVISO tela.erro onde=aparelhos/mod.rs em=Aparelhos.EscSalvar": [
+   "normal"
+  ],
+  "AVISO tela.erro onde=aparelhos/mod.rs em=Aparelhos.Permissao": [
+   "normal"
+  ],
+  "AVISO tela.erro onde=aparelhos/mod.rs em=Aparelhos.Permitir": [
+   "normal"
+  ],
+  "AVISO tela.erro onde=aparelhos/mod.rs em=Aparelhos.Recusar": [
+   "normal"
+  ],
+  "AVISO tela.erro onde=aparelhos/mod.rs em=Aparelhos.Revogar": [
+   "normal"
+  ],
+  "AVISO tela.erro onde=app.rs": [
+   "normal"
+  ],
+  "AVISO tela.erro onde=barra/mod.rs em=Barra.Radio": [
+   "disco cheio, vazia",
+   "normal"
+  ],
+  "AVISO tela.erro onde=conferir.rs em=Verificador.Melhorar": [
+   "normal"
+  ],
+  "AVISO tela.erro onde=editor/mod.rs em=Editor.MedirVolume": [
+   "normal"
+  ],
+  "AVISO tela.erro onde=esteira/mod.rs em=Catalogo.PedirPlaylist": [
+   "normal"
+  ],
+  "AVISO tela.erro onde=esteira/mod.rs em=Config.Alternar.Esteira": [
+   "normal"
+  ],
+  "AVISO tela.erro onde=esteira/mod.rs em=Esteira.Curar": [
+   "normal"
+  ],
+  "AVISO tela.erro onde=esteira/mod.rs em=Lista.PedirQueFalta": [
+   "normal"
+  ],
+  "AVISO tela.erro onde=esteira/mod.rs em=Pagina.BaixarPopular": [
+   "normal"
+  ],
+  "AVISO tela.erro onde=fluxos_notif.rs": [
+   "disco cheio, vazia",
+   "normal"
+  ],
+  "AVISO tela.erro onde=plugins/mod.rs em=Plugins.InstalarVarios": [
+   "disco cheio, vazia",
+   "normal"
+  ],
+  "AVISO tela.erro onde=repetidas/mod.rs em=Repetidas.Ficar": [
+   "normal"
+  ],
+  "AVISO tela.erro onde=repetidas/mod.rs em=Repetidas.SugeridasJa": [
+   "normal"
+  ],
+  "AVISO tela.erro onde=slsk/mod.rs em=Slsk.Buscar": [
+   "normal"
+  ],
+  "AVISO tela.erro onde=trecho_ui.rs em=Trecho": [
+   "normal"
+  ],
+  "AVISO tela.erro onde=trecho_ui.rs em=Verificador.Ouvir": [
+   "disco cheio, vazia",
+   "normal"
+  ],
+  "AVISO tela.erro onde=verificacoes/mod.rs em=Verificacoes.Aceitar": [
+   "normal"
+  ],
+  "AVISO tela.erro onde=verificador/mod.rs": [
+   "normal"
+  ]
+ },
+ "repete": {
+  "Aba.Ativar": 168,
+  "Aba.Ferramenta.Config": 44,
+  "aperto": 210,
+  "audio.erro": 1995,
+  "audio.evento": 500,
+  "banco.lento": 17,
+  "fundo.acaba": 11,
+  "fundo.comeca": 11,
+  "fundo.demorou": 14,
+  "interface.atrasou": 25,
+  "motor.evento": 10,
+  "tela.aviso": 43,
+  "tela.erro": 7
+ }
+}

@@ -20,3 +20,6 @@
 tools/receptor-feedback/wrangler.local.toml
 tools/receptor-feedback/.wrangler/
 node_modules/
+
+# o Python dos testes
+__pycache__/

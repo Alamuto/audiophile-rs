@@ -92,6 +92,18 @@ pub(super) static FASE: Mutex<&'static str> = Mutex::new("");
 pub(super) fn fase(f: &'static str) {
     *FASE.trava() = f;
 }
+/// Os gestos do caso em andamento, cada um com a marca dele no registro.
+static GESTOS: Mutex<Vec<serde_json::Value>> = Mutex::new(Vec::new());
+/// A primeira marca do caso em andamento.
+static PRIMEIRA: AtomicU64 = AtomicU64::new(1);
+
+/// O que o juiz precisa para achar no registro as linhas do caso; o próximo começa depois delas.
+fn do_registro() -> serde_json::Value {
+    let ate = super::ultima_marca();
+    let de = PRIMEIRA.swap(ate + 1, Ordering::Relaxed);
+    json!({"de": de, "ate": ate, "gestos": std::mem::take(&mut *GESTOS.trava())})
+}
+
 pub(super) static ERROS: Mutex<Vec<String>> = Mutex::new(Vec::new());
 
 pub(super) fn escrever(v: serde_json::Value) {
@@ -232,8 +244,9 @@ impl Bancada {
     /// Executa uma ação e desenha o quadro seguinte.
     pub fn acao(&mut self, a: &Acao) -> Result<(), String> {
         // um diálogo recém-aberto ignora o mouse por um instante (`listas::Guarda`): a pessoa também espera
-        let mut cedo = false;
+        let (mut cedo, mut dialogo) = (false, false);
         self.com_casca(|me, _, cx| {
+            dialogo = me.dialogos.dialogo.is_some();
             cedo = me.dialogos.dialogo.is_some() && me.dialogos.guarda.cedo(cx.background_executor().now());
         });
         if cedo {
@@ -242,6 +255,14 @@ impl Bancada {
         }
         let arv = self.arvore();
         let v = passos(&arv, a)?;
+        let alvo = a.alvo().and_then(|x| arv.achar(x).ok());
+        GESTOS.trava().push(json!({
+            "marca": super::marcar(a.gesto()), "gesto": a.gesto(), "alvo": alvo.map(|e| &e.nome),
+            "papel": alvo.map(|e| &e.papel), "texto": alvo.map(|e| &e.texto),
+            "dialogo": dialogo,
+            // só de um alvo que aceita o clique, e que o recebe, se espera uma resposta
+            "vale": alvo.is_some_and(|e| !e.coberto && e.acoes.iter().any(|x| x == "clicar")),
+        }));
         for p in v {
             if let super::Passo::Espera(d) = p {
                 std::thread::sleep(d);
@@ -399,9 +420,12 @@ pub(super) fn medir(b: &mut Bancada) -> serde_json::Value {
 
 pub(super) fn linha(b: &mut Bancada, p: &Pedido, caso: &str, extra: serde_json::Value, arv: &Arvore) {
     let erros: Vec<String> = std::mem::take(&mut *ERROS.trava());
+    // o que se repetiu neste caso é contado nele
+    engine::trilha::fechar_repetidas();
     let mut v = json!({
         "cenario": p.cenario.nome, "caso": caso, "medidas": medir(b),
         "elementos": arv.elementos.len(), "acionaveis": arv.acionaveis().count(),
+        "registro": do_registro(),
         "encurtados": arv.encurtados, "problemas": arv.problemas, "excecoes": arv.excecoes, "erros": erros,
         // o que o app tentou fazer fora do processo (Explorer, link, outro programa): bloqueado e anotado
         "bloqueados": gpui_kit::bancada::bloqueados(),
@@ -494,7 +518,7 @@ pub fn rodar(arquivo: &str) -> i32 {
             .unwrap_or_default();
         escrever(
             json!({"cenario": cenario, "caso": caso, "panico": format!("{msg} ({onde})"),
-                        "pilha": std::backtrace::Backtrace::force_capture().to_string()}),
+                        "pilha": std::backtrace::Backtrace::force_capture().to_string(), "registro": do_registro()}),
         );
         std::process::exit(101);
     }));
@@ -511,7 +535,14 @@ pub fn rodar(arquivo: &str) -> i32 {
                 let f = *FASE.trava();
                 escrever(json!({"cenario": cenario, "caso": caso,
                                 "travou": format!("{limite} s sem um quadro (preso em: {f})"),
-                                "pilha": pilha_de(principal)}));
+                                "pilha": pilha_de(principal), "registro": do_registro()}));
+                // as últimas linhas são as que contam; quem travou pode estar com a trava do registro na mão
+                let (tx, rx) = std::sync::mpsc::channel();
+                std::thread::spawn(move || {
+                    engine::trilha::gravar_ja();
+                    let _ = tx.send(());
+                });
+                let _ = rx.recv_timeout(Duration::from_secs(2));
                 std::process::exit(102);
             }
         }

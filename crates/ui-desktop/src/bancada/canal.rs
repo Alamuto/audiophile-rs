@@ -53,6 +53,9 @@ struct Pedido {
     largura: i32,
     #[serde(default)]
     altura: i32,
+    /// Para `registro`: só as linhas depois deste número.
+    #[serde(default)]
+    desde: u64,
 }
 
 type Recado = (Pedido, std::sync::mpsc::Sender<Value>);
@@ -319,6 +322,18 @@ async fn atender(
                 Err(e) => json!({"ok": false, "erro": e}),
             }
         }
+        // o registro desta abertura (docs/REGISTRO.md): a galeria e o canal são julgados como a varredura
+        "registro" => {
+            let depois = |l: &&str| {
+                let n = l
+                    .split(' ')
+                    .nth(3)
+                    .and_then(|k| k.rsplit('.').next()?.parse::<u64>().ok());
+                n.is_some_and(|n| n > p.desde)
+            };
+            let t = engine::trilha::texto();
+            json!({"ok": true, "registro": t.lines().filter(depois).collect::<Vec<_>>().join("\n")})
+        }
         // derruba o app na linha da interface, com o mesmo erro do relato 18: o que fica para o relato?
         "cair" => {
             let _ = resposta_da_queda(cx);
@@ -330,7 +345,7 @@ async fn atender(
             json!({"ok": true})
         }
         outro => {
-            json!({"ok": false, "erro": format!("comando \"{outro}\" (arvore, acao, esperar, estado, captura, casos, ir, janela, cair, sair)")})
+            json!({"ok": false, "erro": format!("comando \"{outro}\" (arvore, acao, esperar, estado, captura, casos, ir, janela, registro, cair, sair)")})
         }
     }
 }

@@ -202,6 +202,26 @@ fn fazer(b: &mut Bancada, pasta: &Path) -> Result<(), String> {
         conferir_pintura(b, i)?;
         ate_a_vista(b, i, false)?;
     }
+    // o clique na barra de tempo vale na hora (a letra e o relógio não voltam até o motor responder) e fica no registro
+    let marca = super::ultima_marca();
+    clicar_visivel(b, "busca")?;
+    let mut em = 0.0;
+    b.com_casca(|me, _, _| em = me.posicao_agora());
+    if !(28.0..34.0).contains(&em) {
+        return Err(format!("o clique no meio da barra devia ir a 30 s, está em {em:.1}"));
+    }
+    let r = engine::trilha::texto();
+    if !r
+        .lines()
+        .rev()
+        .take_while(|l| !l.contains(&format!("bancada.marca n={marca} ")))
+        .any(|l| l.contains("BuscarPara"))
+    {
+        return Err("o pulo pela barra não ficou no registro".into());
+    }
+    clicar_visivel(b, "linha-0")?;
+    ate(b, "de volta à primeira linha", |me| me.posicao_agora() < 5.0)?;
+
     let arv = b.arvore();
     let (curta, comprida) = (arv.achar("linha-0")?.area, arv.achar("linha-1")?.area);
     if comprida[3] < curta[3] * 1.5 {
@@ -215,7 +235,10 @@ fn fazer(b: &mut Bancada, pasta: &Path) -> Result<(), String> {
     ate(b, "a pausa", |me| me.player.instantaneo().estado == Estado::Pausado)?;
     for (s, i, acesas) in [(7.0, 1, 4), (13.5, 1, 24), (26.65, 4, 3), (1.0, 0, 1)] {
         b.com_casca(|me, w, cx| me.executar(&Acao::BuscarPara(s), w, cx));
-        b.quadros(5);
+        // quem pula é a linha do som: com a máquina cheia, demora mais que uns quadros
+        ate(b, "a posição pulada na pausa", |me| {
+            (me.posicao_agora() - s).abs() < 0.1
+        })?;
         conferir_pintura(b, i)?;
         let mut n = 0;
         b.com_casca(|me, _, _| n = cantadas(me, i));

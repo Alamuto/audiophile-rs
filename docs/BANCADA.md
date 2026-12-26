@@ -16,6 +16,16 @@ python -X utf8 tools/dev/bancada.py canal clicar topo_config
 python -X utf8 tools/dev/bancada.py canal captura config
 ```
 
+E o que o registro permite (seção "O juiz do registro"):
+
+```powershell
+python -X utf8 tools/dev/bancada.py referencia mostrar    # o que as últimas rodadas acrescentariam à referência
+python -X utf8 tools/dev/bancada.py referencia gravar
+python -X utf8 tools/dev/bancada.py roteiro RELATO.txt    # refaz os passos de um relato, com a biblioteca falsa
+python -X utf8 tools/dev/juiz.py ler RELATO.txt           # as mesmas regras num registro de verdade
+python -X utf8 tools/dev/juiz.py tempo RELATO.txt         # a linha do tempo dele
+```
+
 ## O que foi escolhido, e por quê
 
 O que havia de pesquisa (o GPUI desta cópia, o jeito do Zed, AccessKit, Playwright, proptest):
@@ -97,9 +107,13 @@ e `pouco_contraste` (texto abaixo de 4,5:1, ou 3:1 de 24 px para cima, contra as
 não julga texto sobre imagem ou degradê, nem o que está translúcido (desligado ou no meio de uma animação). As exceções
 declaradas na tela (`.sem_barra("motivo")`, `.alvo_livre("motivo")`) saem em `excecoes`, com o motivo.
 
+**O juiz do registro** (`tools/dev/juiz.py`) lê, em todo caso de todo modo, o registro que o app deixou no perfil. Tem a
+sua seção abaixo.
+
 A varredura passa por todas as telas, todas as seções das configurações e cada diálogo, menu e estado que o
 app sabe abrir sozinho (as chaves de `--abrir`). Com `--explorar N`, em cada caso clica em N elementos
-espalhados, um de cada vez, voltando ao estado do caso. O aleatório escolhe cliques, rolagens, arrastos,
+sorteados, um de cada vez, voltando ao estado do caso. O sorteio é fixo por caso e muda de um caso para outro, para a
+varredura inteira passar por todos; as linhas de uma lista valem por uma, e com um diálogo aberto só clica dentro dele. O aleatório escolhe cliques, rolagens, arrastos,
 digitação (com Unicode e texto hostil) e teclas de atalho pela semente.
 
 O **tutorial** tem cinco fluxos (`bancada/fluxos_guia.rs`), como três pessoas novas: `guia_pasta` (tem pasta de
@@ -202,6 +216,36 @@ com o `on_hover` fica parada). O defeito aparece como travamento, com o nome do 
 `colecao_encolhe` tira um álbum da coleção: o que as telas guardaram da anterior tem de sair (um índice velho
 derrubava o Início).
 
+## O juiz do registro
+
+Cada caso e cada gesto da bancada deixam uma marca no registro (`PASSO bancada.marca`), e o juiz sabe o que o app escreveu
+em resposta a cada um. **Reprova o caso**:
+
+| Regra | O que é |
+|---|---|
+| `mudo` | clicou num elemento que aceita clique e não saiu nenhuma linha (com um diálogo aberto, o que é de fora dele não conta) |
+| `sem_fim` | a ação começou e nunca disse no que deu, ou ficou `andando` mais de um minuto |
+| `calada` | a ação falhou ou foi recusada e a tela não mostrou nada até 1,5 s depois |
+| `erro_novo` | um aviso ou erro que a referência não tem nesta condição (disco, rede, Soulseek falso, biblioteca vazia) |
+| `laco` | a mesma linha mais de 100 vezes num caso e mais de 3 vezes o máximo da referência |
+| `lenta` | a mediana da ação passou do teto da referência, e passou de novo com a ação rodando sozinha (só na máquina de casa) |
+| `sem_registro` | o processo não deixou registro: a bancada não pode dizer que ele está bom |
+
+Um erro é reconhecido pela forma: o nome, o arquivo de onde veio, o número do erro do sistema e a ação que o causou, sem
+códigos nem números de linha. O que reprova sai no relatório com a **linha do tempo** daquele caso e a linha culpada em
+destaque. O relatório traz também a tabela das ações mais lentas ao lado da referência.
+
+**A referência** tem duas partes. Os erros e as repetições são do programa e vão no repositório
+(`tools/dev/referencia/pc.json`). Os tempos (`testes\bancada\referencia\`) são desta máquina; o teto é 1,5 vez o p95 ou o
+p95 mais 50 ms, o que for maior, e só vale com 20 amostras. `referencia gravar` soma as últimas 5 rodadas sem pânico nem
+fluxo quebrado. **Leia o que `mostrar` lista antes de gravar**: gravar um erro é dizer que ele é esperado.
+
+**Um relato vira roteiro**: `bancada.py roteiro` traduz os passos da última abertura do app (ou `--sessao`) e roda. O
+elemento de cada passo sai de um mapa que a própria bancada aprende (que elemento deixa que passo). Sem elemento conhecido,
+clica no mesmo lugar da janela. Numa sessão sorteada de 78 ações, 64 se repetiram na mesma ordem; as que faltam
+dependem de linhas que só existiam naquela hora. Textos digitados viram texto inventado do mesmo tamanho. O que não se sabe refazer é listado
+para completar à mão em `testes\relatos\roteiro-*.json`.
+
 ## Fora dos pacotes publicados
 
 Decisão do usuário (2026-12-21): a bancada é nossa. Vai ao código aberto (`audiophile-rs`), nunca aos pacotes
@@ -259,6 +303,10 @@ teste com biblioteca gerada, abre o app e espera o canal; `bancada.py canal ...`
   gasta processador. É defeito do app do mesmo jeito.
 - O `aleatorio` com a mesma semente sorteia os mesmos números, mas o que está na tela em cada passo varia um pouco com o
   relógio de verdade: para repetir um caso raro, rode a semente umas vinte vezes ou monte um `roteiro` com o alvo pelo nome.
+- Uma tarefa que se perdeu (a ação fica `andando` para sempre) só reprova passado um minuto; um caso curto acaba antes.
+- O juiz só vê o que o registro conta. Um clique que faz a coisa errada, mas a registra, passa por ele: isso é com os fluxos.
+- O roteiro de um relato refaz os gestos, não a biblioteca, o tempo nem a rede da pessoa: não repetir o defeito não prova
+  que ele não existe.
 - O dedo da bancada entra depois do Windows: a tradução das mensagens de toque, a inércia numa tela de verdade, o teclado na
   tela e o que o leitor de tela fala só se provam num aparelho com toque.
 - Áudio de verdade, celular, plugins e navegador falsos, downloads completos do Soulseek, a bandeja e a segunda

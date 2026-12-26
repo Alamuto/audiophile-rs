@@ -6,7 +6,7 @@ use serde_json::json;
 
 use super::mundo::Sorteio;
 use super::sem_janela::{Bancada, CASO, Pedido, escrever, linha};
-use super::{Acao, Problema};
+use super::{Acao, Arvore, Problema};
 use crate::app::Tela;
 
 pub(super) fn varrer(b: &mut Bancada, p: &Pedido) {
@@ -15,6 +15,7 @@ pub(super) fn varrer(b: &mut Bancada, p: &Pedido) {
             continue;
         }
         *CASO.trava() = format!("{i}:{caso}");
+        super::marcar("caso");
         let preparar = |b: &mut Bancada| {
             b.ir(Tela::Inicio);
             if let Some(t) = caso.strip_prefix("tela:") {
@@ -52,19 +53,9 @@ pub(super) fn varrer(b: &mut Bancada, p: &Pedido) {
             continue;
         }
         // explora: clica em elementos espalhados pela tela, um de cada vez, voltando ao estado do caso
-        let alvos: Vec<String> = {
-            let v: Vec<&super::Elemento> = arv
-                .acionaveis()
-                .filter(|e| e.acoes.iter().any(|a| a == "clicar"))
-                .collect();
-            let passo = (v.len() / p.explorar.max(1)).max(1);
-            v.iter()
-                .step_by(passo)
-                .take(p.explorar)
-                .map(|e| format!("#{}", e.n))
-                .collect()
-        };
-        for alvo in alvos {
+        let mut dialogo = false;
+        b.com_casca(|me, _, _| dialogo = me.dialogos.dialogo.is_some());
+        for alvo in escolher(&arv, &caso, p.explorar, dialogo) {
             preparar(b);
             b.quadros(2);
             let antes = b.arvore();
@@ -76,6 +67,7 @@ pub(super) fn varrer(b: &mut Bancada, p: &Pedido) {
             };
             let texto = e.texto.clone();
             *CASO.trava() = format!("{i}:{caso} > {nome}");
+            super::marcar("explorar");
             b.quadros_ms.clear();
             let r = b.acao(&Acao::Clicar {
                 alvo: alvo.clone(),
@@ -100,6 +92,41 @@ pub(super) fn varrer(b: &mut Bancada, p: &Pedido) {
             );
         }
     }
+}
+
+/// Quais elementos clicar num caso: os mesmos a cada vez, outros noutro caso, para que a varredura inteira passe por
+/// todos. As linhas de uma lista valem por uma; um terço vai para a moldura (barras e abas), que está em toda tela;
+/// com um diálogo aberto, só dentro dele.
+fn escolher(arv: &Arvore, caso: &str, quantos: usize, dialogo: bool) -> Vec<String> {
+    let mut vistos = std::collections::HashSet::new();
+    let mut v: Vec<(u64, bool, usize)> = arv
+        .acionaveis()
+        .filter(|e| !e.coberto && e.acoes.iter().any(|a| a == "clicar"))
+        .filter(|e| !dialogo || e.nome.starts_with("dialogo"))
+        .filter_map(|e| {
+            let forma: String = e.nome.chars().filter(|c| !c.is_ascii_digit()).collect();
+            // FNV-1a: o mesmo sorteio em toda máquina e versão
+            let h = caso
+                .bytes()
+                .chain([0])
+                .chain(forma.bytes())
+                .fold(0xcbf2_9ce4_8422_2325_u64, |h, b| {
+                    (h ^ u64::from(b)).wrapping_mul(0x0100_0000_01b3)
+                });
+            let moldura = !e.nome.starts_with("conteudo") && !e.nome.starts_with("dialogo");
+            vistos.insert(forma).then_some((h ^ (h >> 29), moldura, e.n))
+        })
+        .collect();
+    v.sort_unstable();
+    let (moldura, miolo): (Vec<_>, Vec<_>) = v.into_iter().partition(|x| x.1);
+    let da_moldura = quantos.div_ceil(3).max(quantos.saturating_sub(miolo.len()));
+    moldura
+        .into_iter()
+        .take(da_moldura)
+        .chain(miolo)
+        .take(quantos)
+        .map(|x| format!("#{}", x.2))
+        .collect()
 }
 
 pub(super) fn aleatorio(b: &mut Bancada, p: &Pedido) {
@@ -192,7 +219,11 @@ pub(super) fn aleatorio(b: &mut Bancada, p: &Pedido) {
             .map(|e| (e.nome.clone(), e.texto.clone()));
         *CASO.trava() = format!("passo {passo}: {acao:?}");
         // cada passo fica no relatório: com a semente, é o roteiro para repetir o que quebrou
-        escrever(json!({"cenario": p.cenario.nome, "passo": passo, "acao": acao, "alvo": nome}));
+        // antes da ação: se ela derrubar o app, o passo já está escrito (a marca dela é a próxima)
+        escrever(
+            json!({"cenario": p.cenario.nome, "passo": passo, "acao": acao, "alvo": nome,
+                        "marca": super::ultima_marca() + 1}),
+        );
         let r = b.acao(&acao);
         if s.chance(30) {
             // relógio acelerado de vez em quando

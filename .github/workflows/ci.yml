@@ -142,6 +142,8 @@ jobs:
       - if: steps.mudou.outputs.rodar == 'sim'
         run: python -X utf8 tools/dev/sem-bancada-no-pacote.py
       - if: steps.mudou.outputs.rodar == 'sim'
+        run: python -X utf8 tools/dev/juiz_teste.py
+      - if: steps.mudou.outputs.rodar == 'sim'
         run: python -X utf8 tools/dev/bancada.py rapido --perfil-cargo dev --juntos 4
       - if: always() && steps.mudou.outputs.rodar == 'sim'
         uses: actions/upload-artifact@v7

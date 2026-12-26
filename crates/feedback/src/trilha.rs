@@ -1401,6 +1401,12 @@ pub fn registrar_queda(rastro: &str) {
     e.quedas += 1;
 }
 
+/// Conta agora as linhas caladas até aqui e recomeça a contagem. A bancada chama entre um caso e outro: o que se repetiu
+/// num não pode aparecer no seguinte.
+pub fn fechar_repetidas() {
+    fechar_grupos(true);
+}
+
 /// Grava já o que está em memória (o celular pode ser encerrado a qualquer momento).
 pub fn gravar_ja() {
     fechar_grupos(true);

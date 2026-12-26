@@ -4,6 +4,8 @@
     python -X utf8 tools/dev/bancada.py completo               # até os limites: antes de versões
     python -X utf8 tools/dev/bancada.py varrer --cenario NOME [--filtro CASO] [--explorar N]
     python -X utf8 tools/dev/bancada.py aleatorio --cenario NOME --semente S --passos N
+    python -X utf8 tools/dev/bancada.py roteiro RELATO [--sessao S] [--so-traduzir]   # refaz os passos de um relato
+    python -X utf8 tools/dev/bancada.py referencia mostrar|gravar [--ultimas N]   # o que o juiz do registro já conhece
     python -X utf8 tools/dev/bancada.py cenarios               # lista os cenários (rapido e completo)
 
   O app de verdade, pelo canal de controle (um perfil de teste, nunca o real):
@@ -15,7 +17,8 @@
 ALVO: o nome interno (ou o fim dele: `topo_config`), `texto=Configurações`, `texto==Sair` ou `#N` da última árvore.
 
 Opções: --juntos N (processos ao mesmo tempo; padrão: núcleos - 2), --perfil-cargo P (padrão `bancada`; a CI usa
-`dev`), --sem-compilar, --exe CAMINHO. Sai com 1 se houver pânico, travamento ou erro novo.
+`dev`), --sem-compilar, --exe CAMINHO. Sai com 1 se houver pânico, travamento, falha ou
+algo que o juiz do registro (tools/dev/juiz.py) reprova: clique mudo, ação sem fim, falha calada, erro novo, laço.
 Relatórios: projeto audiofilo\\testes\\relatorios\\bancada-AAAA-MM-DD-HHMMSS.{json,html}.
 """
 
@@ -33,6 +36,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import juiz  # noqa: E402
 from vigia_portas import Vigia  # noqa: E402
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -142,6 +146,11 @@ def um_processo(exe, pasta, t):
         if c not in feitos:
             linhas.append({"cenario": cenario["nome"], "caso": c, "sem_resposta": True,
                            "falhou": f"não deu resultado (o processo saiu com {p.returncode})"})
+    # o registro do app nesse perfil, caso por caso (tools/dev/juiz.py)
+    tj = time.perf_counter()
+    juiz.julgar_processo(os.path.join(perfil, "logs"), linhas, cenario, t["opcoes"], t.get("ref"))
+    if linhas:
+        linhas[0]["_juiz_s"] = time.perf_counter() - tj
     if not t.get("manter"):
         shutil.rmtree(perfil, ignore_errors=True)
     s = time.time() - t0
@@ -244,10 +253,15 @@ def resumir(linhas, tempos, modo_nome, t_compilar, t_total):
         elif l.get("acesso"):
             r["falhas"] += 1
             grave = "acesso: " + str(l["acesso"])
+        elif (l.get("registro") or {}).get("falhas"):
+            r["falhas"] += 1
+            fs = l["registro"]["falhas"]
+            grave = "registro: " + "; ".join(f"{f['regra']}: {f['o_que']}" for f in fs[:4])
         elif erros:
             grave = "erro: " + erros[0]
         if grave:
             ruins.append({"cenario": c, "caso": l.get("caso"), "o_que": grave, "pilha": l.get("pilha", "")[:4000],
+                          "tempo": (l.get("registro") or {}).get("tempo", []),
                           "repetir": repetir_cmd(l, c)})
     lista = sorted(problemas.values(), key=lambda d: (-len(d["cenarios"]), -d["vezes"]))
     for d in lista:
@@ -256,7 +270,274 @@ def resumir(linhas, tempos, modo_nome, t_compilar, t_total):
     return {"modo": modo_nome, "quando": datetime.datetime.now().isoformat(timespec="seconds"),
             "compilar_s": round(t_compilar, 1), "total_s": round(t_total, 1),
             "processos": {n: round(s, 1) for n, s in tempos}, "cenarios": por_cen, "ruins": ruins,
-            "problemas": lista}
+            "problemas": lista, "registro": do_registro(linhas)}
+
+
+def do_registro(linhas):
+    """O que o juiz viu na rodada inteira: é disto que a referência é feita."""
+    acoes, erros, repete, casos, mapa = {}, {}, {}, 0, {}
+    for l in linhas:
+        g = l.get("registro") or {}
+        casos += "acoes" in g
+        for k, v in g.get("acoes", {}).items():
+            acoes.setdefault(k, []).extend(v)
+        for k, d in g.get("mapa", {}).items():
+            for el, n in d.items():
+                m = mapa.setdefault(k, {})
+                m[el] = m.get(el, 0) + n
+        for a in g.get("erros", []):
+            erros.setdefault(a, set()).add(g["condicao"])
+        for k, n in g.get("repete", {}).items():
+            repete[k] = max(repete.get(k, 0), n)
+    return {"casos": casos, "acoes": acoes, "erros": {k: sorted(v) for k, v in erros.items()}, "repete": repete, "mapa": mapa,
+            "juiz_s": round(sum(l.get("_juiz_s", 0) for l in linhas), 1)}
+
+
+# --- a referência -------------------------------------------------------------------------------
+
+# Os tempos são desta máquina (outra é outra história); os erros são do programa e vão no repositório
+TEMPOS = os.path.join(TESTES, "bancada", "referencia", "tempos-pc.json")
+# menos amostras que isto não dizem nada
+AMOSTRAS = 20
+FOLGA, FOLGA_MS = 1.5, 50
+
+
+def ler_tempos():
+    if not os.path.exists(TEMPOS):
+        return {}
+    with open(TEMPOS, encoding="utf8") as f:
+        return json.load(f)
+
+
+def quantil(v, q):
+    v = sorted(v)
+    return v[round((len(v) - 1) * q)] if v else 0
+
+
+def teto_ms(t):
+    return max(t["p95"] * FOLGA, t["p95"] + FOLGA_MS)
+
+
+def lentas(acoes, tempos):
+    """As ações cuja mediana passou do teto da referência, da pior para a melhor."""
+    v = [(quantil(ms, 0.5) - teto_ms(tempos[k]), k) for k, ms in acoes.items()
+         if len(ms) >= 3 and tempos.get(k, {}).get("n", 0) >= AMOSTRAS]
+    return [k for d, k in sorted(v, reverse=True) if d > 0]
+
+
+def cmd_referencia(a):
+    """`mostrar`: o que mudaria. `gravar`: grava. Sai das últimas rodadas `rapido` e `completo` sem pânico nem fluxo quebrado."""
+    rel = []
+    for p in sorted((os.path.join(RELATORIOS, x) for x in os.listdir(RELATORIOS)
+                     if re.match(rf"bancada-(rapido|completo{'|varrer' if a.com_varrer else ''})-.*\.json$", x)), reverse=True):
+        with open(p, encoding="utf8") as f:
+            r = json.load(f)["resumo"]
+        # as falhas do próprio registro são o que se está aceitando aqui; as outras, não
+        if r.get("registro", {}).get("casos") and all(x["o_que"].startswith(("registro: erro_novo", "registro: laco", "erro:"))
+                                                       for x in r["ruins"]):
+            rel.append((os.path.basename(p), r["registro"]))
+        if len(rel) >= a.ultimas:
+            break
+    if not rel:
+        print("nenhuma rodada boa com o registro julgado: rode `bancada.py rapido` antes")
+        return 1
+    print("de: " + ", ".join(n for n, _ in rel))
+    antes = juiz.referencia("pc") or {"erros": {}, "repete": {}}
+    # só soma: uma rodada rápida não apaga o que só o completo vê
+    erros = {k: set(v) for k, v in antes["erros"].items()}
+    repete, acoes = dict(antes["repete"]), {}
+    for _, g in rel:
+        for k, v in g["erros"].items():
+            erros.setdefault(k, set()).update(v)
+        for k, n in g["repete"].items():
+            repete[k] = max(repete.get(k, 0), n)
+        for k, v in g["acoes"].items():
+            acoes.setdefault(k, []).extend(v)
+    for k, v in sorted(erros.items()):
+        for c in sorted(v - set(antes["erros"].get(k, ()))):
+            print(f"  + erro [{c}] {k}")
+    for k, n in sorted(repete.items()):
+        if n > antes["repete"].get(k, 0):
+            print(f"  ~ repete {k}: {antes['repete'].get(k, 0)} -> {n}")
+    velhos = ler_tempos()
+    tempos = {**velhos, **{k: {"n": len(v), "mediana": quantil(v, 0.5), "p95": quantil(v, 0.95)} for k, v in acoes.items()}}
+    for k, t in sorted(tempos.items()):
+        if k in velhos and t["p95"] > teto_ms(velhos[k]):
+            print(f"  ~ tempo {k}: p95 {velhos[k]['p95']} -> {t['p95']} ms")
+    mapa = ler_mapa()
+    for _, g in rel:
+        for k, d in g.get("mapa", {}).items():
+            mapa["passos"].setdefault(k, {}).update(d)
+    print(f"  {len(erros)} formas de erro, {len(tempos)} ações com tempo, {len(mapa['passos'])} passos com elemento")
+    if a.resto[:1] != ["gravar"]:
+        print("nada gravado (use `referencia gravar`)")
+        return 0
+    os.makedirs(juiz.REFERENCIAS, exist_ok=True)
+    with open(os.path.join(juiz.REFERENCIAS, "pc.json"), "w", encoding="utf8", newline="\n") as f:
+        json.dump({"erros": {k: sorted(v) for k, v in sorted(erros.items())}, "repete": dict(sorted(repete.items()))},
+                  f, ensure_ascii=False, indent=1)
+        f.write("\n")
+    os.makedirs(os.path.dirname(TEMPOS), exist_ok=True)
+    with open(TEMPOS, "w", encoding="utf8", newline="\n") as f:
+        json.dump(dict(sorted(tempos.items())), f, ensure_ascii=False, indent=1)
+    # o texto de cada linha do código junto: noutra versão o número dela é outro
+    for k in mapa["passos"]:
+        if k.startswith("clique "):
+            t = linha_do_codigo(k[7:])
+            if t:
+                mapa["codigo"][k] = t
+    with open(MAPA, "w", encoding="utf8", newline="\n") as f:
+        json.dump(mapa, f, ensure_ascii=False, indent=1)
+    print("gravado")
+    return 0
+
+
+ESTILO_TEMPO = (".tempo{font:11px ui-monospace,Consolas,monospace;white-space:pre-wrap;max-height:420px;overflow:auto;"
+                "background:#181818;padding:6px}.passo{color:#8cf}.feito{color:#9d9}.aviso{color:#fc6}.erro,.queda{color:#f77}"
+                ".app{color:#999}.alvo{background:#5a2020;font-weight:600}")
+
+
+MAPA = os.path.join(TESTES, "bancada", "referencia", "mapa-pc.json")
+
+
+def ler_mapa():
+    if not os.path.exists(MAPA):
+        return {"passos": {}, "codigo": {}}
+    with open(MAPA, encoding="utf8") as f:
+        return json.load(f)
+
+
+_FONTES = {}
+
+
+def linha_do_codigo(onde, commit=None):
+    """O texto de `arquivo.rs:41`, hoje ou num commit. Dois arquivos de mesmo nome: não se adivinha."""
+    arq, _, n = onde.rpartition(":")
+    if not n.isdigit():
+        return None
+    if (arq, commit) not in _FONTES:
+        nomes = subprocess.run(["git", "ls-tree", "-r", "--name-only", commit or "HEAD", "crates/ui-desktop/src"], cwd=RAIZ,
+                               capture_output=True, text=True, encoding="utf8").stdout.split("\n")
+        v = [x for x in nomes if x.endswith("/" + arq)]
+        t = None
+        if len(v) == 1 and commit:
+            t = subprocess.run(["git", "show", f"{commit}:{v[0]}"], cwd=RAIZ, capture_output=True, text=True,
+                               encoding="utf8").stdout.splitlines()
+        elif len(v) == 1:
+            with open(os.path.join(RAIZ, v[0]), encoding="utf8") as f:
+                t = f.read().splitlines()
+        _FONTES[(arq, commit)] = t
+    t = _FONTES[(arq, commit)]
+    n = int(n)
+    # a linha e as vizinhas: um `.on_click(cx.ouvir(` sozinho é igual em todo lugar
+    return " ".join(x.strip() for x in t[max(0, n - 4):n + 3]) if t and n <= len(t) else None
+
+
+def traduzir(linhas, mapa):
+    """Os passos de um registro como ações da bancada. O que não se sabe fazer sai com `manual`, nunca some."""
+    versao = next((l.campos["versao"] for l in linhas if "versao" in l.campos), None)
+    commit = None
+    if versao:
+        commit = subprocess.run(["git", "log", "-1", "--format=%H", "--grep", f"^{re.escape(versao)}: vers"], cwd=RAIZ,
+                                capture_output=True, text=True).stdout.strip() or None
+    por_codigo = {t: k for k, t in mapa["codigo"].items()}
+    v, ponto, antes = [], None, None
+    for l in linhas:
+        if l.nome == "mouse":
+            ponto = l
+        elif l.nome == "tecla":
+            v.append(({"acao": "teclas", "teclas": l.campos["qual"].replace("+", "-")}, "tecla", l))
+        elif l.nome == "teclado.escreve" and l.tipo == "FEITO":
+            n = int(l.campos.get("vezes", 1))
+            v.append(({"acao": "digitar", "texto": ("lorem ipsum dolor " * (n // 18 + 1))[:n]}, "texto", l))
+        elif l.tipo == "PASSO" and l.campos.get("de", "").startswith("clique") and l.nome != "tela.mudou":
+            # vários ouvintes do mesmo clique deixam vários passos: o clique é um só. A linha do mouse não separa um clique
+            # do outro: o registro cala as repetidas
+            if antes and l.ms() - antes.ms() < 8 and l.campos["de"] == antes.campos["de"]:
+                continue
+            antes = l
+            if ponto and l.ms() - ponto.ms() > 1000:
+                ponto = None
+            ks = juiz.chaves_do_passo(l)
+            k = next((x for x in ks if x in mapa["passos"]), ks[-1])
+            if k.startswith("clique ") and commit:
+                t = linha_do_codigo(k[7:], commit)
+                k = por_codigo.get(t, k if t is None or t == mapa["codigo"].get(k) else "clique ?")
+            els = mapa["passos"].get(k)
+            como = l.campos["de"]
+            if els and como in ("clique", "clique_duplo"):
+                el = max(els, key=els.get)
+                v.append(({"acao": "clicar", "alvo": "~" + el, "duplo": como == "clique_duplo"}, "elemento", l))
+            elif ponto:
+                v.append(({"acao": "ponto", "x": int(ponto.campos["x"]), "y": int(ponto.campos["y"]),
+                           "direito": como == "clique_direito", "duplo": como == "clique_duplo"}, "lugar", l))
+            else:
+                v.append((None, "manual", l))
+    return v
+
+
+def cmd_roteiro(a):
+    """Um relato (ou um registro) vira um roteiro e roda sem janela, com a biblioteca falsa no lugar da pessoa."""
+    if not a.resto:
+        print("falta o arquivo do relato")
+        return 2
+    with open(a.resto[0], encoding="utf8", errors="replace") as f:
+        linhas = juiz.ler(f.read())
+    # a última sessão é a do problema
+    s = a.sessao or (linhas[-1].sessao if linhas else "")
+    linhas = [l for l in linhas if l.sessao == s]
+    if not linhas:
+        print("nenhuma linha de registro nesse arquivo (os relatos de antes da 2.6.1 têm outro formato)")
+        return 2
+    passos = traduzir(linhas, ler_mapa())
+    tam = [l for l in linhas if l.nome == "janela.tamanho" and "largura" in l.campos]
+    c, e = cen("roteiro", faixas=a.faixas)
+    if tam:
+        c["largura"], c["altura"] = int(tam[-1].campos["largura"]), int(tam[-1].campos["altura"])
+        c["escala"] = int(tam[-1].campos.get("escala", 100)) / 100
+    nomes = {"elemento": "pelo elemento", "lugar": "pelo lugar do clique", "tecla": "teclas", "texto": "textos inventados",
+             "manual": "à mão"}
+    conta = {n: sum(x[1] == k for x in passos) for k, n in nomes.items()}
+    print(f"sessão {s}: {len(passos)} passos (" + ", ".join(f"{n} {k}" for k, n in conta.items() if n) + ")")
+    for _, como, l in passos:
+        if como == "manual":
+            print(f"  à mão: {l.texto[:140]}")
+    e["roteiro"] = [x[0] for x in passos if x[0]]
+    # a pasta dos relatos é da pessoa: fica em testes, nunca no repositório
+    pasta = os.path.join(TESTES, "relatos")
+    os.makedirs(pasta, exist_ok=True)
+    arq = os.path.join(pasta, f"roteiro-{s}.json")
+    with open(arq, "w", encoding="utf8") as f:
+        json.dump({"cenario": c, "roteiro": e["roteiro"]}, f, ensure_ascii=False, indent=1)
+    print(f"roteiro: {arq}")
+    if a.so_traduzir or not e["roteiro"]:
+        return 0
+    return rodar([(c, e)], "roteiro", {"explorar": 0, "quadros": 6}, a, "roteiro")
+
+
+def html_do_tempo(v):
+    """A linha do tempo de um caso ruim, com o que falhou em destaque."""
+    if not v:
+        return ""
+    e = html.escape
+    ls = "".join(f'<div class="{"alvo " if forte else ""}{e(tipo.lower())}">{ms / 1000:8.3f}  {e(tipo):5}  {e(texto)}</div>'
+                 for ms, tipo, texto, forte in v)
+    return f"<details open><summary>registro ({len(v)} linhas)</summary><div class=tempo>{ls}</div></details>"
+
+
+def html_das_acoes(r):
+    tempos = ler_tempos()
+    e = html.escape
+    v = sorted(r["registro"]["acoes"].items(), key=lambda x: -quantil(x[1], 0.95))[:60]
+    ls = []
+    for k, ms in v:
+        t = tempos.get(k)
+        mau = ' class="mau"' if k in r.get("lentas", {}) else ""
+        ref = f"{t['mediana']} / {t['p95']} ({t['n']})" if t else "sem referência"
+        ls.append(f"<tr{mau}><td>{e(k)}</td><td>{len(ms)}</td><td>{quantil(ms, 0.5)}</td><td>{quantil(ms, 0.95)}</td>"
+                  f"<td>{max(ms)}</td><td>{ref}</td></tr>")
+    return ("<h2>Ações (as 60 mais lentas)</h2><table><tr><th>ação</th><th>vezes</th><th>mediana ms</th><th>p95 ms</th>"
+            f"<th>máx ms</th><th>referência: mediana / p95 (vezes)</th></tr>{''.join(ls)}</table>")
 
 
 def gravar_html(r, caminho):
@@ -269,7 +550,7 @@ def gravar_html(r, caminho):
                       f"<td>{d['abrir_ms'] or ''}</td><td>{d['p95_ms']:.1f}</td><td>{d['max_ms']:.1f}</td>"
                       f"<td>{d['mem_mb']:.0f}</td></tr>")
     ruins = "".join(f"<tr><td>{e(x['cenario'])}</td><td>{e(str(x['caso']))}</td><td>{e(x['o_que'])}"
-                    f"<details><summary>pilha</summary><pre>{e(x['pilha'])}</pre></details></td>"
+                    f"<details><summary>pilha</summary><pre>{e(x['pilha'])}</pre></details>{html_do_tempo(x.get('tempo'))}</td>"
                     f"<td><code>{e(x['repetir'])}</code></td></tr>" for x in r["ruins"][:300])
     probs = "".join(f"<tr><td>{e(p['tipo'])}</td><td><code>{e(p['onde'])}</code></td><td>{e(p['texto'][:120])}</td>"
                     f"<td>{p['vezes']}</td><td>{len(p['cenarios'])}: {e(', '.join(p['cenarios'][:6]))}</td>"
@@ -277,7 +558,8 @@ def gravar_html(r, caminho):
     doc = f"""<!doctype html><meta charset="utf-8"><title>Bancada {e(r['modo'])} {e(r['quando'])}</title>
 <style>body{{font:14px system-ui;margin:24px;background:#111;color:#ddd}}table{{border-collapse:collapse;margin:12px 0}}
 td,th{{border:1px solid #333;padding:4px 8px;text-align:left;vertical-align:top}}th{{background:#222}}
-.mau td{{background:#401818}}code{{font-size:12px;color:#9cf}}h2{{margin-top:28px}}pre{{white-space:pre-wrap;font-size:11px}}</style>
+.mau td{{background:#401818}}code{{font-size:12px;color:#9cf}}h2{{margin-top:28px}}pre{{white-space:pre-wrap;font-size:11px}}
+{ESTILO_TEMPO}</style>
 <h1>Bancada: modo {e(r['modo'])}</h1>
 <p>{e(r['quando'])} · compilar {r['compilar_s']} s · total {r['total_s']} s · {len(r['cenarios'])} cenários ·
 {sum(d['casos'] for d in r['cenarios'].values())} casos · {len(r['ruins'])} casos ruins · {len(r['problemas'])} problemas distintos</p>
@@ -285,9 +567,34 @@ td,th{{border:1px solid #333;padding:4px 8px;text-align:left;vertical-align:top}
 <th>problemas</th><th>encurtados (máx)</th><th>abrir ms</th><th>quadro p95 ms</th><th>quadro máx ms</th><th>memória MB</th></tr>{''.join(linhas)}</table>
 <h2>Casos ruins (pânico, travamento, erro)</h2><table><tr><th>cenário</th><th>caso</th><th>o quê</th><th>repetir</th></tr>{ruins}</table>
 <h2>Problemas de tela (texto cortado, fora da janela)</h2><table><tr><th>tipo</th><th>onde</th><th>texto</th><th>vezes</th>
-<th>cenários</th><th>repetir</th></tr>{probs}</table>"""
+<th>cenários</th><th>repetir</th></tr>{probs}</table>{html_das_acoes(r)}"""
     with open(caminho, "w", encoding="utf8") as f:
         f.write(doc)
+
+
+def conferir_lentas(exe, pasta, trabalhos, res, linhas, a):
+    """Uma ação bem mais lenta que a referência roda de novo sozinha, sem os outros processos disputando a máquina: só
+    reprova a que continuar lenta. No máximo duas por rodada; na CI o tempo não reprova."""
+    if os.environ.get("CI") or a.sem_tempos:
+        return {}
+    tempos = ler_tempos()
+    v = {}
+    for k in lentas(do_registro(linhas)["acoes"], tempos)[:2]:
+        # o processo em que ela mais demorou
+        pior = max(range(len(res)), key=lambda i: max((max(l["registro"]["acoes"][k]) for l in res[i][2]
+                                                        if k in (l.get("registro") or {}).get("acoes", {})), default=-1))
+        ms = []
+        for n in range(5):
+            t = {**trabalhos[pior], "nome": f"{trabalhos[pior]['nome']}-de-novo{n}", "manter": False}
+            for l in um_processo(exe, pasta, t)[2]:
+                ms += (l.get("registro") or {}).get("acoes", {}).get(k, [])
+        teto = teto_ms(tempos[k])
+        v[k] = {"sozinha": quantil(ms, 0.5), "teto": teto, "vezes": len(ms), "reprovou": quantil(ms, 0.5) > teto}
+        if v[k]["reprovou"]:
+            alvo = next(l for l in res[pior][2] if k in (l.get("registro") or {}).get("acoes", {}))
+            alvo["registro"]["falhas"].append({"regra": "lenta", "n": 0, "o_que":
+                f"{k} levou {v[k]['sozinha']} ms sozinha; pela referência, até {teto:.0f}"})
+    return v
 
 
 def rodar(cenarios, modo, opcoes, a, nome_modo):
@@ -309,9 +616,14 @@ def rodar(cenarios, modo, opcoes, a, nome_modo):
         shutil.rmtree(os.path.join(pasta, "perfis", f"bib-{c['faixas']}-{c['semente']}"), ignore_errors=True)
     with ThreadPoolExecutor(a.juntos) as ex:
         list(ex.map(gerar, bibs.values()))
+    # sem referência gravada (a primeira vez) os erros e laços só são contados
+    ref = juiz.referencia("pc")
     casos = [k for k in listar_casos(exe, pasta) if any(f in k for f in a.filtro.split("|"))]
     trabalhos = []
     for c, extra in cenarios:
+        if modo == "roteiro":
+            trabalhos.append({"cenario": c, "modo": modo, "casos": [], "nome": c["nome"], "opcoes": {**opcoes, **extra}})
+            continue
         if "passos" in extra:
             trabalhos.append({"cenario": c, "modo": "aleatorio", "casos": [], "nome": c["nome"], "opcoes": {**opcoes, **extra}})
             continue
@@ -323,13 +635,16 @@ def rodar(cenarios, modo, opcoes, a, nome_modo):
                                    + 40_000 * any("dialogos" in k for k in t["casos"])))
     for t in trabalhos:
         t["manter"] = a.manter
+        t["ref"] = ref
     with ThreadPoolExecutor(a.juntos) as ex:
         res = list(ex.map(lambda t: um_processo(exe, pasta, t), trabalhos))
     linhas = [l for _, _, ls in res for l in ls]
     if nome_modo in ("rapido", "completo"):
         for k in fluxos_sem_prova(linhas, casos):
             linhas.append({"cenario": "todos", "caso": "bancada", "falhou": f"{k} não conferiu em cenário nenhum"})
+    devagar = conferir_lentas(exe, pasta, trabalhos, res, linhas, a) if modo == "varrer" else {}
     r = resumir(linhas, [(n, s) for n, s, _ in res], nome_modo, t_c, time.time() - t0)
+    r["lentas"] = devagar
     os.makedirs(RELATORIOS, exist_ok=True)
     base = os.path.join(RELATORIOS, f"bancada-{nome_modo}-{carimbo}")
     with open(base + ".json", "w", encoding="utf8") as f:
@@ -352,6 +667,11 @@ def rodar(cenarios, modo, opcoes, a, nome_modo):
     print("  tempo somado: " + ", ".join(f"{c} {s:.0f} s" for c, s in por_cen.items()) + "; mais lentos: "
           + ", ".join(f"{' '.join(t['casos'][:1]) or n} {s:.0f} s" for t, (n, s, _) in
                       sorted(zip(trabalhos, res), key=lambda x: -x[1][1])[:4]))
+    g = r["registro"]
+    print(f"  registro: {g['casos']} casos julgados, {sum(len(v) for v in g['acoes'].values())} ações, {len(g['erros'])} formas "
+          f"de erro{'' if ref else ' (sem referência gravada: não reprovam)'}; juiz {g['juiz_s']} s somados")
+    for k, x in r["lentas"].items():
+        print(f"  {'LENTA' if x['reprovou'] else 'lenta só com a máquina cheia'}: {k}, {x['sozinha']} ms sozinha, teto {x['teto']:.0f} ms")
     pulos = sorted({(l["caso"], l["pulou"]) for l in linhas if l.get("pulou")})
     if pulos and nome_modo == "varrer":
         print("  não se aplicam ao cenário: " + "; ".join(f"{k} ({m})" for k, m in pulos))
@@ -532,6 +852,7 @@ def galeria_um(exe, c, pasta, filtro, fora):
     proc = abrir_app(exe, perfil, longo=c["idioma"] == "longo")
     itens = []
     real = None
+    reg = []
     try:
         # pixels lógicos (o canal multiplica pela escala do Windows); a escala do cenário é a da configuração.
         # Fora da área visível (a janela continua desenhando): não atrapalha quem usa o PC
@@ -562,13 +883,18 @@ def galeria_um(exe, c, pasta, filtro, fora):
                 else:
                     item["erro"] = cap.get("erro")
             itens.append(item)
+        # o app de verdade, no tempo de verdade: o registro da sessão inteira
+        reg = juiz.ler(falar(perfil, {"cmd": "registro"}).get("registro", ""))
         falar(perfil, {"cmd": "sair"})
         proc.wait(20)
     finally:
         if proc.poll() is None:
             proc.kill()
         shutil.rmtree(perfil, ignore_errors=True)
-    return {"cenario": c, "itens": itens, "s": round(time.time() - t0, 1), "tamanho_real": real}
+    # os erros daqui (biblioteca sem arquivos, janela de verdade) não são os da varredura: contam, não reprovam
+    v = juiz.julgar(reg) if reg else {"falhas": [juiz.falha("sem_registro", "o app não devolveu o registro")]}
+    v["tempo"] = juiz.linha_do_tempo(reg, v["falhas"]) if v["falhas"] else []
+    return {"cenario": c, "itens": itens, "s": round(time.time() - t0, 1), "tamanho_real": real, "registro": v}
 
 
 def cmd_galeria(a):
@@ -607,23 +933,29 @@ def cmd_galeria(a):
     cab = "".join(f"<th>{e(r['cenario']['nome'])}<br><small>{r['cenario']['largura']}×{r['cenario']['altura']} "
                   f"{r['cenario'].get('escala', 1)}× {e(r['cenario']['tema'])} {e(r['cenario']['idioma'])} "
                   f"{r['cenario']['faixas']} faixas · {r['s']} s</small></th>" for r in res)
+    regs = "".join(f"<h2>Registro: {e(r['cenario']['nome'])}</h2><ul>"
+                   + "".join(f"<li>{e(f['regra'])}: {e(f['o_que'])}</li>" for f in r["registro"]["falhas"])
+                   + f"</ul>{html_do_tempo(r['registro']['tempo'])}" for r in res if r["registro"]["falhas"])
     with open(os.path.join(pasta, "index.html"), "w", encoding="utf8") as f:
         f.write(f"""<!DOCTYPE html><meta charset="utf-8"><title>Galeria da bancada {carimbo}</title>
 <style>body{{font:13px system-ui;margin:12px;background:#111;color:#ddd}}table{{border-collapse:collapse}}
-td,th{{border:1px solid #333;padding:4px;vertical-align:top}}th{{text-align:left}}img{{width:300px;display:block}}
+td,th{{border:1px solid #333;padding:4px;vertical-align:top}}th{{text-align:left}}img{{width:300px;display:block}}{ESTILO_TEMPO}
 ul{{margin:2px 0;padding-left:16px;color:#f99;max-width:300px}}.erro{{color:#f66}}thead th{{position:sticky;top:0;background:#222}}</style>
-<h1>Galeria da bancada · {carimbo}</h1><table><thead><tr><th>caso</th>{cab}</tr></thead><tbody>{''.join(linhas)}</tbody></table>""")
+<h1>Galeria da bancada · {carimbo}</h1><table><thead><tr><th>caso</th>{cab}</tr></thead><tbody>{''.join(linhas)}</tbody></table>{regs}""")
     n = sum(len(r["itens"]) for r in res)
     imgs = sum(1 for r in res for it in r["itens"] if it["img"])
     tam = sum(os.path.getsize(os.path.join(d, x)) for d, _, xs in os.walk(pasta) for x in xs) / 2**20
     print(f"galeria: {len(res)} configurações, {n} casos, {imgs} capturas em {time.time() - t0:.1f} s ({tam:.0f} MB)")
     print(f"abra: {os.path.join(pasta, 'index.html')}")
-    return 0
+    maus = [(r["cenario"]["nome"], f) for r in res for f in r["registro"]["falhas"]]
+    for nome, f in maus[:12]:
+        print(f"  RUIM {nome} | registro: {f['regra']}: {f['o_que'][:180]}")
+    return 1 if maus else 0
 
 
 def main():
     # o vigia de portas (docs/TESTES.md, "Só loopback"): a bancada não pode escutar fora do loopback
-    if any(x in ("rapido", "completo", "varrer", "aleatorio", "galeria") for x in sys.argv[1:]):
+    if any(x in ("rapido", "completo", "varrer", "aleatorio", "galeria", "roteiro") for x in sys.argv[1:]):
         with Vigia() as vigia:
             r = principal()
         portas = vigia.relatorio()
@@ -635,7 +967,7 @@ def main():
 
 def principal():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("modo", choices=["rapido", "completo", "varrer", "aleatorio", "cenarios", "canal", "app", "galeria", "limpar"])
+    ap.add_argument("modo", choices=["rapido", "completo", "varrer", "aleatorio", "cenarios", "canal", "app", "galeria", "referencia", "roteiro", "limpar"])
     ap.add_argument("resto", nargs="*")
     ap.add_argument("--cenario", action="append")
     ap.add_argument("--filtro", default="")
@@ -651,6 +983,11 @@ def principal():
     ap.add_argument("--manter", action="store_true", help="não apaga a pasta da execução (árvores, perfis)")
     ap.add_argument("--arvores", action="store_true", help="grava a árvore de cada caso")
     ap.add_argument("--tudo", action="store_true")
+    ap.add_argument("--ultimas", type=int, default=5, help="referencia: de quantas rodadas")
+    ap.add_argument("--com-varrer", action="store_true", help="referencia: conta também as rodadas `varrer`")
+    ap.add_argument("--sessao", help="roteiro: qual abertura do app (padrão: a última)")
+    ap.add_argument("--so-traduzir", action="store_true", help="roteiro: escreve e não roda")
+    ap.add_argument("--sem-tempos", action="store_true", help="não compara o tempo das ações com a referência")
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--visivel", action="store_true", help="galeria: janelas na tela (padrão: fora da área visível)")
     a = ap.parse_args()
@@ -659,12 +996,16 @@ def principal():
         shutil.rmtree(TMP, ignore_errors=True)
         print(f"apagado: {TMP}")
         return
+    if a.modo == "referencia":
+        return cmd_referencia(a)
     if a.modo not in ("cenarios", "canal"):
         os.makedirs(TESTES, exist_ok=True)
         livre = shutil.disk_usage(TESTES).free / 2**30
         if livre < MINIMO_LIVRE_GB:
             sys.exit(f"só {livre:.1f} GB livres (mínimo {MINIMO_LIVRE_GB}): `bancada.py limpar` e "
                      f"tools/dev/limpar-testes.ps1 liberam espaço")
+    if a.modo == "roteiro":
+        return cmd_roteiro(a)
     base = {"explorar": 0, "quadros": 6}
     if a.arvores:
         a.manter = True

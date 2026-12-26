@@ -30,6 +30,7 @@ Passo "só loopback nos testes" { python -X utf8 tools/dev/so-loopback.py }
 # um pânico com uma trava na mão não derruba o resto (crates/core-model/src/trava.rs)
 Passo "tudo no registro" { python -X utf8 tools/dev/registro.py }
 Passo "mensagens do registro em dia" { python -X utf8 tools/dev/moldes.py --conferir }
+Passo "regras do juiz da bancada" { python -X utf8 tools/dev/juiz_teste.py }
 Passo "travas pelo ajudante" { python -X utf8 tools/dev/travas.py }
 Passo "cargo clippy (com a bancada)" { cargo clippy --workspace --exclude gpui-nowplaying --features ui-desktop/bancada -- -D warnings }
 if ($Tudo) {

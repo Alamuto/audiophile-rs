@@ -113,6 +113,9 @@ comentário `registro-direto: MOTIVO` ao lado.
   caminhos; nada no arquivo, na prévia nem no corpo enviado, com a segunda barreira às cegas.
 - `crates/feedback/src/molde.rs`: a causa fica em mensagens reais de cada biblioteca, todo molde do código é reconhecido, e
   um nome no trecho variável vira código, mesmo quando é um pedaço de molde.
+- `python -X utf8 tools/dev/juiz_teste.py`: as regras que julgam o registro em todo caso da bancada (`tools/dev/juiz.py`,
+  explicadas em [BANCADA.md](BANCADA.md)), cada uma com o defeito dela e o caso bom ao lado. `juiz.py ler ARQUIVO` aplica as
+  mesmas regras a um relato.
 - `python -X utf8 tools/dev/registro-prova.py`: a bancada clica no app do PC inteiro; cada ação com origem e resultado, e
   nenhum nome da biblioteca no registro.
 - `python -X utf8 tools/android/registro-prova.py`: o mesmo no emulador `r11_teste`.
