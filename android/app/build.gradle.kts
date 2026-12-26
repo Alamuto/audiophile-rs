@@ -20,8 +20,8 @@ android {
         applicationId = "app.audiophile"
         minSdk = 26
         targetSdk = 37
-        versionCode = 20600
-        versionName = "2.6.0"
+        versionCode = 20601
+        versionName = "2.6.1"
     }
 
     compileOptions {

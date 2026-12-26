@@ -12,7 +12,7 @@ O que saiu em cada versão, do mais novo para o mais velho, com somas e provas. 
 
 ## 2.6.0 publicada (25/12)
 
-Letra palavra por palavra e o fim das três reformas. Notas em `docs/NOTAS-2.6.0.md`. O banco passou para a versão 19: a
+Letra palavra por palavra e o fim das três reformas. Notas em `docs/arquivo/notas/NOTAS-2.6.0.md`. O banco passou para a versão 19: a
 2.5.1 não abre o banco migrado (o app guarda a cópia do anterior em `copias`).
 
 - **Letras:** palavra por palavra quando o LRCLIB tem os tempos (única fonte, por escolha do usuário).

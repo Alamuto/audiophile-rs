@@ -10,7 +10,7 @@
 
 | Assunto | Documento |
 |---|---|
-| Notas da versão publicada | [NOTAS-2.6.0.md](NOTAS-2.6.0.md) |
+| Notas da versão publicada | [NOTAS-2.6.1.md](NOTAS-2.6.1.md) |
 | Interface: cores, letras, movimento | [design-system.md](design-system.md) |
 | Interface: onde está cada tela e como criar uma | [INTERFACE.md](INTERFACE.md) |
 | Testes da interface | [BANCADA.md](BANCADA.md) |
