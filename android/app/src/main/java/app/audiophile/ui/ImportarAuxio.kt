@@ -19,7 +19,7 @@ import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -206,7 +206,8 @@ private fun androidx.compose.foundation.lazy.LazyListScope.relatorio(itens: List
         item(key = "a-$area-${lista.size}") {
             Texto(trf("{area} ({n})", "area" to areaRotulo(area), "n" to lista.size), Tokens.tipoHeadline, modifier = Modifier.padding(start = Tokens.x4, top = Tokens.x4, bottom = Tokens.x1))
         }
-        items(lista.sortedBy { it.estado != "importado" && it.estado != "juntado" }, key = { "i-$area-${it.nome}-${it.estado}" }) { i ->
+        // duas playlists do Auxio podem ter o mesmo nome
+        itemsIndexed(lista.sortedBy { it.estado != "importado" && it.estado != "juntado" }, key = { n, _ -> "i-$area-$n" }) { _, i ->
             Row(Modifier.fillMaxWidth().padding(horizontal = Tokens.x4, vertical = Tokens.x1), verticalAlignment = Alignment.Top) {
                 val (icone, cor) =
                     when (i.estado) {

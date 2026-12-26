@@ -973,8 +973,9 @@ impl Ilegiveis {
     }
 }
 
-/// Só registra de onde veio a tentativa cujo primeiro pacote não abre (o "authentication failed" do iroh,
-/// que não diz a origem); o resultado dela não muda.
+/// O primeiro pacote que não abre nunca vira conexão: é resto de uma que já acabou, ou de quem nem fala com este
+/// PC. Sai aqui, calado e contado por origem. Aceito, o iroh o recusava do mesmo jeito, com um aviso por pacote e
+/// sem limite, que enchia o registro e os "passos até aqui" dos relatos (relato 18).
 fn filtro_de_entrada() -> iroh::protocol::IncomingFilter {
     let ilegiveis = Ilegiveis::default();
     Arc::new(move |i: &iroh::endpoint::Incoming| {
@@ -987,6 +988,7 @@ fn filtro_de_entrada() -> iroh::protocol::IncomingFilter {
             if let Some(n) = ilegiveis.contar(&origem) {
                 tracing::warn!("aparelhos: tentativa de conexão ilegível de {origem} ({n} desta origem)");
             }
+            return iroh::protocol::IncomingFilterOutcome::Ignore;
         }
         iroh::protocol::IncomingFilterOutcome::Accept
     })
@@ -1242,6 +1244,60 @@ mod testes {
 
     fn a(s: &str) -> SocketAddr {
         s.parse().unwrap()
+    }
+
+    /// Relato 18: o primeiro pacote que não abre sai calado; a conexão de verdade entra.
+    #[tokio::test]
+    async fn o_pacote_que_nao_abre_sai_calado_e_a_conexao_entra() {
+        use crate::ponto::{Rede, abrir};
+        use iroh::protocol::IncomingFilterOutcome as Sai;
+        let ponto = |n: u8| {
+            abrir(
+                iroh::SecretKey::from_bytes(&[n; 32]),
+                Rede::Loopback,
+                vec![b"t".to_vec()],
+            )
+        };
+        let (pc, cel) = (ponto(1).await.unwrap(), ponto(2).await.unwrap());
+        let onde = pc.bound_sockets().into_iter().find(SocketAddr::is_ipv4).unwrap();
+        let filtro = super::filtro_de_entrada();
+
+        // um Initial do QUIC v1 bem formado por fora, com o miolo que chave nenhuma abre
+        let mut lixo = vec![
+            0xc3, 0, 0, 0, 1, 8, 1, 2, 3, 4, 5, 6, 7, 8, 8, 8, 7, 6, 5, 4, 3, 2, 1, 0,
+        ];
+        let resto = 1200 - lixo.len() - 2;
+        lixo.extend((0x4000 | resto as u16).to_be_bytes());
+        lixo.resize(1200, 0x5a);
+        let s = tokio::net::UdpSocket::bind("127.0.0.1:0").await.unwrap();
+        // os bits reservados do cabeçalho saem ao acaso da chave, e com eles ligados o pacote cai antes: vão várias
+        for n in 0..64 {
+            lixo[6] = n;
+            s.send_to(&lixo, onde).await.unwrap();
+        }
+        let espera = std::time::Duration::from_secs(10);
+        let i = tokio::time::timeout(espera, pc.accept()).await.unwrap().unwrap();
+        assert!(matches!(filtro(&i), Sai::Ignore));
+        i.ignore();
+
+        let alvo = iroh::EndpointAddr::new(pc.id()).with_ip_addr(onde);
+        let liga = tokio::spawn({
+            let cel = cel.clone();
+            async move { cel.connect(alvo, b"t").await.is_ok() }
+        });
+        // o que sobrou do lixo passa na frente
+        let (i, saida) = loop {
+            let i = tokio::time::timeout(espera, pc.accept()).await.unwrap().unwrap();
+            match filtro(&i) {
+                Sai::Ignore => i.ignore(),
+                outra => break (i, outra),
+            }
+        };
+        assert!(matches!(saida, Sai::Accept));
+        let c = tokio::time::timeout(espera, i).await.unwrap();
+        assert!(c.is_ok() && liga.await.unwrap());
+        cel.close().await;
+        pc.close().await;
     }
 
     /// Com uma linha só no tokio, quem espera o banco não segura as outras tarefas.

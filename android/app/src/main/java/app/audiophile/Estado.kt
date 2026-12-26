@@ -267,8 +267,13 @@ class Estado(private val ctx: Context) {
         if (c != null) f(c) else aoCarregarFila += f
     }
 
+    // duas leituras juntas podem acabar fora de ordem: a que começou antes não cobre a mais nova
+    private var leituras = 0
+    private var leituraNaTela = 0
+
     fun recarregar() {
         val b = bib ?: return
+        val leitura = ++leituras
         escopo.launch {
             val t0 = System.nanoTime()
             val c =
@@ -284,7 +289,8 @@ class Estado(private val ctx: Context) {
                         }
                     }.onFailure { Registro.e("coleção", it) }.getOrNull()
                 }
-            if (c != null) {
+            if (c != null && leitura > leituraNaTela) {
+                leituraNaTela = leitura
                 colecao = c
                 if (!restaurada) {
                     restaurada = true

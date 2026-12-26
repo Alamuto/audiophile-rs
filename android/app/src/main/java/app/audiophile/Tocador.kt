@@ -8,6 +8,7 @@ import android.net.Uri
 import android.os.Build
 import android.os.Handler
 import android.os.Looper
+import android.os.SystemClock
 import androidx.annotation.OptIn
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -16,15 +17,18 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.media3.common.AudioAttributes
 import androidx.media3.common.C
+import androidx.media3.common.Format
 import androidx.media3.common.ForwardingPlayer
 import androidx.media3.common.MediaItem
 import androidx.media3.common.MediaMetadata
 import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
 import androidx.media3.common.util.UnstableApi
+import androidx.media3.exoplayer.DecoderReuseEvaluation
 import androidx.media3.exoplayer.DefaultLoadControl
 import androidx.media3.exoplayer.DefaultRenderersFactory
 import androidx.media3.exoplayer.ExoPlayer
+import androidx.media3.exoplayer.analytics.AnalyticsListener
 import androidx.media3.exoplayer.audio.AudioSink
 import androidx.media3.exoplayer.audio.DefaultAudioSink
 import androidx.media3.exoplayer.source.DefaultMediaSourceFactory
@@ -33,7 +37,10 @@ import app.audiophile.tocar.BitPerfeito
 import app.audiophile.tocar.ComDuracao
 import app.audiophile.tocar.FonteDoPc
 import app.audiophile.tocar.ProcessadorGanho
+import app.audiophile.tocar.SaidaMedida
 import app.audiophile.tocar.SemColarFontes
+import app.audiophile.tocar.nomeDaSaida
+import app.audiophile.tocar.nomeDoFormato
 import app.audiophile.tocar.trocouDeFonte
 import app.audiophile.tocar.uriDoPc
 import java.io.File
@@ -66,7 +73,7 @@ class Tocador(private val ctx: Context, private val e: Estado) {
     val bitPerfeito = BitPerfeito(ctx)
 
     val player: ExoPlayer =
-        ExoPlayer.Builder(ctx, Renderizadores(ctx, ganho).setEnableAudioFloatOutput(prefs.bitPerfeito && Build.VERSION.SDK_INT >= 34))
+        ExoPlayer.Builder(ctx, Renderizadores(ctx, ganho, ::anotarMedida).setEnableAudioFloatOutput(prefs.bitPerfeito && Build.VERSION.SDK_INT >= 34))
             .setAudioAttributes(AudioAttributes.Builder().setUsage(C.USAGE_MEDIA).setContentType(C.AUDIO_CONTENT_TYPE_MUSIC).build(), true)
             .setHandleAudioBecomingNoisy(true)
             // a música pode vir da rede com a tela apagada
@@ -287,7 +294,75 @@ class Tocador(private val ctx: Context, private val e: Estado) {
                 }
             }
         )
+        player.addAnalyticsListener(
+            object : AnalyticsListener {
+                override fun onAudioInputFormatChanged(t: AnalyticsListener.EventTime, f: Format, r: DecoderReuseEvaluation?) {
+                    entrada = "${f.sampleMimeType} ${f.sampleRate} Hz/${f.channelCount} canais"
+                }
+
+                override fun onAudioDecoderInitialized(t: AnalyticsListener.EventTime, nome: String, quando: Long, ms: Long) {
+                    decodificador = nome
+                }
+
+                override fun onAudioTrackInitialized(t: AnalyticsListener.EventTime, c: AudioSink.AudioTrackConfig) {
+                    pista = nomeDoFormato(c.encoding, c.sampleRate, Integer.bitCount(c.channelConfig)) + if (c.offload) ", offload" else ""
+                }
+
+                override fun onAudioSinkError(t: AnalyticsListener.EventTime, x: Exception) = Registro.w("saída de som", x)
+            }
+        )
         ouvirFones()
+    }
+
+    // ── o som, para o registro: relato de "estourado e acelerado" que o registro de antes não deixava explicar ──
+
+    private var entrada = "?"
+    private var decodificador = "?"
+    private var pista = "?"
+
+    /** Vem da linha do áudio; as partes do player chegam pela principal, na ordem. */
+    private fun anotarMedida(faixa: String?, formato: String, medida: String) {
+        Handler(Looper.getMainLooper()).post {
+            Registro.i("som medido: ${faixa?.let(Registro::quem) ?: "?"}, $entrada, $decodificador, sai $formato; $medida")
+        }
+    }
+
+    private var ritmo: Triple<MediaItem?, Long, Long>? = null
+    private var ritmoVisto: MediaItem? = null
+    private var ritmoFirme = false
+    private var inicioDoRitmo = 0L
+
+    /** 1,5 s de música têm de levar 1,5 s: o ritmo de verdade da saída, uma vez por faixa, com o que valia na hora. */
+    private fun conferirRitmo() {
+        val m = player.currentMediaItem
+        if (m === ritmoVisto) return
+        val agora = SystemClock.elapsedRealtime()
+        val r = ritmo
+        // outra faixa, ou pulou para trás: começa a contar daqui, e de novo enquanto o som ainda não saiu
+        if (r == null || r.first !== m || player.currentPosition < r.third || !ritmoFirme && player.currentPosition - inicioDoRitmo < 300) {
+            if (r == null || r.first !== m || player.currentPosition < r.third) {
+                inicioDoRitmo = player.currentPosition
+                ritmoFirme = false
+            }
+            ritmo = Triple(m, agora, player.currentPosition)
+            return
+        }
+        ritmoFirme = true
+        val passou = agora - r.second
+        if (passou < 1_500) return
+        ritmoVisto = m
+        val g = if (ganho.ganho == 1f) "nenhum" else String.format(java.util.Locale.ROOT, "%.1f dB", 20 * kotlin.math.log10(ganho.ganho))
+        val p = player.playbackParameters
+        Registro.i(
+            "som na saída: ${m?.let { Registro.quem(it.mediaId) }}, $pista em ${ondeSai()}; ritmo ${(player.currentPosition - r.third) * 100 / passou}%, " +
+                "velocidade ${p.speed}, tom ${p.pitch}, ganho $g, bit-perfect ${if (saida != null) "em uso" else "fora de uso"}"
+        )
+    }
+
+    private fun ondeSai(): String {
+        if (Build.VERSION.SDK_INT < 33) return "?"
+        val a = android.media.AudioAttributes.Builder().setUsage(android.media.AudioAttributes.USAGE_MEDIA).setContentType(android.media.AudioAttributes.CONTENT_TYPE_MUSIC).build()
+        return runCatching { ctx.getSystemService(AudioManager::class.java).getAudioDevicesForAttributes(a).joinToString("+") { nomeDaSaida(it.type) } }.getOrDefault("?")
     }
 
     private fun ler() {
@@ -319,8 +394,10 @@ class Tocador(private val ctx: Context, private val e: Estado) {
         relogio =
             e.escopo.launch {
                 var n = 0
+                ritmo = null
                 while (isActive && player.isPlaying) {
                     posMs = player.currentPosition
+                    conferirRitmo()
                     if (++n % 20 == 0) salvar()
                     if (n % 50 == 0) {
                         e.streaming.passo()
@@ -1006,13 +1083,16 @@ private val ERROS_DE_REDE =
 
 /** A saída de áudio do ExoPlayer com o ReplayGain na cadeia. */
 @OptIn(UnstableApi::class)
-private class Renderizadores(ctx: Context, private val ganho: ProcessadorGanho) : DefaultRenderersFactory(ctx) {
+private class Renderizadores(ctx: Context, private val ganho: ProcessadorGanho, private val aoMedir: (String?, String, String) -> Unit) : DefaultRenderersFactory(ctx) {
     override fun buildAudioSink(context: Context, enableFloatOutput: Boolean, enableAudioTrackPlaybackParams: Boolean): AudioSink =
-        DefaultAudioSink.Builder(context)
-            .setAudioProcessors(arrayOf(ganho))
-            .setEnableFloatOutput(enableFloatOutput)
-            .setEnableAudioTrackPlaybackParams(enableAudioTrackPlaybackParams)
-            .build()
+        SaidaMedida(
+            DefaultAudioSink.Builder(context)
+                .setAudioProcessors(arrayOf(ganho))
+                .setEnableFloatOutput(enableFloatOutput)
+                .setEnableAudioTrackPlaybackParams(enableAudioTrackPlaybackParams)
+                .build(),
+            aoMedir,
+        )
 }
 
 /** O topo do player: "TOCANDO DA PLAYLIST" / "Domingo". */

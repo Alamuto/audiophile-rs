@@ -2,6 +2,7 @@ package app.audiophile.ui
 
 import app.audiophile.trf
 import app.audiophile.mensagemRemota
+import app.audiophile.semRepetir
 import app.audiophile.tr
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.horizontalScroll
@@ -100,7 +101,7 @@ fun TelaPedido(id: String, nav: Navegacao, pad: PaddingValues) {
     val est = x?.optString("state") ?: ""
     val tom = remember(est) { runCatching { estados().firstOrNull { it.nome == est }?.tom }.getOrNull() }
     val cor = if (estado.prefs.pcOuve && est in PRONTOS_NO_PC) Tokens.tomOk else corDoTom(tom)
-    val candidatos = ordenar(x?.optJSONArray("candidates")?.let { a -> List(a.length()) { a.getJSONObject(it) } } ?: emptyList(), ordem)
+    val candidatos = ordenar(x?.optJSONArray("candidates")?.let { a -> List(a.length()) { a.getJSONObject(it) } }?.semRepetir { it.optString("id") } ?: emptyList(), ordem)
 
     LazyColumn(Modifier.fillMaxSize().background(cores.bg), contentPadding = pad) {
         item(key = "topo") {
@@ -257,7 +258,7 @@ fun TelaFaltando(artista: String, nav: Navegacao, pad: PaddingValues) {
             .onSuccess { r = it }
             .onFailure { erro = mensagemRemota(it) ?: tr("O PC não respondeu") }
     }
-    val albuns = r?.optJSONArray("albums")?.let { a -> List(a.length()) { a.getJSONObject(it) } }
+    val albuns = r?.optJSONArray("albums")?.let { a -> List(a.length()) { a.getJSONObject(it) } }?.semRepetir { it.optString("mbid") + it.optString("title") }
     LazyColumn(Modifier.fillMaxSize().background(cores.bg), contentPadding = pad) {
         item(key = "topo") {
             Row(Modifier.windowInsetsPadding(WindowInsets.statusBars).height(56.dp).padding(horizontal = Tokens.x1), verticalAlignment = Alignment.CenterVertically) {

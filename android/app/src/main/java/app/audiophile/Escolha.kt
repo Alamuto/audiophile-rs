@@ -419,7 +419,7 @@ class Escolha(private val pc: Pc, private val e: Estado, private val ctx: androi
                 j.optString("versao"),
                 albuns,
                 musicas,
-                List(pls.length()) { pls.getJSONObject(it).let { p -> PlaylistPc(p.optString("nome"), p.optInt("musicas")) } },
+                List(pls.length()) { pls.getJSONObject(it).let { p -> PlaylistPc(p.optString("nome"), p.optInt("musicas")) } }.semRepetir { it.nome },
                 j.optInt("fora"),
                 numeros(j, "mais").filter { it < musicas.size }.toIntArray(),
                 numeros(j, "curtidas").filter { it < musicas.size }.toIntArray(),

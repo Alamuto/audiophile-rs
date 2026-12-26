@@ -89,6 +89,7 @@ class Pc(private val ctx: Context, private val e: Estado) {
         private set
     var pedidos by mutableStateOf<List<JSONObject>>(emptyList())
         private set
+    private val espelho = ListaDoPc<JSONObject>({ it.optString("id") }) { pedidos = it }
     var naFila by mutableIntStateOf(0)
         private set
 
@@ -414,7 +415,7 @@ class Pc(private val ctx: Context, private val e: Estado) {
     suspend fun lerAmigos() {
         val r = runCatching { chamar(JSONObject().put("op", "amigos")) }.getOrNull() ?: return
         usuarioSlsk = r.optString("user")
-        amigos = r.optJSONArray("friends")?.let { a -> (0 until a.length()).map { a.getJSONObject(it) } } ?: emptyList()
+        amigos = r.optJSONArray("friends")?.let { a -> (0 until a.length()).map { a.getJSONObject(it) } }?.semRepetir { it.optString("name") } ?: emptyList()
     }
 
     /** O PC responde agora, por esta rede? (o teste do tutorial) */
@@ -488,10 +489,8 @@ class Pc(private val ctx: Context, private val e: Estado) {
         when (j.optString("type")) {
             "request.state" -> {
                 val id = j.optString("id")
-                val k = pedidos.indexOfFirst { it.optString("id") == id }
                 // o evento traz só o estado; o pedido inteiro vem de uma leitura
-                val novo = runCatching { chamar(JSONObject().put("op", "pedido").put("id", id)) }.getOrNull()
-                if (novo != null) pedidos = if (k >= 0) pedidos.toMutableList().also { it[k] = novo } else listOf(novo) + pedidos
+                val novo = espelho.atualizar(id) { runCatching { chamar(JSONObject().put("op", "pedido").put("id", id)) }.getOrNull() }
                 if (j.optString("state") in setOf("pronto", "concluido", "sincronizando")) {
                     // a coleção daqui já ganha as faixas novas, para tocar sem baixar
                     e.streaming.mudouNoPc()
@@ -564,9 +563,10 @@ class Pc(private val ctx: Context, private val e: Estado) {
     }
 
     suspend fun recarregarPedidos() {
-        val r = runCatching { chamar(JSONObject().put("op", "pedidos").put("limite", 60)) }.getOrNull() ?: return
-        val arr = r.optJSONArray("requests") ?: return
-        pedidos = List(arr.length()) { arr.getJSONObject(it) }
+        espelho.recarregar {
+            val r = runCatching { chamar(JSONObject().put("op", "pedidos").put("limite", 60)) }.getOrNull()
+            r?.optJSONArray("requests")?.let { arr -> List(arr.length()) { arr.getJSONObject(it) } }
+        }
     }
 
     // ── parear ──
@@ -580,7 +580,7 @@ class Pc(private val ctx: Context, private val e: Estado) {
                 val velho = ap
                 // outro PC: a coleção, a escolha e o som do anterior não valem para este
                 if (info?.chave.let { k -> k != null && k != it.aparelho.pc().chave }) {
-                    pedidos = emptyList()
+                    espelho.esvaziar()
                     permissoes = emptyList()
                     escolha.esquecer()
                     e.streaming.esquecer()
@@ -614,7 +614,7 @@ class Pc(private val ctx: Context, private val e: Estado) {
             }
             info = null
             ligacao = Ligacao.SemPc
-            pedidos = emptyList()
+            espelho.esvaziar()
             permissoes = emptyList()
             escolha.esquecer()
             e.streaming.esquecer()
