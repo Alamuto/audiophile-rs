@@ -29,15 +29,21 @@ import androidx.media3.exoplayer.DecoderReuseEvaluation
 import androidx.media3.exoplayer.DefaultLoadControl
 import androidx.media3.exoplayer.DefaultRenderersFactory
 import androidx.media3.exoplayer.ExoPlayer
+import androidx.media3.exoplayer.Renderer
 import androidx.media3.exoplayer.analytics.AnalyticsListener
+import androidx.media3.exoplayer.audio.AudioRendererEventListener
 import androidx.media3.exoplayer.audio.AudioSink
 import androidx.media3.exoplayer.audio.DefaultAudioSink
+import androidx.media3.exoplayer.mediacodec.MediaCodecSelector
 import androidx.media3.exoplayer.source.DefaultMediaSourceFactory
 import androidx.media3.session.MediaSession
 import app.audiophile.tocar.BitPerfeito
 import app.audiophile.tocar.ComDuracao
+import app.audiophile.tocar.FilaConferida
+import app.audiophile.tocar.FabricaConferida
 import app.audiophile.tocar.FonteDoPc
 import app.audiophile.tocar.ProcessadorGanho
+import app.audiophile.tocar.RenderizadorDeAudio
 import app.audiophile.tocar.SaidaMedida
 import app.audiophile.tocar.SemColarFontes
 import app.audiophile.tocar.nomeDaSaida
@@ -74,7 +80,7 @@ class Tocador(private val ctx: Context, private val e: Estado) {
     val bitPerfeito = BitPerfeito(ctx)
 
     val player: ExoPlayer =
-        ExoPlayer.Builder(ctx, Renderizadores(ctx, ganho, ::anotarMedida).setEnableAudioFloatOutput(prefs.bitPerfeito && Build.VERSION.SDK_INT >= 34))
+        ExoPlayer.Builder(ctx, Renderizadores(ctx, ganho, ::anotarMedida, ::anotarFormato).setEnableAudioFloatOutput(prefs.bitPerfeito && Build.VERSION.SDK_INT >= 34))
             .setAudioAttributes(AudioAttributes.Builder().setUsage(C.USAGE_MEDIA).setContentType(C.AUDIO_CONTENT_TYPE_MUSIC).build(), true)
             .setHandleAudioBecomingNoisy(true)
             // a música pode vir da rede com a tela apagada
@@ -324,6 +330,19 @@ class Tocador(private val ctx: Context, private val e: Estado) {
     private fun anotarMedida(faixa: String?, formato: String, medida: String) {
         Handler(Looper.getMainLooper()).post {
             Registro.i("som.medido", "faixa" vale cod("faixa", faixa), "entra" vale Dado("f", entrada), "decodificador" vale Dado("f", decodificador), "sai" vale Dado("f", formato), "medida" vale Dado("f", medida))
+        }
+    }
+
+    /** O decodificador disse float e entregou outra coisa (ou voltou a entregar float): o que se fez. Vem da linha do áudio. */
+    private fun anotarFormato(decodificador: String, a: FilaConferida.Acao) {
+        val feito =
+            when (a) {
+                FilaConferida.Acao.LIDO_COMO_16 -> fixo("disse_float_e_deu_16_bits_lido_como_16")
+                FilaConferida.Acao.VOLTOU_A_FLOAT -> fixo("voltou_a_float")
+                FilaConferida.Acao.NAO_MEXEU -> fixo("amostras_impossiveis_no_tempo_certo_nao_mexeu")
+            }
+        Handler(Looper.getMainLooper()).post {
+            Registro.w("som.formato_corrigido", null, "faixa" vale cod("faixa", player.currentMediaItem?.mediaId), "decodificador" vale Dado("f", decodificador), "feito" vale feito)
         }
     }
 
@@ -1085,7 +1104,23 @@ private val ERROS_DE_REDE =
 
 /** A saída de áudio do ExoPlayer com o ReplayGain na cadeia. */
 @OptIn(UnstableApi::class)
-private class Renderizadores(ctx: Context, private val ganho: ProcessadorGanho, private val aoMedir: (String?, String, String) -> Unit) : DefaultRenderersFactory(ctx) {
+private class Renderizadores(ctx: Context, private val ganho: ProcessadorGanho, private val aoMedir: (String?, String, String) -> Unit, private val aoCorrigir: (String, FilaConferida.Acao) -> Unit) :
+    DefaultRenderersFactory(ctx) {
+    override fun getCodecAdapterFactory() = FabricaConferida(super.getCodecAdapterFactory(), aoCorrigir)
+
+    override fun buildAudioRenderers(
+        context: Context,
+        extensionRendererMode: Int,
+        mediaCodecSelector: MediaCodecSelector,
+        enableDecoderFallback: Boolean,
+        audioSink: AudioSink,
+        eventHandler: Handler,
+        eventListener: AudioRendererEventListener,
+        out: ArrayList<Renderer>,
+    ) {
+        out.add(RenderizadorDeAudio(context, codecAdapterFactory, mediaCodecSelector, enableDecoderFallback, eventHandler, eventListener, audioSink))
+    }
+
     override fun buildAudioSink(context: Context, enableFloatOutput: Boolean, enableAudioTrackPlaybackParams: Boolean): AudioSink =
         SaidaMedida(
             DefaultAudioSink.Builder(context)

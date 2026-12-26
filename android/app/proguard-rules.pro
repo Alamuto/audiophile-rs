@@ -19,3 +19,6 @@
 # o que esconder, só o encolhimento interessa.
 -dontobfuscate
 -keepattributes SourceFile,LineNumberTable
+# Sem isto o R8 funde as exceções parecidas numa classe só, e o relato 21 trazia um erro do som com o nome de um da
+# câmera. As que ninguém usa continuam saindo.
+-keep,allowshrinking,allowobfuscation class * extends java.lang.Throwable

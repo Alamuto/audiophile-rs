@@ -18,27 +18,35 @@ Feito: os dois apps anotam tudo o que a pessoa faz e o que eles fazem, sem nomes
   fabricante) e a bateria;
 - conferir com gente as traduções dos dois textos novos do consentimento e da prévia.
 
-## Relatos de 23 a 25/12 (18, 19 e 20)
+## Relatos de 23 a 26/12 (18, 19, 20 e 21)
 
 - **20, o app caía na tela do PC: corrigido.** Eventos seguidos do mesmo pedido, com a lista relida no meio, usavam uma
   posição calculada antes da resposta do PC e punham o pedido duas vezes. A lista agora é a `ListaDoPc`: cada leitura tem
   número, a posição só se calcula depois da resposta, uma resposta velha não desfaz uma nova e id vazio ou repetido não
   chega à tela. O mesmo cuidado foi para os candidatos, os álbuns que faltam, os amigos, as playlists do PC e a
   importação do Auxio (duas playlists com o mesmo nome).
-- **19, "estourado e acelerado" no celular: em aberto, causa não provada.** Não se reproduz no emulador (FLAC 16/44,1,
-  16/48 e 24/96, MP3, Opus e AAC, com troca, pausa e pulo: frequência, duração e pico certos na saída gravada). As cópias
-  da música no PC decodificam inteiras, sem erro. Suspeita, sem prova: com o bit-perfect ligado, mesmo sem DAC, o app pede
-  float ao decodificador, e um que diga float e entregue 16 bits tocaria assim. O registro agora diz, por faixa, "som
-  medido" (decodificador, formato, pico, amostras inválidas, duração) e "som na saída" (formato, aparelho, ritmo,
-  velocidade, ganho). No próximo relato: duração de 50% ou muitas inválidas confirma; tudo certo, com o ritmo perto de
-  100%, aponta para depois do app. Pela rede também não se reproduz: emulador pareado a um PC de teste ("da rede, original,
-  caminho 'local'"), FLAC 16/44,1 de 13 min com capa depois de um 24/96, os mesmos toques do relato, cache vazio, parcial e
-  inteiro; o som saiu certo e 18 leituras (com pulos e com o PC morto e reaberto) foram iguais ao arquivo, byte a byte.
-  Só o decodificador e a saída do aparelho do relato ficaram sem prova.
-  **Pedir float só quando faz falta: não aplicado, sem prova.** É barato (a `SaidaMedida` responde "sem float direto" em
-  `getFormatSupport`; vale no próximo decodificador, sem recriar o player). Se for feito, o critério melhor é a faixa ter
-  mais de 16 bits, e não haver DAC: num FLAC de 16 bits nada se perde; exigir o DAC cortaria para 16 bits os de 24 no fone
-  comum. Se o próximo relato mostrar "sai float" com duração de 50% ou inválidas, é isto que se faz.
+- **19 e 21, "estourado e acelerado" no celular: causa provada, corrigido.** O decodificador de FLAC da Samsung
+  (`c2.sec.flac.decoder`), quando se pede float, diz que entrega float e entrega 16 bits: a saída lia duas amostras como
+  uma. O app pedia float sempre que o bit-perfect estava ligado (é o padrão, no Android 14 ou mais novo), mesmo sem DAC. O
+  registro do relato 21 mostrou: 50% da duração, 40 mil amostras impossíveis, ritmo de 184%. Agora
+  (`tocar/FormatoDeVerdade.kt`):
+  - cada pedaço que se diz float é conferido **antes** de chegar à saída, pelos bytes e pelo tempo que ocupa. Se são 16
+    bits, a saída é avisada de 16 bits antes do primeiro som. Vale para qualquer decodificador, taxa e número de canais, e
+    volta a float se o decodificador passar a entregar float;
+  - sem DAC USB, faixa de 16 bits não pede mais float (nada se perde);
+  - FLAC em float vai de preferência ao decodificador do próprio Android, que entrega os 24 bits;
+  - o registro diz `som.formato_corrigido`, com o decodificador e o que foi feito.
+
+  Provado com um decodificador de mentira, em teste e no emulador (sem a proteção, os números do relato, também com 24
+  bits; com ela, tom, pico e duração certos na saída gravada). **Falta o celular do relato:** que o FLAC de 16 bits sai com
+  "sai=16_bits" e 100%, e que o de 24 vai para `c2.android.flac.decoder`. O DAC USB com bit-perfect não tem como ser
+  provado aqui: com ele ligado, o pedido de float é o mesmo de antes.
+- **ReplayGain não age em float: em aberto.** Visto ao provar o relato 21: o Media3 tira os processadores de som do caminho
+  quando a faixa sai em float, e o ganho é um deles; o player mostra o ganho, mas ele não é aplicado. Até a 2.6.1 valia para
+  todo FLAC com o bit-perfect ligado; agora só para os de mais de 16 bits (os de 16 voltaram a ter ganho, então podem soar
+  mais baixos que antes). Falta aplicar o ganho antes da saída também em float.
+- **Nome errado da exceção no registro: corrigido.** O R8 fundia exceções parecidas numa classe só, e um erro do som saía
+  com o nome de um da câmera. Agora cada uma fica com a sua (26 a mais no app, 3 KB; o APK ficou do mesmo tamanho).
 - **18, "tentativa de conexão ilegível": sem efeito, origem achada.** Não é o celular nem um estranho: são os relays do
   iroh respondendo tarde às medidas de rede que o próprio PC faz. Um ponto sem aparelho nenhum recebeu 7 em 150 s, todos da
   porta 7842 de dois relays, no mesmo ritmo do relato. Matar e reabrir o PC com o celular tocando não gerou nenhum. Não
