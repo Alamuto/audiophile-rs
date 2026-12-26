@@ -23,9 +23,19 @@ decisões de cada um, em [arquivo/AFAZERES-1.x.md](arquivo/AFAZERES-1.x.md). A v
   float ao decodificador, e um que diga float e entregue 16 bits tocaria assim. O registro agora diz, por faixa, "som
   medido" (decodificador, formato, pico, amostras inválidas, duração) e "som na saída" (formato, aparelho, ritmo,
   velocidade, ganho). No próximo relato: duração de 50% ou muitas inválidas confirma; tudo certo, com o ritmo perto de
-  100%, aponta para depois do app. Não se testou o som vindo do PC pela rede no emulador.
-- **18, "tentativa de conexão ilegível": inofensivo.** São pacotes que não abrem e nunca viram conexão; quem os manda
-  não se sabe. Saem calados e contados por origem, sem o aviso do iroh a cada um, que enchia os relatos.
+  100%, aponta para depois do app. Pela rede também não se reproduz: emulador pareado a um PC de teste ("da rede, original,
+  caminho 'local'"), FLAC 16/44,1 de 13 min com capa depois de um 24/96, os mesmos toques do relato, cache vazio, parcial e
+  inteiro; o som saiu certo e 18 leituras (com pulos e com o PC morto e reaberto) foram iguais ao arquivo, byte a byte.
+  Só o decodificador e a saída do aparelho do relato ficaram sem prova.
+  **Pedir float só quando faz falta: não aplicado, sem prova.** É barato (a `SaidaMedida` responde "sem float direto" em
+  `getFormatSupport`; vale no próximo decodificador, sem recriar o player). Se for feito, o critério melhor é a faixa ter
+  mais de 16 bits, e não haver DAC: num FLAC de 16 bits nada se perde; exigir o DAC cortaria para 16 bits os de 24 no fone
+  comum. Se o próximo relato mostrar "sai float" com duração de 50% ou inválidas, é isto que se faz.
+- **18, "tentativa de conexão ilegível": sem efeito, origem achada.** Não é o celular nem um estranho: são os relays do
+  iroh respondendo tarde às medidas de rede que o próprio PC faz. Um ponto sem aparelho nenhum recebeu 7 em 150 s, todos da
+  porta 7842 de dois relays, no mesmo ritmo do relato. Matar e reabrir o PC com o celular tocando não gerou nenhum. Não
+  passam pelo caminho do celular, então não explicam ligação lenta nem som pelo relay. Saem calados, contados por origem, e
+  o registro diz "resposta atrasada de medida de rede"; os que vierem de outra porta continuam como aviso.
 
 ## Falta provar
 

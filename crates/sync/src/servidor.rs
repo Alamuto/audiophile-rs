@@ -973,20 +973,38 @@ impl Ilegiveis {
     }
 }
 
-/// O primeiro pacote que não abre nunca vira conexão: é resto de uma que já acabou, ou de quem nem fala com este
-/// PC. Sai aqui, calado e contado por origem. Aceito, o iroh o recusava do mesmo jeito, com um aviso por pacote e
+/// Em que porta os relays do iroh respondem às medidas de endereço (QAD) que este ponto faz de tempos em tempos.
+const PORTA_QAD: u16 = iroh::defaults::DEFAULT_RELAY_QUIC_PORT;
+
+/// De onde veio um pacote que não abre, para o registro. Medido em 25/12: um ponto sem aparelho nenhum recebe um a cada
+/// ~20 s, todos dos relays mais longes: a resposta à medida chega depois de o iroh a ter fechado.
+fn origem_ilegivel(ip: std::net::SocketAddr) -> (String, bool) {
+    if ip.port() == PORTA_QAD {
+        (format!("medida de rede {}", ip.ip()), true)
+    } else {
+        (format!("direto {}", ip.ip()), false)
+    }
+}
+
+/// O primeiro pacote que não abre nunca vira conexão. Sai aqui, calado e contado por origem. Aceito, o iroh o recusava do mesmo jeito, com um aviso por pacote e
 /// sem limite, que enchia o registro e os "passos até aqui" dos relatos (relato 18).
 fn filtro_de_entrada() -> iroh::protocol::IncomingFilter {
     let ilegiveis = Ilegiveis::default();
     Arc::new(move |i: &iroh::endpoint::Incoming| {
         if i.decrypt().is_none() {
-            let origem = match i.remote_addr() {
-                iroh::endpoint::IncomingAddr::Ip(a) => format!("direto {}", a.ip()),
-                iroh::endpoint::IncomingAddr::Relay { endpoint_id, .. } => format!("relay {}", endpoint_id.fmt_short()),
-                _ => "outro".into(),
+            let (origem, medida) = match i.remote_addr() {
+                iroh::endpoint::IncomingAddr::Ip(a) => origem_ilegivel(a),
+                iroh::endpoint::IncomingAddr::Relay { endpoint_id, .. } => {
+                    (format!("relay {}", endpoint_id.fmt_short()), false)
+                }
+                _ => ("outro".into(), false),
             };
             if let Some(n) = ilegiveis.contar(&origem) {
-                tracing::warn!("aparelhos: tentativa de conexão ilegível de {origem} ({n} desta origem)");
+                if medida {
+                    tracing::info!("aparelhos: resposta atrasada de {origem}, sem efeito ({n} desta origem)");
+                } else {
+                    tracing::warn!("aparelhos: tentativa de conexão ilegível de {origem} ({n} desta origem)");
+                }
             }
             return iroh::protocol::IncomingFilterOutcome::Ignore;
         }
@@ -1244,6 +1262,22 @@ mod testes {
 
     fn a(s: &str) -> SocketAddr {
         s.parse().unwrap()
+    }
+
+    /// A resposta atrasada do relay não passa por tentativa de conexão de alguém.
+    #[test]
+    fn a_resposta_do_relay_nao_e_tentativa_de_conexao() {
+        assert_eq!(
+            super::origem_ilegivel(a("192.0.2.7:7842")),
+            ("medida de rede 192.0.2.7".into(), true)
+        );
+        assert_eq!(
+            super::origem_ilegivel(a("192.0.2.7:50000")),
+            ("direto 192.0.2.7".into(), false)
+        );
+        // a contagem segue por origem: a primeira vai ao registro, as seguintes esperam 10 min
+        let i = super::Ilegiveis::default();
+        assert_eq!((i.contar("x"), i.contar("x"), i.contar("y")), (Some(1), None, Some(1)));
     }
 
     /// Relato 18: o primeiro pacote que não abre sai calado; a conexão de verdade entra.
