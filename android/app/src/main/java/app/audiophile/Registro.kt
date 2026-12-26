@@ -7,6 +7,7 @@ import kotlinx.coroutines.CopyableThreadContextElement
 import kotlinx.coroutines.DelicateCoroutinesApi
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.Job
+import uniffi.audiophile_nucleo.ErroAparelho
 import uniffi.audiophile_nucleo.TipoLinha
 import uniffi.audiophile_nucleo.trilhaComecar
 import uniffi.audiophile_nucleo.trilhaContinuo
@@ -116,8 +117,9 @@ object Registro {
         while (c != null && n++ < 4) {
             if (n > 1) s.append("\nCaused by: ")
             s.append(c.javaClass.name).append(": ")
-            if (c is androidx.media3.datasource.HttpDataSource.InvalidResponseCodeException) s.append("status ").append(c.responseCode).append(' ')
-            s.append(c.message.orEmpty().replace('\n', ' '))
+            // a do UniFFI põe os nomes dos campos em volta
+            val m = if (c is ErroAparelho.Remoto) c.mensagem else c.message.orEmpty()
+            s.append(m.replace('\n', ' '))
             val daqui = if (quadros > 10) c.stackTrace.toList() else c.stackTrace.filter { it.className.startsWith("app.audiophile") }
             for (q in daqui.take(quadros)) s.append("\n\tat ").append(q)
             c = c.cause.takeIf { it !== c }
@@ -187,7 +189,7 @@ object Registro {
 
     fun falhou(x: Throwable) =
         if (x is kotlinx.coroutines.CancellationException) marcar(fixo("interrompida"), cancelada = true)
-        else marcar(Dado("m", x.javaClass.name))
+        else marcar(rastro(x, 0))
 
     /** Uma operação do app: quanto demorou e no que deu. Com [limite], a que deu certo só aparece se passar dele. */
     inline fun <T> medir(nome: String, vararg campos: Campo, limite: Long = 0, f: () -> T): T {

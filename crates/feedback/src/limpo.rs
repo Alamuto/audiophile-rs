@@ -815,6 +815,8 @@ pub struct Limpo {
     numero: bool,
     /// o último nome fixo que o `Debug` escreveu (`faixa: "…"`): diz de que tipo é o código do valor
     tipo: Option<&'static str>,
+    /// quem anota disse que é a mensagem de um erro
+    erro: bool,
 }
 
 /// Tamanho máximo de uma linha montada: um erro com um JSON inteiro para por aqui.
@@ -849,7 +851,13 @@ impl Limpo {
             };
             let _ = write!(self.pronto, "{c}");
         } else {
-            de_fora(&mut self.pronto, tipo, &f);
+            // quanto menos se sabe do texto, mais comprido tem de ser para contar como mensagem: "Timeout" é um nome
+            let minimo = match (self.erro, fala_de_erro(&self.pronto)) {
+                (true, _) => 1,
+                (_, true) => 2,
+                _ => 3,
+            };
+            de_fora(&mut self.pronto, tipo, &f, minimo);
         }
     }
 
@@ -910,6 +918,32 @@ pub fn limpar(v: impl std::fmt::Display) -> String {
     l.fim()
 }
 
+/// A mensagem de um erro, limpa: aqui até uma curta (`timed out`) pode ser reconhecida.
+pub fn erro(v: impl std::fmt::Display) -> String {
+    let mut l = Limpo {
+        erro: true,
+        ..Limpo::default()
+    };
+    let _ = write!(l, "{v}");
+    l.fim()
+}
+
+/// O texto fixo que veio antes já diz que o que segue é um erro?
+fn fala_de_erro(antes: &str) -> bool {
+    let t = antes.to_lowercase();
+    [
+        "erro",
+        "falh",
+        "fail",
+        "não deu",
+        "sem conexão",
+        "sem contato",
+        "message:",
+    ]
+    .iter()
+    .any(|p| t.contains(p))
+}
+
 /// O mesmo pelo `Debug`.
 pub fn limpar_debug(v: &(impl std::fmt::Debug + ?Sized)) -> String {
     let mut l = Limpo::novo();
@@ -932,6 +966,8 @@ fn tipo_do_campo(nome: &str) -> Option<&'static str> {
         "playlist" => "playlist",
         "pasta" | "destino" | "origem" | "folder" => "pasta",
         "plugin" => "plugin",
+        // um nome é sempre código, mesmo quando se parece com uma mensagem
+        "nome" | "titulo" | "artistas" | "texto" | "termo" | "busca" | "consulta" | "comentario" | "genero" => "nome",
         _ => return None,
     })
 }
@@ -941,7 +977,10 @@ pub(crate) fn campo(nome: &str, v: &dyn std::fmt::Debug) -> String {
     if segredo(nome) {
         return "oculto".into();
     }
-    let mut l = Limpo::novo();
+    let mut l = Limpo {
+        erro: ["erro", "error", "err", "e", "motivo"].contains(&nome),
+        ..Limpo::default()
+    };
     let _ = write!(l, "{v:?}");
     if nome == "rastro" {
         return rastro_valido(&l);
@@ -984,12 +1023,42 @@ pub fn segredo(nome: &str) -> bool {
 }
 
 /// Um texto que não é do programa: uma mensagem de erro fica com as palavras técnicas; o resto vira código.
-pub fn de_fora(s: &mut String, tipo: &'static str, t: &str) {
+fn de_fora(s: &mut String, tipo: &'static str, t: &str, minimo: usize) {
     let t = t.trim();
     if t.is_empty() {
         return;
     }
     let t = &t[..t.floor_char_boundary(2000)];
+    if tipo != "texto" {
+        let _ = write!(s, "{}", codigo::de(tipo, t));
+        return;
+    }
+    mensagem(s, t, 0, minimo);
+}
+
+/// Um código de um texto que podia ser uma mensagem: quanto se perdeu.
+fn escondido(s: &mut String, t: &str) {
+    let _ = write!(
+        s,
+        "{}({}l_{}p)",
+        codigo::de("texto", t),
+        t.chars().count(),
+        t.split_whitespace().count()
+    );
+}
+
+/// Uma mensagem conhecida fica inteira, com código só no que é variável; de outra, ficam as palavras técnicas.
+pub(crate) fn mensagem(s: &mut String, t: &str, fundo: u8, minimo: usize) {
+    if t.is_empty() {
+        return;
+    }
+    let junto = t.split_whitespace().collect::<Vec<_>>().join(" ");
+    if junto.split(' ').count() >= minimo
+        && let Some(m) = crate::molde::casar(&junto, fundo)
+    {
+        s.push_str(&m);
+        return;
+    }
     let palavras: Vec<(&str, bool)> = t.split_whitespace().map(|p| (p, tecnica(p))).collect();
     // uma ou duas palavras podem ser um nome ("Timeout"); uma mensagem tem mais, e não vem Com Cada Palavra Em
     // Maiúscula, como o nome de uma música
@@ -997,8 +1066,8 @@ pub fn de_fora(s: &mut String, tipo: &'static str, t: &str) {
         .iter()
         .filter(|p| nua(p.0).starts_with(char::is_uppercase))
         .count();
-    if tipo != "texto" || palavras.iter().filter(|p| p.1).count() < 3 || maiusculas * 2 > palavras.len() {
-        let _ = write!(s, "{}", codigo::de(tipo, t));
+    if palavras.iter().filter(|p| p.1).count() < 3 || maiusculas * 2 > palavras.len() {
+        escondido(s, t);
         return;
     }
     let mut oculto: Option<usize> = None;
@@ -1013,10 +1082,13 @@ pub fn de_fora(s: &mut String, tipo: &'static str, t: &str) {
     for (p, ok) in palavras {
         let onde = p.as_ptr() as usize - ini;
         let nua = nua(p).to_lowercase();
-        let curto = nua.len() <= 5 && !nua.is_empty() && nua.bytes().all(|c| c.is_ascii_digit());
+        let curto = nua.len() <= 5 && !nua.is_empty() && nua.bytes().all(|c| c.is_ascii_digit())
+            || nua
+                .strip_prefix("0x")
+                .is_some_and(|h| (1..=8).contains(&h.len()) && h.bytes().all(|c| c.is_ascii_hexdigit()));
         if ok || curto || (oculto.is_none() && LIGACAO.contains(&nua.as_str())) {
             if let Some(de) = oculto.take() {
-                sai(s, &codigo::de(tipo, t[de..onde].trim()).to_string());
+                sai(s, &codigo::de("texto", t[de..onde].trim()).to_string());
             }
             sai(s, p);
         } else {
@@ -1024,7 +1096,7 @@ pub fn de_fora(s: &mut String, tipo: &'static str, t: &str) {
         }
     }
     if let Some(de) = oculto {
-        sai(s, &codigo::de(tipo, t[de..].trim()).to_string());
+        sai(s, &codigo::de("texto", t[de..].trim()).to_string());
     }
 }
 
@@ -1141,11 +1213,21 @@ pub(crate) fn de_protocolo(t: &str) -> bool {
         && t.len() <= 60
         // quatro números com pontos são um endereço; até três, uma versão
         && (t.bytes().any(|c| c.is_ascii_alphabetic()) || t.split('.').count() < 4)
-        && t.split(['_', '.', '-', '/', '+']).all(|p| {
+        && (tipo_de_midia(t) || t.split(['_', '.', '-', '/', '+']).all(|p| {
             !p.is_empty()
                 && p.bytes().all(|c| c.is_ascii_lowercase() || c.is_ascii_digit())
                 && (p.len() <= 4 && p.bytes().all(|c| c.is_ascii_digit()) || PROTOCOLO.contains(&p) || tecnica(p))
-        })
+        }))
+}
+
+/// `audio/vnd.dts.hd`: os tipos de mídia do sistema.
+fn tipo_de_midia(t: &str) -> bool {
+    t.split_once('/').is_some_and(|(a, b)| {
+        ["audio", "video", "application"].contains(&a)
+            && (2..=30).contains(&b.len())
+            && b.bytes()
+                .all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || b".-+".contains(&c))
+    })
 }
 
 fn tecnica(p: &str) -> bool {
@@ -1195,7 +1277,7 @@ mod testes {
         });
         assert_eq!(t.matches(&c).count(), 2, "{t}");
         assert!(
-            t.contains("nome: texto:") && t.contains("de_fora: true") && !t.contains("Zé"),
+            t.contains("nome: nome:") && t.contains("de_fora: true") && !t.contains("Zé"),
             "{t}"
         );
     }

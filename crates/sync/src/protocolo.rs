@@ -665,6 +665,22 @@ pub fn id_valido(id: &str) -> bool {
 
 #[cfg(test)]
 mod testes {
+    /// Um relato diz sempre qual foi o erro: nenhum código do protocolo vira código anônimo.
+    #[test]
+    fn os_codigos_saem_no_registro() {
+        let fonte = include_str!("protocolo.rs");
+        let i = fonte.find("pub mod codigos").unwrap();
+        let bloco = &fonte[i..i + fonte[i..].find("\n}").unwrap()];
+        let v: Vec<&str> = bloco.lines().filter_map(|l| l.split('"').nth(1)).collect();
+        assert!(v.len() > 10);
+        for c in v.into_iter().chain(["local", "direto", "relay"]) {
+            assert_eq!(
+                format!("{:?}", feedback::trilha::Valor::chave(c)),
+                format!("Limpo({c:?})")
+            );
+        }
+    }
+
     use super::*;
 
     #[test]

@@ -1,0 +1,493 @@
+# Mensagens do sistema e das bibliotecas, escritas à mão: a frase inteira tem de conferir (molde.rs).
+# {} vira código · {e} outra mensagem, limpa do mesmo jeito · {n} número · {c} classe ou assinatura do Java
+# {k} variante conhecida (ErrorKind) · {q} tabela.coluna
+
+# ── Compose ──
+Key "{}" was already used. If you are using LazyColumn/Row please make sure you provide a unique key for each item.
+Key "{}" was already used.{e}
+Vertically scrollable component was measured with an infinity maximum height constraints, which is disallowed. {e}
+Horizontally scrollable component was measured with an infinity maximum width constraints, which is disallowed. {e}
+One of the common reasons is nesting layouts like LazyColumn and Column(Modifier.verticalScroll()).{e}
+Size({n} x {n}) is out of range. Each dimension must be between 0 and 16777215.
+Can't represent a size of {n} in Constraints
+Can't represent a width of {n} and height of {n} in Constraints
+maxWidth({n}) must be >= than minWidth({n})
+maxHeight({n}) must be >= than minHeight({n})
+width({n}) and height({n}) must be >= 0
+LayoutCoordinate operations are only valid when isAttached is true
+LayoutNode should be attached to an owner
+Layouts are not part of the same hierarchy
+place is called on a deactivated node
+measure is called on a deactivated node
+measure() may not be called multiple times on the same Measurable. {e}
+Asking for intrinsic measurements of SubcomposeLayout layouts is not supported.{e}
+FocusRequester is not initialized.{e}
+A MonotonicFrameClock is not available in this CoroutineContext. {e}
+Reading a state that was created after the snapshot was taken or in a snapshot that has not yet been applied
+Cannot modify a state object in a read-only snapshot
+Unsupported concurrent change during composition. {e}
+Expected applyChanges() to have been called
+Start/end imbalance
+Cannot start a writer when another writer is pending
+Compose Runtime internal error. Unexpected or incorrect use of the Compose internal runtime API ({e}). {e}
+pending composition has not been applied
+Cannot coerce value to an empty range: maximum {n} is less than minimum {n}.
+Cannot round NaN value.
+CompositionLocal {} not present
+Padding must be non-negative
+Index should be non-negative
+Index should be non-negative ({n})
+Index {n} is out of bounds
+The coroutine scope left the composition
+Recomposer cancelled
+The current state doesn't allow a confirmation
+
+# ── Kotlin e Java ──
+Attempt to invoke virtual method '{c}' on a null object reference
+Attempt to invoke interface method '{c}' on a null object reference
+Attempt to read from field '{c}' on a null object reference
+Attempt to write to field '{c}' on a null object reference
+Attempt to get length of null array
+Parameter specified as non-null is null: method {c}, parameter {}
+null cannot be cast to non-null type {c}
+{c} cannot be cast to {c}
+class {c} cannot be cast to class {c}
+Index {n} out of bounds for length {n}
+Index: {n}, Size: {n}
+index: {n}, size: {n}
+length={n}; index={n}
+begin {n}, end {n}, length {n}
+start {n}, end {n}, length {n}
+fromIndex: {n}, toIndex: {n}, size: {n}
+fromIndex({n}) > toIndex({n})
+toIndex ({n}) is greater than size ({n}).
+String index out of range: {n}
+Collection is empty.
+List is empty.
+Array is empty.
+Collection contains no element matching the predicate.
+Sequence contains no element matching the predicate.
+Array contains no element matching the predicate.
+Collection has more than one element.
+Key {} is missing in the map.
+Required value was null.
+Failed requirement.
+Check failed.
+An operation is not implemented.
+An operation is not implemented: {}
+lateinit property {} has not been initialized
+Capacity can't be negative.
+Requested element count {n} is less than zero.
+No enum constant {c}
+For input string: "{}"
+Invalid number format: '{}'
+Not a number
+Duplicate key {}
+Comparison method violates its general contract!
+Failed to allocate a {n} byte allocation with {n} free bytes and {n}MB until OOM, target footprint {n}, growth limit {n}
+Failed to allocate a {n} byte allocation with {n} free bytes and {e}
+OutOfMemoryError thrown while trying to throw OutOfMemoryError; no stack trace available
+pthread_create ({n}KB stack) failed: Try again
+pthread_create ({n}KB stack) failed: Out of memory
+stack size {n}KB
+Timed out waiting for {n} ms
+Timed out after {n} ms
+Job was cancelled
+StandaloneCoroutine was cancelled
+DeferredCoroutine was cancelled
+SupervisorJobImpl was cancelled
+Parent job is Cancelled
+Parent job is Cancelling
+Parent job is Completed
+Channel was closed
+Channel was cancelled
+Channel was consumed, consumer had failed
+Child of the scoped flow was cancelled
+Module with the Main dispatcher had failed to initialize. {e}
+End of input at character {n} of {}
+No value for {}
+Value {} at {} of type {c} cannot be converted to {c}
+Value {} of type {c} cannot be converted to {c}
+Unterminated string at character {n} of {}
+Unterminated object at character {n} of {}
+Expected literal value at character {n} of {}
+Expected ':' after {} at character {n} of {}
+Stream closed
+Stream Closed
+Socket closed
+Socket is closed
+Broken pipe
+Connection reset
+Connection refused
+Connection reset by peer
+Read timed out
+connect timed out
+timeout
+Read error
+Software caused connection abort
+unexpected end of stream
+unexpected end of stream on {}
+Unable to resolve host "{}": No address associated with hostname
+Unable to resolve host "{}": {e}
+Failed to connect to {}
+failed to connect to {} (port {n}) from {} (port {n}) after {n}ms
+failed to connect to {} (port {n}) after {n}ms
+failed to connect to {}: {e}
+isConnected failed: {e}
+recvfrom failed: {e}
+sendto failed: {e}
+read failed: {e}
+write failed: {e}
+open failed: {e}
+SSL handshake timed out
+SSL handshake aborted: {e}
+Trust anchor for certification path not found.
+Chain validation failed
+Cleartext HTTP traffic to {} not permitted
+{}: open failed: {e}
+{}: {k} ({e})
+ENOENT (No such file or directory)
+EACCES (Permission denied)
+EPERM (Operation not permitted)
+ENOSPC (No space left on device)
+EROFS (Read-only file system)
+EEXIST (File exists)
+EISDIR (Is a directory)
+ENOTDIR (Not a directory)
+EIO (I/O error)
+EINVAL (Invalid argument)
+EMFILE (Too many open files)
+EPIPE (Broken pipe)
+EBADF (Bad file descriptor)
+ENAMETOOLONG (File name too long)
+ECONNRESET (Connection reset by peer)
+ECONNREFUSED (Connection refused)
+ECONNABORTED (Software caused connection abort)
+ENETUNREACH (Network is unreachable)
+EHOSTUNREACH (No route to host)
+ETIMEDOUT (Connection timed out)
+EAGAIN (Try again)
+dlopen failed: library "{}" not found
+dlopen failed: {e}
+No implementation found for {c} (tried {c} and {c}){e}
+Didn't find class "{c}" on path: {}
+
+# ── Android ──
+shell-induced crash
+crash
+Context.startForegroundService() did not then call Service.startForeground(): {}
+Context.startForegroundService() did not then call Service.startForeground()
+startForegroundService() not allowed due to mAllowStartForeground false: service {}
+Not allowed to start service Intent {}: app is in background uid {}
+Service.startForeground() not allowed due to mAllowStartForeground false: service {}
+Bad notification for startForeground
+Bad notification for startForeground: {e}
+Bad notification(tag={}, id={n}) posted from package {}, crashing app(uid={n}, pid={n}): {e}
+Starting FGS with type {} callerApp={} targetSDK={n} requires permissions: {}
+A foreground service of type {} did not stop within its timeout: {}
+Time limit already exhausted for foreground service type {}
+Permission Denial: {}
+Permission denied
+Input dispatching timed out ({} is not responding. Waited {n}ms for {})
+Input dispatching timed out ({} (server) is not responding. Waited {n}ms for {})
+Input dispatching timed out (Application does not have a focused window)
+Input dispatching timed out ({})
+user request after error: {e}
+Broadcast of Intent {}
+executing service {}
+ContentProvider not responding
+Process {} failed to complete startup
+App requested: isolate stopping: {}
+stop {} due to {}
+remove task
+from pid {n}
+fully stop {}/{n}/{} by user request
+Killed by {}
+OnLowMemory
+Caller no longer running, last stopped +{} because: timed out while starting
+Can not perform this action after onSaveInstanceState
+Activity has been destroyed
+You cannot start a load for a destroyed activity
+Only the original thread that created a view hierarchy can touch its views.{e}
+Can't create handler inside thread {} that has not called Looper.prepare()
+Unable to start activity ComponentInfo{}: {e}
+Unable to resume activity {}: {e}
+Unable to create service {c}: {e}
+Unable to start service {c} with Intent {}: {e}
+Unable to bind to service {c} with Intent {}: {e}
+Unable to start receiver {c}: {e}
+Unable to create application {c}: {e}
+No Activity found to handle Intent {}
+Unable to add window -- token {} is not valid; is your activity running?
+Unable to add window -- token null is not valid; is your activity running?
+Canvas: trying to draw too large({n}bytes) bitmap.
+Canvas: trying to use a recycled bitmap {}
+data parcel size {n} bytes
+Transaction failed on small parcel; remote process probably died, but this could also be caused by running out of binder buffer space
+Unknown URL {}
+Unknown authority {}
+Resource ID #0x{}
+setDataSource failed: status = 0x{}
+setDataSource failed.{e}
+Failed to create image decoder with message '{e}'
+
+# ── Media3 e som do Android ──
+Response code: {n}
+Source error
+Unexpected runtime error
+Remote error
+{c} error, index={n}, format=Format({}), format_supported={}
+MediaCodecAudioRenderer error, index={n}, format=Format({}), format_supported={}
+Decoder init failed: {}, Format({})
+Decoder init failed: [{n}], Format({})
+Decoder failed: {}
+AudioTrack init failed {n} Config({}) {}
+AudioTrack init failed {n} Config({})
+AudioTrack write failed: {n}
+Unexpected audio track timestamp discontinuity: expected {n}, got {n}
+Unhandled input format: {}
+Unable to connect
+Malformed URL
+None of the available extractors ({}) could read the stream.{e}
+None of the available extractors {}
+Player is accessed on the wrong thread.{e}
+Player release timed out.
+Setting foreground mode timed out.
+Detaching surface timed out.
+Playback stuck buffering and not loading
+Player stuck buffering
+Player stuck ready but not making progress
+Player stuck playing without ending
+Cannot find sync byte. {e}
+Skipping atom with length > 2147483647 (unsupported).
+Searched too many bytes.
+Top bit not zero: {n}
+Unable to instantiate decoder {}
+start failed
+configure failed with err 0x{}
+Failed to initialize {}, error {e}
+Error 0x{}
+
+# ── Rust e o sistema ──
+called `Option::unwrap()` on a `None` value
+called `Result::unwrap()` on an `Err` value: {e}
+called `Result::unwrap_err()` on an `Ok` value: {e}
+index out of bounds: the len is {n} but the index is {n}
+range start index {n} out of range for slice of length {n}
+range end index {n} out of range for slice of length {n}
+slice index starts at {n} but ends at {n}
+range end out of bounds: {n}
+byte index {n} is not a char boundary; it is inside {} (bytes {n}..{n}) of `{}`
+byte index {n} is out of bounds of `{}`
+start byte index {n} is not a char boundary; it is inside {} (bytes {n}..{n}) of `{}`
+end byte index {n} is not a char boundary; it is inside {} (bytes {n}..{n}) of `{}`
+begin <= end ({n} <= {n}) when slicing `{}`
+swap_remove index (is {n}) should be < len (is {n})
+removal index (is {n}) should be < len (is {n})
+insertion index (is {n}) should be <= len (is {n})
+assertion `left == right` failed{e}
+assertion `left != right` failed{e}
+assertion failed: {}
+attempt to add with overflow
+attempt to subtract with overflow
+attempt to multiply with overflow
+attempt to divide by zero
+already borrowed: BorrowMutError
+already mutably borrowed: BorrowError
+RefCell already borrowed
+RefCell already mutably borrowed
+BorrowMutError
+BorrowError
+PoisonError { .. }
+RecvError
+SendError { .. }
+Elapsed(())
+capacity overflow
+internal error: entered unreachable code
+internal error: entered unreachable code: {e}
+not implemented
+not yet implemented
+called after complete
+`async fn` resumed after completion
+`async fn` resumed after panicking
+memory allocation of {n} bytes failed
+Os { code: {n}, kind: {k}, message: "{e}" }
+Custom { kind: {k}, error: "{e}" }
+Custom { kind: {k}, error: {e} }
+Error { kind: {k}, message: "{e}" }
+failed to fill whole buffer
+failed to write whole buffer
+unexpected end of file
+stream did not contain valid UTF-8
+invalid utf-8 sequence of {n} bytes from index {n}
+incomplete utf-8 byte sequence from index {n}
+invalid digit found in string
+cannot parse integer from empty string
+number too large to fit in target type
+provided string was not `true` or `false`
+operation timed out
+timed out
+deadline has elapsed
+entity not found
+permission denied
+connection refused
+connection reset
+connection aborted
+broken pipe
+unexpected error
+invalid socket address syntax
+failed to lookup address information: {e}
+{e} (os error {n})
+{e} (0x{})
+Temporary failure in name resolution
+Name or service not known
+No address associated with hostname
+No such file or directory
+No such host is known.
+
+# ── serde, banco ──
+invalid type: {}, expected {} at line {n} column {n}
+missing field `{}` at line {n} column {n}
+missing field `{}`
+unknown variant `{}`, expected {}
+expected value at line {n} column {n}
+EOF while parsing a value at line {n} column {n}
+EOF while parsing an object at line {n} column {n}
+EOF while parsing a string at line {n} column {n}
+trailing characters at line {n} column {n}
+key must be a string at line {n} column {n}
+TOML parse error at line {n}, column {n}{e}
+database is locked
+database table is locked
+database is locked (code {n} SQLITE_BUSY){e}
+database disk image is malformed
+database or disk is full
+disk I/O error
+attempt to write a readonly database
+unable to open database file
+unable to open database file: {}
+file is not a database
+UNIQUE constraint failed: {q}
+NOT NULL constraint failed: {q}
+CHECK constraint failed: {q}
+FOREIGN KEY constraint failed
+no such table: {}
+no such column: {}
+near "{}": syntax error
+Query returned no rows
+Execute returned results - did you mean to call query?
+Invalid column type {} at index: {n}, name: {}
+cannot start a transaction within a transaction
+interrupted
+out of memory
+
+# ── rede: ureq, rustls, iroh, noq ──
+io: {e}
+I/O error: {e}
+http status: {n}
+HTTP {n}
+HTTP {n}: {e}
+Error sending http request
+error sending request for url ({}): {e}
+client error (Connect)
+client error (SendRequest)
+client error (Canceled)
+connection error
+tcp connect error
+dns error
+request or response body error
+error decoding response body
+error reading a body from connection
+connection closed before message completed
+host not found
+timeout: {}
+connection failed
+protocol: {e}
+http: {e}
+tls: {e}
+rustls: {e}
+too many redirects
+redirect failed
+bad uri: {}
+connection lost
+connection closed
+closed
+closed by peer: {e}
+closed by peer: 0
+aborted by peer: {e}
+aborted by peer: {n}
+reset by peer
+reset by peer: {n}
+stream reset by peer: error {n}
+sending stopped by peer: error {n}
+closed stream
+stream finished early
+stream finished early ({n} bytes read)
+stream too long
+endpoint stopping
+endpoint closing
+endpoint driver future was dropped
+connection limit reached
+CIDs exhausted
+too many connections
+invalid remote address: {}
+no default client config
+unsupported version
+version mismatch: {e}
+transport error: {e}
+the cryptographic handshake failed: error {n}: {e}
+received fatal alert: {}
+invalid peer certificate: {}
+peer closed connection without sending TLS close_notify: {}
+sendmsg error: {}
+Failed to resolve TXT record: {e}
+Java exception was thrown
+JNI error: {e}
+Null pointer in {}
+JavaVM singleton uninitialized
+ndk_context not initialized; call install_android_jni_context
+no nameservers configured to query
+request timed out
+no nameserver returned a usable response
+domain name does not exist (NXDOMAIN)
+nameserver returned error response code: {}
+invalid or malformed DNS response
+transport failure
+Failed to resolve: {e}
+No addressing information available
+No addressing information found
+No address could be resolved
+Unable to connect to remote
+Unable to connect to remote: {e}
+Connection attempt failed
+Failed to connect to relay server
+Failed to connect to relay: {e}
+Failed to establish connection
+Timed out
+Timeout
+Unexpected status during upgrade: {}
+error sending request for url ({})
+error trying to connect: {e}
+tcp connect error: {e}
+dns error: {e}
+no error
+no route to host
+network unreachable
+Network is unreachable
+
+# ── som e tela do PC ──
+the requested device is no longer available. For example, it has been unplugged.
+The requested device is no longer available. For example, it has been unplugged.
+The requested stream configuration is not supported by the device.
+A backend-specific error has occurred: {e}
+failed to load font {}: {e}
+Failed to select font: {}: {e}
+Failed to create font
+Failed to get system font collection
+Failed to get DXGI debug interface. DirectX debugging features will be disabled.
+unsupported feature: {}
+unsupported codec: {}
+malformed stream: {}
+no suitable format reader found
+end of stream
+decoder needs to be reset

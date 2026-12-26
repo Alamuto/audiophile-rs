@@ -77,7 +77,7 @@ pub enum Valor {
 impl Valor {
     /// Um texto que não é do programa (a mensagem de um erro).
     pub fn de_fora(v: impl std::fmt::Display) -> Self {
-        Self::Limpo(limpo::limpar(v))
+        Self::Limpo(limpo::erro(v))
     }
 
     /// Uma palavra do protocolo (o código de um erro): se não tem jeito disso, é limpa como qualquer texto de fora.
@@ -1189,7 +1189,7 @@ pub fn ligar(pasta: &Path) -> Option<String> {
             let t = std::thread::current();
             registrar_queda(&format!(
                 "{}\nna linha {}\n{}",
-                limpo::limpar(i),
+                limpo::erro(i),
                 t.name().unwrap_or("?"),
                 pilha()
             ));
@@ -1267,6 +1267,7 @@ fn comecar(pasta: &Path) -> Option<String> {
     static UMA: std::sync::Once = std::sync::Once::new();
     UMA.call_once(|| {
         let _ = std::thread::Builder::new().name("trilha".into()).spawn(|| {
+            crate::molde::preparar();
             loop {
                 std::thread::sleep(Duration::from_secs(3));
                 fechar_grupos(false);

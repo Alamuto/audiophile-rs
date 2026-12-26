@@ -64,13 +64,32 @@ código, como `faixa:q49yt1`:
 
 A exceção é escolha da pessoa, em cada relato: "Deixar os nomes das músicas" põe no fim uma legenda dos códigos.
 
-São duas barreiras. **Na origem** (`crates/feedback/src/limpo.rs`), só fica o texto que mora no próprio programa; o que veio
-de fora vira código, menos números e as palavras técnicas de uma mensagem de erro. **No envio** (`anonimo.rs`), os nomes
-conhecidos da biblioteca, e-mails, endereços e caminhos são procurados de novo.
+São duas barreiras. **Na origem** (`crates/feedback/src/limpo.rs`) fica só o texto que mora no próprio programa; o que veio
+de fora vira código, menos os números. **No envio** (`anonimo.rs`), os nomes conhecidos da biblioteca, e-mails, endereços e
+caminhos são procurados de novo.
 
-Resta um limite: uma frase de fora com três ou mais palavras do vocabulário técnico, em minúsculas, é lida como mensagem de
-erro, e essas palavras ficam. É o preço de saber por que algo falhou; a segunda barreira ainda procura os nomes da
-biblioteca.
+### Mensagens de erro
+
+A causa de uma falha tem de se ler, e uma mensagem pode levar um nome dentro. O registro a reconhece pela **frase inteira**
+(`molde.rs`): o que é fixo fica e o que varia vira código.
+
+```
+Key "texto:k2v9ab" was already used. If you are using LazyColumn/Row please make sure you provide a unique key for each item.
+```
+
+- **As do app**: `moldes.txt`, tirado do código por `python -X utf8 tools/dev/moldes.py`, também na tradução em uso. A CI
+  falha se faltar uma mensagem nova.
+- **As do sistema e das bibliotecas** (Compose, Media3, Android, SQLite, rede, pânicos do Rust): `conhecidas.txt`, à mão.
+- **As do Windows, do Linux e do Android por número de erro**: perguntadas ao próprio sistema, no idioma dele.
+- **Formatos fechados**, que saem como são: códigos do protocolo, tipos de mídia, caminho da conexão, status HTTP, número de
+  erro (`os error 10061`, `0x887a002d`), classes e quadros da pilha.
+
+Uma mensagem que não confere fica só com as palavras técnicas ou, inteira, em código com o tamanho: `texto:rkph9k(84l_12p)`
+são 84 letras e 12 palavras. Apareceu num relato? Acrescente o molde dela.
+
+Restam dois limites. Uma frase de fora com três ou mais palavras do vocabulário técnico, em minúsculas, é lida como mensagem,
+e essas palavras ficam. E um nome igual, letra por letra, a uma mensagem inteira conhecida passa por ela quando está no lugar
+de um erro.
 
 ## Como registrar algo novo
 
@@ -92,6 +111,8 @@ comentário `registro-direto: MOTIVO` ao lado.
 
 - `crates/feedback/tests/anonimato.rs`: nomes curtos, comuns, com acento, com cara de erro e noutros alfabetos por todos os
   caminhos; nada no arquivo, na prévia nem no corpo enviado, com a segunda barreira às cegas.
+- `crates/feedback/src/molde.rs`: a causa fica em mensagens reais de cada biblioteca, todo molde do código é reconhecido, e
+  um nome no trecho variável vira código, mesmo quando é um pedaço de molde.
 - `python -X utf8 tools/dev/registro-prova.py`: a bancada clica no app do PC inteiro; cada ação com origem e resultado, e
   nenhum nome da biblioteca no registro.
 - `python -X utf8 tools/android/registro-prova.py`: o mesmo no emulador `r11_teste`.

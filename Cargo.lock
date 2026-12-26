@@ -2625,6 +2625,7 @@ dependencies = [
  "core-meta",
  "core-model",
  "getrandom 0.4.3",
+ "i18n",
  "jiff",
  "serde",
  "serde_json",

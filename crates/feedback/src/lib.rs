@@ -5,6 +5,7 @@ pub mod achatar;
 pub mod anonimo;
 pub mod codigo;
 pub mod limpo;
+mod molde;
 pub mod relato;
 pub mod trilha;
 pub mod vigia;

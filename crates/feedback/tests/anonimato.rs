@@ -60,6 +60,18 @@ fn injetar(n: &str) {
     tracing::warn!("não deu para abrir {s}: {}", std::io::Error::other(s.clone()));
     tracing::error!(faixa = %s, artista = ?s, senha = %s, "erro ao gravar");
     tracing::info!(target: "iroh", "peer {s} connected");
+    // o nome dentro de mensagens conhecidas: a frase fica, ele não
+    for m in [
+        "Key \"@\" was already used. If you are using LazyColumn/Row please make sure you provide a unique key for each item.",
+        "@: open failed: ENOENT (No such file or directory)",
+        "Input dispatching timed out (@ is not responding. Waited 5001ms for @)",
+        "não achei @ em @",
+        "sem contato com o PC: @",
+    ] {
+        let m = m.replace('@', &s);
+        tracing::warn!(erro = %m, "falhou");
+        trilha::aviso("aviso.erro", &[("motivo", Valor::de_fora(&m))]);
+    }
     for a in [
         Acao::Tocar {
             faixa: s.clone(),

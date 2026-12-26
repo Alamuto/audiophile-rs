@@ -14,6 +14,7 @@ import java.time.format.DateTimeFormatter
 import java.util.Locale
 import uniffi.audiophile_nucleo.trilhaGravar
 import uniffi.audiophile_nucleo.trilhaLigar
+import uniffi.audiophile_nucleo.trilhaLimpar
 import uniffi.audiophile_nucleo.trilhaQueda
 
 /**
@@ -73,7 +74,7 @@ object Diagnostico {
         if (x.reason !in setOf(ApplicationExitInfo.REASON_ANR, ApplicationExitInfo.REASON_CRASH_NATIVE, ApplicationExitInfo.REASON_CRASH)) return null
         val hora = DateTimeFormatter.ofPattern("dd/MM HH:mm:ss.SSS", Locale.ROOT).format(Instant.ofEpochMilli(x.timestamp).atZone(ZoneId.systemDefault()))
         val rastro = if (x.reason == ApplicationExitInfo.REASON_ANR) runCatching { linhaPrincipal(x) }.getOrDefault("") else ""
-        return "$trilha$hora QUEDA $motivo: ${x.description.orEmpty()}\n$rastro"
+        return "$trilha$hora QUEDA $motivo: ${trilhaLimpar(x.description.orEmpty())}\n${trilhaLimpar(rastro)}"
     }
 
     /** Do despejo de um travamento (centenas de KB de todas as linhas), só o que a linha da tela fazia. */

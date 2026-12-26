@@ -1,0 +1,1043 @@
+"{} - {}" não foi achado no MusicBrainz
+(nenhum com confiança alta para baixar sozinho)
+16 bits: idêntico também
+; depois funcionou
+; {} sem verificar (sem ffmpeg para o formato)
+A chave e o segredo têm 32 letras e números cada. Copie os dois da página da API.
+A coleção como está no disco, pasta por pasta
+A coleção do PC está mudando agora. Tente de novo daqui a pouco.
+A lista das suas faixas numa planilha, em JSON ou como playlist
+A música continua; “Sair” no ícone encerra
+A música grande espera o caminho direto. No mesmo Wi-Fi do PC ela vem na hora.
+A música passa cifrada por um servidor de apoio, a até 96 kbps. Baixar em massa espera o caminho direto.
+A parte já tocada ondula enquanto a música toca e fica reta na pausa
+A pasta não pode ficar vazia
+A porta do servidor vai de 1 a 65535
+Abaixo de 80% de certeza, espera você aprovar
+Aceitar convites para salas privadas
+Adicione a pasta onde ficam as suas músicas; o app lê as tags e monta a coleção
+Aleatório. Serve para eu saber que dois relatos vieram do mesmo lugar, sem saber de quem
+Além do seu nome, estas palavras destacam a mensagem e avisam
+Amigos sem limite de velocidade
+Ao abrir a lista de faixas ela rola até a que está tocando. Ctrl+J faz isso a qualquer hora
+Ao abrir, a fila e a posição de quando fechou
+Apagou da coleção, sai do celular (lixeira por 30 dias)
+Aparece para quem abre o seu perfil. Enter ou sair do campo grava
+Aparecem quando a busca está vazia
+Arquivos de fora dessa turma são recusados
+Arquivos novos aparecem para os outros sem você pedir
+Arquivos que entram, mudam ou saem aparecem sozinhos, sem precisar atualizar
+Arquivos que o dono só libera para amigos dele aparecem com um cadeado
+Arquivos que outras pessoas mandam para você
+As do app vão ao celular; as do celular voltam
+As que estavam abertas voltam no próximo login
+As versões leves feitas para o celular ficam prontas para a próxima vez · {mb} MB em uso
+Baixa do GitHub do Audiophile, confere e instala por cima
+Barra de título do Windows
+Botões e linhas com 44 px ou mais também com o mouse
+Botões maiores e nada escondido atrás do mouse. No automático, tocar na tela liga e mexer o mouse desliga
+Buscas dos outros com menos letras que isto são ignoradas
+Cada download e envio terminado vira uma linha em transferencias.log
+Cada pedido que a esteira termina também vai para esta pasta
+Capa no ícone da barra de tarefas
+Capa original guarda a imagem inteira, bom para arquivar
+Chamas espelhadas, um contorno suave ou barras
+Claro, escuro, preto ou o do Windows
+Clique mostra ou esconde; botão direito, os controles
+Cole o token inteiro (fica em listenbrainz.org/settings).
+Colunas da lista de faixas
+Como era antes de juntar. Nenhum arquivo foi movido, então nada se perde
+Como o aparelho mostra este computador · {nome}
+Como o celular acha o PC, o Tailscale e como montar um relay próprio
+Compare as versões e fique com a melhor
+Controles de mídia do Windows
+Controles sempre à vista na capa cheia
+Copiar a lista do que falhou
+Cores, fontes e ícones de uma pasta em temas/. Troca na hora, sem reabrir
+Cover Art Archive · quando as músicas não trazem a capa certa
+Cria um tokens.toml (cores, fontes) e um layout.toml (posição das peças) comentados; salve e o app aplica na hora
+Crie com: audiophile converter ORIGEM DESTINO --to mp3 --save-profile NOME
+Código desta instalação: {c}
+Códigos ISO de duas letras, separados por vírgula
+Da interface; nomes de músicas, artistas e álbuns ficam como estão
+De onde vêm as versões novas · {e}
+De quanto em quanto tempo busca de novo
+Decodifica cada arquivo antes de organizar
+Deixar os nomes das músicas
+Depois de um tempo sem mexer no Audiophile
+Depois disso, os que chegam são descartados
+Desligado, cada pessoa recebe um arquivo por vez, em rodízio (mais justo)
+Desligado, convites são recusados sem aviso
+Desligado, só os aparelhos já pareados conectam
+Desligado, um MP3 (às vezes a melhor edição achada) vai como está, sem perder mais qualidade
+Dizer o motivo a quem está banido
+Dê um nome à lista.
+Dê um nome.
+Em inglês chega a mais gente
+Em todo o app; a letra das músicas tem o tamanho dela em Tocando agora
+Em vez de um número fixo, abre vagas enquanto o envio total estiver abaixo do valor
+Em {pasta} · desinstale pelo Windows, em Aplicativos instalados; seus dados ficam
+Endereço e porta. Vale na próxima conexão
+Enquanto a esteira trabalha, o Windows não suspende
+Entra no Soulseek sozinho quando o Audiophile abre
+Envio total abaixo disto abre mais uma vaga
+Escreva IPs (IPv4), separados por vírgula; * vale qualquer número
+Escreva alguma coisa.
+Escreva o endereço do servidor, por exemplo server.slsknet.org:2242
+Escreva um IP deste computador (ou deixe vazio)
+Escreva uma porta ou uma faixa entre 1024 e 65535, por exemplo 2234-2239
+Este link não é de uma playlist do YouTube ou do YouTube Music.
+Este link é de um álbum ou de uma playlist. Aqui vai o link de uma música só.
+Este pacote tem um problema
+FLAC gravado não abre: {e}
+FLAC gravado não confere: {}
+Fala direto com a placa: bit-perfect quando o volume está em 100% e nada mexe no som
+Fechar para a área de notificação
+Fila em ordem de chegada
+Fora dessa turma, os pedidos são recusados com um aviso
+Fundo e texto puros e contornos mais fortes, em qualquer tema
+Gravar as estrelas nos arquivos
+Histórico ao abrir uma conversa
+Histórico ao abrir uma sala
+Ignorar some com mensagens e buscas da pessoa; banir impede que ela baixe de você
+Inclui dados IP2Location LITE disponíveis em https://lite.ip2location.com (CC BY-SA 4.0). Usados na bandeira dos resultados e no bloqueio por país do Soulseek.
+Juntar {a0} repetidas
+Já está na lista.
+KiB/s, somando todos os downloads
+KiB/s, somando todos os envios
+LRCLIB, quando o arquivo não tem
+Last.fm recusou o "amei" (a chave precisa de Pro)
+Last.fm: {1} (código {0})
+Lembrar onde cada lista estava
+Ler as pastas todo dia
+Linha do tempo e volume mais altos, mais fáceis de pegar com o mouse
+Linhas mais baixas e sem miniatura da capa; cabe o dobro na tela
+ListenBrainz e MusicBrainz · as gravações mais ouvidas; sai só o nome do artista, nada sobre você
+Longe do PC agora: dá para ouvir a coleção, e o que falta baixar espera o caminho direto.
+Mais fácil de ver e de agarrar
+Mais quadros deixam o movimento mais liso e gastam um pouco mais de bateria
+Mandada uma vez para cada pessoa que escrever enquanto você está ausente (vazio: nenhuma)
+Mensagens e buscas destes IPs não chegam
+Mesma música em vários álbuns aparece uma vez na lista de faixas, a de melhor qualidade
+Mexa em algo para medir os quadros.
+Minimizar para a área de notificação
+Motivo do bloqueio por país
+MusicBrainz e AcoustID preenchem o que falta
+MusicBrainz · data, gravadora e tipo, pelo ID das tags (Picard)
+Máximo de arquivos por resposta a uma busca dos outros
+NAT-PMP ou UPnP; sem porta aberta, só se fala com quem tem a dele aberta
+Na barra de reprodução, ao lado de tocar
+Nada foi apagado. Os detalhes estão em {pasta}
+Nas letras com tempo por palavra. Desligado: a linha inteira de uma vez
+Nas listas, no tocando agora e no menu
+Nenhuma conexão com estes IPs
+No formato capa, o título e o artista não somem quando o mouse sai
+No tocando agora e na capa cheia
+Nome da música sempre à vista
+Nomes que têm um separador mas são um artista só (Simon & Garfunkel)
+Notificações do Windows e das conversas
+Num arquivo por pessoa, na pasta de dados (o formato do Nicotine+)
+Nunca deixa o pico passar do máximo, mesmo com a pré-amplificação
+Não consegui ler esta playlist. Ela precisa ser pública ou não listada.
+Não converteram: {n}. {k}: {m}
+Não deu para desenhar o espectro: {e}
+Não deu para gravar: {e}
+Não deu para ler o arquivo
+Não deu para tocar esta faixa ({e})
+Não deu para voltar à cópia
+Não deu: {e}
+Não deu: {message}
+Não reconheci este arquivo. Serve o .zip ou um .csv do Exportify, ou o .zip que o Spotify manda.
+Não é um backup do Auxio Plus
+O ID do aplicativo tem de 17 a 20 números (Developer Portal → General Information).
+O PC não dorme, para o celular ouvir; a tela pode apagar. Na bateria, só enquanto um aparelho ouve
+O contorno do controle em uso aparece também depois de um clique, não só pelo teclado
+O coração no tocando agora, na barra e no menu
+O destaque nasce da capa que está tocando; capas sem cor usam o destaque abaixo
+O endereço precisa começar com https://
+O limite de envio não vale para eles
+O limite vale para cada envio, não para a soma deles
+O mini fica translúcido parado e inteiro com o mouse em cima
+O miniplayer fica na frente das outras janelas. O alfinete no próprio mini também troca
+O miniplayer não sai do lugar ao arrastar a capa; bom para não mexer sem querer
+O mosaico no alto de cada playlist aberta
+O nome de usuário tem até 30 letras, sem espaço nas pontas.
+O que entrar na coleção daqui em diante é conferido quando o PC está folgado
+O que vai para o celular; o Opus é o menor com a mesma qualidade
+O que você faz no app, o que ele faz sozinho, os ajustes e o estado do aparelho, nos relatos e quando ele cair. Sem nomes de música, buscas ou senhas. Fica ligado até você desligar.
+O que você ouve aqui, para o celular somar
+O que você puser direto na coleção também é convertido, sozinho, quando o PC está folgado. O que já falta agora vai pelo botão
+O som desenhado ao lado do título, na cor de destaque. Clicar nele troca o estilo
+O tempo para autorizar acabou. Clique em Continuar para tentar de novo.
+O total que uma pessoa pode deixar esperando
+O título fica sempre. Também dá para trocar com o botão direito no cabeçalho da lista
+O ícone do Audiophile mostra a capa do que está tocando; numa playlist, o mosaico dela
+Ogg com mais de um fluxo
+Olha o espectro atrás de corte de MP3
+Onda na linha do tempo
+Onde os downloads ficam enquanto não terminam
+Os arquivos ficam na pasta; só a lista fica mais curta
+Outros encontram seus arquivos quando buscam
+Outros podem mandar arquivos direto para a pasta de recebidos
+Para barras de tarefas claras
+Para o celular saber tudo o que existe no PC
+Para quem tem mais de uma rede (VPN, cabo e Wi-Fi). Vazio: o Windows escolhe
+Pareado. Agora permita este celular no PC.
+Pasta vazia: falta o tokens.toml ou o layout.toml
+Pastas inteiras chegam sem o que casar com os padrões abaixo
+Pastas que nunca vão para o celular, mesmo com "tudo"
+Pedidos acima disto são recusados (amigos não têm limite)
+Pedidos de amigos são atendidos antes
+Pergunta a cada um se o serviço dele funciona agora
+Permitir, permissões e o que vai para cada um (Ctrl D)
+Preencha o usuário e a senha.
+Procurar versões novas ao abrir
+Quais mensagens avisam, o som e a notificação do Windows ficam em Soulseek
+Quanto o app anota para achar defeitos. Vale na próxima vez que abrir
+Quantos pedidos os plugins baixam juntos
+Quem está num país bloqueado recebe o motivo abaixo
+Quem não é amigo vê que existem, mas não consegue baixar
+Quem pode baixar de você
+Quem se conecta de um país da lista é tratado como banido (pelo IP)
+RATING nos FLAC e Ogg, POPM nos MP3 e WAV. O áudio não muda; o banco guarda sempre
+Recomprimir o que já tem perdas
+Rede, pastas internas, listas de IPs e limites alternativos. Quase ninguém precisa mexer aqui.
+Roda este programa; $ vira o caminho do arquivo. Sem shell: só o programa e os argumentos
+STREAMINFO com {} bytes
+Segura o álbum suspeito até você decidir
+Selo na capa do ícone
+Sem contato com o PC. A música continua sozinha quando ele voltar.
+Sem intervalo quando a taxa muda; essas faixas deixam de ser bit-perfect
+Senão, somem quando o mouse para e voltam quando ele mexe
+Separa o que veio de cada pessoa
+Separadas por vírgula; palavra inteira, sem diferença de maiúsculas
+Separados por vírgula; * casa qualquer coisa
+Serve .fext ou .zip. O app mostra o que ele faz antes de instalar
+Solte aqui um ou vários plugins
+Somada às faixas que têm ReplayGain
+Spotify: fila: {e}
+Spotify: pedido recusado: {e}
+Só as opções desta página
+Só avisa; baixar e instalar é sempre você quem pede
+Só neste relato, quando o problema é com uma faixa ou um álbum específico
+Só pelo relay agora (lento, perto de 0,1 MB/s): a sincronia espera o caminho direto. "Sincronizar agora" vai assim mesmo.
+Só saem as músicas e o que acompanha o disco (letras, capas, encarte, .cue, .log). Aqui, os nomes que também ficam de fora; * e ? valem qualquer coisa, terminado em \ é pasta. Vale na próxima leitura das pastas
+TCP {porta} · {estado_porta}. O teste abre a página do Soulseek no navegador
+Teclas de mídia, painel de volume e tela de bloqueio
+Tenta de novo sozinho daqui a pouco.
+Tirar da lista ao concluir
+Tirar envios terminados da lista
+Tirar todas as não encontradas
+Todo pedido tenta os plugins de baixar. O Soulseek entra quando eles não têm ou falham
+Troca deslocamentos por transições curtas. Segue o Windows até você mudar aqui
+Troca os limites de velocidade pelos de baixo, por exemplo enquanto você joga
+Um .zip com logs, configuração e contagens, para mandar a quem for ajudar. Senhas, chaves e e-mails não vão
+Um por pessoa; o resto espera na fila
+Uma ao lado de cada faixa
+Uma faixa some enquanto a próxima entra. Desligado: sem intervalo nenhum
+Uma pasta a mais, em outro formato (ex.: tudo também em MP3, que toca em qualquer lugar)
+Uma pasta de gênero antes do artista
+Uma pasta só, mesmo vazia: o app lê dela, guarda nela o que você baixar e a compartilha no Soulseek
+Uma porta ou uma faixa; a primeira livre é usada. Vale na próxima conexão
+Usa as tags de ReplayGain para tocar tudo no mesmo volume. Por álbum preserva a dinâmica do disco
+Usar uma pasta só para tudo
+Use Ctrl, Alt ou Win junto com uma letra, número, seta, F1–F24 ou Espaço.
+Vale para os plugins que aceitam um limite
+Ver os arquivos de {menu_usuario}
+Versão {a0} · reconstrução em Rust
+Versões de teste, que chegam antes e podem ter defeitos
+Voltar a uma tela, ou reabrir o app, deixa a lista onde você parou
+WAV do ffmpeg com fmt curto
+WAV do ffmpeg inesperado ({bits} bits, {canais} canais)
+WAV do ffmpeg sem dados
+WAV do ffmpeg sem fmt
+YouTube: a playlist passou do teto e foi cortada
+a bandeja é do app novo (Configurações › Sistema)
+a capa da origem não pôde ser lida para reduzir; foi mantida como está
+a capa da pasta vem junto quando existe
+a capa sugerida não é JPEG nem PNG
+a capa sugerida sumiu
+a chave da API não vale: confira em last.fm/api/accounts
+a chave e o segredo têm 32 letras e números cada (last.fm/api/accounts)
+a coleção do PC mudou; recomece a lista
+a coleção está inacessível (disco desligado?): nada foi removido
+a conexão com o PC parou de responder
+a conexão não seguiu na rede nova: abrindo outra
+a configuração não foi gravada
+a conta do Soulseek não ficou ligada na configuração
+a conversão foi abandonada
+a conversão parou
+a curadoria agora é da esteira (remoção propagada, playlists e estatísticas para o celular)
+a cópia direta falhou; recodificado
+a cópia não confere
+a cópia não existe mais
+a duração total segue o formato do idioma
+a escolha mudou no PC; confira de novo
+a esteira converte para Opus; outros formatos pelo `audiophile converter` ou pelos perfis
+a esteira está desligada no PC
+a esteira não devolveu o pedido
+a esteira não respondeu
+a esteira não tem coleção escolhida
+a esteira organiza os gêneros ao importar
+a esteira organiza pelos nomes da coleção
+a esteira sempre calcula o ReplayGain
+a esteira sempre copia as tags
+a esteira sempre embute a capa (tamanho em hub.max_cover)
+a esteira sempre lê as subpastas
+a esteira só reconverte o que mudou
+a esteira usa a taxa (bitrate); outros ajustes pelos perfis
+a esteira vigia as pastas sempre que está ligada
+a faixa mudou de arquivo no meio
+a faixa mudou no PC
+a faixa não está mais na coleção do PC
+a ficha veio no pacote; edite-a você mesmo
+a fila de pedidos sem rede é a do canal novo (R5)
+a fonte não tem áudio
+a fonte não é sem perdas
+a fonte tem {esperado} amostras, li {quadros}
+a grade nova mostra o ano sempre
+a imagem acabou antes da última faixa
+a imagem não é sem perdas
+a integração agora é o próprio app
+a lateral da R7 tem seções próprias (esconda em Configurações › Interface)
+a letra do app novo mostra as linhas que couberem
+a letra sincronizada do app novo é sempre a rica
+a origem não está na coleção nem na pasta de recebidos: {}
+a pasta da coleção não está no lugar
+a pasta da saída não está no lugar
+a pasta de prontos e a coleção não podem ficar uma dentro da outra
+a pasta de recebidos inteira não é um álbum
+a pasta do álbum sumiu: {}
+a pasta {nome} não está acessível; as faixas dela ficam como estavam
+a ponte com o Dopamine não existe mais (o player é o próprio app)
+a página do artista do app novo já usa a foto
+a página tem {a0} músicas: use o link de um disco só
+a resposta veio pela metade
+a saída não existe mais
+a saída padrão do sistema
+a saída recusou o formato
+a saída sumiu ou parou de responder: {0}
+a saída é a pasta dos prontos
+a sessão do Last.fm é ligada à chave de API do Dopamine; entre de novo em Configurações › Serviços
+a sincronia com o celular é a do app novo (R5), sem Syncthing
+a sincronia nova avisa na hora, sem consultar de tempos em tempos
+a triagem, a rodada e o que fazer com cada resposta
+a versão antiga não está mais em _substituidos
+a versão de antes voltou; a nova está em _substituidos
+a versão que ficaria está danificada: {a0}
+abrir a saída escolhida
+abrir a saída padrão
+abrir em modo exclusivo (outro app pode estar usando a saída, ou o modo exclusivo está proibido nas propriedades do dispositivo)
+abrir no modo compartilhado
+abrir o cliente de áudio
+abrir o ponto iroh: {e}
+abrir pasta
+acabou antes da hora
+acabou de criar
+acabou de gravar
+acabou de ser criado
+acabou de ser lido
+acabou de ser posto
+aceito pelo usuário apesar da verificação
+acoustid: erro na impressão digital: {e}
+ainda não usado desde que o app abriu
+ajustes diferentes do padrão
+amostragem falsa: {} Hz com conteúdo só até {:.1} kHz (provável 44,1/48 kHz convertido)
+amostras idênticas
+apagar exige confirmar
+aparelho desconhecido: pareie pelo QR do PC
+aparelho {id} não existe
+aparelhos: não guardei a porta: {e}
+aparelhos: não liguei o servidor: {e}
+aparelhos: o relay próprio não respondeu, os públicos voltaram para a lista
+aparelhos: porta {} ocupada, uso outra desta vez: {e}
+aparelhos: resposta atrasada de {origem}, sem efeito ({n} desta origem)
+aparelhos: tentativa de conexão ilegível de {origem} ({n} desta origem)
+aparelhos: {nome} caminhos depois de 20 s: {}
+aparelhos: {} caminhos ao conectar: {}
+aparência da janela do Nicotine+ (o app novo tem o próprio tema)
+application/json; charset=utf-8
+application/vnd.github+json, application/json
+arquivo Ogg vazio
+arquivo ausente ou ilegível
+arquivo cortado: faltam {falta:.0} amostras
+arquivo fora da pasta de recebidos: {}
+arquivo fora do que vai para este aparelho
+arquivo ilegível
+as abas do app novo mostram o não lido de outro jeito
+as bandas vieram em audioEqualizerGains
+as credenciais foram cifradas por outra conta ou outro computador: é preciso entrar de novo
+as duas versões são o mesmo arquivo
+as faixas do link: {e}
+as letras são buscadas de novo quando faltarem (LRCLIB)
+as pastas da coleção estão em Configurações › Biblioteca
+as playlists são as do próprio app novo
+as transferências sumiram da lista
+atalho do Menu Iniciar
+avaliação não gravada no arquivo
+aviso: {fam} -> {alvo} recomprime um áudio que já tem perdas
+bandeja: janela invisível não abriu
+biblioteca.json: {err}
+bitrate baixo
+bloqueado em bloqueio.toml
+bloqueio.toml do app
+busca muito seguida; espere uns segundos
+busca vazia
+buscando no Soulseek (vez das automáticas)
+buscas antigas e seus candidatos vencem; uma busca nova traz os de agora
+buscas demais nesta hora
+cache de hashes
+calculado a partir dos filtros de download
+calcular o período
+caminho direto pelos endereços do PC
+caminho inválido
+caminho longo demais
+canal dos aparelhos ligado
+canal dos aparelhos: {e}
+cancelado antes de começar
+candidato desconhecido: {candidato}
+candidato não encontrado
+candidato sem arquivos para baixar
+capa baixada do Cover Art Archive
+capa baixada não abriu
+capa encontrada na origem, mas não foi possível gravá-la no arquivo convertido: {e}
+capa no mp3
+capa não encontrada
+capa oficial
+capa: (sem capa) -> capa do álbum
+capas para o celular
+capas por tipo da R7 (artista redondo, álbum quadrado)
+censura e troca de palavras não existem no app novo
+chamadas demais; espere um pouco
+chave de idempotência com 8 a 80 caracteres
+chave desconhecida não some
+chave do PC inválida: {e}
+chave do PC: {e}
+chave guardada estragada ({} bytes): guardada ao lado, criando outra
+chave, nome, mbid, wikidata, tipo, pais, imagem, imagem_credito, bio, bio_url, bio_idioma, achou, quando
+cliente de render
+cmd.exe /d /c echo filho& echo fim
+codec não suportado: {0}
+com {n} eventos da linha do tempo
+comentário cortado
+comentário grande demais
+completar metadados: {}: {}
+comportamento da janela do Nicotine+
+comportamento de clique e árvore da janela do Nicotine+
+conexão com o Discord: {0}
+config sempre serializa
+configurado, não abre: bloqueado
+configurado, não abre: o arquivo sumiu
+configuração que o app novo não conhece
+confirme o e-mail da sua conta MetaBrainz; até lá as escutas ficam guardadas aqui
+contracts/genre-map.json válido
+controle interno do canal antigo
+controles de mídia do Windows indisponíveis
+conversão: falhou ao renomear ({e}); mantendo o nome original
+correspondência encontrada, mas sem dados novos para gravar
+credenciais cifradas para esta conta do Windows
+credenciais de um ponto de volta: {e}
+curadoria: playlists do celular aplicadas no PC: {}
+curadoria: {} arquivo(s) tirados dos prontos (a origem foi apagada)
+curadoria: álbum apagado ({} faixa(s)) → {}
+código de pareamento errado ou vencido
+cópia temporária, só deste usuário
+dados do artista
+data em que cada faixa entrou
+de propósito
+dentro de feedback/envios
+design/tokens.toml válido (há teste)
+dessas, baixadas pela sincronia
+disco do aparelho: {e}
+discografia: melhor cópia do álbum
+dither TPDF para {bits} bits
+downloads em segundo plano: sem conexão, tento daqui a 5 min
+downloads falharam
+downloads que falharam
+duração exata
+em andamento ha_ms={}: {}
+endereço inválido: {e}
+entra na próxima leitura da coleção
+entra no "Abrir com" de {n} tipos de arquivo; o padrão fica para você escolher no Windows
+entregas e falhas por usuário
+enumerar saídas
+envios em andamento recomeçam quando quem pediu pedir de novo
+erro ao buscar metadados online
+erro de disco: {0}
+erro inesperado
+erro inesperado no pós-processamento do lote
+erro inesperado: {msg}
+erro inesperado: {outro}
+escolha a coleção da esteira primeiro
+escolha a fonte deste álbum
+escolha a pasta da coleção primeiro
+escolha automática (confiança alta)
+escolha grande demais
+espectro compatível com sem perdas
+espelha as colunas do evento
+esperando a vez de buscar no Soulseek
+esta faixa não está mais na coleção do PC
+esta operação não entra na fila sem rede
+estado da janela do conversor antigo
+estado de tela do Dopamine (o que estava aberto, larguras, posição); o app novo lembra o dele
+estado desconhecido no banco: {0}
+estatisticas-pc.json: {err}
+estatísticas: só a versão 1
+estava escondida da coleção no Dopamine
+este aparelho ainda não pareou com um PC
+este aparelho foi revogado no PC; pareie de novo
+este aparelho não tem a permissão {precisa:?}
+este formato não guarda avaliação no arquivo ({0})
+este formato não guarda informações que dê para editar
+este formato não guarda o ajuste de volume
+este pedido não está esperando uma escolha de fonte
+este resultado não existe mais
+esteira: aviso recusado: {err}
+esteira: busca recusada: {err}
+esteira: buscas esperando: {e}
+esteira: buscas: {e}
+esteira: completar álbum: sem faixas legíveis em {}
+esteira: completar álbum: {err}
+esteira: downloads: {e}
+esteira: faixas soltas: {err}
+esteira: não deu para retomar: {err}
+esteira: plugins: {e}
+esteira: resultados parciais: {e}
+esteira: revisão: {erros} arquivo(s) não gravado(s)
+esteira: revisão: {err}
+esteira: sincronização: {err}
+esteira: taxa do Opus inválida ({:?}); usando {}
+esteira: troca recusada: {err}
+esteira: versão melhor: sem faixas legíveis em {}
+esteira: versão melhor: {err}
+esteira: versão sem perdas: {err}
+esteira: wishlist: {e}
+etiqueta malformada
+eu sem aparelho
+exclusivo sem formato inteiro
+extension.json: a busca precisa ser um endereço https com {query}
+extension.json: a lista precisa de search e de {url} nos argumentos
+extension.json: catalog_only precisa de catalog e não grava etiquetas
+extension.json: catálogo só em plugin de dados com sites
+extension.json: duas opções com a mesma chave
+extension.json: env não pode definir {k}
+extension.json: id inválido
+extension.json: impressão antiga inválida
+extension.json: não diz de que sites cuida
+extension.json: o programa precisa ficar dentro do pacote
+extension.json: opção sem chave ou sem escolhas
+extension.json: os argumentos não usam {entrada}
+extension.json: requires só aceita nomes de programas
+extension.json: resume_args sem {checkpoint} sozinho
+extension.json: sem nome
+extension.json: site inválido: {s:?}
+extension.json: status_url precisa ser https, sem usuário nem #
+extension.json: só plugin de dados grava etiquetas
+extension.json: {e}
+fLaC isto nao e audio
+faixa curta demais para analisar o espectro
+faixa curta demais para desenhar o espectro
+faixa fora da coleção (apagada ou movida)
+faixa não veio pelos plugins: {x}
+faixa quieta demais para julgar o espectro
+faixa sem ID
+faixas concluídas ({origem})
+faixas demais ao mesmo tempo
+faixas do PC com arquivo no celular
+faixas tiradas da coleção nunca voltam sozinhas
+falha ao gravar o que foi achado: {}
+falha ao rever pasta
+falha contida em {onde}
+falhou, sem sinal conhecido
+falso {b} bits: as amostras usam só {u} bits
+falta a consulta ou o candidato
+falta espaço no disco da saída: libere espaço e retome
+falta o navegador dos plugins
+falta permitir este aparelho no PC
+falta um programa que ele exige
+faltam as playlists
+feedback: fica na fila: {m}
+feedback: limite do dia; o resto sai amanhã
+feedback: o receptor recusou um relato: {m}
+ffmpeg saiu com código {codigo}
+ffmpeg: primeira tentativa falhou, tentando de novo sem mapear a capa
+fica a mais antiga (o "Chegou agora" não muda de uma vez)
+ficou a escolha do app novo ({atual}); o Dopamine tinha {dop}
+ficou a escolha do app novo ({atual}); o Nicotine+ tinha {nic}
+ficou a escolha do app novo ({atual}); o antigo tinha {velho}
+fila: não marquei {fila}: {e}
+fila: {fila} de {id} já processado
+fonte com perdas não tem amostras inteiras
+fonte de baixa qualidade (MP3 ≤ 64 kbps ou amostragem de 22 kHz convertida)
+fonte escolhida pelo usuário
+fonte fora dos plugins recusada no modo só plugins
+fora da rodada
+formato de playlist desconhecido
+formato de áudio sem taxa ou sem canais
+formato definido ao abrir
+formato desconhecido
+formato do mixer
+formato fora do que o FLAC grava aqui: {taxa} Hz, {canais} canais, {bits} bits
+formato não reconhecido ou arquivo danificado: {0}
+formatos misturados na pasta
+funcionou no último uso
+grupo nunca vazio
+grupo não vazio
+grupo vazio
+guardada nas credenciais (não aparece aqui)
+guardado nas credenciais (não aparece aqui)
+história do álbum
+histórico de buscas: {tiradas} buscas da esteira tiradas
+home_env: o app não deixa usar a variável {k}
+home_env: use só letras maiúsculas sem acento, números e _
+home_layout: um nome de pasta só, sem .., / ou \ (pode ter {marca})
+há no lugar um arquivo que não é do app; ele fica como está
+há sempre um nome livre
+i.id, i.chave, i.album_todo, i.isrc, i.titulo, i.artistas, i.album, i.duracao_ms, i.faixas, i.situacao, i.caminho, i.candidatos, i.decidido, i.ordem, i.baixar, i.pedido, i.tentativas
+id, caminho, titulo, artistas, album, ano, formato, duracao_ms, taxa, bits, COALESCE(capa_vista, capa), rg_faixa_ganho, rg_faixa_pico, rg_album_ganho, rg_album_pico
+id, nome, tipo, estado, permissoes, criado, visto, caminho, selecao, cursor
+identificar o link: {e}
+ignorado (fora da coleção e dos recebidos): {}
+ignorado: a pasta raiz não é um álbum ({})
+imagem ilegível: {0}
+incompleto (3/5 faixas)
+instância única: a cópia aberta não respondeu; esta fecha
+instância única: não consegui escutar ({e}); outras cópias vão abrir janelas próprias
+isto não é um pacote de navegador
+isto não é um pacote de navegador: não tem browser.json nem um programa para abrir
+isto não é um pacote de plugin
+junto com showArtistImages (MusicBrainz e Wikidata, sem chave)
+já convertido anteriormente (use --overwrite)
+já entra sozinho ao abrir
+já estava na coleção
+já estavam na fila do app novo
+já existe (use --overwrite)
+já existe outra pasta em {}; mova-a antes de aceitar
+já existe uma com esse nome
+já não entrava sozinho
+já trazidas antes; não somam de novo
+leitura do ffmpeg: {e}
+lembra pelo registro: {}
+letra da faixa tocando
+lida poucas vezes, na tela e ao abrir um plugin; uma caixa só espalharia desreferências
+liga sozinho quando você entrar no Last.fm em Serviços
+ligue a esteira para trocar a versão
+limite de buscas por hora atingido
+linha da verificação
+linha de execução das saídas
+linha de execução dos downloads
+linha de execução dos serviços
+link de pareamento inválido
+mais tocadas do artista
+medido no mesmo ffmpeg
+medidor de volume: {e}
+mesma pasta em 2 usuários = 1 candidato
+metadado grande demais
+metadados demais
+miniatura da foto
+mostrando o que está tocando
+muitas buscas ao mesmo tempo; espere uma terminar
+muitas faixas de uma vez; apague pelo Explorer
+musicbrainz: erro ao buscar a lista de faixas: {e}
+musicbrainz: erro ao buscar detalhes: {e}
+musicbrainz: erro ao consultar pelos IDs gravados no arquivo: {e}
+musicbrainz: erro na busca: {e}
+musicbrainz: sem correspondência confiável (melhor nota {nota_melhor:.2})
+na lateral
+na wishlist: procuro de novo sozinho
+na wishlist: procuro uma versão melhor de novo sozinho
+nada encontrado no Soulseek
+nada para retomar
+nenhum app antigo encontrado
+nenhum arquivo de áudio em {onde}
+nenhum arquivo de áudio em {}
+nenhum arquivo de áudio encontrado
+nenhum arquivo de áudio entre as faixas recebidas
+nenhum arquivo de áudio na pasta recebida
+nenhum lançamento publicado nesse endereço
+nenhum plugin cuida desse link
+nenhum plugin ligado atende este site
+nenhum plugin tem esta música
+nenhum plugin trouxe esta versão
+nenhum ponto de volta em {0}
+nenhuma correspondência confiável encontrada
+nenhuma faixa do álbum veio pelos plugins
+nenhuma nesta sessão
+nenhuma versão melhor que a sua ({})
+ninguém chegou a bater na porta
+notas, amei, tocadas e puladas
+notificação do Windows: {e}
+notificações do Windows: {e}
+notificações: não gravei ao fechar: {e}
+notificações: não gravei: {e}
+notificações: não li as guardadas: {e}
+não achei filtros do AutoEQ nem um GraphicEQ no texto
+não achei o PC em {} s
+não achei {nome} em {pasta}
+não aconteceu a tempo: {o_que}
+não consegui abrir a saída: {e}
+não consegui abrir o arquivo: {0}
+não consegui gravar a avaliação: {0}
+não consegui gravar {0}: {1}
+não consegui ler a amostragem
+não consegui ler a duração
+não consegui ler as tags: {0}
+não consegui ler o arquivo das senhas ({arquivo}); nada foi gravado por cima dele
+não consegui ler {0}: {1}
+não consegui saber que música é a deste link
+não deu certo ({motivo}); buscando no Soulseek
+não deu para abrir o banco
+não deu para abrir o ffmpeg: {e}
+não deu para analisar: {e}
+não deu para cifrar as credenciais, ficam em texto: {e}
+não deu para começar o FLAC: {e}
+não deu para começar o Opus: {e}
+não deu para copiar: {e}
+não deu para criar a pasta: {e}
+não deu para gravar: {e}
+não deu para guardar uma cópia da biblioteca antes de atualizar ({0}); nada foi mudado
+não deu para importar: {e}
+não deu para julgar
+não deu para pôr a faixa no álbum: {e}
+não deu para refazer o ponto de rede: {e}
+não deu para rodar o ffmpeg: {e}
+não deu pelos plugins ({motivo}), e o Soulseek não está configurado: esperando o Soulseek
+não dá para tentar de novo um pedido em "{}"
+não entra mais sozinho ao abrir; feche-o antes de abrir o app novo
+não existe
+não foi possível guardar uma cópia
+não foi possível ler o registro de conversões ({e})
+não nos últimos (dias)
+não por aqui
+não tem as 10 bandas
+não usado desde que o app abriu
+não vale no modo portátil
+não vazio
+não veio nenhuma música
+não é um FLAC (talvez tenha ID3 na frente)
+não é um Ogg Opus de um fluxo só
+número fora do intervalo
+o "tocando agora" do app novo é o próprio player (formato em Conversas)
+o Discord não está aberto
+o Discord recusou: {0}
+o GraphicEQ não tem pontos suficientes
+o ID de saída do Dopamine (navegador) não vale no WASAPI; escolha em Configurações › Áudio
+o ListenBrainz não aceitou este token
+o Opus aceita de 1 a 8 canais (a fonte tem {canais})
+o Opus está na tabela
+o OpusTags acaba no meio
+o PC está sem janela: nada para controlar
+o PC fechou
+o PC fechou sem responder
+o PC não achou a pasta de prontos
+o PC não deu esta permissão a este aparelho
+o PC não está conectado ao Soulseek
+o PC não respondeu
+o PC não tem pasta de prontos
+o PC parou de mandar
+o PC parou de mandar eventos
+o PC parou de mandar por {} s
+o ReplayGain vai nas tags; o player normaliza
+o Soulseek não está configurado: esperando o Soulseek
+o Soulseek é do próprio app novo (a migração do Nicotine+ traz o resto)
+o acesso foi revogado no Last.fm: entre de novo
+o aparelho sumiu do banco
+o app antigo não iniciava com o Windows; nada muda
+o app já está no "Abrir com" dos arquivos de música
+o app novo abre links no navegador do sistema
+o app novo abre na janela cheia e lembra o miniplayer
+o app novo avisa da leitura da coleção na própria barra
+o app novo escolhe pelo número de núcleos
+o app novo guarda a própria fila; a do Dopamine não substitui a dele
+o app novo guarda o aleatório na sessão
+o app novo guarda os históricos e logs na pasta de dados dele
+o app novo guarda repetir na sessão
+o app novo inicia no lugar do antigo
+o app novo já iniciava com o Windows
+o app novo já tem este pedido
+o app novo já tem outra chave; ficou a dele
+o app novo já tem outra senha; ficou a dele (não mostrada)
+o app novo já tem um token
+o app novo já tem uma playlist com este nome
+o app novo lê os mesmos perfis (Configurações › Esteira › Perfis)
+o app novo não guarda a senha do Last.fm, só a sessão
+o app novo não responde CTCP
+o app novo precisa do ID do seu aplicativo do Discord (Configurações › Serviços)
+o app novo refaz o índice dele lendo as mesmas pastas
+o app novo tem as próprias boas-vindas
+o app não abriu: {o_que}
+o arquivo baixado não confere (SHA-256)
+o arquivo encolheu no PC
+o arquivo está fora das pastas da coleção
+o arquivo está ilegível e não deu para guardá-lo: {e}
+o arquivo está marcado como somente leitura
+o arquivo foi cifrado por outra conta do Windows ou em outro computador
+o arquivo mudou no PC
+o arquivo mudou no PC; peça o manifesto de novo
+o arquivo não está acessível no PC (o disco está ligado?)
+o arquivo não tem faixa de áudio
+o arquivo não é um backup de avaliações: {e}
+o arquivo é grande demais
+o banco não reabriu depois de uma falha: {e}
+o banco é da versão {banco}, mais nova que este programa ({programa})
+o cache de buscas do MusicBrainz é refeito pelo app novo
+o canal fechou
+o celular fala com o PC pelo canal iroh do app novo
+o cue passa do fim da imagem
+o decodificador interno não abre este arquivo e o ffmpeg não foi encontrado
+o destino tem {} livres, e a conversão deve ocupar cerca de {}. Libere espaço ou escolha outro destino.
+o download parou: não chegou nada por um minuto
+o endereço aponta para a rede local, e o app só baixa da internet
+o endereço das atualizações precisa ser https://
+o endereço do pacote precisa ser https://
+o estado da ponte de playlists é refeito pela curadoria do app novo
+o ffmpeg devolveu algo que não é WAV
+o ffmpeg não devolveu a medição de volume
+o ffmpeg não devolveu áudio
+o ffmpeg saiu com código {codigo}
+o formato {} precisa do ffmpeg, que não foi encontrado
+o ganho aplicado aparece na cadeia de áudio do Tocando
+o lançamento não publicou o SHA-256 do pacote; baixe pela página
+o lançamento não traz o SHA-256
+o motor novo toca sempre sem intervalo
+o navegador dos plugins estava ocupado com outro pedido
+o número da faixa já aparece em toda lista de álbum
+o pacote baixado não confere (SHA-256 diferente); nada foi instalado
+o pacote está estragado
+o pacote não tem extension.json
+o pacote não tem o audiophile-desktop.exe
+o pacote não tem uma assinatura válida de quem publica; nada foi instalado
+o pacote não é mais novo que o app; nada foi instalado
+o pacote tem arquivos demais
+o pacote tem um caminho que sai da pasta dele
+o pacote é grande demais
+o pareamento de aparelhos está desligado no PC
+o pareamento novo é pelo QR do app novo (canal iroh)
+o pedido da troca não existe mais
+o pedido não diz de onde veio
+o pedido não diz onde o álbum ficou na coleção
+o pedido não está em quarentena
+o pedido perdeu o candidato
+o perfil só tem filtros que um equalizador de bandas não reproduz
+o plugin demorou demais
+o plugin parou com um erro e não disse qual ({e})
+o plugin prometia {p} bits e trouxe {v}
+o plugin saiu da rodada das verificações
+o plugin terminou sem trazer nenhum arquivo
+o programa do navegador não confere com a ficha (SHA-256)
+o programa do navegador não está no pacote
+o programa do plugin não confere com a ficha (SHA-256)
+o programa do plugin não está no pacote
+o que cada linha precisa
+o que foi gravado não é o que se leu de volta
+o que sai do celular mudou; confira de novo
+o reamostrador não esvaziou
+o registro de conversões estava corrompido ({motivo}); {onde}
+o registro de conversões não foi gravado ({erro}); a próxima execução pode reconverter arquivos
+o serviço não respondeu o esperado
+o serviço pediu para esperar
+o serviço respondeu {0}
+o sistema sempre tem números aleatórios
+o site não oferece o arquivo para baixar
+o site respondeu {a0}
+o teclado na tela não atendeu
+o tema é o do app novo
+o tempo das palavras da faixa tocando
+o texto do tema {0} não tem contraste 4,5:1 com o fundo
+o token não vale mais: cole um novo
+o uso das faixas vem na migração do Dopamine
+o áudio não bate com o MD5 gravado no arquivo
+o índice "já tenho" é a própria biblioteca do app novo
+o índice é refeito na próxima leitura
+observador das pastas
+observador: banco
+observar as pastas: {0}
+operação inválida: {e}
+opção que o app novo não tem
+origem alterada — será reconvertido
+origem já é {fam} (com perdas): mantida como está, sem recomprimir para {alvo}
+origem já é {fam} (com perdas): mantida como está; {alvo} só aumentaria o arquivo
+origem já é {fam}: copiada sem recodificar
+origem já é {fam}: áudio copiado sem recodificar
+os aparelhos pareiam de novo pelo QR do app novo
+os aparelhos pareiam de novo pelo QR do app novo (outro canal, outra chave)
+os arquivos ainda estão mudando (download ou cópia em andamento)
+os arquivos do álbum não existem mais (ou não são da coleção)
+os arquivos já estão nas pastas; a lista de concluídos do Nicotine+ não vem
+os avisos são do app novo
+os logs do app novo têm nível em Configurações › Avançado
+os plugins do Nicotine+ não vêm; a ponte com o Audiophile antigo agora é o próprio app
+os temas e pacotes do app novo (Aparência)
+os tempos do cue não estão em ordem
+ouvir {}: não voltou do byte {em}: {e}
+ouvir {}: {} não vai pelo relay
+ouvir: não converti: {e}
+ouvir: não preparei uma faixa: {e}
+ouvir: uma conversão parou; sigo para a próxima
+pareamento desligado
+passa a entrar sozinho ao abrir
+pasta com faixas
+pasta concluída ({origem})
+pasta tirada da coleção
+pasta vazia ou dentro da coleção
+pastas {}, faixas {}, álbuns {}, artistas {}, capas {}, sem capa {}, com erro {}, GB {}, horas {}
+pedido da fila com mais de 14 dias
+pedido não encontrado: {0}
+pedido não encontrado: {id}
+período do dispositivo
+playlist: {n} faixa(s), um pedido para cada
+plugin removido
+ponto de rede refeito depois de {} falhas
+posição depois do fim
+posta acima
+posto na wishlist (usuário)
+precisa do ffmpeg para este formato
+procurando no site do link e nos plugins
+procurar os links: {e}
+provável MP3 160 kbps ou AAC
+provável MP3 320 kbps / Opus / AAC alto
+provável MP3 de 96–112 kbps ou menos
+página Ogg com CRC errado
+página Ogg sem a assinatura OggS
+quadro grande demais
+quadro grande demais ({0} bytes)
+quadro inválido: {0}
+regras.toml do app
+relay próprio
+repetidas: não deu para voltar atrás
+repetidas: {} arquivo(s) de volta da lixeira
+repetidas: {} arquivo(s) para a lixeira
+repetiu vezes={} em_s={} como: {}
+resposta grande demais ({n} bytes)
+resposta inesperada: {0}
+resposta sem número
+runtime do núcleo
+saída de som
+saídas extras: etiquetas não guardadas
+saídas extras: o estado não foi gravado
+saídas extras: sem a biblioteca, lendo os arquivos
+saídas extras: {n} faixas convertidas
+scrobbles no Last.fm
+sem MD5
+sem ano
+sem aparelho
+sem cache
+sem catálogo aqui
+sem chave de sessão
+sem conexão
+sem conexão: {0}
+sem conta configurada; entre em Soulseek › Conta
+sem contato com o PC
+sem contato com o PC: {e}
+sem faixas legíveis
+sem ffmpeg para medir o volume
+sem nome
+sem outra cópia da mesma pasta; escolha outra fonte
+sem pasta de recebidos para os downloads ([esteira] recebidos)
+sem perdas {} bits/{khz} kHz
+sem streaming aqui
+sem token
+sem versão para este computador
+sem áudio
+sempre acha
+sempre acha um nome livre
+sempre há um nome livre
+serviço recusando; os outros continuam
+sessão sempre serializa
+sincronia adiada pelo relay
+sincronia ligada
+sincronia só no Wi-Fi
+sincronizando agora
+são a ordem do próprio álbum (vêm da extração do CD), não playlists suas; o álbum já toca nessa ordem
+só dá para trocar a fonte de um pedido na fila ou baixando
+só leitura
+só no Windows
+só no próprio PC
+só o Job Object do Windows limita o grupo inteiro
+só o Unix tem essa permissão
+só plugins
+só sai no fim
+só vai para a wishlist um pedido sem resultado
+tabela Track ilegível
+tabela ilegível
+tags não gravadas ({e})
+tamanho da letra em Configurações › Tocando
+taxa de amostragem zero
+tempo inválido
+tentar de novo (usuário)
+tentativas demais; espere alguns minutos
+this track is instrumental
+timed out
+tocadas somadas às daqui, última vez a mais recente
+todas as fontes falharam ({motivo}); escolha outra
+tokens.toml não é TOML válido: {0}
+tokens.toml: falta ou está errado `{0}`
+tower of power t.o.p
+tower of power t.o.p ao vivo
+tower of power t.o.p live
+tower of power top
+transferência caiu: {e}
+transferência incompleta
+transição inválida: {de} → {para}
+tratado pelo ffmpeg
+trava recuperada em {onde}: uma falha anterior aconteceu com ela na mão
+troca cancelada antes de chegar
+troca pedida pela esteira ({plugin})
+trocando de fonte (usuário)
+trocando para a fonte alternativa ({})
+um plugin está usando o navegador agora; tente quando ele terminar
+uma junção não aponta para a rede
+use .m3u8, .xspf, .csv, .json ou .txt
+vem de hub.max_cover
+vem de hub.playlists_sync
+verificado acima
+verificador: registro não enxugado
+verificador: resultado não guardado
+verificando a biblioteca pelos plugins
+verificação automática
+verificações: não deu para gravar a memória: {e}
+verificações: não deu para gravar o estado
+verificações: não deu para ler o estado, nada foi gravado: {err}
+verificações: sem a coleção: {e}
+versão diferente
+versão do pacote que o Audiophile não conhece
+versão mais nova que a conhecida; o que for reconhecido entra
+visto acima
+volta para a fila de downloads
+volume {:.1} -> {:.1} LUFS (limitado pelo pico; alvo {} LUFS)
+{0} tem um erro: {1}
+{FICHA}: id inválido
+{FICHA}: o programa precisa ficar dentro do pacote
+{FICHA}: {campo} vazio ou inválido
+{a0} continua na lixeira do app: {e}
+{arquivo}: nenhuma faixa do celular foi achada no PC
+{e}. O app está usando o tema padrão até você corrigir
+{naFila} pedido(s) esperando o PC voltar
+{naFila} pedido(s) na fila: {motivo}. Vai de novo sozinho.
+{nome} não respondeu à medida
+{n} aceito(s), {f} não: {e}
+{n} candidato(s): escolha um
+{plugin} não tem versão para este computador
+{plugin} precisa do navegador dos plugins. Escolha o arquivo dele em Configurações › Plugins
+{plugin} precisa do programa {programa}, que não está instalado
+{p} · o que você baixa chega organizado aqui (troque em Coleção)
+{} arquivo(s) não converteram
+{} arquivo(s) íntegro(s)
+{}: o hash não confere
+{}: use nomes com {MENOR} letras ou mais
+Álbuns, artistas e gêneros: menores cabem mais por linha
+Ícone na área de notificação
+Índice da coleção no celular
+álbum da lista
+álbum faixa por faixa
+álbum fora da coleção
+áudio grande demais para WAV (4 GB)
+áudio na mesma página do OpusTags
+áudio silencioso: volume não ajustado
+ícone do app: {e}
+índice das pastas compartilhadas (*.dbn)
+última sincronia completa há (min)
+última sincronia há (min)
+“Beethovn” acha Beethoven: uma letra errada, sobrando ou trocada (palavras de 4 letras ou mais)
+“Fulano feat. Beltrano” vira dois artistas. Vale na hora para a coleção toda
+“The Beatles” entra no B. O nome continua igual na tela

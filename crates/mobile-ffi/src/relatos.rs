@@ -81,7 +81,9 @@ fn quadros(t: &str) -> String {
     for l in t.lines().map(str::trim).filter(|l| !l.is_empty()).take(60) {
         let quadro = l.strip_prefix("at ").and_then(|q| {
             let (metodo, onde) = q.trim_end_matches(')').split_once('(')?;
-            let onde_bom = onde.bytes().all(|c| c.is_ascii_alphanumeric() || b"._-: ".contains(&c));
+            let onde_bom = onde
+                .bytes()
+                .all(|c| c.is_ascii_alphanumeric() || b"._-: $".contains(&c));
             (nome(metodo) && onde_bom).then_some(q)
         });
         if !s.is_empty() {
@@ -97,14 +99,15 @@ fn quadros(t: &str) -> String {
         };
         let (classe, resto) = l.split_once(": ").unwrap_or((l, ""));
         s.push_str(antes);
-        if classe.contains('.') && !classe.contains(' ') && nome(classe) {
-            s.push_str(classe);
-        } else {
-            s.push_str(&feedback::limpo::limpar(classe));
+        // sem a classe na frente, a linha inteira é a mensagem
+        if !classe.contains('.') || classe.contains(' ') || !nome(classe) {
+            s.push_str(&feedback::limpo::erro(l));
+            continue;
         }
+        s.push_str(classe);
         if !resto.is_empty() {
             s.push_str(": ");
-            s.push_str(&feedback::limpo::limpar(resto));
+            s.push_str(&feedback::limpo::erro(resto));
         }
     }
     s
@@ -189,6 +192,12 @@ pub fn trilha_queda(linha: String, rastro: String) {
         trilha::Valor::chave(&linha.to_lowercase()),
         quadros(&rastro).replace(" | ", "\n")
     ));
+}
+
+/// O que o Android diz do fim do processo anterior, com a pilha: a mesma limpeza das linhas do registro.
+#[uniffi::export]
+pub fn trilha_limpar(texto: String) -> String {
+    quadros(&texto).replace(" | ", "\n")
 }
 
 /// Grava a trilha já (o app saiu da frente e o Android pode encerrá-lo).
