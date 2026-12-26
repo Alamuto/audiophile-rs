@@ -10,6 +10,30 @@ O que saiu em cada versão, do mais novo para o mais velho, com somas e provas. 
   texto de um erro usa um tipo. Nada muda na tela, fora três consertos: a barra de rolagem larga não cobre mais o fim
   dos títulos em Buscar e no Início, e artista ou aba de nome invisível aparece como "desconhecido".
 
+## 2.6.0 publicada (25/12)
+
+Letra palavra por palavra e o fim das três reformas. Notas em `docs/NOTAS-2.6.0.md`. O banco passou para a versão 19: a
+2.5.1 não abre o banco migrado (o app guarda a cópia do anterior em `copias`).
+
+- **Letras:** palavra por palavra quando o LRCLIB tem os tempos (única fonte, por escolha do usuário).
+- **Por dentro:** uma regra só para a mesma decisão (I2) e a interface dividida em partes (I3).
+- **Conserto:** arrastar sobre os cartões de gênero fazia o cartão tremer, e a bancada travava 60 s ali.
+
+Provas:
+
+- Commit da versão `94de4ed`; 1.158 testes e a bancada rápida (2.268 casos), sem falhas; CI verde nos 7 jobs. **A bancada
+  completa não rodou**, por decisão do usuário nesta versão.
+- A primeira passada antes do envio falhou no teste do menu da bandeja: o mouse de verdade passava por cima do menu e
+  marcava outro item. O teste foi corrigido (`26ae449`); o app não tinha defeito ali.
+- PC: zip `7888171e…9ca3` (61,8 MB), `--version` 2.6.0, 0 caminhos locais, bancada fora dos dois programas, assinatura
+  confere, abriu num perfil novo e por cima de um da 2.5.1. Banco de 5.005 faixas 16 → 18 (pela 2.5.1) → 19: íntegro, a
+  mesma contagem nas 43 tabelas, com cópia.
+- Celular: APK `88bc148c…2800` (só arm64), versionCode 20600, certificado `5132e8c5…89e5`; emulador 2.5.1 → 2.6.0 sem
+  FATAL/ANR (com o APK x86_64 da mesma origem).
+- Rascunho com somas iguais; publicada como latest; downloads do latest iguais aos arquivos locais.
+- Não provado: celular real (4G, relay para direto, Android Auto), o tempo das palavras de ouvido, o gasto de bateria e a
+  fluidez numa janela de verdade depois da divisão da interface.
+
 ## 2.5.1 publicada (23/12)
 
 Consertos vindos dos relatos da aba Feedback, mais a reforma das travas. Notas em `docs/arquivo/notas/NOTAS-2.5.1.md`.
