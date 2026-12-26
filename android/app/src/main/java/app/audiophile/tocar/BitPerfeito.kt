@@ -33,17 +33,19 @@ class BitPerfeito(ctx: Context) {
         return runCatching { ajustar34(ligado, taxa, bits) }.onFailure { Registro.w("som.bit_perfect", it) }.getOrDefault(false)
     }
 
-    @RequiresApi(34)
-    private fun ajustar34(ligado: Boolean, taxa: Int, bits: Int): Boolean {
-        val usb =
-            am.getDevices(AudioManager.GET_DEVICES_OUTPUTS).firstOrNull {
-                it.type == AudioDeviceInfo.TYPE_USB_DEVICE || it.type == AudioDeviceInfo.TYPE_USB_HEADSET
-            }
-        if (!ligado || usb == null || taxa <= 0) {
-            if (usb != null) am.clearPreferredMixerAttributes(atributos, usb)
-            descricao = null
-            return false
+    /** Se o caminho vai ficar bit-perfect com esta faixa, sem mexer em nada: a próxima é processada antes de a atual acabar. */
+    fun serve(ligado: Boolean, taxa: Int, bits: Int): Boolean {
+        if (Build.VERSION.SDK_INT < 34 || !ligado || taxa <= 0) return false
+        return runCatching { dac()?.let { escolher(it, taxa, bits) } != null }.getOrDefault(false)
+    }
+
+    private fun dac() =
+        am.getDevices(AudioManager.GET_DEVICES_OUTPUTS).firstOrNull {
+            it.type == AudioDeviceInfo.TYPE_USB_DEVICE || it.type == AudioDeviceInfo.TYPE_USB_HEADSET
         }
+
+    @RequiresApi(34)
+    private fun escolher(usb: AudioDeviceInfo, taxa: Int, bits: Int): AudioMixerAttributes? {
         val codificacao =
             when {
                 bits <= 16 -> AudioFormat.ENCODING_PCM_16BIT
@@ -52,11 +54,16 @@ class BitPerfeito(ctx: Context) {
             }
         val opcoes = am.getSupportedMixerAttributes(usb).filter { it.mixerBehavior == AudioMixerAttributes.MIXER_BEHAVIOR_BIT_PERFECT }
         // a taxa exata da faixa; na falta da profundidade exata, a maior que o DAC aceita nessa taxa
-        val escolha =
-            opcoes.firstOrNull { it.format.sampleRate == taxa && it.format.encoding == codificacao }
-                ?: opcoes.filter { it.format.sampleRate == taxa }.maxByOrNull { bitsDe(it.format.encoding) }
-        if (escolha == null) {
-            am.clearPreferredMixerAttributes(atributos, usb)
+        return opcoes.firstOrNull { it.format.sampleRate == taxa && it.format.encoding == codificacao }
+            ?: opcoes.filter { it.format.sampleRate == taxa }.maxByOrNull { bitsDe(it.format.encoding) }
+    }
+
+    @RequiresApi(34)
+    private fun ajustar34(ligado: Boolean, taxa: Int, bits: Int): Boolean {
+        val usb = dac()
+        val escolha = if (!ligado || usb == null || taxa <= 0) null else escolher(usb, taxa, bits)
+        if (usb == null || escolha == null) {
+            if (usb != null) am.clearPreferredMixerAttributes(atributos, usb)
             descricao = null
             return false
         }

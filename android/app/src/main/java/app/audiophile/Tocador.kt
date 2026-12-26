@@ -42,6 +42,7 @@ import app.audiophile.tocar.ComDuracao
 import app.audiophile.tocar.FilaConferida
 import app.audiophile.tocar.FabricaConferida
 import app.audiophile.tocar.FonteDoPc
+import app.audiophile.tocar.GanhoDasFaixas
 import app.audiophile.tocar.ProcessadorGanho
 import app.audiophile.tocar.RenderizadorDeAudio
 import app.audiophile.tocar.SaidaMedida
@@ -77,10 +78,11 @@ class Tocador(private val ctx: Context, private val e: Estado) {
     private val prefs get() = e.prefs
     private val guardado = ctx.getSharedPreferences("fila", Context.MODE_PRIVATE)
     val ganho = ProcessadorGanho()
+    private val ganhos = GanhoDasFaixas(::calcularGanhoDe)
     val bitPerfeito = BitPerfeito(ctx)
 
     val player: ExoPlayer =
-        ExoPlayer.Builder(ctx, Renderizadores(ctx, ganho, ::anotarMedida, ::anotarFormato).setEnableAudioFloatOutput(prefs.bitPerfeito && Build.VERSION.SDK_INT >= 34))
+        ExoPlayer.Builder(ctx, Renderizadores(ctx, ganho, ganhos, ::anotarMedida, ::anotarFormato).setEnableAudioFloatOutput(prefs.bitPerfeito && Build.VERSION.SDK_INT >= 34))
             .setAudioAttributes(AudioAttributes.Builder().setUsage(C.USAGE_MEDIA).setContentType(C.AUDIO_CONTENT_TYPE_MUSIC).build(), true)
             .setHandleAudioBecomingNoisy(true)
             // a música pode vir da rede com a tela apagada
@@ -917,7 +919,6 @@ class Tocador(private val ctx: Context, private val e: Estado) {
         info = null
         if (caminho == null) return
         val b = e.bib ?: return
-        val vizinhos = listOfNotNull(caminhos.getOrNull(pos - 1), caminhos.getOrNull(pos + 1))
         e.escopo.launch {
             val (i, l) = withContext(Dispatchers.IO) { runCatching { b.infoTocar(caminho) }.getOrNull() to runCatching { b.letra(caminho) }.getOrNull() }
             if (caminhos.getOrNull(pos) != caminho) return@launch
@@ -925,7 +926,9 @@ class Tocador(private val ctx: Context, private val e: Estado) {
             letra = l
             val bp = withContext(Dispatchers.IO) { bitPerfeito.ajustar(prefs.bitPerfeito, i?.taxa?.toInt() ?: 0, i?.bits?.toInt() ?: 0) }
             saida = if (bp) bitPerfeito.descricao else null
-            aplicarGanho(i, caminho, vizinhos, bp)
+            val lin = ganhoDe(i, caminho, bp)
+            ganhos.por(caminho, lin ?: 1f)
+            ganhoDb = lin?.let { 20 * kotlin.math.log10(it) }
             // sem letra no aparelho, ou sem o tempo das palavras: o LRCLIB (questionário da R6, 9b); fica no banco do app
             if (prefs.letrasOnline && l?.porPalavra != true) {
                 // a letra já está na tela: não pergunta por música que só passou
@@ -942,13 +945,31 @@ class Tocador(private val ctx: Context, private val e: Estado) {
         preparar(caminhos.getOrNull(pos))
     }
 
-    private fun aplicarGanho(i: InfoTocar?, caminho: String, vizinhos: List<String>, bitPerfeitoAtivo: Boolean) {
-        // bit-perfect é bit-perfect: nenhum ganho
-        if (bitPerfeitoAtivo || prefs.modoGanho == ModoGanho.Desligado || i == null) {
-            ganho.ganho = 1f
-            ganhoDb = null
-            return
+    /** A saída vai começar `faixa`, quase sempre antes de a anterior acabar de soar. Vem da linha do áudio. */
+    private fun calcularGanhoDe(faixa: String) {
+        Handler(Looper.getMainLooper()).post {
+            e.escopo.launch {
+                val (i, bp) =
+                    withContext(Dispatchers.IO) {
+                        val i = e.bib?.let { b -> runCatching { b.infoTocar(faixa) }.getOrNull() }
+                        i to bitPerfeito.serve(prefs.bitPerfeito, i?.taxa?.toInt() ?: 0, i?.bits?.toInt() ?: 0)
+                    }
+                ganhos.por(faixa, ganhoDe(i, faixa, bp) ?: 1f)
+            }
         }
+    }
+
+    /** As faixas de antes e de depois desta na fila (ela é a atual, ou a próxima). */
+    private fun vizinhosDe(caminho: String): List<String> {
+        val k = listOf(pos, pos + 1).firstOrNull { caminhos.getOrNull(it) == caminho } ?: caminhos.indexOf(caminho)
+        return if (k < 0) emptyList() else listOfNotNull(caminhos.getOrNull(k - 1), caminhos.getOrNull(k + 1))
+    }
+
+    /** O ganho linear desta faixa; nulo quando nenhum age. */
+    private fun ganhoDe(i: InfoTocar?, caminho: String, bitPerfeitoAtivo: Boolean): Float? {
+        // bit-perfect é bit-perfect: nenhum ganho
+        if (bitPerfeitoAtivo || prefs.modoGanho == ModoGanho.Desligado || i == null) return null
+        val vizinhos = vizinhosDe(caminho)
         val c = e.colecao
         val album = c?.porCaminho?.get(caminho)?.let { c.faixas[it].album }
         val doAlbum =
@@ -966,8 +987,7 @@ class Tocador(private val ctx: Context, private val e: Estado) {
         var lin = 10f.pow(db / 20f)
         // nunca passa do pico: ganho positivo não pode clipar
         if (pico != null && pico > 0) lin = min(lin, (1.0 / pico).toFloat())
-        ganho.ganho = lin
-        ganhoDb = (20 * kotlin.math.log10(lin))
+        return lin
     }
 
     // ── contar, guardar, restaurar ──
@@ -1104,7 +1124,7 @@ private val ERROS_DE_REDE =
 
 /** A saída de áudio do ExoPlayer com o ReplayGain na cadeia. */
 @OptIn(UnstableApi::class)
-private class Renderizadores(ctx: Context, private val ganho: ProcessadorGanho, private val aoMedir: (String?, String, String) -> Unit, private val aoCorrigir: (String, FilaConferida.Acao) -> Unit) :
+private class Renderizadores(ctx: Context, private val ganho: ProcessadorGanho, private val ganhos: GanhoDasFaixas, private val aoMedir: (String?, String, String) -> Unit, private val aoCorrigir: (String, FilaConferida.Acao) -> Unit) :
     DefaultRenderersFactory(ctx) {
     override fun getCodecAdapterFactory() = FabricaConferida(super.getCodecAdapterFactory(), aoCorrigir)
 
@@ -1129,8 +1149,9 @@ private class Renderizadores(ctx: Context, private val ganho: ProcessadorGanho, 
                 .setEnableAudioTrackPlaybackParams(enableAudioTrackPlaybackParams)
                 .build(),
             enableFloatOutput,
-            { ganho.ganho },
-            aoMedir,
+            ganho,
+            ganhos,
+            aoMedir = aoMedir,
         )
 }
 

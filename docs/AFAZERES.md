@@ -46,6 +46,14 @@ Feito: os dois apps anotam tudo o que a pessoa faz e o que eles fazem, sem nomes
   todo FLAC com o bit-perfect ligado (o padrão, no Android 14 ou mais novo). Agora o ganho entra antes da saída também em
   float e em WAV de 24 e 32 bits; com o bit-perfect num DAC USB o ganho é 1 e nenhum bit muda. Medido na saída gravada do
   emulador. **Para as notas da versão:** com o ReplayGain ligado, os FLAC podem soar mais baixos que antes; é o volume certo.
+- **O ganho da faixa vizinha: corrigido.** O ganho era um só para o player e trocava quando a faixa virava na tela; o começo da
+  próxima, já processado, saía com o da anterior (480 ms na gravação do emulador, e um salto de 8 dB). Agora cada faixa tem o
+  seu (`GanhoDasFaixas`), pedido quando a saída vai começá-la, e nada dela sai antes de ele chegar (no máximo 1 s; sem
+  resposta, segue sem subir o volume). O teto é o mesmo em 16 bits e em float. No modo dinâmico, uma faixa que entrava
+  sozinha contava como vizinha dela mesma e usava sempre o ganho do álbum; agora usa o da faixa fora de um álbum.
+- **Sem pausa entre 16 e 24 bits: em aberto, raro.** Quando uma faixa sai em 16 bits e a seguinte em float (ou o contrário), o
+  Android recria a saída e há perto de 0,15 s de silêncio. Um disco que misture FLAC de 16 e de 24 bits na mesma taxa passou
+  a ter isso, porque os de 16 não pedem mais float.
 - **Nome errado da exceção no registro: corrigido.** O R8 fundia exceções parecidas numa classe só, e um erro do som saía
   com o nome de um da câmera. Agora cada uma fica com a sua (26 a mais no app, 3 KB; o APK ficou do mesmo tamanho).
 - **18, "tentativa de conexão ilegível": sem efeito, origem achada.** Não é o celular nem um estranho: são os relays do

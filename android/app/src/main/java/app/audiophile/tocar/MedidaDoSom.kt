@@ -1,6 +1,7 @@
 package app.audiophile.tocar
 
 import android.media.AudioDeviceInfo
+import android.os.SystemClock
 import androidx.annotation.OptIn
 import androidx.media3.common.C
 import androidx.media3.common.MimeTypes
@@ -97,13 +98,19 @@ class MedidaDoSom {
 }
 
 /**
- * A saída de áudio, com a medida no meio e o ganho das faixas em float. [aoMedir]: a faixa (`mediaId`), o formato que sai do
- * decodificador e o resultado. [emFloat]: a saída aceita float (sem isso, ela passa tudo a 16 bits e o ganho é do
- * [ProcessadorGanho]).
+ * A saída de áudio, com a medida no meio e o ganho de cada faixa: o [processador] o aplica em 16 bits, e aqui se aplica nas
+ * que saem em float. [emFloat]: a saída aceita float (sem isso, ela passa tudo a 16 bits). [aoMedir]: a faixa (`mediaId`), o
+ * formato que sai do decodificador e o resultado.
  */
 @OptIn(UnstableApi::class)
-class SaidaMedida(sink: AudioSink, private val emFloat: Boolean, private val ganho: () -> Float, private val aoMedir: (String?, String, String) -> Unit) :
-    ForwardingAudioSink(sink) {
+class SaidaMedida(
+    sink: AudioSink,
+    private val emFloat: Boolean,
+    private val processador: ProcessadorGanho,
+    private val ganhos: GanhoDasFaixas,
+    private val agoraMs: () -> Long = SystemClock::elapsedRealtime,
+    private val aoMedir: (String?, String, String) -> Unit,
+) : ForwardingAudioSink(sink) {
     private val medida = MedidaDoSom()
     private var faixa: String? = null
     private var formato = ""
@@ -115,6 +122,8 @@ class SaidaMedida(sink: AudioSink, private val emFloat: Boolean, private val gan
     private var comGanho: ByteBuffer? = null
     private val ganhoEmFloat = GanhoEmFloat()
     private var codificacao = C.ENCODING_INVALID
+    private var faixaDoGanho: String? = null
+    private var esperaDesde = 0L
 
     override fun configure(c: AudioSink.AudioSinkConfig) {
         super.configure(c)
@@ -123,12 +132,29 @@ class SaidaMedida(sink: AudioSink, private val emFloat: Boolean, private val gan
         formato = if (f.sampleMimeType == MimeTypes.AUDIO_RAW) nomeDoFormato(f.pcmEncoding, f.sampleRate, f.channelCount) else "${f.sampleMimeType} direto"
         codificacao = if (f.sampleMimeType == MimeTypes.AUDIO_RAW) f.pcmEncoding else C.ENCODING_INVALID
         medida.comecar(codificacao, f.channelCount, f.sampleRate)
+        faixa?.let {
+            if (it == faixaDoGanho) return@let
+            faixaDoGanho = it
+            esperaDesde = agoraMs()
+            ganhos.pedir(it)
+        }
+    }
+
+    /** Põe em vigor o ganho da faixa que chega. `false`: ainda não se sabe, espera (a anterior segue soando do buffer). */
+    private fun acertarGanho(): Boolean {
+        val f = faixa ?: return true
+        val g = ganhos.de(f)
+        if (g == null && agoraMs() - esperaDesde < 1_000) return false
+        // não veio: não para a música por isso, e nunca toca mais alto que o arquivo
+        processador.ganho = g ?: minOf(processador.ganho, 1f)
+        return true
     }
 
     override fun handleBuffer(b: ByteBuffer, us: Long, n: Int): Boolean {
         if (b !== pendente) {
+            if (!acertarGanho()) return false
             medida.somar(b, us)?.let { aoMedir(faixa, formato, it) }
-            comGanho = if (emFloat) ganhoEmFloat.aplicar(b, codificacao, ganho()) else b
+            comGanho = if (emFloat) ganhoEmFloat.aplicar(b, codificacao, processador.ganho) else b
         }
         val foi = super.handleBuffer(comGanho ?: b, us, n)
         pendente = if (foi) null else b
