@@ -162,18 +162,21 @@ impl Aparelho {
     }
 
     /// Baixa `bytes` quaisquer do PC e mede: kbit/s.
-    pub async fn medir_velocidade(&self, bytes: u64) -> Result<u32, ErroAparelho> {
+    pub async fn medir_velocidade(&self, bytes: u64, acao: u32) -> Result<u32, ErroAparelho> {
         let cel = self.cel.clone();
-        RT.spawn(async move { Ok(cel.cliente().medir(bytes).await?) })
-            .await
-            .map_err(invalido)?
+        RT.spawn(crate::na_acao(
+            acao,
+            async move { Ok(cel.cliente().medir(bytes).await?) },
+        ))
+        .await
+        .map_err(invalido)?
     }
 
     /// Os dois lados da conexão, para a tela de diagnóstico: `{lugar, atraso_ms, aqui, pc}` em JSON. Sem o PC (ou com
     /// um PC antigo), `pc` vem nulo e `erro` diz por quê.
-    pub async fn diagnostico(&self) -> String {
+    pub async fn diagnostico(&self, acao: u32) -> String {
         let cel = self.cel.clone();
-        RT.spawn(async move {
+        RT.spawn(crate::na_acao(acao, async move {
             let pc = cel.chamar(Operacao::Diagnostico).await;
             let c = cel.cliente();
             let aqui = serde_json::to_value(c.retrato()).unwrap_or_default();
@@ -186,7 +189,7 @@ impl Aparelho {
                 "pc": pc.ok(),
             })
             .to_string()
-        })
+        }))
         .await
         .unwrap_or_default()
     }

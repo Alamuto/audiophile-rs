@@ -526,12 +526,13 @@ pub async fn parear_aparelho(
     nome: String,
     tipo: String,
     enderecos: Vec<String>,
+    acao: u32,
 ) -> Result<Pareado, ErroAparelho> {
     let ends = enderecos
         .iter()
         .map(|e| e.parse().map_err(|_| invalido(format!("endereço inválido: {e}"))))
         .collect::<Result<Vec<std::net::SocketAddr>, _>>()?;
-    RT.spawn(async move {
+    RT.spawn(na_acao(acao, async move {
         let (cel, v) =
             sync::celular::Celular::parear(std::path::Path::new(&pasta), rede.into(), &link, &nome, &tipo, ends)
                 .await?;
@@ -539,9 +540,14 @@ pub async fn parear_aparelho(
             aparelho: Arc::new(Aparelho { cel: Arc::new(cel) }),
             resposta: v.to_string(),
         })
-    })
+    }))
     .await
     .map_err(invalido)?
+}
+
+/// O que uma tarefa do núcleo faz fica ligado à ação do Kotlin que a pediu.
+fn na_acao<F: Future>(acao: u32, f: F) -> feedback::trilha::NaOp<F> {
+    feedback::trilha::na_op_de((acao > 0).then_some(acao), f)
 }
 
 /// Abre o aparelho já pareado.
@@ -569,20 +575,20 @@ impl Aparelho {
         }
     }
 
-    /// Uma operação (JSON do fio); a resposta em JSON.
-    pub async fn chamar(&self, operacao: String) -> Result<String, ErroAparelho> {
+    /// Uma operação (JSON do fio); a resposta em JSON. `acao`: a do registro que a pediu, ou 0.
+    pub async fn chamar(&self, operacao: String, acao: u32) -> Result<String, ErroAparelho> {
         let op = ler_op(&operacao)?;
         let cel = self.cel.clone();
-        RT.spawn(async move { Ok(cel.chamar(op).await?.to_string()) })
+        RT.spawn(na_acao(acao, async move { Ok(cel.chamar(op).await?.to_string()) }))
             .await
             .map_err(invalido)?
     }
 
     /// Chama; sem rede, o que muda algo no PC fica na fila e sai sozinho depois.
-    pub async fn chamar_ou_enfileirar(&self, operacao: String) -> Result<Envio, ErroAparelho> {
+    pub async fn chamar_ou_enfileirar(&self, operacao: String, acao: u32) -> Result<Envio, ErroAparelho> {
         let op = ler_op(&operacao)?;
         let cel = self.cel.clone();
-        RT.spawn(async move {
+        RT.spawn(na_acao(acao, async move {
             Ok(match cel.chamar_ou_enfileirar(op).await? {
                 Ok(v) => Envio {
                     resposta: Some(v.to_string()),
@@ -593,7 +599,7 @@ impl Aparelho {
                     na_fila: Some(id),
                 },
             })
-        })
+        }))
         .await
         .map_err(invalido)?
     }
@@ -609,9 +615,9 @@ impl Aparelho {
     }
 
     /// Manda a fila (para no primeiro "sem rede").
-    pub async fn esvaziar_fila(&self) -> Vec<Entregue> {
+    pub async fn esvaziar_fila(&self, acao: u32) -> Vec<Entregue> {
         let cel = self.cel.clone();
-        RT.spawn(async move {
+        RT.spawn(na_acao(acao, async move {
             cel.esvaziar_fila()
                 .await
                 .into_iter()
@@ -622,7 +628,7 @@ impl Aparelho {
                     erro: e.resultado.err().map(|x| format!("{}: {}", x.codigo, x.mensagem)),
                 })
                 .collect()
-        })
+        }))
         .await
         .unwrap_or_default()
     }
@@ -648,6 +654,7 @@ impl Aparelho {
     /// `alheios`: [`crate::biblioteca::Biblioteca::albuns_alheios`] (o que o aparelho já tem e não veio
     /// do PC); vazio, reconhece só pelo caminho. A remoção grande só sai com `confirmar_remocao`, ou com a
     /// `saida` confirmada na prévia da mesma escolha. `livre`: os bytes livres no aparelho.
+    #[allow(clippy::too_many_arguments)]
     pub async fn sincronizar(
         &self,
         pasta: String,
@@ -656,6 +663,7 @@ impl Aparelho {
         alheios: std::collections::HashMap<String, u32>,
         livre: Option<u64>,
         ouvinte: Arc<dyn OuvinteSync>,
+        acao: u32,
     ) -> Result<FimSync, ErroAparelho> {
         use sync::recepcao::Remocao;
         let cel = self.cel.clone();
@@ -669,7 +677,7 @@ impl Aparelho {
         };
         let alheios: std::collections::HashMap<String, usize> =
             alheios.into_iter().map(|(k, n)| (k, n as usize)).collect();
-        ate_o_fim(RT.spawn(async move {
+        ate_o_fim(RT.spawn(na_acao(acao, async move {
             let r = cel
                 .sincronizar_reconhecendo(
                     std::path::Path::new(&pasta),
@@ -706,7 +714,7 @@ impl Aparelho {
                 escolha: r.escolha,
                 erros: r.erros,
             })
-        }))
+        })))
         .await
         .map_err(invalido)?
     }
@@ -781,13 +789,16 @@ mod tests {
                 "Pixel".into(),
                 "celular".into(),
                 ends,
+                0,
             ))
             .unwrap();
         assert!(p.resposta.contains("pendente"));
         let id = id_do_aparelho(pasta.clone()).unwrap();
         assert_eq!(p.aparelho.id(), id);
         // pendente: o PC recusa com o código do contrato
-        let e = RT.block_on(p.aparelho.chamar(r#"{"op":"estado"}"#.into())).unwrap_err();
+        let e = RT
+            .block_on(p.aparelho.chamar(r#"{"op":"estado"}"#.into(), 0))
+            .unwrap_err();
         assert!(matches!(e, ErroAparelho::Remoto { ref codigo, .. } if codigo == "pending_approval"));
         RT.block_on(p.aparelho.fechar());
         assert!(pc.permitir(&id));
@@ -795,9 +806,9 @@ mod tests {
             .block_on(abrir_aparelho(pasta.clone(), RedeAparelho::Loopback))
             .unwrap();
         assert_eq!(ap.pc().nome, "PC");
-        let r = RT.block_on(ap.chamar(r#"{"op":"estado"}"#.into())).unwrap();
+        let r = RT.block_on(ap.chamar(r#"{"op":"estado"}"#.into(), 0)).unwrap();
         assert!(r.contains("Pixel"), "{r}");
-        let e = RT.block_on(ap.chamar(r#"{"op":"nao_existe"}"#.into())).unwrap_err();
+        let e = RT.block_on(ap.chamar(r#"{"op":"nao_existe"}"#.into(), 0)).unwrap_err();
         assert!(matches!(e, ErroAparelho::Remoto { ref codigo, .. } if codigo == "invalid_request"));
         assert_eq!(RT.block_on(ap.caminho()), "direto");
         RT.block_on(ap.fechar());

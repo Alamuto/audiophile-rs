@@ -1,5 +1,10 @@
 package app.audiophile.tocar
 
+import app.audiophile.Dado
+import app.audiophile.fixo
+import app.audiophile.cod
+import app.audiophile.vale
+import app.audiophile.Registro
 import app.audiophile.tr
 import android.app.PendingIntent
 import android.content.Intent
@@ -33,6 +38,7 @@ class ServicoTocador : MediaLibraryService() {
 
     override fun onCreate() {
         super.onCreate()
+        Registro.i("servico.ligou")
         val abrir =
             PendingIntent.getActivity(
                 this,
@@ -46,6 +52,7 @@ class ServicoTocador : MediaLibraryService() {
     override fun onGetSession(info: MediaSession.ControllerInfo): MediaLibrarySession? = sessao
 
     override fun onTaskRemoved(rootIntent: Intent?) {
+        Registro.passo("app.tirado_dos_recentes", "tocando" vale estado.tocador.player.playWhenReady)
         // "parar ao fechar": tirar o app dos recentes para a música; sem a opção, só para se já estava pausado
         val p = estado.tocador.player
         if (estado.prefs.pararAoFechar || !p.playWhenReady || p.mediaItemCount == 0) {
@@ -55,13 +62,43 @@ class ServicoTocador : MediaLibraryService() {
     }
 
     override fun onDestroy() {
+        Registro.i("servico.desligou")
         // a sessão vai embora; o player é do processo e continua (pausado) para o app
         sessao?.release()
         sessao = null
         super.onDestroy()
     }
 
+    /** Quem comanda de fora: a notificação e a tela de bloqueio, o fone, o carro. O nome do app dela não interessa. */
+    private fun quem(c: MediaSession.ControllerInfo): Dado =
+        when {
+            c.packageName == packageName -> fixo("o_app_ou_widget")
+            c.packageName.startsWith("com.android.systemui") -> fixo("notificacao_ou_bloqueio")
+            c.packageName.contains("bluetooth") -> fixo("bluetooth")
+            c.packageName.contains("gearhead") || c.packageName.contains(".car") -> fixo("carro")
+            c.packageName == MediaSession.ControllerInfo.LEGACY_CONTROLLER_PACKAGE_NAME || c.packageName == "android" -> fixo("sistema")
+            else -> fixo("outro_app")
+        }
+
     private inner class Arvore : MediaLibrarySession.Callback {
+        override fun onConnect(s: MediaSession, c: MediaSession.ControllerInfo): MediaSession.ConnectionResult {
+            Registro.i("controle.ligou", "de" vale quem(c))
+            return super.onConnect(s, c)
+        }
+
+        override fun onDisconnected(s: MediaSession, c: MediaSession.ControllerInfo) = Registro.i("controle.desligou", "de" vale quem(c))
+
+        override fun onPlayerCommandRequest(s: MediaSession, c: MediaSession.ControllerInfo, comando: Int): Int {
+            Registro.passo("controle.pediu", "de" vale quem(c), "comando" vale nomeDoComando(comando))
+            return super.onPlayerCommandRequest(s, c, comando)
+        }
+
+        override fun onMediaButtonEvent(s: MediaSession, c: MediaSession.ControllerInfo, i: Intent): Boolean {
+            val k = if (android.os.Build.VERSION.SDK_INT >= 33) i.getParcelableExtra(Intent.EXTRA_KEY_EVENT, android.view.KeyEvent::class.java) else @Suppress("DEPRECATION") i.getParcelableExtra(Intent.EXTRA_KEY_EVENT)
+            if (k?.action == android.view.KeyEvent.ACTION_DOWN) Registro.passo("fone.botao", "qual" vale Dado("f", android.view.KeyEvent.keyCodeToString(k.keyCode).removePrefix("KEYCODE_").lowercase()), "de" vale quem(c))
+            return super.onMediaButtonEvent(s, c, i)
+        }
+
         // "tocar" com o player vazio (widget, fone Bluetooth, cartão "retomar" do sistema): a fila de antes
         override fun onPlaybackResumption(s: MediaSession, c: MediaSession.ControllerInfo): ListenableFuture<MediaSession.MediaItemsWithStartPosition> =
             estado.tocador.paraRetomar()?.let { Futures.immediateFuture(it) }
@@ -81,6 +118,7 @@ class ServicoTocador : MediaLibraryService() {
             tamanho: Int,
             params: LibraryParams?,
         ): ListenableFuture<LibraryResult<ImmutableList<MediaItem>>> {
+            Registro.i("carro.abriu_lista", "de" vale quem(browser), "qual" vale lista(id), "pagina" vale pagina)
             val todos = filhos(id) ?: return Futures.immediateFuture(LibraryResult.ofError(LibraryResult.RESULT_ERROR_BAD_VALUE))
             val de = (pagina * tamanho).coerceAtMost(todos.size)
             val ate = (de + tamanho).coerceAtMost(todos.size)
@@ -102,6 +140,7 @@ class ServicoTocador : MediaLibraryService() {
             inicio: Int,
             posicao: Long,
         ): ListenableFuture<MediaSession.MediaItemsWithStartPosition> {
+            Registro.passo("controle.escolheu", "de" vale quem(c), "faixa" vale cod("faixa", itens.getOrNull(inicio.coerceAtLeast(0))?.mediaId?.removePrefix(FAIXA)), "de_quantas" vale itens.size)
             // uma faixa só (o Auto, o Assistente): toca o álbum dela a partir dela
             val col = estado.colecao
             if (itens.size == 1 && col != null) {
@@ -117,6 +156,14 @@ class ServicoTocador : MediaLibraryService() {
             return Futures.immediateFuture(MediaSession.MediaItemsWithStartPosition(lista, inicio.coerceIn(0, (lista.size - 1).coerceAtLeast(0)), posicao))
         }
     }
+
+    private fun lista(id: String): Dado =
+        when {
+            id.startsWith(ARTISTA) -> cod("artista", id.removePrefix(ARTISTA))
+            id.startsWith(ALBUM) -> cod("album", id.removePrefix(ALBUM).split(SEP).take(2).joinToString("\n"))
+            id in listOf(RAIZ, RECENTES, AMADAS, ALBUNS, ARTISTAS) -> Dado("f", id)
+            else -> cod("item", id)
+        }
 
     /** Um item pedido por um controle de fora vira um item tocável (com URI). */
     private fun resolver(m: MediaItem): MediaItem? {

@@ -1,5 +1,7 @@
 package app.audiophile.fora
 
+import app.audiophile.Registro
+import app.audiophile.runCatching
 import app.audiophile.tr
 import android.app.PendingIntent
 import android.appwidget.AppWidgetManager
@@ -22,9 +24,9 @@ class Widget : AppWidgetProvider() {
 
     override fun onReceive(ctx: Context, intent: Intent) {
         when (intent.action) {
-            TOCAR -> Controle.executar(ctx) { if (it.isPlaying) it.pause() else { it.prepare(); it.play() } }
-            PROXIMA -> Controle.executar(ctx) { it.seekToNext() }
-            ANTERIOR -> Controle.executar(ctx) { it.seekToPrevious() }
+            TOCAR -> Registro.acao("widget.tocar") { Controle.executar(ctx) { if (it.isPlaying) it.pause() else { it.prepare(); it.play() } } }
+            PROXIMA -> Registro.acao("widget.proxima") { Controle.executar(ctx) { it.seekToNext() } }
+            ANTERIOR -> Registro.acao("widget.anterior") { Controle.executar(ctx) { it.seekToPrevious() } }
             else -> super.onReceive(ctx, intent)
         }
     }

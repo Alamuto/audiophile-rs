@@ -25,7 +25,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -33,6 +32,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import app.audiophile.MigracaoAuxio
 import app.audiophile.estado
+import app.audiophile.runCatching
 import app.audiophile.tema.Icones
 import app.audiophile.tema.Texto
 import app.audiophile.tema.Tokens
@@ -53,7 +53,7 @@ import uniffi.audiophile_nucleo.ItemImportado
 @Composable
 fun TelaImportarAuxio(nav: Navegacao, pad: PaddingValues) {
     val ctx = LocalContext.current
-    val escopo = rememberCoroutineScope()
+    val escopo = app.audiophile.ui.escopoDaTela()
     var texto by remember { mutableStateOf<String?>(null) }
     var simulacao by remember { mutableStateOf<ImportacaoAuxio?>(null) }
     var plano by remember { mutableStateOf<MigracaoAuxio.Plano?>(null) }

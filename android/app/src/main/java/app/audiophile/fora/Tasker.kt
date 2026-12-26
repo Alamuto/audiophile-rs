@@ -1,5 +1,10 @@
 package app.audiophile.fora
 
+import app.audiophile.Dado
+import app.audiophile.fixo
+import app.audiophile.runCatching
+import app.audiophile.vale
+import app.audiophile.Registro
 import app.audiophile.trf
 import app.audiophile.tr
 import android.app.Activity
@@ -76,7 +81,7 @@ class ConfigTocar : Activity(), TaskerPluginConfigNoInput {
 
 class TocarRunner : TaskerPluginRunnerActionNoOutputOrInput() {
     override fun run(context: Context, input: TaskerInput<Unit>): TaskerPluginResult<Unit> {
-        val ok = Controle.executarEsperando(context) { it.prepare(); it.play() }
+        val ok = Registro.acao("tasker.tocar") { Controle.executarEsperando(context) { it.prepare(); it.play() }.also { if (!it) Registro.marcar(fixo("sem_resposta")) } }
         return if (ok) TaskerPluginResultSucess() else TaskerPluginResultError(1, tr("O player não respondeu"))
     }
 }
@@ -127,7 +132,7 @@ class ConfigPedir : ComponentActivity(), TaskerPluginConfig<PedirInput> {
                     Spacer(Modifier.height(Tokens.x4))
                     BasicTextField(
                         consulta,
-                        { consulta = it },
+                        { consulta = it; Registro.digitou("tasker", it) },
                         Modifier.fillMaxWidth().clip(RoundedCornerShape(Tokens.raioMedium)).background(cores.surfaceOverlay).padding(Tokens.x3),
                         textStyle = estilo(Tokens.tipoBody, cores.text),
                         cursorBrush = SolidColor(cores.text),
@@ -160,7 +165,7 @@ class PedirRunner : TaskerPluginRunnerActionNoOutput<PedirInput>() {
             return TaskerPluginResultError(4, tr("O Audiophile não deixou: permita os pedidos do Tasker nas configurações dele"))
         }
         val tipo = if (input.regular.tipo == "faixa") "faixa" else "album"
-        val r = runBlocking { runCatching { estado.pc.chamar(JSONObject().put("op", "pedir").put("consulta", q).put("tipo", tipo)) } }
+        val r = Registro.acao("tasker.pedir", "tipo" vale Dado("f", tipo), "tamanho" vale q.length) { runBlocking { runCatching { estado.pc.chamar(JSONObject().put("op", "pedir").put("consulta", q).put("tipo", tipo)) } }.onFailure { Registro.falhou(it) } }
         return r.fold({ TaskerPluginResultSucess() }, { TaskerPluginResultError(3, it.message ?: tr("O PC não respondeu")) })
     }
 }

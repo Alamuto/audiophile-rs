@@ -193,6 +193,10 @@ class Pc(private val ctx: Context, private val e: Estado) {
     /** Abre (ou reabre) o aparelho e passa a seguir os eventos. Chamado na abertura e ao voltar a rede. */
     fun conectar() {
         if (info == null || eventos?.isActive == true) return
+        Registro.foraDaAcao { seguirOPc() }
+    }
+
+    private fun seguirOPc() {
         eventos =
             e.escopo.launch {
                 var espera = 2_000L
@@ -227,7 +231,7 @@ class Pc(private val ctx: Context, private val e: Estado) {
                         }
                     }
                     ensureActive()
-                    Registro.i("ligação com o PC: ${ligacao.name}, nova tentativa em até ${espera / 1000} s")
+                    Registro.i("pc.ligacao", "estado" vale ligacao, "de_novo_em_s" vale espera / 1000, "caminho" vale chave(caminho))
                     if (ligacao == Ligacao.Revogado) break
                     // a rede mudou (redeMudou): tenta já, sem esperar o resto da espera
                     if (withTimeoutOrNull(espera) { acordar.receive() } != null) espera = 2_000L
@@ -253,7 +257,7 @@ class Pc(private val ctx: Context, private val e: Estado) {
     fun redeMudou() {
         if (info == null) return
         e.escopo.launch {
-            Registro.i("rede mudou")
+            Registro.i("pc.rede_mudou", "na_frente" vale naFrente, "aberta" vale aberta)
             // dormindo no fundo: só acorda se a música espera o PC (a sincronia adiada abre a conexão dela)
             if (!naFrente && !aberta && !uso().esperandoPc) {
                 retomarSeAdiada()
@@ -282,7 +286,7 @@ class Pc(private val ctx: Context, private val e: Estado) {
         when {
             // dormia: abre do zero, já pelos caminhos da rede de agora
             !aberta -> {
-                Registro.i("ligação com o PC: acordou")
+                Registro.i("pc.acordou")
                 conectar()
                 retomarSeAdiada()
             }
@@ -314,8 +318,8 @@ class Pc(private val ctx: Context, private val e: Estado) {
         else UsoDaConexao(false, sincronizando, e.tocador.tocandoDoPc, e.tocador.paradaPeloPc, ligacao == Ligacao.Pendente)
 
     /** Algo que decide o sono mudou (a tela, o player, a rodada). Na linha principal. */
-    fun reavaliarSono() {
-        if (info == null) return
+    fun reavaliarSono() = Registro.foraDaAcao {
+        if (info == null) return@foraDaAcao
         val u = uso()
         val t = quantoAteDormir(u)
         if (t == null) {
@@ -323,9 +327,9 @@ class Pc(private val ctx: Context, private val e: Estado) {
             sono = null
             // a música do PC voltou a tocar pelo fone ou pela notificação, com o app ainda fora da tela
             if (u.tocandoDoPc && eventos?.isActive != true && ligacao != Ligacao.Revogado) conectar()
-            return
+            return@foraDaAcao
         }
-        if (!aberta || sono?.isActive == true && esperaDoSono == t) return
+        if (!aberta || sono?.isActive == true && esperaDoSono == t) return@foraDaAcao
         sono?.cancel()
         esperaDoSono = t
         sono =
@@ -338,7 +342,7 @@ class Pc(private val ctx: Context, private val e: Estado) {
     }
 
     private fun dormir() {
-        Registro.i("ligação com o PC: dorme até o app voltar")
+        Registro.i("pc.dorme")
         eventos?.cancel()
         eventos = null
         e.streaming.dormir()
@@ -365,7 +369,7 @@ class Pc(private val ctx: Context, private val e: Estado) {
     private suspend fun lerCaminho(a: Aparelho) {
         val c = runCatching { a.caminho() }.getOrDefault("")
         if (c != caminho) {
-            Registro.i("caminho: '$caminho' -> '$c'")
+            Registro.i("pc.caminho", "antes" vale chave(caminho), "depois" vale chave(c))
             caminho = c
             if (c == "direto") retomarSeAdiada()
         }
@@ -427,11 +431,11 @@ class Pc(private val ctx: Context, private val e: Estado) {
 
     /** Quem sou eu para o PC; `true` se está permitido. */
     private suspend fun eu(a: Aparelho): Boolean =
-        runCatching { JSONObject(a.chamar("""{"op":"eu"}""")) }
+        runCatching { JSONObject(a.chamar("""{"op":"eu"}""", Registro.op.toUInt())) }
             .map { j ->
                 conectado = true
                 atualize = runCatching { quemAtualizar(j.toString()) }.getOrDefault("")
-                if (atualize.isNotEmpty()) Registro.w("versões que não conversam: atualize o $atualize")
+                if (atualize.isNotEmpty()) Registro.w("pc.versoes", null, "atualizar" vale chave(atualize))
                 permissoes = j.optJSONArray("permissoes")?.let { arr -> List(arr.length()) { arr.getString(it) } } ?: emptyList()
                 val antes = ligacao
                 ligacao =
@@ -455,7 +459,8 @@ class Pc(private val ctx: Context, private val e: Estado) {
     private fun tratar(x: Throwable) {
         // a conexão fechou porque a daqui mandou (dormir, trocar de PC): não diz nada do PC
         if (x is CancellationException && x !is TimeoutCancellationException) return
-        Registro.w("pc", x)
+        Registro.w("pc.falhou", x, "ligacao" vale ligacao, "codigo" vale chave((x as? ErroAparelho.Remoto)?.codigo))
+        Registro.falhou(x)
         if (x is ErroAparelho.Remoto) {
             // só "revogado", "pendente" e "sem contato" (o núcleo daqui não alcançou o PC) mudam a ligação.
             // O resto o PC respondeu e é sobre o pedido ("o PC não está conectado ao Soulseek"): vai no aviso
@@ -510,15 +515,15 @@ class Pc(private val ctx: Context, private val e: Estado) {
 
     /** Uma operação no PC; a resposta (o `dados`) em JSON. Erros sobem como [ErroAparelho]. */
     suspend fun chamar(op: JSONObject): JSONObject {
-        val r = usando { it.chamar(op.toString()) }
+        val r = Registro.op.toUInt().let { n -> usando { it.chamar(op.toString(), n) } }
         return runCatching { JSONObject(r) }.getOrElse { JSONObject().put("valor", r) }
     }
 
     /** Operações que mudam algo: sem rede, entram na fila do aparelho e vão quando o PC voltar. */
     fun enviar(op: JSONObject, ok: String, aoAceitar: () -> Unit = {}) {
-        Registro.passo("pediu ao PC: ${op.optString("op")}")
+        Registro.i("pc.pediu", "qual" vale chave(op.optString("op")))
         e.escopo.launch {
-            val r = runCatching { usando { it.chamarOuEnfileirar(op.toString()) } }
+            val r = runCatching { Registro.op.toUInt().let { n -> usando { it.chamarOuEnfileirar(op.toString(), n) } } }
             r.onSuccess {
                 if (it.naFila != null) {
                     if (ap != null) lerFila() else naFila += 1
@@ -538,7 +543,7 @@ class Pc(private val ctx: Context, private val e: Estado) {
     }
 
     private suspend fun esvaziarFila(a: Aparelho) {
-        val entregues = runCatching { a.esvaziarFila() }.getOrDefault(emptyList())
+        val entregues = runCatching { a.esvaziarFila(Registro.op.toUInt()) }.getOrDefault(emptyList())
         if (entregues.isNotEmpty()) Ui.avisar(trf("{size} pedido(s) da fila entregue(s) ao PC", "size" to entregues.size))
         lerFila()
     }
@@ -575,7 +580,7 @@ class Pc(private val ctx: Context, private val e: Estado) {
     fun parear(link: String, aoTerminar: (String?) -> Unit) {
         e.escopo.launch {
             val nome = e.prefs.nomeAparelho.ifBlank { Build.MODEL.ifBlank { tr("Celular") } }
-            val r = runCatching { parearAparelho(pasta, RedeAparelho.INTERNET, link.trim(), nome, "celular", emptyList()) }
+            val r = runCatching { parearAparelho(pasta, RedeAparelho.INTERNET, link.trim(), nome, "celular", emptyList(), Registro.op.toUInt()) }
             r.onSuccess {
                 val velho = ap
                 // outro PC: a coleção, a escolha e o som do anterior não valem para este
@@ -598,7 +603,7 @@ class Pc(private val ctx: Context, private val e: Estado) {
                 conectar()
                 aoTerminar(null)
             }
-            r.onFailure { aoTerminar(mensagemRemota(it) ?: it.message ?: tr("Não deu para parear")) }
+            r.onFailure { Registro.w("pc.nao_pareou", it); aoTerminar(mensagemRemota(it) ?: it.message ?: tr("Não deu para parear")) }
         }
     }
 
@@ -867,7 +872,7 @@ class Pc(private val ctx: Context, private val e: Estado) {
         val relay = (e.prefs.pcOuve || !pelaPessoa && !pedidoEsperando) && soPeloRelay(a)
         withContext(Dispatchers.Main) { adiadaPeloRelay = relay }
         if (relay) {
-            Registro.i("sincronia adiada: só pelo relay")
+            Registro.i("sincronia.adiada", "motivo" vale fixo("relay"))
             return null
         }
         if (!escolha.prontaParaReceber()) {
@@ -918,6 +923,7 @@ class Pc(private val ctx: Context, private val e: Estado) {
                             }
                         }
                     },
+                    Registro.op.toUInt(),
                 )
             }
         pastaDaRodada = null
@@ -931,7 +937,10 @@ class Pc(private val ctx: Context, private val e: Estado) {
             withContext(Dispatchers.Main) { erroSync = msg.replaceFirstChar { c -> c.uppercase() } }
         }
         val f = fim.getOrNull() ?: return null
-        Registro.i("sincronia: ${f.baixados} baixados, ${f.removidos} removidos${if (f.interrompida) ", parou: a escolha mudou" else ""}")
+        Registro.i(
+            "sincronia.fim", "baixados" vale f.baixados.toLong(), "iguais" vale f.iguais.toLong(), "adotados" vale f.adotados.toLong(), "bytes" vale f.bytes.toLong(),
+            "albuns_novos" vale f.albunsNovos.toLong(), "removidos" vale f.removidos.toLong(), "interrompida" vale f.interrompida,
+        )
         if (f.baixados > 0u || f.removidos > 0u) porVarrer = true
         // a próxima rodada já vem, com a escolha nova: a varredura e o resto ficam para o fim dela
         if (f.interrompida) return f

@@ -3,6 +3,7 @@ package app.audiophile.tema
 import android.media.AudioAttributes
 import android.media.AudioFormat
 import android.media.AudioTrack
+import app.audiophile.runCatching
 import kotlin.math.PI
 import kotlin.math.exp
 import kotlin.math.pow

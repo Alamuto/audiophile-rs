@@ -90,6 +90,7 @@ fn palco(nome: &str) -> Palco {
             "Pixel".into(),
             "celular".into(),
             ends,
+            0,
         ))
         .unwrap();
     assert!(r.servidor().permitir(&p.aparelho.id()));
@@ -117,7 +118,7 @@ impl Palco {
     }
     fn ler(&self) -> audiophile_nucleo::biblioteca::LeituraDoPc {
         self.rt
-            .block_on(self.bib.clone().atualizar_do_pc(self.ap.clone()))
+            .block_on(self.bib.clone().atualizar_do_pc(self.ap.clone(), 0))
             .unwrap()
     }
 }
@@ -166,7 +167,7 @@ fn a_colecao_do_pc_no_celular() {
     assert_eq!((s.lida, s.faixas, s.no_celular, s.proprias), (true, 3, 1, 1));
 
     // o que tocou e o "Amei" chegam ao PC uma vez só, e não voltam mudados
-    let mandar = || p.rt.block_on(p.bib.clone().mandar_ao_pc(p.ap.clone())).unwrap();
+    let mandar = || p.rt.block_on(p.bib.clone().mandar_ao_pc(p.ap.clone(), 0)).unwrap();
     assert_eq!(mandar(), 2);
     assert_eq!(mandar(), 0);
     let no_pc =
@@ -217,7 +218,7 @@ fn a_colecao_do_pc_no_celular() {
     };
     assert_eq!(som.fluxo(info.id.clone(), leve.clone(), 0, false).qualidade, "original");
     assert_eq!(som.fluxo(info.id, leve, 0, true).qualidade, "opus64");
-    let d: serde_json::Value = serde_json::from_str(&p.rt.block_on(p.ap.diagnostico())).unwrap();
+    let d: serde_json::Value = serde_json::from_str(&p.rt.block_on(p.ap.diagnostico(0))).unwrap();
     assert!(
         d["lugar"] == "local" && d["pc"].is_object() && d["erro"].is_null(),
         "{d}"

@@ -1,5 +1,6 @@
 package app.audiophile.ui
 
+import app.audiophile.Registro
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
@@ -29,7 +30,6 @@ import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -44,6 +44,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import app.audiophile.Feedback
 import app.audiophile.estado
+import app.audiophile.runCatching
 import app.audiophile.tema.Icones
 import app.audiophile.tema.LocalPaleta
 import app.audiophile.tema.Texto
@@ -83,7 +84,7 @@ fun ChaveDados() {
     Interruptor(
         Icones.send,
         tr("Enviar dados anônimos"),
-        tr("Seus últimos passos no app, nos relatos e quando ele cair. Fica ligado até você desligar."),
+        tr("O que você faz no app, o que ele faz sozinho, os ajustes e o estado do aparelho, nos relatos e quando ele cair. Sem nomes de música, buscas ou senhas. Fica ligado até você desligar."),
         estado.prefs.dadosAnonimos,
     ) { estado.prefs.dadosAnonimos = it }
 }
@@ -199,7 +200,7 @@ private fun Rotulado(rotulo: String, conteudo: @Composable () -> Unit) {
 private fun Campo(valor: String, rotulo: String, dica: String, altura: Dp, email: Boolean = false, mudar: (String) -> Unit) {
     BasicTextField(
         valor,
-        { mudar(it.take(if (email) 200 else 4000)) },
+        { mudar(it.take(if (email) 200 else 4000)); Registro.digitou("relato", it) },
         Modifier.fillMaxWidth().semantics { contentDescription = rotulo },
         textStyle = estilo(Tokens.tipoBody, cores.text),
         singleLine = email,
@@ -262,7 +263,7 @@ private fun LinhaEnvio(e: EnvioRelato) {
 fun FolhaPrevia(p: Feedback.Previa) {
     val fechar = { Feedback.previa = null }
     val ctx = LocalContext.current
-    val escopo = rememberCoroutineScope()
+    val escopo = app.audiophile.ui.escopoDaTela()
     val salvar =
         rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("text/plain")) { uri ->
             if (uri != null) {
@@ -275,16 +276,16 @@ fun FolhaPrevia(p: Feedback.Previa) {
                 }
             }
         }
-    Folha(fechar, cheia = true) {
+    Folha("Previa", fechar, cheia = true) {
         Column(Modifier.padding(horizontal = Tokens.x4)) {
             Texto(if (p.enviado) tr("O que foi enviado") else tr("O que vai sair"), Tokens.tipoTitle2)
             Spacer(Modifier.height(Tokens.x2))
             Texto(
                 if (p.enviado) tr("Foi isto que saiu do seu celular.")
-                else tr("É isto, e só isto, que sai do seu celular. Vai para uma caixa privada que só o desenvolvedor lê. Os códigos entre < > estão no lugar de nomes, arquivos e endereços."),
+                else tr("É isto, e só isto, que sai do seu celular. Vai para uma caixa privada que só o desenvolvedor lê. Os códigos entre < > estão no lugar de nomes, arquivos e endereços.") + " " + tr("Faixas, álbuns e pessoas viram códigos, como faixa:a1b2c3. O mesmo código é sempre a mesma coisa, e não dá para voltar dele ao nome."),
                 Tokens.tipoCallout,
                 cores.textMuted,
-                linhas = 8,
+                linhas = 14,
             )
             Spacer(Modifier.height(Tokens.x3))
             // linha a linha: o registro pode ter milhares
@@ -320,7 +321,7 @@ fun DialogoQueda() {
         Row(Modifier.fillMaxWidth().toque(0.99f, t) { estado.prefs.dadosAnonimos = !estado.prefs.dadosAnonimos }.padding(vertical = Tokens.x2), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
                 Texto(t, Tokens.tipoBody, linhas = 2)
-                Texto(tr("Seus últimos passos no app, nos relatos e quando ele cair. Fica ligado até você desligar."), Tokens.tipoCaption, cores.textMuted, linhas = 6)
+                Texto(tr("O que você faz no app, o que ele faz sozinho, os ajustes e o estado do aparelho, nos relatos e quando ele cair. Sem nomes de música, buscas ou senhas. Fica ligado até você desligar."), Tokens.tipoCaption, cores.textMuted, linhas = 6)
             }
             Spacer(Modifier.width(Tokens.x3))
             Chave(estado.prefs.dadosAnonimos) { estado.prefs.dadosAnonimos = it }

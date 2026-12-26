@@ -1,5 +1,7 @@
 package app.audiophile.ui
 
+import app.audiophile.vale
+import app.audiophile.Registro
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -80,12 +82,15 @@ object Ui {
     private var avisoErro by mutableStateOf(false)
 
     fun avisar(t: String) {
+        Registro.i("aviso.mostrou", "texto" vale Registro.aviso(t))
         aviso = t
         avisoErro = false
         avisoN++
     }
 
     fun avisarErro(t: String) {
+        Registro.marcar(Registro.aviso(t))
+        Registro.w("aviso.erro", null, "texto" vale Registro.aviso(t))
         avisar(t)
         avisoErro = true
     }

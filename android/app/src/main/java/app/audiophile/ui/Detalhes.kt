@@ -149,7 +149,7 @@ fun TelaAlbum(c: Colecao, i: Int, nav: Navegacao, pad: PaddingValues) {
     val discos = ordemAlbum == "Disco" && faixas.map { c.faixas[it].disco }.distinct().size > 1
     // R7.7: segurar uma faixa começa a seleção; com seleção, tocar marca/desmarca
     val sel = remember(c, i) { androidx.compose.runtime.mutableStateListOf<Int>() }
-    androidx.activity.compose.BackHandler(sel.isNotEmpty()) { sel.clear() }
+    AoVoltar(sel.isNotEmpty()) { sel.clear() }
     Box(Modifier.fillMaxSize()) {
     TelaColecao(a.titulo, cor.fundo, nav, pad, {
         CapaGrande(a.capa, longo = { Ui.acoes = Alvo.Esteira(Alvo.Album(c, i)) })

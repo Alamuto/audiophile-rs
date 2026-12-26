@@ -441,7 +441,7 @@ class Escolha(private val pc: Pc, private val e: Estado, private val ctx: androi
             erroCatalogo = null
             runCatching { trazer(guardado.takeIf { catalogo != null }) }.onFailure {
                 if (it is kotlinx.coroutines.CancellationException) throw it
-                Registro.w("catálogo", it)
+                Registro.w("escolha.catalogo", it)
                 erroCatalogo = mensagemRemota(it) ?: tr("O PC não respondeu")
             }
         } finally {

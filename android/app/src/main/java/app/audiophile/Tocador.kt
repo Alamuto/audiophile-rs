@@ -1,5 +1,6 @@
 package app.audiophile
 
+import app.audiophile.tocar.porQueTrocou
 import android.content.Context
 import android.media.AudioDeviceCallback
 import android.media.AudioDeviceInfo
@@ -231,7 +232,7 @@ class Tocador(private val ctx: Context, private val e: Estado) {
                     // a mesma faixa, reaberta no mesmo ponto: não acabou nem começou nada
                     if (reabrindo) return
                     contarSeTocou()
-                    item?.let { Registro.i("tocando ${Registro.quem(it.mediaId)} (motivo $motivo)") }
+                    item?.let { Registro.i("som.faixa", "faixa" vale cod("faixa", it.mediaId), "pos" vale player.currentMediaItemIndex + 1, "de" vale player.mediaItemCount, "porque" vale porQueTrocou(motivo)) }
                     // R7.8: repetir só o bloco: a faixa que acabou era a última da sequência dele
                     val rb = blocoRepetido
                     if (rb != null && motivo == Player.MEDIA_ITEM_TRANSITION_REASON_AUTO) {
@@ -277,7 +278,7 @@ class Tocador(private val ctx: Context, private val e: Estado) {
                 }
 
                 override fun onPlayerError(x: PlaybackException) {
-                    Registro.w("player: ${x.errorCodeName}", x)
+                    Registro.w("som.erro", x, "codigo" vale Dado("f", x.errorCodeName), "faixa" vale cod("faixa", player.currentMediaItem?.mediaId), "em_s" vale player.currentPosition / 1000)
                     // o arquivo baixou ou saiu do celular com a faixa tocando: recomeça a leitura, no mesmo ponto
                     if (trocouDeFonte(x)) {
                         reabrirAposErro()
@@ -307,10 +308,9 @@ class Tocador(private val ctx: Context, private val e: Estado) {
                 override fun onAudioTrackInitialized(t: AnalyticsListener.EventTime, c: AudioSink.AudioTrackConfig) {
                     pista = nomeDoFormato(c.encoding, c.sampleRate, Integer.bitCount(c.channelConfig)) + if (c.offload) ", offload" else ""
                 }
-
-                override fun onAudioSinkError(t: AnalyticsListener.EventTime, x: Exception) = Registro.w("saída de som", x)
             }
         )
+        player.addAnalyticsListener(app.audiophile.tocar.RegistroDoPlayer())
         ouvirFones()
     }
 
@@ -323,7 +323,7 @@ class Tocador(private val ctx: Context, private val e: Estado) {
     /** Vem da linha do áudio; as partes do player chegam pela principal, na ordem. */
     private fun anotarMedida(faixa: String?, formato: String, medida: String) {
         Handler(Looper.getMainLooper()).post {
-            Registro.i("som medido: ${faixa?.let(Registro::quem) ?: "?"}, $entrada, $decodificador, sai $formato; $medida")
+            Registro.i("som.medido", "faixa" vale cod("faixa", faixa), "entra" vale Dado("f", entrada), "decodificador" vale Dado("f", decodificador), "sai" vale Dado("f", formato), "medida" vale Dado("f", medida))
         }
     }
 
@@ -354,8 +354,9 @@ class Tocador(private val ctx: Context, private val e: Estado) {
         val g = if (ganho.ganho == 1f) "nenhum" else String.format(java.util.Locale.ROOT, "%.1f dB", 20 * kotlin.math.log10(ganho.ganho))
         val p = player.playbackParameters
         Registro.i(
-            "som na saída: ${m?.let { Registro.quem(it.mediaId) }}, $pista em ${ondeSai()}; ritmo ${(player.currentPosition - r.third) * 100 / passou}%, " +
-                "velocidade ${p.speed}, tom ${p.pitch}, ganho $g, bit-perfect ${if (saida != null) "em uso" else "fora de uso"}"
+            "som.na_saida", "faixa" vale cod("faixa", m?.mediaId), "pista" vale Dado("f", pista), "em" vale Dado("f", ondeSai()),
+            "ritmo_por_cento" vale (player.currentPosition - r.third) * 100 / passou, "velocidade" vale p.speed, "tom" vale p.pitch, "ganho" vale Dado("f", g),
+            "bit_perfect" vale (saida != null),
         )
     }
 
@@ -389,8 +390,8 @@ class Tocador(private val ctx: Context, private val e: Estado) {
 
     private var ultimoWidget: Pair<String?, Boolean>? = null
 
-    private fun seguir() {
-        if (relogio?.isActive == true) return
+    private fun seguir() = Registro.foraDaAcao {
+        if (relogio?.isActive == true) return@foraDaAcao
         relogio =
             e.escopo.launch {
                 var n = 0
@@ -419,8 +420,7 @@ class Tocador(private val ctx: Context, private val e: Estado) {
     }
 
     fun tocarCaminhos(lista: List<String>, inicio: Int, embaralhar: Boolean, de: Origem? = null) {
-        Registro.passo("tocar ${lista.size} faixas")
-        Registro.i("pedida ${lista.getOrNull(inicio)?.let(Registro::quem)}, a ${inicio + 1} de ${lista.size}")
+        Registro.i("som.tocar_lista", "faixa" vale cod("faixa", lista.getOrNull(inicio)), "pos" vale inicio + 1, "de" vale lista.size, "embaralhar" vale embaralhar)
         contarSeTocou()
         erro = null
         origem = de
@@ -567,7 +567,7 @@ class Tocador(private val ctx: Context, private val e: Estado) {
 
     fun alternar() {
         if (player.mediaItemCount == 0) return
-        Registro.passo(if (player.isPlaying) "pausar" else "continuar")
+        Registro.i("som.alternar", "tocando" vale player.isPlaying)
         if (player.playbackState == Player.STATE_IDLE) player.prepare()
         if (player.playbackState == Player.STATE_ENDED) player.seekTo(0, 0L)
         if (player.isPlaying) player.pause() else continuar()
@@ -592,7 +592,7 @@ class Tocador(private val ctx: Context, private val e: Estado) {
         retomada =
             e.escopo.launch {
                 val pronta = e.streaming.prontaNaDeAgora(c)
-                if (!pronta) Registro.i("som: ${Registro.quem(c)} continua como estava, o PC ainda converte a melhor")
+                if (!pronta) Registro.i("som.sem_a_melhor_ainda", "faixa" vale cod("faixa", c))
                 // enquanto isso a pessoa escolheu outra coisa
                 if (player.currentMediaItem?.mediaId != c || player.playWhenReady) return@launch ler()
                 if (pronta && e.streaming.valeRefazer(c, retomando = true)) reabrir(player.currentPosition)
@@ -602,7 +602,7 @@ class Tocador(private val ctx: Context, private val e: Estado) {
 
     fun proxima() {
         if (player.mediaItemCount == 0) return
-        Registro.passo("próxima")
+        Registro.i("som.proxima", "tem" vale player.hasNextMediaItem())
         contarSeTocou()
         if (player.hasNextMediaItem()) player.seekToNextMediaItem() else if (player.repeatMode == Player.REPEAT_MODE_ALL) player.seekTo(0, 0L) else return
         if (!prefs.lembrarPausa) player.play()
@@ -610,6 +610,7 @@ class Tocador(private val ctx: Context, private val e: Estado) {
 
     fun anterior() {
         if (player.mediaItemCount == 0) return
+        Registro.i("som.anterior")
         // "anterior volta ao começo": depois de 3 s, a mesma faixa do começo
         if ((prefs.anteriorVolta && player.currentPosition > 3000) || !player.hasPreviousMediaItem()) {
             player.seekTo(0L)
@@ -655,6 +656,7 @@ class Tocador(private val ctx: Context, private val e: Estado) {
     }
 
     fun irPara(ms: Long) {
+        Registro.i("som.pular", "de_s" vale player.currentPosition / 1000, "para_s" vale ms / 1000)
         posMs = ms
         soava = false
         // convertida agora no PC: enquanto ele não termina, não se sabe o tamanho e não dá para pular. Espera e pula
@@ -743,7 +745,7 @@ class Tocador(private val ctx: Context, private val e: Estado) {
         val (toca, diz) = player.duration to duracaoDe(m.mediaId)
         if (toca == C.TIME_UNSET || diz <= 0) return
         conferida = m
-        if (kotlin.math.abs(toca - diz) > 3_000) Registro.w("${Registro.quem(m.mediaId)} toca $toca ms, e a coleção diz $diz ms")
+        if (kotlin.math.abs(toca - diz) > 3_000) Registro.w("som.duracao_diferente", null, "faixa" vale cod("faixa", m.mediaId), "diferenca_ms" vale toca - diz)
     }
 
     // ── a música que vem do PC ──

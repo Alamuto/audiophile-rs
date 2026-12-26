@@ -1,5 +1,7 @@
 package app.audiophile.ui
 
+import app.audiophile.Registro
+import app.audiophile.runCatching
 import app.audiophile.trChave
 import app.audiophile.trf
 import app.audiophile.tr
@@ -101,7 +103,7 @@ fun TelaBuscar(c: Colecao, nav: Navegacao, pad: PaddingValues) {
                         if (termo.isEmpty()) Texto(tr("O que você quer ouvir?"), Tokens.tipoBody, cores.bg.copy(alpha = 0.6f))
                         BasicTextField(
                             termo,
-                            { termo = it },
+                            { termo = it; Registro.digitou("busca", it) },
                             Modifier.fillMaxWidth().semantics { contentDescription = tr("Buscar na biblioteca") },
                             singleLine = true,
                             textStyle = estilo(Tokens.tipoBody, cores.bg),

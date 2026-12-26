@@ -1,5 +1,7 @@
 package app.audiophile.ui
 
+import app.audiophile.runCatching
+import app.audiophile.vale
 import app.audiophile.trf
 import app.audiophile.Registro
 import app.audiophile.tr
@@ -278,7 +280,7 @@ private fun CopiasDaBiblioteca() {
                             ctx.startActivity(android.content.Intent.makeRestartActivityTask(ctx.packageManager.getLaunchIntentForPackage(ctx.packageName)!!.component))
                             Runtime.getRuntime().exit(0)
                         }
-                        .onFailure { Registro.e("voltar à cópia", it); Ui.avisarErro(tr("Não deu para voltar à cópia")) }
+                        .onFailure { Registro.e("copia.voltar", it); Ui.avisarErro(tr("Não deu para voltar à cópia")) }
                 }
         }
     }
@@ -334,7 +336,7 @@ class Escolha<T>(val titulo: String, val opcoes: List<T>, val atual: T, val rotu
 @Composable
 private fun <T> FolhaEscolha(e: Escolha<T>, fechar: () -> Unit) {
     val view = LocalView.current
-    Folha(fechar) {
+    Folha("Escolha", fechar) {
         Texto(e.titulo, Tokens.tipoTitle2, modifier = Modifier.padding(horizontal = Tokens.x4, vertical = Tokens.x2))
         Column(Modifier.padding(bottom = Tokens.x6)) {
             for (o in e.opcoes) {
@@ -425,11 +427,11 @@ private fun Deslizante(titulo: String, valor: Float, min: Float, max: Float, uni
             Modifier.fillMaxWidth().height(32.dp)
                 .pointerInput(Unit) {
                     fun para(x: Float) = ((min + (x / size.width).coerceIn(0f, 1f) * (max - min)) * 2).roundToInt() / 2f
-                    detectTapGestures { o -> v = para(o.x); mudar(v); view.tato(Tato.Tique) }
+                    detectTapGestures { o -> v = para(o.x); gesto("gesto.barra", "opcao" vale Registro.daTela(titulo), "valor" vale v) { mudar(v) }; view.tato(Tato.Tique) }
                 }
                 .pointerInput(Unit) {
                     fun para(x: Float) = ((min + (x / size.width).coerceIn(0f, 1f) * (max - min)) * 2).roundToInt() / 2f
-                    detectHorizontalDragGestures(onDragEnd = { mudar(v); view.tato(Tato.Soltar) }) { ch, _ ->
+                    detectHorizontalDragGestures(onDragEnd = { gesto("gesto.barra", "opcao" vale Registro.daTela(titulo), "valor" vale v) { mudar(v) }; view.tato(Tato.Soltar) }) { ch, _ ->
                         ch.consume()
                         val n = para(ch.position.x)
                         if (n != v) view.tato(Tato.Tique)

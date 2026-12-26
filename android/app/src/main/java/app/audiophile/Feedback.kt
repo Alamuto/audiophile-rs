@@ -30,6 +30,7 @@ import uniffi.audiophile_nucleo.GravidadeRelato
 import uniffi.audiophile_nucleo.RascunhoRelato
 import uniffi.audiophile_nucleo.RelatoPronto
 import uniffi.audiophile_nucleo.TipoRelato
+import uniffi.audiophile_nucleo.codigoDaFaixa
 
 /** Uma pergunta do formulário: `paraMim` vai no relato (quem lê é o desenvolvedor), o título e a dica são da tela. */
 class Pergunta(val tipo: TipoRelato, val paraMim: String, val titulo: String, val dica: String)
@@ -54,7 +55,12 @@ object Feedback {
         )
 
     private lateinit var ctx: Context
-    private val correio by lazy { Correio.novo(ctx.filesDir.absolutePath, "") }
+
+    /** Uma compilação de teste nunca fala com o receptor de verdade: só com um falso (`adb reverse tcp:8799`). */
+    private val deTeste get() = ctx.applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE != 0
+    private const val RECEPTOR_FALSO = "http://127.0.0.1:8799"
+
+    private val correio by lazy { Correio.novo(ctx.filesDir.absolutePath, if (deTeste) RECEPTOR_FALSO else "") }
     private val inicioMs = SystemClock.elapsedRealtime()
 
     var envios by mutableStateOf<EstadoRelatos?>(null)
@@ -222,6 +228,32 @@ object Feedback {
         ).map { CampoRelato(it.first, it.second) }
     }
 
+    /** O resto do estado, que vai no começo do registro: o aparelho, a tela e o que a pessoa mudou do padrão. */
+    private fun detalhe(): List<CampoRelato> {
+        val m = ctx.resources.displayMetrics
+        val f = ctx.resources.configuration
+        val c = estado.colecao
+        fun campos(x: Array<Campo>) = x.joinToString(", ") { "${it.first} ${it.second.valor}" }
+        return listOf(
+            "ajustes diferentes do padrão" to estado.prefs.mudadas().joinToString("; ") { "${it.first}=${it.second}" },
+            "tela do aparelho" to "${m.widthPixels}x${m.heightPixels} px, ${m.densityDpi} dpi, letra ${f.fontScale}, ${f.screenWidthDp}x${f.screenHeightDp} dp",
+            "energia" to campos(Sistema.energia()),
+            "memória" to campos(Sistema.memoria()),
+            "artistas" to (c?.artistas?.size ?: 0).toString(),
+            "gêneros" to (c?.info?.generos?.size ?: 0).toString(),
+            "playlists" to estado.playlists.size.toString(),
+            "amadas" to (c?.amadas?.size ?: 0).toString(),
+            "fila" to "${estado.tocador.pos + 1} de ${estado.tocador.caminhos.size}",
+            "pedidos por estado" to estado.pc.pedidos.groupingBy { it.optString("state") }.eachCount().entries.joinToString(", ") { "${it.key} ${it.value}" },
+            "paradas para carregar" to estado.streaming.pausasNaSessao.toString(),
+            "assinatura do Android" to "${Build.VERSION.SECURITY_PATCH}, processadores ${Runtime.getRuntime().availableProcessors()}",
+        ).map { CampoRelato(it.first, it.second) }
+    }
+
+    /** Código → música, só quando a pessoa marcou os nomes. */
+    private fun legenda(c: Colecao?): List<CampoRelato> =
+        c?.faixas.orEmpty().map { CampoRelato(codigoDaFaixa(it.caminho), "${it.titulo} (${it.artistas.joinToString(", ")})") }
+
     /** Os nomes que não podem sair: aparelhos, pessoas e playlists. */
     private fun nomes(): List<String> =
         listOfNotNull(
@@ -245,6 +277,8 @@ object Feedback {
             comMusicas = comMusicas && tipo == TipoRelato.PROBLEMA,
             registro = null,
             retrato = retrato(),
+            detalhe = detalhe(),
+            legenda = emptyList(),
             sistema = Diagnostico.sistema(),
             idioma = Idioma.atual,
             nomes = emptyList(),
@@ -255,7 +289,7 @@ object Feedback {
         val c = estado.colecao
         val nomes = nomes()
         val pedidos = estado.pc.pedidos.map { it.optString("title") }
-        return withContext(Dispatchers.IO) { runCatching { correio.montar(r.copy(nomes = nomes, musicas = musicas(c) + pedidos)) } }
+        return withContext(Dispatchers.IO) { runCatching { correio.montar(r.copy(nomes = nomes, musicas = musicas(c) + pedidos, legenda = if (r.comMusicas) legenda(c) else emptyList())) } }
     }
 
     private suspend fun montarQueda(texto: String): Result<RelatoPronto> {
@@ -277,6 +311,8 @@ object Feedback {
                 registro = if (tem) texto else semDetalhes(texto),
                 // o estado do app é o de agora, não o da queda
                 retrato = listOf(CampoRelato("app", "celular")),
+                detalhe = detalhe(),
+                legenda = emptyList(),
                 sistema = Diagnostico.sistema(),
                 idioma = Idioma.atual,
                 nomes = emptyList(),
@@ -285,14 +321,16 @@ object Feedback {
         )
     }
 
-    private val LINHA = Regex("""^\d\d/\d\d \d\d:\d\d:\d\d\.\d{3} (\S+)""")
+    private val LINHA = Regex("""^\d\d/\d\d \d\d:\d\d:\d\d\.\d{3} (\S+)( \S+\.\d+ )?""")
 
     private fun semDetalhes(t: String): String {
         var noRastro = false
         return t.lineSequence().filter { l ->
-            val tipo = LINHA.find(l)?.groupValues?.get(1)
+            val g = LINHA.find(l)?.groupValues
+            val tipo = g?.get(1)
             if (tipo != null) noRastro = tipo == "QUEDA"
-            noRastro || tipo == "PASSO"
+            // o formato de hoje já nasce sem nomes; o das versões até a 2.6 só nos passos
+            noRastro || tipo == "PASSO" || !g?.get(2).isNullOrEmpty()
         }.joinToString("\n")
     }
 

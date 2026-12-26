@@ -124,9 +124,9 @@ data class Varredura(val fase: FaseVarredura, val feitos: Int, val total: Int)
 
 /** O estado do app: dura o processo inteiro (a Activity vai e volta, a música não para). */
 class Estado(private val ctx: Context) {
-    val escopo = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
+    val escopo = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate + AcaoNaTarefa())
     val bib: Biblioteca? =
-        runCatching { abrirBiblioteca(ctx.filesDir.absolutePath) }.onFailure { Registro.e("biblioteca", it) }.getOrNull()
+        runCatching { abrirBiblioteca(ctx.filesDir.absolutePath) }.onFailure { Registro.e("biblioteca.abrir", it) }.getOrNull()
     var colecao by mutableStateOf<Colecao?>(null)
         private set
     var varredura by mutableStateOf<Varredura?>(null)
@@ -206,7 +206,7 @@ class Estado(private val ctx: Context) {
                     // as pastas que ficaram vazias
                     de.walkBottomUp().filter { it.isDirectory && it != de }.forEach { it.delete() }
                     runCatching { bib?.moverPasta(antiga, nova) }
-                    Registro.i("pasta da sincronização levada: $movidos arquivos, $falhas falhas")
+                    Registro.i("sincronia.pasta_levada", "arquivos" vale movidos, "falhas" vale falhas)
                 }
                 if (falhas == 0 && para.isDirectory) prefs.pastaSyncUsada = nova
             }
@@ -285,9 +285,9 @@ class Estado(private val ctx: Context) {
                         val rec = b.recentes(40u)
                         val t2 = System.nanoTime()
                         Colecao(info, rec).also {
-                            Registro.i("coleção: ${info.faixas.size} faixas, fila ${(ti - t0) / 1_000_000} ms, núcleo ${(t1 - ti) / 1_000_000} ms, recentes ${(t2 - t1) / 1_000_000} ms")
+                            Registro.i("colecao.leu", "faixas" vale info.faixas.size, "albuns" vale info.albuns.size, "fila_ms" vale (ti - t0) / 1_000_000, "nucleo_ms" vale (t1 - ti) / 1_000_000, "recentes_ms" vale (t2 - t1) / 1_000_000)
                         }
-                    }.onFailure { Registro.e("coleção", it) }.getOrNull()
+                    }.onFailure { Registro.e("colecao.ler", it) }.getOrNull()
                 }
             if (c != null && leitura > leituraNaTela) {
                 leituraNaTela = leitura
@@ -327,13 +327,13 @@ class Estado(private val ctx: Context) {
                         b.varrer(pastas(), tudo, ouvinte)
                     }
                 }
-            r.onFailure { Registro.e("varredura", it) }
-            r.onSuccess { Registro.i("varredura: ${it.encontrados} faixas, ${it.novos} novas, ${it.ms} ms") }
+            r.onFailure { Registro.e("varredura.falhou", it) }
+            r.onSuccess { Registro.i("varredura.fim", "faixas" vale it.encontrados.toLong(), "novas" vale it.novos.toLong(), "ms" vale it.ms.toLong()) }
             // as playlists que o PC mandou (Playlists/*.m3u8 na pasta da sincronia)
             // (com a coleção do PC aqui, as listas vêm no catálogo dela, com as faixas que não estão no celular)
             val pasta = pastaSync
             withContext(Dispatchers.IO) { runCatching { if (!b.situacaoDoPc().lida) b.importarPlaylistsDoPc(pasta) } }
-                .onFailure { Registro.w("playlists do PC", it) }
+                .onFailure { Registro.w("playlists.do_pc", it) }
             streaming.lerSituacao()
             varredura = null
             recarregar()
@@ -343,7 +343,7 @@ class Estado(private val ctx: Context) {
     fun amar(caminhos: List<String>, amada: Boolean) {
         val b = bib ?: return
         escopo.launch {
-            withContext(Dispatchers.IO) { runCatching { b.amar(caminhos, amada) } }
+            withContext(Dispatchers.IO) { runCatching { b.amar(caminhos, amada) }.onFailure { Registro.w("amei.falhou", it) } }
             recarregar()
             streaming.mandar()
         }
@@ -362,7 +362,7 @@ class Estado(private val ctx: Context) {
         escopo.launch {
             val r = withContext(Dispatchers.IO) { runCatching { f(b) } }
             r.onFailure {
-                Registro.w("playlist", it)
+                Registro.w("playlist.falhou", it)
                 app.audiophile.ui.Ui.avisarErro(trf("Não deu: {message}", "message" to it.message))
             }
             r.getOrNull()?.let { app.audiophile.ui.Ui.avisar(it) }

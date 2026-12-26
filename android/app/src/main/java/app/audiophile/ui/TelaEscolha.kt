@@ -1,5 +1,8 @@
 package app.audiophile.ui
 
+import app.audiophile.Registro
+import app.audiophile.runCatching
+import app.audiophile.vale
 import android.os.StatFs
 import android.text.format.Formatter
 import androidx.compose.animation.AnimatedContent
@@ -52,7 +55,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -406,7 +408,7 @@ private fun EstadoDoCatalogo(c: CatalogoPc?) {
                 LinearProgressIndicator(Modifier.padding(top = Tokens.x2).fillMaxWidth().height(4.dp).clip(CircleShape), color = acento, trackColor = cores.peca)
             }
             esc.erroCatalogo != null -> {
-                val escopo = rememberCoroutineScope()
+                val escopo = app.audiophile.ui.escopoDaTela()
                 Texto(trf("A lista do PC não veio: {motivo}", "motivo" to esc.erroCatalogo), Tokens.tipoCaption, Tokens.tomError, linhas = 3)
                 Texto(tr("Tentar de novo"), Tokens.tipoCallout, acento, peso = 600, modifier = Modifier.toque(0.96f, tr("Tentar de novo")) { escopo.launch { esc.carregarCatalogo() } }.padding(vertical = Tokens.x2))
             }
@@ -494,7 +496,7 @@ fun FolhaOferta20(nav: Navegacao, fechar: () -> Unit) {
     val ctx = LocalContext.current
     val tudo = esc.atual?.tudo == true
     val tem by produceState<Pair<Int, Long>?>(null, estado.pc.quandoSync) { value = estado.pc.baixado() }
-    Folha(fechar) {
+    Folha("Oferta20", fechar) {
         Column(Modifier.padding(horizontal = Tokens.x5).padding(bottom = Tokens.x5)) {
             Texto(tr("Ouça tudo sem baixar"), Tokens.tipoTitle1, linhas = 2)
             Texto(tr("A coleção inteira do PC agora toca aqui pela rede, em casa e fora."), Tokens.tipoBody, cores.textMuted, linhas = 4, modifier = Modifier.padding(top = Tokens.x2, bottom = Tokens.x3))
@@ -527,7 +529,7 @@ private fun FolhaConferir(fechar: () -> Unit) {
     val esc = estado.pc.escolha
     val ctx = LocalContext.current
     val view = LocalView.current
-    val escopo = rememberCoroutineScope()
+    val escopo = app.audiophile.ui.escopoDaTela()
     var aplicando by remember { mutableStateOf(false) }
     var erro by remember { mutableStateOf<String?>(null) }
     var verSaida by remember { mutableStateOf(false) }
@@ -541,7 +543,7 @@ private fun FolhaConferir(fechar: () -> Unit) {
         parado = true
     }
     DisposableEffect(Unit) { onDispose { estado.pc.soltarSync() } }
-    Folha(fechar, cheia = true) {
+    Folha("ConferirEscolha", fechar, cheia = true) {
         val p = esc.previa
         LazyColumn(Modifier.fillMaxWidth().weight(1f, fill = false).padding(horizontal = Tokens.x5)) {
             item {
@@ -701,7 +703,7 @@ private fun CampoBusca(termo: String, dica: String, mudar: (String) -> Unit) {
             if (termo.isEmpty()) Texto(dica, Tokens.tipoBody, cores.textFaint)
             BasicTextField(
                 termo,
-                mudar,
+                { mudar(it); Registro.digitou("escolha", it) },
                 Modifier.fillMaxWidth().semantics { contentDescription = dica },
                 singleLine = true,
                 textStyle = estilo(Tokens.tipoBody, cores.text),

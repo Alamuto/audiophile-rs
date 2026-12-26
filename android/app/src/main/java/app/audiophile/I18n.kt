@@ -37,7 +37,9 @@ object Idioma {
     fun aRevisar(codigo: String): Boolean = lista.any { it[0] == codigo && it.getOrNull(2) == "1" }
 
     fun traduzir(pt: String): String =
-        if (atual == "pt-BR") pt else cache.getOrPut(pt) { runCatching { uniffi.audiophile_nucleo.traduzir(pt) }.getOrDefault(pt) }
+        cache.getOrPut(pt) {
+            (if (atual == "pt-BR") pt else runCatching { uniffi.audiophile_nucleo.traduzir(pt) }.getOrDefault(pt)).also { Registro.viuFrase(it, pt) }
+        }
 }
 
 /** O nome de um idioma para a escolha: no próprio idioma; "sistema" diz qual o aparelho deu. */
@@ -56,6 +58,7 @@ fun tr(pt: String): String = Idioma.traduzir(pt)
 fun trf(pt: String, vararg args: Pair<String, Any?>): String {
     var s = Idioma.traduzir(pt)
     for ((k, v) in args) s = s.replace("{$k}", v.toString())
+    if (args.isNotEmpty()) Registro.viuFrase(s, pt)
     return s
 }
 

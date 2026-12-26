@@ -67,6 +67,7 @@ object Atualizador {
         c.connectTimeout = 15_000
         c.readTimeout = 20_000
         try {
+            Registro.i("rede.pedido", "servico" vale fixo("versoes"), "status" vale c.responseCode)
             if (c.responseCode != 200) error("HTTP ${c.responseCode}")
             return c.inputStream.bufferedReader().use { it.readText() }
         } finally {
@@ -125,7 +126,7 @@ object Atualizador {
         if (!silencioso) situacao = Situacao.Procurando
         val r = withContext(Dispatchers.IO) {
             // a API primeiro (traz as notas); recusada ou fora do ar, a página
-            runCatching { pelaApi() ?: pelaPagina() }.recoverCatching { pelaPagina() }
+            runCatching { Registro.medir("versao.pela_api") { pelaApi() } ?: pelaPagina() }.recoverCatching { Registro.medir("versao.pela_pagina") { pelaPagina() } }
         }
         val v = r.getOrNull()
         situacao =
@@ -134,6 +135,7 @@ object Atualizador {
                 v != null && maisNova(v.nome, versaoInstalada(ctx)) -> Situacao.Disponivel(v)
                 else -> if (silencioso) Situacao.Parado else Situacao.EmDia
             }
+        Registro.i("versao.procurou", "sozinho" vale silencioso, "ha_nova" vale (situacao is Situacao.Disponivel), "falhou" vale r.isFailure)
         return (situacao as? Situacao.Disponivel)?.v
     }
 
@@ -154,6 +156,7 @@ object Atualizador {
     suspend fun instalar(ctx: Context, v: Versao) {
         if (situacao is Situacao.Baixando || situacao is Situacao.Instalando) return
         situacao = Situacao.Baixando(v, 0f)
+        Registro.i("versao.baixa", "mb" vale v.tamanho / 1_000_000)
         val arquivo = withContext(Dispatchers.IO) {
             runCatching {
                 val dir = File(ctx.cacheDir, "atualizacao").apply { deleteRecursively(); mkdirs() }
@@ -197,6 +200,8 @@ object Atualizador {
             }
         }
         val f = arquivo.getOrElse {
+            Registro.w("versao.download", it)
+            Registro.falhou(it)
             situacao = if (it is CancellationException) Situacao.Disponivel(v) else Situacao.Falhou(it.message ?: tr("falhou o download"))
             return
         }
@@ -216,7 +221,7 @@ object Atualizador {
                 }
             }
         }
-        ok.onFailure { situacao = Situacao.Falhou(it.message ?: tr("o Android recusou a instalação")) }
+        ok.onFailure { Registro.w("versao.instalar", it); situacao = Situacao.Falhou(it.message ?: tr("o Android recusou a instalação")) }
     }
 
     internal fun terminou(ok: Boolean, msg: String?) {
@@ -227,6 +232,7 @@ object Atualizador {
 /** O instalador do Android responde aqui: pede a confirmação do usuário ou diz como acabou. */
 class RecebeInstalacao : BroadcastReceiver() {
     override fun onReceive(ctx: Context, intent: Intent) {
+        Registro.i("versao.instalador", "status" vale intent.getIntExtra(PackageInstaller.EXTRA_STATUS, PackageInstaller.STATUS_FAILURE), "motivo" vale limpo(intent.getStringExtra(PackageInstaller.EXTRA_STATUS_MESSAGE)))
         when (val st = intent.getIntExtra(PackageInstaller.EXTRA_STATUS, PackageInstaller.STATUS_FAILURE)) {
             PackageInstaller.STATUS_PENDING_USER_ACTION -> {
                 @Suppress("DEPRECATION")

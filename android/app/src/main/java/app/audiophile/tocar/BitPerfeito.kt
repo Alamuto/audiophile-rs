@@ -1,5 +1,6 @@
 package app.audiophile.tocar
 
+import app.audiophile.runCatching
 import app.audiophile.trf
 import app.audiophile.Registro
 import android.content.Context
@@ -29,7 +30,7 @@ class BitPerfeito(ctx: Context) {
     /** Ajusta para a faixa que vai tocar. Devolve `true` se o caminho ficou bit-perfect. */
     fun ajustar(ligado: Boolean, taxa: Int, bits: Int): Boolean {
         if (Build.VERSION.SDK_INT < 34) return false
-        return runCatching { ajustar34(ligado, taxa, bits) }.onFailure { Registro.w("bit-perfect", it) }.getOrDefault(false)
+        return runCatching { ajustar34(ligado, taxa, bits) }.onFailure { Registro.w("som.bit_perfect", it) }.getOrDefault(false)
     }
 
     @RequiresApi(34)

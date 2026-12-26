@@ -88,7 +88,6 @@ class Principal : ComponentActivity() {
 
     override fun onStart() {
         super.onStart()
-        Registro.passo("veio para a frente")
         controle = MediaController.Builder(this, SessionToken(this, ComponentName(this, ServicoTocador::class.java))).buildAsync()
         estado.pc.voltouAFrente()
     }
@@ -96,11 +95,32 @@ class Principal : ComponentActivity() {
     override fun onStop() {
         controle?.let { MediaController.releaseFuture(it) }
         controle = null
-        Registro.passo("saiu da frente")
         // girar a tela também passa por aqui, mas volta logo
         estado.pc.saiuDaFrente()
         Diagnostico.gravar()
         super.onStop()
+    }
+
+    override fun dispatchTouchEvent(e: android.view.MotionEvent): Boolean {
+        Sistema.viuToque(window, e)
+        return super.dispatchTouchEvent(e)
+    }
+
+    override fun dispatchKeyEvent(e: android.view.KeyEvent): Boolean {
+        Sistema.viuTecla(e)
+        return super.dispatchKeyEvent(e)
+    }
+
+    @Deprecated("por aqui passam todas as respostas de telas do sistema, também as do contrato novo")
+    override fun onActivityResult(pedido: Int, resultado: Int, i: Intent?) {
+        Registro.i("sistema.tela_respondeu", "aceitou" vale (resultado == RESULT_OK), "com_dado" vale (i?.data != null))
+        @Suppress("DEPRECATION") super.onActivityResult(pedido, resultado, i)
+    }
+
+    @Deprecated("idem, para as permissões")
+    override fun onRequestPermissionsResult(pedido: Int, nomes: Array<String>, r: IntArray) {
+        for ((k, n) in nomes.withIndex()) Registro.passo("permissao.respondeu", "qual" vale Dado("f", n.substringAfterLast('.')), "deu" vale (r.getOrNull(k) == PackageManager.PERMISSION_GRANTED))
+        @Suppress("DEPRECATION") super.onRequestPermissionsResult(pedido, nomes, r)
     }
 
     override fun onNewIntent(intent: Intent) {
@@ -111,6 +131,28 @@ class Principal : ComponentActivity() {
     /** O que pode chegar de fora: o link do QR, os atalhos do ícone, a notificação, o widget. */
     private fun tratar(i: Intent?) {
         i ?: return
+        val porOnde =
+            when {
+                i.data?.scheme == "audiophile" -> fixo("link_de_parear")
+                i.action == Intent.ACTION_SEND -> fixo("compartilhar")
+                i.action == Intent.ACTION_MAIN -> fixo("icone")
+                i.action?.startsWith("app.audiophile.") == true -> fixo("atalho")
+                i.getBooleanExtra("abrir_player", false) -> fixo("notificacao_ou_widget")
+                else -> fixo("outro")
+            }
+        Registro.acao("app.aberto_por", "por" vale porOnde, "acao" vale atalho(i.action)) { fazer(i) }
+    }
+
+    private fun atalho(a: String?): Dado =
+        when (a) {
+            "app.audiophile.EMBARALHAR" -> fixo("embaralhar")
+            "app.audiophile.AMADAS" -> fixo("amadas")
+            "app.audiophile.PEDIR" -> fixo("pedir")
+            app.audiophile.fora.PERMITIR_TASKER -> fixo("permitir_tasker")
+            else -> fixo("-")
+        }
+
+    private fun fazer(i: Intent) {
         val dados = i.data
         when {
             dados?.scheme == "audiophile" -> {

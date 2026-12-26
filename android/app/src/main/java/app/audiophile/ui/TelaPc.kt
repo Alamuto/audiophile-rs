@@ -1,5 +1,7 @@
 package app.audiophile.ui
 
+import app.audiophile.Registro
+import app.audiophile.runCatching
 import app.audiophile.trf
 import app.audiophile.mensagemRemota
 import app.audiophile.tr
@@ -45,7 +47,6 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -325,7 +326,7 @@ private fun Pedir(nav: Navegacao) {
     var noCelular by rememberSaveable { mutableStateOf(false) }
     var buscando by remember { mutableStateOf(false) }
     val link = termo.trim().let { it.startsWith("https://") || it.startsWith("http://") }
-    val escopo = rememberCoroutineScope()
+    val escopo = app.audiophile.ui.escopoDaTela()
     LaunchedEffect(Ui.pedirAoPc) {
         Ui.pedirAoPc?.let {
             termo = it
@@ -345,13 +346,13 @@ private fun Pedir(nav: Navegacao) {
                 if (termo.isEmpty()) Texto(tr("Artista e álbum, ou um link"), Tokens.tipoBody, cores.textFaint)
                 BasicTextField(
                     termo,
-                    { termo = it },
+                    { termo = it; Registro.digitou("pedido", it) },
                     Modifier.fillMaxWidth(),
                     singleLine = true,
                     textStyle = estilo(Tokens.tipoBody, cores.text),
                     cursorBrush = SolidColor(acento),
                     keyboardOptions = KeyboardOptions(imeAction = ImeAction.Send),
-                    keyboardActions = KeyboardActions(onSend = { if (termo.isNotBlank()) { foco.clearFocus(); pc.pedir(termo.trim(), tipo, perdas, noCelular) { termo = "" } } }),
+                    keyboardActions = KeyboardActions(onSend = { gesto("teclado.concluiu") { if (termo.isNotBlank()) { foco.clearFocus(); pc.pedir(termo.trim(), tipo, perdas, noCelular) { termo = "" } } } }),
                 )
             }
             if (termo.isNotEmpty()) BotaoIcone(Icones.x, tr("Limpar"), cores.textMuted, 18.dp) { termo = "" }

@@ -94,11 +94,18 @@ class IdentidadeTest {
         assertFalse(trocouDeFonte(IOException("caiu")))
     }
 
+    /** O nome vira código no núcleo (`campos_do_kotlin_sem_nada_pessoal`); daqui ele já sai marcado como tal. */
     @Test
     fun `o registro diz qual musica sem dizer o nome`() {
-        assertEquals("01234567", Registro.quem("pc:/0123456789abcdef"))
-        val a = Registro.quem("/storage/emulated/0/Music/Banda/Musica.mp3")
-        assertTrue(a, Regex("arq-[0-9a-f]{8}").matches(a))
-        assertNotEquals(a, Registro.quem("/storage/emulated/0/Music/Banda/Outra.mp3"))
+        assertEquals("cfaixa", cod("faixa", "pc:/0123456789abcdef").tipo)
+        assertEquals("f", chave("relay").tipo)
+        for (nome in listOf("Zé Ramalho", "É", "Ночь", "Bom Dia")) assertEquals(nome, "l", chave(nome).tipo)
+        assertEquals("t", tamanho("o que a pessoa buscou").tipo)
+    }
+
+    @Test
+    fun `uma falha contornada segue o caminho de antes`() {
+        assertEquals("caiu", runCatching { error("caiu") }.exceptionOrNull()?.message)
+        assertEquals(2, runCatching { 1 + 1 }.getOrNull())
     }
 }

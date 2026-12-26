@@ -1,5 +1,6 @@
 package app.audiophile.ui
 
+import app.audiophile.runCatching
 import app.audiophile.trChave
 import app.audiophile.tr
 import androidx.compose.animation.core.animateFloatAsState

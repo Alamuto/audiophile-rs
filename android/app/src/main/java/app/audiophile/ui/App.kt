@@ -1,10 +1,10 @@
 package app.audiophile.ui
 
+import app.audiophile.vale
 import app.audiophile.tr
 import app.audiophile.trChave
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
-import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.Animatable
@@ -48,7 +48,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -180,19 +179,15 @@ class Navegacao {
     var sentido = 0
         private set
 
-    private fun anotar() = app.audiophile.Registro.passo("tela ${nomeDaTela(topo, aba)}")
-
     fun abrir(t: Tela) {
         sentido = 1
         pilhas.getValue(aba).add(t)
-        anotar()
     }
 
     fun voltar() {
         val p = pilhas.getValue(aba)
         sentido = -1
         if (p.size > 1) p.removeAt(p.lastIndex) else aba = Aba.Inicio
-        anotar()
     }
 
     fun ir(a: Aba) {
@@ -200,7 +195,6 @@ class Navegacao {
         // tocar de novo na aba em que já está volta ao começo dela
         if (a == aba) pilhas.getValue(a).let { while (it.size > 1) it.removeAt(it.lastIndex) } else aba = a
         ultima++
-        anotar()
     }
 
     /** R7.10: o PC fica dentro da aba Você (abre a tela dele por cima, se já não estiver). */
@@ -244,7 +238,8 @@ fun App() {
     }
     val c = estado.colecao
     val guardado = rememberSaveableStateHolder()
-    BackHandler(nav.podeVoltar) { nav.voltar() }
+    AnotarTelas()
+    AoVoltar(nav.podeVoltar) { nav.voltar() }
 
     val tocando = estado.tocador.atual != null
     val barra = 64.dp + WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
@@ -416,7 +411,7 @@ private fun MiniPlayer(c: Colecao) {
     val a = c.albuns[f.album.toInt()]
     val cor = coresDaCapa(a.capa)
     val view = LocalView.current
-    val escopo = rememberCoroutineScope()
+    val escopo = app.audiophile.ui.escopoDaTela()
     val dx = remember { Animatable(0f) }
     val limite = with(LocalDensity.current) { 72.dp.toPx() }
 
@@ -432,7 +427,7 @@ private fun MiniPlayer(c: Colecao) {
                 detectVerticalDragGestures { ch, d ->
                     if (d < -12) {
                         ch.consume()
-                        Ui.player = true
+                        if (!Ui.player) gesto("gesto.abriu_player") { Ui.player = true }
                     }
                 }
             }
@@ -442,7 +437,7 @@ private fun MiniPlayer(c: Colecao) {
                         val v = dx.value
                         if (abs(v) > limite) {
                             view.tato(Tato.Soltar)
-                            if (v < 0) t.proxima() else t.anterior()
+                            gesto("gesto.trocou_faixa", "proxima" vale (v < 0)) { if (v < 0) t.proxima() else t.anterior() }
                         }
                         escopo.launch { dx.animateTo(0f, Tokens.snappy()) }
                     },

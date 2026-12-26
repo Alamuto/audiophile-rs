@@ -7,6 +7,7 @@ import android.os.Looper
 import androidx.core.content.ContextCompat
 import androidx.media3.session.MediaController
 import androidx.media3.session.SessionToken
+import app.audiophile.runCatching
 import app.audiophile.tocar.ServicoTocador
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit

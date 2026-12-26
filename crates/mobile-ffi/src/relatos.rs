@@ -5,7 +5,8 @@ use std::path::Path;
 use std::sync::{Arc, Once};
 
 use feedback::anonimo::Conhecidos;
-use feedback::{relato, trilha};
+use feedback::trilha::Valor;
+use feedback::{codigo, relato, trilha};
 use tracing_subscriber::Layer as _;
 use tracing_subscriber::prelude::*;
 
@@ -30,33 +31,163 @@ pub fn trilha_ligar(pasta: String) -> SessaoAnterior {
     SessaoAnterior { queda, trilha }
 }
 
-/// Uma tela ou ação da pessoa: só o nome, nunca o conteúdo.
-#[uniffi::export]
-pub fn trilha_passo(texto: String) {
-    trilha::passo(&texto);
+/// Os campos de uma linha, numa string só (uma chamada ao núcleo por linha): `nome␞T␞valor`, separados por `␟`.
+/// `T`: `n` número; `d` com casas; `f` texto do programa (o Kotlin só o monta de constantes, e a checagem de código
+/// confere); `t` texto da pessoa, de que só fica o tamanho; `l` texto de fora, que passa pela limpeza; `m` pilha do
+/// app; `cTIPO` vira o código daquele tipo.
+fn campos(t: &str) -> Vec<(String, Valor)> {
+    /// Os tipos de código que o celular usa.
+    const TIPOS: [&str; 12] = [
+        "faixa", "album", "artista", "playlist", "genero", "pasta", "pedido", "aparelho", "tag", "plugin", "item",
+        "texto",
+    ];
+    t.split('\u{1f}')
+        .filter_map(|c| {
+            let mut p = c.splitn(3, '\u{1e}');
+            let (k, tipo, v) = (p.next()?, p.next()?, p.next()?);
+            let v = match tipo {
+                "n" => Valor::Num(v.parse().ok()?),
+                "d" => Valor::Dec(v.parse().ok()?),
+                "f" => Valor::Limpo(
+                    v.chars()
+                        .take(80)
+                        .map(|c| if c.is_whitespace() { '_' } else { c })
+                        .collect(),
+                ),
+                "m" => Valor::Limpo(quadros(v)),
+                "t" => Valor::tamanho(v),
+                "l" => Valor::de_fora(v),
+                c => {
+                    let tipo = TIPOS.iter().find(|t| Some(**t) == c.strip_prefix('c'))?;
+                    // uma faixa do PC tem no celular o mesmo código que tem lá
+                    match *tipo {
+                        _ if v.is_empty() => Valor::Fixo("-"),
+                        "faixa" => codigo::faixa(v).into(),
+                        t => codigo::de(t, v).into(),
+                    }
+                }
+            };
+            Some((k.to_owned(), v))
+        })
+        .collect()
+}
+
+/// Uma pilha do Kotlin: ficam as linhas de quadro (`at pacote.Classe.metodo(Arquivo.kt:12)`) e as classes das
+/// exceções; as mensagens delas passam pela limpeza.
+fn quadros(t: &str) -> String {
+    let nome = |s: &str| !s.is_empty() && s.bytes().all(|c| c.is_ascii_alphanumeric() || b"._$<>-/ ".contains(&c));
+    let mut s = String::new();
+    for l in t.lines().map(str::trim).filter(|l| !l.is_empty()).take(60) {
+        let quadro = l.strip_prefix("at ").and_then(|q| {
+            let (metodo, onde) = q.trim_end_matches(')').split_once('(')?;
+            let onde_bom = onde.bytes().all(|c| c.is_ascii_alphanumeric() || b"._-: ".contains(&c));
+            (nome(metodo) && onde_bom).then_some(q)
+        });
+        if !s.is_empty() {
+            s.push_str(" | ");
+        }
+        if let Some(q) = quadro {
+            s.push_str(q);
+            continue;
+        }
+        let (antes, l) = match l.strip_prefix("Caused by: ") {
+            Some(r) => ("Caused by: ", r),
+            None => ("", l),
+        };
+        let (classe, resto) = l.split_once(": ").unwrap_or((l, ""));
+        s.push_str(antes);
+        if classe.contains('.') && !classe.contains(' ') && nome(classe) {
+            s.push_str(classe);
+        } else {
+            s.push_str(&feedback::limpo::limpar(classe));
+        }
+        if !resto.is_empty() {
+            s.push_str(": ");
+            s.push_str(&feedback::limpo::limpar(resto));
+        }
+    }
+    s
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, uniffi::Enum)]
-pub enum NivelTrilha {
-    Detalhe,
+pub enum TipoLinha {
+    Passo,
+    Feito,
+    App,
     Aviso,
     Erro,
 }
 
-/// O que o app anota sobre si.
+/// Uma linha do registro (docs/REGISTRO.md). `op`: a ação a que ela pertence, ou 0.
 #[uniffi::export]
-pub fn trilha_anotar(nivel: NivelTrilha, texto: String) {
-    match nivel {
-        NivelTrilha::Detalhe => tracing::info!(target: "celular", "{texto}"),
-        NivelTrilha::Aviso => tracing::warn!(target: "celular", "{texto}"),
-        NivelTrilha::Erro => tracing::error!(target: "celular", "{texto}"),
-    }
+pub fn trilha_linha(tipo: TipoLinha, nome: String, dados: String, op: u32) {
+    let _d = trilha::Dentro::de((op > 0).then_some(op));
+    let tipo = match tipo {
+        TipoLinha::Passo => trilha::Tipo::Passo,
+        TipoLinha::Feito => trilha::Tipo::Feito,
+        TipoLinha::App => trilha::Tipo::App,
+        TipoLinha::Aviso => trilha::Tipo::Aviso,
+        TipoLinha::Erro => trilha::Tipo::Erro,
+    };
+    trilha::registrar_de_fora(tipo, &nome, &campos(&dados));
+}
+
+/// Começa uma ação da pessoa; o número liga o resultado a ela.
+#[uniffi::export]
+pub fn trilha_comecar(nome: String, dados: String) -> u32 {
+    trilha::comecar_de_fora(&nome, &campos(&dados))
+}
+
+/// O fim: `res` vazio é "ok" ou o que [`trilha_marcar`] disse.
+#[uniffi::export]
+pub fn trilha_terminar(op: u32, res: String, dados: String) {
+    trilha::terminar_de_fora(op, &res, &campos(&dados));
+}
+
+/// A ação não deu no que a pessoa queria (`cancelada`, ou falhou).
+#[uniffi::export]
+pub fn trilha_marcar(op: u32, cancelada: bool, dados: String) {
+    let motivo = campos(&dados).into_iter().next().map_or(Valor::Fixo("-"), |c| c.1);
+    trilha::marcar_de_fora(op, if cancelada { "cancelada" } else { "falhou" }, motivo);
+}
+
+/// Uma tarefa em segundo plano da ação: ela só termina quando a tarefa soltar.
+#[uniffi::export]
+pub fn trilha_segurar(op: u32) {
+    trilha::segurar_de_fora(op);
+}
+
+#[uniffi::export]
+pub fn trilha_soltar(op: u32) {
+    trilha::soltar_de_fora(op);
+}
+
+/// O que se repete depressa (rolar, arrastar, volume): o começo e o resumo.
+#[uniffi::export]
+pub fn trilha_continuo(nome: String, dados: String) {
+    trilha::continuo_de_fora(&nome, &campos(&dados));
+}
+
+/// O momento (tela, o que toca, memória), refeito de vez em quando: vai junto numa queda.
+#[uniffi::export]
+pub fn trilha_momento(dados: String) {
+    trilha::momento_de_fora(&campos(&dados));
+}
+
+/// O código de uma faixa, para a legenda de quem deixou os nomes irem.
+#[uniffi::export]
+pub fn codigo_da_faixa(caminho: String) -> String {
+    codigo::faixa(&caminho).to_string()
 }
 
 /// O app vai fechar por esta falha: a trilha e o rastro ficam para a próxima abertura.
 #[uniffi::export]
-pub fn trilha_queda(rastro: String) {
-    trilha::registrar_queda(&rastro);
+pub fn trilha_queda(linha: String, rastro: String) {
+    trilha::registrar_queda(&format!(
+        "linha={} {}",
+        trilha::Valor::chave(&linha.to_lowercase()),
+        quadros(&rastro).replace(" | ", "\n")
+    ));
 }
 
 /// Grava a trilha já (o app saiu da frente e o Android pode encerrá-lo).
@@ -131,6 +262,10 @@ pub struct RascunhoRelato {
     /// O registro de uma queda; vazio = a trilha desta sessão.
     pub registro: Option<String>,
     pub retrato: Vec<CampoRelato>,
+    /// O estado inteiro, no começo do registro.
+    pub detalhe: Vec<CampoRelato>,
+    /// Código → música, só com `com_musicas`.
+    pub legenda: Vec<CampoRelato>,
     pub sistema: String,
     pub idioma: String,
     /// O que não pode sair: nomes de aparelhos e pessoas, e faixas, álbuns e artistas.
@@ -239,6 +374,7 @@ impl Correio {
     }
 
     pub fn montar(&self, r: RascunhoRelato) -> Result<Arc<RelatoPronto>, ErroRelato> {
+        let pares = |v: Vec<CampoRelato>| v.into_iter().map(|c| (c.nome, c.texto)).collect();
         let campos = |v: Vec<CampoRelato>| v.into_iter().map(|c| (c.nome.into(), c.texto)).collect();
         let rascunho = relato::Rascunho {
             tipo: r.tipo.into(),
@@ -254,6 +390,8 @@ impl Correio {
             com_musicas: r.com_musicas,
             registro: r.registro,
             retrato: campos(r.retrato),
+            detalhe: pares(r.detalhe),
+            legenda: pares(r.legenda),
             sistema: r.sistema,
         };
         let c = Conhecidos {
@@ -300,6 +438,37 @@ mod testes {
     use super::*;
 
     #[test]
+    fn campos_do_kotlin_sem_nada_pessoal() {
+        let t = |c: &str| {
+            let c = c.to_owned();
+            campos(&c)
+                .iter()
+                .map(|(k, v)| format!("{k}={v}"))
+                .collect::<Vec<_>>()
+                .join(" ")
+        };
+        let s = t(
+            "n\u{1e}n\u{1e}12\u{1f}b\u{1e}t\u{1e}Elis Regina\u{1f}de\u{1e}f\u{1e}menu\u{1f}a\u{1e}cfaixa\u{1e}pc:/ab12\u{1f}e\u{1e}l\u{1e}Elis 22",
+        );
+        assert!(s.starts_with("n=12 b=11l/2p de=menu a=faixa:"), "{s}");
+        assert!(
+            s.contains(&codigo_da_faixa("pc:/ab12".into())) && !s.contains("Elis"),
+            "{s}"
+        );
+        let q = quadros(&String::from(
+            "java.lang.IllegalStateException: Elis Regina em /storage/x.mp3\n\tat app.audiophile.Tocador.tocar(Tocador.kt:12)\n\
+             \tat Elis Regina\nCaused by: java.io.IOException: connection reset",
+        ));
+        assert!(
+            q.contains("java.lang.IllegalStateException: ") && q.contains("app.audiophile.Tocador.tocar(Tocador.kt:12")
+        );
+        assert!(
+            q.contains("Caused by: java.io.IOException") && !q.contains("Elis") && !q.contains("storage"),
+            "{q}"
+        );
+    }
+
+    #[test]
     fn do_rascunho_a_fila_sem_nada_pessoal() {
         let d = std::env::temp_dir().join(format!("relato_cel_{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&d);
@@ -324,6 +493,8 @@ mod testes {
                     .into(),
             ),
             retrato: vec![campo("ligação com o PC", "conectando a PC-SALA")],
+            detalhe: vec![],
+            legenda: vec![],
             sistema: "Android 15 (API 35) Pixel".into(),
             idioma: "pt-BR".into(),
             nomes: vec!["PC-SALA".into()],

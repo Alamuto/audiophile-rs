@@ -26,7 +26,6 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -35,7 +34,9 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import app.audiophile.Ligacao
 import app.audiophile.Qualidade
+import app.audiophile.Registro
 import app.audiophile.estado
+import app.audiophile.runCatching
 import app.audiophile.tema.Icones
 import app.audiophile.tema.Texto
 import app.audiophile.tema.Tokens
@@ -185,14 +186,14 @@ fun TelaConexao(nav: Navegacao, pad: PaddingValues) {
     val pc = estado.pc
     val s = estado.streaming
     val ctx = LocalContext.current
-    val escopo = rememberCoroutineScope()
+    val escopo = app.audiophile.ui.escopoDaTela()
     var d by remember { mutableStateOf<JSONObject?>(null) }
     var kbps by remember { mutableStateOf<Int?>(null) }
     var medindo by remember { mutableStateOf(false) }
     var erro by remember { mutableStateOf<String?>(null) }
     LaunchedEffect(pc.ligacao) {
         while (true) {
-            if (pc.ligacao == Ligacao.Ok) pc.aparelhoOuNulo()?.let { a -> runCatching { JSONObject(a.diagnostico()) }.onSuccess { d = it } }
+            if (pc.ligacao == Ligacao.Ok) pc.aparelhoOuNulo()?.let { a -> runCatching { JSONObject(a.diagnostico(Registro.op.toUInt())) }.onSuccess { d = it } }
             delay(5_000)
         }
     }
@@ -258,7 +259,7 @@ fun TelaConexao(nav: Navegacao, pad: PaddingValues) {
                     escopo.launch {
                         // pelo relay a medida é menor: ele é de todos
                         val bytes = if (lugar == "relay") 256_000uL else 4_000_000uL
-                        runCatching { pc.aparelhoOuNulo()?.medirVelocidade(bytes) }
+                        runCatching { pc.aparelhoOuNulo()?.medirVelocidade(bytes, Registro.op.toUInt()) }
                             .onSuccess { v -> kbps = v?.toInt() }
                             .onFailure { erro = trf("{nome} não respondeu à medida", "nome" to a.nome) }
                         medindo = false

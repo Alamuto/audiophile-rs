@@ -1,9 +1,10 @@
 package app.audiophile.ui
 
+import app.audiophile.runCatching
+import app.audiophile.vale
 import app.audiophile.trf
 import app.audiophile.tr
 import android.os.Build
-import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.animateFloatAsState
@@ -49,7 +50,6 @@ import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -96,11 +96,11 @@ fun PlayerCheio(c: Colecao) {
     val hash = f.capa ?: a.capa
     val cor = coresDaCapa(hash)
     val view = LocalView.current
-    val escopo = rememberCoroutineScope()
+    val escopo = app.audiophile.ui.escopoDaTela()
     val desce = remember { Animatable(0f) }
     val dens = LocalDensity.current
     val fechar = with(dens) { 160.dp.toPx() }
-    BackHandler { Ui.player = false }
+    AoVoltar { Ui.player = false }
 
     Box(
         Modifier.fillMaxSize()
@@ -127,7 +127,7 @@ fun PlayerCheio(c: Colecao) {
                         onDragEnd = {
                             if (desce.value > fechar) {
                                 view.tato(Tato.Soltar)
-                                Ui.player = false
+                                gesto("gesto.fechou_player") { Ui.player = false }
                             }
                             escopo.launch { desce.animateTo(0f, Tokens.snappy()) }
                         }
@@ -203,7 +203,7 @@ fun PlayerCheio(c: Colecao) {
 private fun CapaDeslizante(c: Colecao, hash: String?) {
     val t = estado.tocador
     val view = LocalView.current
-    val escopo = rememberCoroutineScope()
+    val escopo = app.audiophile.ui.escopoDaTela()
     val dx = remember { Animatable(0f) }
     BoxWithConstraints(Modifier.fillMaxWidth().aspectRatio(1f)) {
         val largura = constraints.maxWidth.toFloat()
@@ -232,7 +232,7 @@ private fun CapaDeslizante(c: Colecao, hash: String?) {
                                 if (abs(v) > largura * 0.28f) {
                                     view.tato(Tato.Soltar)
                                     dx.animateTo(if (v < 0) -largura - 48 else largura + 48, Tokens.snappy())
-                                    if (v < 0) t.proxima() else t.anterior()
+                                    gesto("gesto.trocou_faixa", "proxima" vale (v < 0)) { if (v < 0) t.proxima() else t.anterior() }
                                     dx.snapTo(0f)
                                 } else {
                                     dx.animateTo(0f, Tokens.snappy())
@@ -266,7 +266,7 @@ fun Andamento(claro: Boolean = true) {
                 .pointerInput(t.durMs) {
                     detectTapGestures { o ->
                         view.tato(Tato.Tique)
-                        t.irPara((o.x / size.width * t.durMs).toLong())
+                        gesto("gesto.pulou_para", "parte" vale (o.x * 100 / size.width).toInt()) { t.irPara((o.x / size.width * t.durMs).toLong()) }
                     }
                 }
                 .pointerInput(t.durMs) {
@@ -276,7 +276,7 @@ fun Andamento(claro: Boolean = true) {
                             arrasto = (o.x / size.width).coerceIn(0f, 1f)
                         },
                         onDragEnd = {
-                            arrasto?.let { t.irPara((it * t.durMs).toLong()) }
+                            arrasto?.let { gesto("gesto.arrastou_para", "parte" vale (it * 100).toInt()) { t.irPara((it * t.durMs).toLong()) } }
                             view.tato(Tato.Soltar)
                             arrasto = null
                         },
@@ -501,10 +501,10 @@ private fun LetraCheia(l: LetraInfo, fundo: Color) {
     val view = LocalView.current
     val atual by remember(l) { derivedStateOf { linhaAtual(l, t.posMs + 300) } }
     val lista = rememberLazyListState()
-    BackHandler { Ui.letra = false }
+    AoVoltar { Ui.letra = false }
     LaunchedEffect(atual) { if (atual >= 0) lista.animateScrollToItem((atual - 2).coerceAtLeast(0)) }
     // R7.8: arrastar o topo para baixo fecha, como o player
-    val escopo = rememberCoroutineScope()
+    val escopo = app.audiophile.ui.escopoDaTela()
     val desce = remember { Animatable(0f) }
     val fechar = with(LocalDensity.current) { 140.dp.toPx() }
     Box(Modifier.fillMaxSize().offset { IntOffset(0, desce.value.roundToInt()) }.background(lerpEscuro(fundo))) {
@@ -515,7 +515,7 @@ private fun LetraCheia(l: LetraInfo, fundo: Color) {
                         onDragEnd = {
                             if (desce.value > fechar) {
                                 view.tato(Tato.Soltar)
-                                Ui.letra = false
+                                gesto("gesto.fechou_letra") { Ui.letra = false }
                             }
                             escopo.launch { desce.animateTo(0f, Tokens.snappy()) }
                         }

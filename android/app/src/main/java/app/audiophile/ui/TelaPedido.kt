@@ -1,5 +1,6 @@
 package app.audiophile.ui
 
+import app.audiophile.runCatching
 import app.audiophile.trf
 import app.audiophile.mensagemRemota
 import app.audiophile.semRepetir
@@ -209,7 +210,7 @@ private fun Candidato(k: JSONObject, escolher: Boolean, aoEscolher: () -> Unit) 
     val corConf = when (conf) { "alta" -> Tokens.tomOk; "media" -> Tokens.tomWarn; else -> Tokens.tomError }
     Column(
         Modifier.padding(horizontal = Tokens.x4, vertical = Tokens.x1).fillMaxWidth().clip(RoundedCornerShape(Tokens.raioCard)).background(cores.surfaceRaised)
-            .then(if (escolher) Modifier.toque(0.98f, tr("Escolher esta fonte"), acao = aoEscolher) else Modifier)
+            .then(if (escolher) Modifier.toque(0.98f, tr("Escolher esta fonte"), alvo = app.audiophile.cod("fonte", k.optString("id")), acao = aoEscolher) else Modifier)
             .padding(Tokens.x3)
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {

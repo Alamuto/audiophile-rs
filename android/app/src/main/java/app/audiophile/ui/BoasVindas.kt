@@ -1,6 +1,5 @@
 package app.audiophile.ui
 
-import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
@@ -67,11 +66,12 @@ fun BoasVindas(nav: Navegacao, fechar: () -> Unit) {
         sentido = if (n > passo) 1 else -1
         passo = n
     }
-    BackHandler { if (passo > 0) ir(passo - 1) else fechar() }
+    AoVoltar { if (passo > 0) ir(passo - 1) else fechar() }
     Box(
         Modifier.fillMaxSize()
             .background(cores.bg)
             // engole os toques: nada atrás reage
+            // registro-direto: só não deixa o toque passar para a tela de baixo
             .clickable(remember { MutableInteractionSource() }, null) {}
             .windowInsetsPadding(WindowInsets.safeDrawing)
             .padding(horizontal = Tokens.x6, vertical = Tokens.x6),

@@ -1,5 +1,6 @@
 package app.audiophile.ui
 
+import app.audiophile.vale
 import app.audiophile.trChave
 import app.audiophile.trf
 import app.audiophile.tr
@@ -322,7 +323,7 @@ private fun FichaBaixadas(ligada: Boolean, acao: () -> Unit) {
 @Composable
 fun LinhaColecao(titulo: String, apoio: String, capa: @Composable (Modifier) -> Unit, etiqueta: String? = null, longo: (() -> Unit)? = null, abrir: () -> Unit) {
     Row(
-        Modifier.fillMaxWidth().height(80.dp).toque(0.98f, titulo, longo, abrir).padding(horizontal = Tokens.x4),
+        Modifier.fillMaxWidth().height(80.dp).toque(0.98f, titulo, longo, acao = abrir).padding(horizontal = Tokens.x4),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         capa(Modifier.size(64.dp))

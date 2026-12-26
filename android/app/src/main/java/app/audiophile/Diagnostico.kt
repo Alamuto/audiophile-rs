@@ -12,48 +12,9 @@ import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.util.Locale
-import uniffi.audiophile_nucleo.NivelTrilha
-import uniffi.audiophile_nucleo.trilhaAnotar
 import uniffi.audiophile_nucleo.trilhaGravar
 import uniffi.audiophile_nucleo.trilhaLigar
-import uniffi.audiophile_nucleo.trilhaPasso
 import uniffi.audiophile_nucleo.trilhaQueda
-
-/**
- * O que o app anota sobre si: no logcat e na trilha do núcleo (as últimas linhas, em memória e num arquivo
- * do app), que só sai do aparelho num relato. Nunca o que a pessoa digitou nem nomes de músicas.
- */
-object Registro {
-    private const val ALVO = "audiophile"
-
-    /** Uma tela ou ação da pessoa: só o nome dela. */
-    fun passo(t: String) {
-        runCatching { trilhaPasso(t) }
-    }
-
-    fun i(t: String) {
-        Log.i(ALVO, t)
-        runCatching { trilhaAnotar(NivelTrilha.DETALHE, t) }
-    }
-
-    fun w(t: String, x: Throwable? = null) {
-        Log.w(ALVO, t, x)
-        runCatching { trilhaAnotar(NivelTrilha.AVISO, com(t, x)) }
-    }
-
-    /** Uma música no registro, sem dizer qual é: o começo do ID dela no PC, ou um resumo do caminho do arquivo. */
-    fun quem(caminho: String): String =
-        if (caminho.startsWith(Streaming.PREFIXO)) caminho.removePrefix(Streaming.PREFIXO).take(8)
-        else "arq-" + java.security.MessageDigest.getInstance("SHA-256").digest(caminho.toByteArray()).take(4).joinToString("") { "%02x".format(it) }
-
-    fun e(t: String, x: Throwable? = null) {
-        Log.e(ALVO, t, x)
-        runCatching { trilhaAnotar(NivelTrilha.ERRO, com(t, x)) }
-    }
-
-    private fun com(t: String, x: Throwable?) =
-        if (x == null) t else "$t: $x" + (x.stackTrace.firstOrNull { it.className.startsWith("app.audiophile") }?.let { " em $it" } ?: "")
-}
 
 /**
  * As falhas, sem serviço de terceiros. Uma exceção grava o rastro com a trilha; um travamento ou uma falha
@@ -67,14 +28,14 @@ object Diagnostico {
             runCatching {
                 val sw = StringWriter()
                 e.printStackTrace(PrintWriter(sw))
-                trilhaQueda("na linha ${t.name}\n$sw")
+                trilhaQueda(t.name, sw.toString())
             }
             anterior?.uncaughtException(t, e)
         }
         // até a 1.0.9 a última falha ficava aqui para sempre
         File(ctx.filesDir, "ultima-falha.txt").delete()
         val s = runCatching { trilhaLigar(File(ctx.filesDir, "logs").absolutePath) }.onFailure { Log.e("audiophile", "trilha", it) }.getOrNull()
-        Registro.i("app aberto: versão ${versao(ctx)}, ${sistema()}")
+        Registro.i("app.abriu", "versao" vale chave(versao(ctx)), "android" vale Build.VERSION.SDK_INT, "caiu_antes" vale (s?.queda != null), "escala" vale ctx.resources.configuration.fontScale, "densidade" vale ctx.resources.displayMetrics.densityDpi)
         // sempre pergunta ao Android, para marcar a saída como vista mesmo quando o rastro já veio
         val android = runCatching { peloAndroid(ctx, s?.trilha.orEmpty()) }.getOrNull()
         (s?.queda ?: android)?.let { Feedback.guardarQueda(ctx, it) }
@@ -108,7 +69,7 @@ object Diagnostico {
                 ApplicationExitInfo.REASON_USER_REQUESTED, ApplicationExitInfo.REASON_USER_STOPPED -> "fechado pela pessoa"
                 else -> "motivo ${x.reason}"
             }
-        Registro.i("o processo anterior acabou: $motivo, importância ${x.importance}, memória ${x.pss / 1024} MB")
+        Registro.i("app.fim_anterior", "motivo" vale x.reason, "importancia" vale x.importance, "memoria_mb" vale x.pss / 1024, "ha_s" vale (System.currentTimeMillis() - x.timestamp) / 1000, "detalhe" vale limpo(x.description))
         if (x.reason !in setOf(ApplicationExitInfo.REASON_ANR, ApplicationExitInfo.REASON_CRASH_NATIVE, ApplicationExitInfo.REASON_CRASH)) return null
         val hora = DateTimeFormatter.ofPattern("dd/MM HH:mm:ss.SSS", Locale.ROOT).format(Instant.ofEpochMilli(x.timestamp).atZone(ZoneId.systemDefault()))
         val rastro = if (x.reason == ApplicationExitInfo.REASON_ANR) runCatching { linhaPrincipal(x) }.getOrDefault("") else ""

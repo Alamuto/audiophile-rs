@@ -45,6 +45,7 @@ import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import app.audiophile.Colecao
+import app.audiophile.cod
 import app.audiophile.estado
 import app.audiophile.tema.Icones
 import app.audiophile.tema.Tato
@@ -54,9 +55,12 @@ import app.audiophile.tema.acento
 import app.audiophile.tema.cores
 import app.audiophile.tema.tato
 
-/** Toque com a resposta do design system: encolhe um pouco ao apertar (mola `snappy`), sem ondulação. */
+/**
+ * Toque com a resposta do design system: encolhe um pouco ao apertar (mola `snappy`), sem ondulação. Cada toque
+ * vai ao registro: `rotulo` é o nome do botão, e `alvo`, o código do que ele mostra.
+ */
 @OptIn(ExperimentalFoundationApi::class)
-fun Modifier.toque(escala: Float = 0.96f, rotulo: String? = null, longo: (() -> Unit)? = null, acao: () -> Unit): Modifier =
+fun Modifier.toque(escala: Float = 0.96f, rotulo: String?, longo: (() -> Unit)? = null, alvo: app.audiophile.Dado? = null, acao: () -> Unit): Modifier =
     composed {
         val fonte = remember { MutableInteractionSource() }
         val apertado by fonte.collectIsPressedAsState()
@@ -70,8 +74,8 @@ fun Modifier.toque(escala: Float = 0.96f, rotulo: String? = null, longo: (() -> 
             indication = null,
             role = Role.Button,
             onClickLabel = rotulo,
-            onLongClick = longo?.let { l -> { view.tato(Tato.Contexto); l() } },
-            onClick = acao,
+            onLongClick = longo?.let { l -> { tocou("toque.segurou", rotulo, alvo) { view.tato(Tato.Contexto); l() } } },
+            onClick = { tocou("toque.botao", rotulo, alvo, acao) },
         )
     }
 
@@ -79,12 +83,13 @@ fun Modifier.toque(escala: Float = 0.96f, rotulo: String? = null, longo: (() -> 
  * R7.11: segurar o dedo (sem toque curto): a capa e o nome abrem a esteira. O leitor de tela ganha a
  * mesma ação como "toque duplo e segure".
  */
-fun Modifier.segurar(longo: (() -> Unit)?): Modifier =
-    if (longo == null) this
+fun Modifier.segurar(segurou: (() -> Unit)?): Modifier =
+    if (segurou == null) this
     else composed {
+        val longo = { tocou("toque.segurou", null, null, segurou) }
         val view = LocalView.current
         this.semantics { onLongClick("Esteira do PC") { longo(); true } }
-            .pointerInput(longo) { detectTapGestures(onLongPress = { view.tato(Tato.Contexto); longo() }) }
+            .pointerInput(segurou) { detectTapGestures(onLongPress = { view.tato(Tato.Contexto); longo() }) }
     }
 
 @Composable
@@ -121,7 +126,7 @@ fun Chip(texto: String, ativo: Boolean, acao: () -> Unit) {
         Modifier.height(32.dp)
             .clip(RoundedCornerShape(Tokens.raioPill))
             .background(if (ativo) acento else cores.peca)
-            .toque(0.94f) {
+            .toque(0.94f, texto) {
                 view.tato(Tato.Tique)
                 acao()
             }
@@ -179,7 +184,7 @@ fun LinhaFaixa(
         Modifier.fillMaxWidth().height(64.dp)
             .background(if (selecionada) acento.copy(alpha = 0.18f) else Color.Transparent)
             .alpha(if (oculta || !toca) 0.45f else 1f)
-            .toque(0.98f, longo = aoSegurar ?: { acoesDaFaixa(c, i) }, acao = { if (toca) aoTocar() else Ui.avisar(tr("Sem contato com o PC: esta faixa não está no celular")) }).padding(start = Tokens.x4),
+            .toque(0.98f, null, aoSegurar ?: { acoesDaFaixa(c, i) }, cod("faixa", f.caminho), { if (toca) aoTocar() else Ui.avisar(tr("Sem contato com o PC: esta faixa não está no celular")) }).padding(start = Tokens.x4),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (mostrarCapa) {
@@ -222,7 +227,7 @@ fun LinhaFaixa(
 fun CartaoAlbum(c: Colecao, i: Int, largura: Dp?, apoio: String? = null, longo: (() -> Unit)? = { Ui.acoes = Alvo.Album(c, i) }, aoAbrir: () -> Unit) {
     val a = c.albuns[i]
     val m = if (largura != null) Modifier.width(largura) else Modifier.fillMaxWidth()
-    Column(m.toque(0.97f, a.titulo, longo, aoAbrir)) {
+    Column(m.toque(0.97f, a.titulo, longo, alvoAlbum(c.qualAlbum(i)), aoAbrir)) {
         Box {
             Capa(a.capa, Modifier.fillMaxWidth().aspectRatio(1f), raio = Tokens.raioMedium)
             if (a.hiRes) {
@@ -240,7 +245,7 @@ fun CartaoAlbum(c: Colecao, i: Int, largura: Dp?, apoio: String? = null, longo: 
 @Composable
 fun CartaoArtista(c: Colecao, i: Int, largura: Dp, aoAbrir: () -> Unit) {
     val a = c.artistas[i]
-    Column(Modifier.width(largura).toque(0.97f, a.nome, { Ui.acoes = Alvo.Artista(c, i) }, aoAbrir), horizontalAlignment = Alignment.CenterHorizontally) {
+    Column(Modifier.width(largura).toque(0.97f, a.nome, { Ui.acoes = Alvo.Artista(c, i) }, cod("artista", a.nome), aoAbrir), horizontalAlignment = Alignment.CenterHorizontally) {
         Capa(c.capaDoArtista(a), Modifier.size(largura), redonda = true, icone = Icones.userRound)
         Spacer(Modifier.height(Tokens.x2))
         Texto(a.nome, Tokens.tipoCallout, peso = 600, centro = true)
@@ -254,7 +259,7 @@ fun LazyListScope.prateleira(titulo: String, itens: List<Int>, aoSegurar: (() ->
     item(key = "prat-$titulo") {
         Column(Modifier.padding(top = Tokens.x6)) {
             // segurar o título abre as opções da seção (pôr no topo, esconder)
-            val m = if (aoSegurar != null) Modifier.toque(1f, titulo, aoSegurar) {} else Modifier
+            val m = if (aoSegurar != null) Modifier.toque(1f, titulo, longo = aoSegurar) {} else Modifier
             Texto(titulo, Tokens.tipoTitle2, modifier = m.padding(horizontal = Tokens.x4))
             Spacer(Modifier.height(Tokens.x3))
             LazyRow(
@@ -290,7 +295,7 @@ fun Vazio(icone: ImageVector, titulo: String, texto: String, rotulo: String? = n
         if (rotulo != null && acao != null) {
             Spacer(Modifier.height(Tokens.x6))
             Box(
-                Modifier.height(48.dp).clip(RoundedCornerShape(Tokens.raioPill)).background(cores.text).toque(acao = acao).padding(horizontal = Tokens.x8),
+                Modifier.height(48.dp).clip(RoundedCornerShape(Tokens.raioPill)).background(cores.text).toque(rotulo = rotulo, acao = acao).padding(horizontal = Tokens.x8),
                 contentAlignment = Alignment.Center,
             ) {
                 Texto(rotulo, Tokens.tipoHeadline, cores.bg)
@@ -333,7 +338,7 @@ fun CapaPilha(faixas: Int, modifier: Modifier, pequena: Boolean = false, capa: @
 @Composable
 fun CartaoPlaylist(c: Colecao, nome: String, caminhos: List<String>, largura: Dp?, longo: (() -> Unit)? = null, aoAbrir: () -> Unit) {
     val m = if (largura != null) Modifier.width(largura) else Modifier.fillMaxWidth()
-    Column(m.toque(0.97f, nome, longo, aoAbrir)) {
+    Column(m.toque(0.97f, nome, longo, cod("playlist", nome), aoAbrir)) {
         // a pilha soma 2 abas (5 + 1 dp cada) ao quadrado
         CapaPilha(caminhos.size, Modifier.fillMaxWidth().aspectRatio(1f / 1.06f)) { CapaPlaylist(c, caminhos, it) }
         Spacer(Modifier.height(Tokens.x2))

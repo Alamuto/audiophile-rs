@@ -138,7 +138,7 @@ fun TelaInicio(c: Colecao, nav: Navegacao, pad: PaddingValues) {
     }
     if (personalizar) FolhaPersonalizarInicio(c) { personalizar = false }
     menuSecao?.let { k ->
-        Folha({ menuSecao = null }) {
+        Folha("MenuDaSecao", { menuSecao = null }) {
             Texto(nomeSecao(c, k), Tokens.tipoHeadline, modifier = Modifier.padding(horizontal = Tokens.x4, vertical = Tokens.x2))
             LinhaMenu(Icones.pin, tr("Pôr no topo")) { p.inicioOrdem = listOf(k) + ordem.filter { it != k }; menuSecao = null }
             LinhaMenu(Icones.eyeOff, tr("Esconder do Início")) { p.inicioOcultas = p.inicioOcultas + k; menuSecao = null }
@@ -203,7 +203,7 @@ private fun LazyListScope.secaoInicio(c: Colecao, nav: Navegacao, k: String, seg
 private fun FolhaPersonalizarInicio(c: Colecao, aoFechar: () -> Unit) {
     val p = estado.prefs
     var adicionar by remember { mutableStateOf(false) }
-    Folha(aoFechar, cheia = true) {
+    Folha("PersonalizarInicio", aoFechar, cheia = true) {
         Row(Modifier.fillMaxWidth().padding(horizontal = Tokens.x4, vertical = Tokens.x2), verticalAlignment = Alignment.CenterVertically) {
             Texto(tr("Personalizar o Início"), Tokens.tipoTitle2, modifier = Modifier.weight(1f))
             Chip(tr("Pronto"), true, aoFechar)
@@ -242,7 +242,7 @@ private fun FolhaPersonalizarInicio(c: Colecao, aoFechar: () -> Unit) {
             c.generosMaisOuvidos.take(10).forEach { add(Triple("ge:${c.info.generos[it].nome}", c.info.generos[it].nome, Icones.tags)) }
             c.artistasPrincipais.take(10).forEach { add(Triple("ar:${c.info.artistas[it].nome}", c.info.artistas[it].nome, Icones.userRound)) }
         }.filter { it.first !in ordem }
-        Folha({ adicionar = false }) {
+        Folha("AdicionarSecao", { adicionar = false }) {
             Texto(tr("Adicionar ao Início"), Tokens.tipoHeadline, modifier = Modifier.padding(horizontal = Tokens.x4, vertical = Tokens.x2))
             if (opcoes.isEmpty()) Texto(tr("Tudo da biblioteca já está no Início."), Tokens.tipoCallout, cores.textMuted, modifier = Modifier.padding(Tokens.x4))
             LazyColumn {

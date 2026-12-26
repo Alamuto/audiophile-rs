@@ -6,6 +6,7 @@ import android.database.Cursor
 import android.net.Uri
 import android.os.ParcelFileDescriptor
 import app.audiophile.estado
+import app.audiophile.runCatching
 import java.io.File
 import java.io.FileNotFoundException
 import kotlinx.coroutines.runBlocking

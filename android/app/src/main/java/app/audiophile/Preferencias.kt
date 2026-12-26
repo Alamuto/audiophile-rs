@@ -74,14 +74,43 @@ enum class ModoCapas(val rotuloPt: String) { Desligadas(trChave("Sem capas")), R
 class Preferencias(ctx: Context) {
     private val p: SharedPreferences = ctx.getSharedPreferences("configuracoes", Context.MODE_PRIVATE)
 
-    private inner class Pref<T>(private val chave: String, private val padrao: T, private val ler: (String, T) -> T, private val gravar: SharedPreferences.Editor.(String, T) -> Unit) :
+    private val todas = mutableListOf<Pref<*>>()
+
+    /** O que a pessoa mudou do padrão, para o relato: a opção e o valor, sem nada que ela tenha escrito. */
+    fun mudadas(): List<Pair<String, String>> = todas.mapNotNull { it.diferente }
+
+    private inner class Pref<T>(private val chave: String, private val padrao: T, private val ler: (String, T) -> T, private val gravar: SharedPreferences.Editor.(String, T) -> Unit, private val aberto: Boolean = false) :
         ReadWriteProperty<Any?, T> {
         private val estado: MutableState<T> = mutableStateOf(ler(chave, padrao))
+
+        init {
+            todas += this
+        }
+
+        /** Um texto só aparece se é uma das opções do app ([aberto]); do resto (pastas, nomes), o tamanho. */
+        private fun dado(v: T): Dado =
+            when (v) {
+                is Boolean -> Dado("f", if (v) "sim" else "nao")
+                is Float -> Dado("d", v.toString())
+                is Number -> Dado("n", v.toString())
+                is Enum<*> -> Dado("f", v.name)
+                is Collection<*> -> Dado("n", v.size.toString())
+                is String -> if (aberto && v.length <= 24) Dado("f", v.ifEmpty { "-" }) else tamanho(v)
+                else -> Dado("f", "?")
+            }
+
+        /** `opção=valor (padrão x)`, se não é o padrão. */
+        val diferente: Pair<String, String>?
+            get() = if (estado.value == padrao) null else chave to "${mostrar(estado.value)} (padrão ${mostrar(padrao)})"
+
+        private fun mostrar(v: T) = dado(v).let { if (it.tipo == "t") "${it.valor.length} letras" else it.valor }
 
         override fun getValue(thisRef: Any?, property: KProperty<*>): T = estado.value
 
         override fun setValue(thisRef: Any?, property: KProperty<*>, value: T) {
+            val antes = estado.value
             estado.value = value
+            if (antes != value && chave != "dados_do_mes") Registro.i("ajuste.mudou", "opcao" vale Dado("f", chave), "antes" vale dado(antes), "depois" vale dado(value))
             p.edit().apply { gravar(chave, value) }.apply()
             aoMudar(chave)
         }
@@ -96,6 +125,9 @@ class Preferencias(ctx: Context) {
     private fun float(chave: String, padrao: Float) = Pref(chave, padrao, { k, d -> p.getFloat(k, d) }, { k, v -> putFloat(k, v) })
 
     private fun texto(chave: String, padrao: String) = Pref(chave, padrao, { k, d -> p.getString(k, d) ?: d }, { k, v -> putString(k, v) })
+
+    /** Um texto que é uma das opções do app, não algo que a pessoa escreveu. */
+    private fun opcao(chave: String, padrao: String) = Pref(chave, padrao, { k, d -> p.getString(k, d) ?: d }, { k, v -> putString(k, v) }, aberto = true)
 
     private fun lista(chave: String, padrao: List<String>) =
         Pref(chave, padrao, { k, d -> p.getString(k, null)?.split('\n')?.filter { it.isNotEmpty() } ?: d }, { k, v -> putString(k, v.joinToString("\n")) })
@@ -125,14 +157,14 @@ class Preferencias(ctx: Context) {
     var pararAoFechar by bool("parar_ao_fechar", false) // task_exit
 
     // ── Ordenações lembradas (songs_sort, albums_sort, ..., genre_songs_sort) ──
-    var ordemFaixas by texto("ordem_faixas", "Recentes")
-    var ordemAlbuns by texto("ordem_albuns", "Recentes")
-    var ordemArtistas by texto("ordem_artistas", "MaisTocados")
-    var ordemGeneros by texto("ordem_generos", "MaisTocados")
-    var ordemPlaylists by texto("ordem_playlists", "Recentes")
-    var ordemFaixasDoAlbum by texto("ordem_faixas_album", "Disco")
-    var ordemFaixasDoArtista by texto("ordem_faixas_artista", "MaisTocados")
-    var ordemFaixasDoGenero by texto("ordem_faixas_genero", "Alfabetica")
+    var ordemFaixas by opcao("ordem_faixas", "Recentes")
+    var ordemAlbuns by opcao("ordem_albuns", "Recentes")
+    var ordemArtistas by opcao("ordem_artistas", "MaisTocados")
+    var ordemGeneros by opcao("ordem_generos", "MaisTocados")
+    var ordemPlaylists by opcao("ordem_playlists", "Recentes")
+    var ordemFaixasDoAlbum by opcao("ordem_faixas_album", "Disco")
+    var ordemFaixasDoArtista by opcao("ordem_faixas_artista", "MaisTocados")
+    var ordemFaixasDoGenero by opcao("ordem_faixas_genero", "Alfabetica")
     var gradeAlbuns by bool("grade_albuns", false)
 
     // ── Biblioteca (music) ──
@@ -174,12 +206,12 @@ class Preferencias(ctx: Context) {
     var albunsInteiros by lista("albuns_inteiros", emptyList())
 
     // ── ouvir a coleção do PC (R11; os nomes das qualidades são os do fio) ──
-    var somEmCasa by texto("som_em_casa", "original")
-    var somFora by texto("som_fora", "opus160")
+    var somEmCasa by opcao("som_em_casa", "original")
+    var somFora by opcao("som_fora", "opus160")
     var economizarDados by bool("economizar_dados", false)
     var cacheGb by inteiro("cache_gb", 5)
     /** "2026-12 <bytes nos dados móveis> <bytes pelo relay>". */
-    var dadosDoMes by texto("dados_do_mes", "")
+    var dadosDoMes by opcao("dados_do_mes", "")
     var pcAntigo by bool("pc_antigo", false)
     /** Só o que toca sem o PC (a ficha "Baixadas"). */
     var soBaixadas by bool("so_baixadas", false)
@@ -190,7 +222,7 @@ class Preferencias(ctx: Context) {
     var pcOuve by bool("pc_ouve", false)
 
     /** "feita" ou "recusada": a passagem de "receber tudo" para "as mais ouvidas e as Amei" já foi respondida. */
-    var escolha20 by texto("escolha_20", "")
+    var escolha20 by opcao("escolha_20", "")
     var escolhaDoPc by texto("escolha_do_pc", "")
     var escolhaBase by texto("escolha_base", "")
     var escolhaRascunho by texto("escolha_rascunho", "")
@@ -221,7 +253,7 @@ class Preferencias(ctx: Context) {
     var movimentoReduzido by bool("movimento_reduzido", false)
 
     /** R7.12: "sistema" ou um código dos catálogos ("pt-BR", "en"). */
-    var idioma by texto("idioma", "sistema")
+    var idioma by opcao("idioma", "sistema")
 
     /**
      * A chave única dos dados anônimos: os passos e o estado do app nos relatos e o relatório sozinho quando ele

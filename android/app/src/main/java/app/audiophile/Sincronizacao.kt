@@ -194,7 +194,12 @@ class TrabalhoSync(ctx: Context, params: WorkerParameters) : CoroutineWorker(ctx
 
     override suspend fun getForegroundInfo(): ForegroundInfo = info(null, 0L)
 
-    override suspend fun doWork(): Result {
+    override suspend fun doWork(): Result =
+        Registro.medir("sincronia.trabalho", "tentativa" vale runAttemptCount, "pela_pessoa" vale inputData.getBoolean(Sincronizacao.PELA_PESSOA, false)) { rodada() }.also {
+            Registro.i("sincronia.trabalho_fim", "repete" vale (it == Result.retry()), "parado_por" vale if (Build.VERSION.SDK_INT >= 31) stopReason else -1)
+        }
+
+    private suspend fun rodada(): Result {
         val pc = estado.pc
         if (!pc.pareado || !estado.prefs.sincronizar) return Result.success()
         // já há uma rodada: ela faz mais uma no fim (não abre outra junto)

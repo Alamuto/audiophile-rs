@@ -135,7 +135,7 @@ class Streaming(private val ctx: Context, private val e: Estado) {
     suspend fun prepararSom(): Som? {
         som?.let { return it }
         val a = aparelho ?: e.pc.aparelhoOuNulo()?.also { aparelho = it } ?: return null
-        return trava.withLock { som ?: runCatching { a.ligarSom() }.onFailure { Registro.w("som", it) }.getOrNull()?.also { som = it } }
+        return trava.withLock { som ?: runCatching { a.ligarSom() }.onFailure { Registro.w("som.ligar", it) }.getOrNull()?.also { som = it } }
     }
 
     /** Lê do PC o que mudou, e manda o que tocou e o "Amei". Um pedido no meio de uma leitura vira outra no fim dela. */
@@ -151,15 +151,15 @@ class Streaming(private val ctx: Context, private val e: Estado) {
             prepararSom()
             do {
                 deNovo = false
-                val r = runCatching { b.atualizarDoPc(a) }.onFailure { Registro.w("coleção do PC", it) }.getOrNull() ?: break
+                val r = runCatching { b.atualizarDoPc(a, Registro.op.toUInt()) }.onFailure { Registro.w("catalogo.falhou", it) }.getOrNull() ?: break
                 if (pcAntigo == r.suportado) {
                     pcAntigo = !r.suportado
                     prefs.pcAntigo = pcAntigo
                 }
                 if (!r.suportado) break
-                Registro.i("coleção do PC: ${r.recebidas} recebidas, ${r.sairam} saíram, ${r.total} no total")
+                Registro.i("catalogo.leu", "recebidas" vale r.recebidas.toLong(), "sairam" vale r.sairam.toLong(), "total" vale r.total.toLong(), "mudou" vale r.mudou)
                 if (r.mudou) e.recarregar()
-                runCatching { b.mandarAoPc(a) }.onFailure { Registro.w("mandar ao PC", it) }
+                runCatching { b.mandarAoPc(a, Registro.op.toUInt()) }.onFailure { Registro.w("ouvidas.mandar", it) }
             } while (deNovo)
             lerSituacao()
         } finally {
@@ -170,7 +170,7 @@ class Streaming(private val ctx: Context, private val e: Estado) {
     private var adiada: Job? = null
 
     /** A coleção do PC mudou (evento): espera ela sossegar e lê. */
-    fun mudouNoPc() {
+    fun mudouNoPc() = Registro.foraDaAcao {
         adiada?.cancel()
         adiada =
             e.escopo.launch {
@@ -184,7 +184,7 @@ class Streaming(private val ctx: Context, private val e: Estado) {
         val a = aparelho ?: return
         val b = e.bib ?: return
         if (pcAntigo || e.pc.ligacao != Ligacao.Ok) return
-        e.escopo.launch { runCatching { b.mandarAoPc(a) }.onFailure { Registro.w("mandar ao PC", it) } }
+        e.escopo.launch { runCatching { b.mandarAoPc(a, Registro.op.toUInt()) }.onFailure { Registro.w("ouvidas.mandar", it) } }
     }
 
     suspend fun lerSituacao() {
@@ -201,7 +201,7 @@ class Streaming(private val ctx: Context, private val e: Estado) {
         agora = null
         e.escopo.launch {
             withContext(Dispatchers.IO) {
-                runCatching { e.bib?.esquecerPc() }.onFailure { Registro.e("esquecer o PC", it) }
+                runCatching { e.bib?.esquecerPc() }.onFailure { Registro.e("pc.esquecer", it) }
                 cache.esvaziar()
             }
             lerSituacao()
@@ -226,7 +226,7 @@ class Streaming(private val ctx: Context, private val e: Estado) {
     fun origem(id: String, antes: String?): DeOnde {
         val o = decidir(id, antes)
         if (antes != null && o.conteudo != antes) {
-            Registro.i("som: ${Registro.quem(PREFIXO + id)} mudou de fonte no meio")
+            Registro.i("som.trocou_fonte", "faixa" vale cod("faixa", PREFIXO + id))
             // quando a leitura recomeçar, o PC já tem a nova pronta (sem o tamanho dela não dá para voltar ao ponto)
             (o as? DeOnde.Rede)?.let { r -> e.escopo.launch(Dispatchers.IO) { tamanhoDe(r.url, 20_000) } }
             throw app.audiophile.tocar.TrocouDeFonte()
@@ -237,7 +237,7 @@ class Streaming(private val ctx: Context, private val e: Estado) {
     private fun decidir(id: String, antes: String?): DeOnde {
         val f = e.bib?.faixaDoPc(PREFIXO + id) ?: throw IOException("a faixa não está mais na coleção do PC")
         // baixou enquanto tocava pela rede: esta vez acaba pela rede, sem interromper
-        f.local?.takeIf { antes == null || antes == it || e.pc.sumiu }?.let { if (java.io.File(it).isFile) return DeOnde.Arquivo(it).also { a -> marcar(id, null, "", false, Registro.quem(a.caminho) + if (f.proprio) " (da pessoa)" else "") } }
+        f.local?.takeIf { antes == null || antes == it || e.pc.sumiu }?.let { if (java.io.File(it).isFile) return DeOnde.Arquivo(it).also { a -> marcar(id, null, "", false, a.caminho, f.proprio) } }
         val inteiras = (cache.cache?.getKeys() ?: emptySet()).filter { it.startsWith("$id@") && it.endsWith("@${f.rev}") && cache.inteira(it) }
         val guardada = inteiras.mapNotNull { k -> Qualidade.de(k.split('@')[1])?.let { it to k } }.minByOrNull { it.first }
         // já se sabe que o PC não responde: não adianta esperar o proxy insistir
@@ -292,7 +292,7 @@ class Streaming(private val ctx: Context, private val e: Estado) {
         val d = synchronized(decididas) { decididas[id] } ?: return false
         if (d.qualidade == null || d.doCache) return false
         val vale = som?.valeRefazer(id, preferencia(), pausasRecentes(), retomando) ?: false
-        if (vale) Registro.i("som: ${Registro.quem(caminho)} aberta em ${d.qualidade.fio} pelo ${d.lugar}; o caminho melhorou")
+        if (vale) Registro.i("som.vale_refazer", "faixa" vale cod("faixa", caminho), "tem" vale d.qualidade, "caminho" vale chave(d.lugar), "retomando" vale retomando)
         return vale
     }
 
@@ -354,13 +354,14 @@ class Streaming(private val ctx: Context, private val e: Estado) {
     /** O que se decidiu para cada faixa aberta há pouco (a próxima da fila abre antes de tocar). */
     private val decididas = LinkedHashMap<String, SomDeAgora>()
 
-    /** `arquivo`: o resumo do arquivo do celular, quando é dele que sai. */
-    private fun marcar(id: String, q: Qualidade?, lugar: String, doCache: Boolean, arquivo: String = "") {
+    /** `arquivo`: o do celular, quando é dele que sai. */
+    private fun marcar(id: String, q: Qualidade?, lugar: String, doCache: Boolean, arquivo: String? = null, proprio: Boolean = false) {
         val s = SomDeAgora(id, q, lugar, doCache)
         val mudou = synchronized(decididas) { decididas[id] != s }
         if (mudou) {
-            val onde = if (q == null) "do arquivo $arquivo" else if (doCache) "do cache, ${q.fio}" else "da rede, ${q.fio}, caminho '$lugar'"
-            Registro.i("som: ${Registro.quem(PREFIXO + id)} $onde")
+            val faixa = "faixa" vale cod("faixa", PREFIXO + id)
+            if (q == null) Registro.i("som.fonte", faixa, "de" vale fixo("arquivo"), "arquivo" vale cod("faixa", arquivo), "da_pessoa" vale proprio)
+            else Registro.i("som.fonte", faixa, "de" vale if (doCache) fixo("cache") else fixo("rede"), "qualidade" vale q, "caminho" vale chave(lugar), "pausas" vale pausasRecentes().toInt())
         }
         synchronized(decididas) {
             decididas.remove(id)
@@ -401,7 +402,7 @@ class Streaming(private val ctx: Context, private val e: Estado) {
         olharCaminho()
         synchronized(pausas) { pausas.addLast(SystemClock.elapsedRealtime() to aparelho?.lugar().orEmpty()) }
         pausasNaSessao++
-        Registro.i("o som parou para carregar (${agora?.qualidade}, ${agora?.lugar})")
+        Registro.w("som.parou_para_carregar", null, "faixa" vale cod("faixa", agora?.id?.let { PREFIXO + it }), "qualidade" vale agora?.qualidade, "caminho" vale chave(agora?.lugar), "na_sessao" vale pausasNaSessao)
     }
 
     // ── o que o player conta ──
@@ -419,7 +420,7 @@ class Streaming(private val ctx: Context, private val e: Estado) {
         val ids = proximas.filter { it.startsWith(PREFIXO) && e.colecao?.let { c -> c.porCaminho[it]?.let { i -> c.faixas[i].local } } == null }.map { it.removePrefix(PREFIXO) }
         val op = JSONObject().put("op", "preparar").put("tocando", id ?: "").put("de_fora", daRede).put("faixas", JSONArray(ids)).put("qualidade", q.fio)
         agora?.qualidade?.takeIf { daRede && it != q }?.let { op.put("qualidade_tocando", it.fio) }
-        e.escopo.launch { runCatching { a.chamar(op.toString()) } }
+        e.escopo.launch { runCatching { a.chamar(op.toString(), Registro.op.toUInt()) } }
     }
 
     private var volta = 0

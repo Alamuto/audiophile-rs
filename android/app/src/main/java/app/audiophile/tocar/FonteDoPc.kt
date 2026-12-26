@@ -27,6 +27,7 @@ import androidx.media3.extractor.ExtractorsFactory
 import androidx.media3.extractor.PositionHolder
 import androidx.media3.extractor.SeekMap
 import app.audiophile.Registro
+import app.audiophile.runCatching
 import java.io.File
 import java.io.IOException
 import java.util.TreeSet
@@ -178,7 +179,7 @@ class CacheDeSom(ctx: Context, maximo: Long) {
     private val teto = Teto(maximo)
     private val dir = File(ctx.cacheDir, "ouvir")
     val cache: SimpleCache? =
-        runCatching { SimpleCache(dir, teto, StandaloneDatabaseProvider(ctx)) }.onFailure { Registro.e("cache do som", it) }.getOrNull()
+        runCatching { SimpleCache(dir, teto, StandaloneDatabaseProvider(ctx)) }.onFailure { Registro.e("som.cache", it) }.getOrNull()
 
     fun mudarTeto(b: Long) {
         teto.maximo = b

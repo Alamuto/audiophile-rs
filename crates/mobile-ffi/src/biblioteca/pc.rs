@@ -522,23 +522,27 @@ impl Biblioteca {
     }
 
     /// Lê do PC o que mudou na coleção dele desde a última vez. Na primeira, tudo.
-    pub async fn atualizar_do_pc(self: Arc<Self>, aparelho: Arc<Aparelho>) -> Result<LeituraDoPc, ErroAparelho> {
+    pub async fn atualizar_do_pc(
+        self: Arc<Self>,
+        aparelho: Arc<Aparelho>,
+        acao: u32,
+    ) -> Result<LeituraDoPc, ErroAparelho> {
         let cel = aparelho.cel.clone();
-        RT.spawn(async move {
+        RT.spawn(crate::na_acao(acao, async move {
             let _uma = self.lendo_pc.lock().await;
             self.ler_catalogo(&cel).await
-        })
+        }))
         .await
         .map_err(invalido)?
     }
 
     /// Manda ao PC o que tocou aqui e o que mudou no "Amei". Sem rede, fica para a próxima. Devolve quantos foram.
-    pub async fn mandar_ao_pc(self: Arc<Self>, aparelho: Arc<Aparelho>) -> Result<u32, ErroAparelho> {
+    pub async fn mandar_ao_pc(self: Arc<Self>, aparelho: Arc<Aparelho>, acao: u32) -> Result<u32, ErroAparelho> {
         let cel = aparelho.cel.clone();
-        RT.spawn(async move {
+        RT.spawn(crate::na_acao(acao, async move {
             let _uma = self.lendo_pc.lock().await;
             self.mandar(&cel).await
-        })
+        }))
         .await
         .map_err(invalido)?
     }

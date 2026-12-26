@@ -1,5 +1,7 @@
 package app.audiophile.ui
 
+import app.audiophile.cod
+import app.audiophile.vale
 import app.audiophile.tr
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.background
@@ -50,12 +52,17 @@ import app.audiophile.tema.cores
 import app.audiophile.tema.tato
 import kotlin.math.roundToInt
 
-/** Uma folha de baixo com o visual do app (o mesmo para fila, ações, playlists). */
+/** Uma folha de baixo com o visual do app (o mesmo para fila, ações, playlists). [nome]: como o registro a chama. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun Folha(aoFechar: () -> Unit, cheia: Boolean = false, conteudo: @Composable ColumnScope.() -> Unit) {
+fun Folha(nome: String, aoFechar: () -> Unit, cheia: Boolean = false, conteudo: @Composable ColumnScope.() -> Unit) {
+    androidx.compose.runtime.DisposableEffect(nome) {
+        folhas += nome
+        onDispose { folhas -= nome }
+    }
     ModalBottomSheet(
-        onDismissRequest = aoFechar,
+        // tocar fora, puxar para baixo ou voltar
+        onDismissRequest = { gesto("folha.fechou_por_fora") { aoFechar() } },
         sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = cheia),
         containerColor = cores.surfaceRaised,
         contentColor = cores.text,
@@ -73,7 +80,7 @@ fun Folha(aoFechar: () -> Unit, cheia: Boolean = false, conteudo: @Composable Co
 fun FolhaFila(c: Colecao) {
     val t = estado.tocador
     val view = LocalView.current
-    Folha({ Ui.fila = false }, cheia = true) {
+    Folha("Fila", { Ui.fila = false }, cheia = true) {
         val altura = 64.dp
         val alturaPx = with(LocalDensity.current) { altura.toPx() }
         var arrastando by remember { mutableStateOf<Int?>(null) }
@@ -163,7 +170,7 @@ fun FolhaFila(c: Colecao) {
                                         arrastando = null
                                         dy = 0f
                                         view.tato(Tato.Soltar)
-                                        if (de != null && para != null) t.mover(de, para)
+                                        if (de != null && para != null) gesto("gesto.moveu_na_fila", "de" vale de, "para" vale para, "total" vale t.caminhos.size) { t.mover(de, para) }
                                     },
                                     onDragCancel = {
                                         arrastando = null
@@ -211,7 +218,7 @@ private fun CabecaBloco(
                     Modifier.pointerInput(nome, quando) {
                         detectHorizontalDragGestures(
                             onDragEnd = {
-                                if (kotlin.math.abs(dx) > largura * 0.4f) aoTirar?.invoke()
+                                if (kotlin.math.abs(dx) > largura * 0.4f) gesto("gesto.tirou_bloco", "faixas" vale restantes) { aoTirar?.invoke() }
                                 dx = 0f
                             },
                             onDragCancel = { dx = 0f },
@@ -243,7 +250,7 @@ private fun LinhaFila(c: Colecao, caminho: String, atual: Boolean, alca: Modifie
     val i = c.porCaminho[caminho]
     val f = i?.let { c.faixas[it] }
     Row(
-        Modifier.fillMaxWidth().height(64.dp).toque(0.98f, acao = aoTocar).padding(start = Tokens.x4, end = Tokens.x1),
+        Modifier.fillMaxWidth().height(64.dp).toque(0.98f, null, alvo = cod("faixa", caminho), acao = aoTocar).padding(start = Tokens.x4, end = Tokens.x1),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Capa(f?.let { it.capa ?: c.albuns[it.album.toInt()].capa }, Modifier.size(44.dp))

@@ -1,5 +1,6 @@
 package app.audiophile.ui
 
+import app.audiophile.Registro
 import app.audiophile.trf
 import app.audiophile.tr
 import android.content.Intent
@@ -266,7 +267,7 @@ fun FolhaAcoes(c: Colecao, alvo: Alvo) {
 
     // a segunda página (o timer): o mesmo cabeçalho, as opções e "voltar"
     var pagina by remember(alvo) { mutableStateOf<Pair<String, List<Acao>>?>(null) }
-    Folha(fechar) {
+    Folha("Acoes_" + alvo.javaClass.simpleName, fechar) {
         val view = LocalView.current
         Row(Modifier.padding(horizontal = Tokens.x4).padding(bottom = Tokens.x3), verticalAlignment = Alignment.CenterVertically) {
             Capa(capa, Modifier.size(52.dp), redonda = redonda, icone = if (alvo is Alvo.Playlist || alvo is Alvo.Faixas) Icones.listMusic else Icones.disc3)
@@ -353,7 +354,7 @@ private fun compartilhar(ctx: android.content.Context, texto: String) {
 @Composable
 fun FolhaParaPlaylist(caminhos: List<String>) {
     val view = LocalView.current
-    Folha({ Ui.paraPlaylist = null }) {
+    Folha("ParaPlaylist", { Ui.paraPlaylist = null }) {
         Texto(tr("Adicionar à playlist"), Tokens.tipoTitle2, modifier = Modifier.padding(horizontal = Tokens.x4, vertical = Tokens.x2))
         // R7.10: "+ Nova playlist" se digita aqui mesmo e cria na hora, sem sair do modal (nunca com o
         // nome da música: começa vazio)
@@ -384,13 +385,13 @@ fun FolhaParaPlaylist(caminhos: List<String>) {
                             if (nome.isEmpty()) Texto(tr("Nome da playlist"), Tokens.tipoBody, cores.textMuted)
                             BasicTextField(
                                 nome,
-                                { nome = it },
+                                { nome = it; Registro.digitou("playlist_nova", it) },
                                 Modifier.fillMaxWidth().focusRequester(foco),
                                 textStyle = estilo(Tokens.tipoBody, cores.text),
                                 singleLine = true,
                                 cursorBrush = SolidColor(acento),
                                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
-                                keyboardActions = KeyboardActions(onDone = { criar() }),
+                                keyboardActions = KeyboardActions(onDone = { gesto("teclado.concluiu") { criar() } }),
                             )
                         }
                         Spacer(Modifier.width(Tokens.x2))
@@ -473,7 +474,7 @@ fun DialogoDetalhes(c: Colecao, caminho: String) {
 
 @Composable
 fun Dialogo(aoFechar: () -> Unit, conteudo: @Composable () -> Unit) {
-    Dialog(aoFechar) {
+    Dialog({ gesto("dialogo.fechou_por_fora") { aoFechar() } }) {
         Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(Tokens.raioLarge)).background(cores.surfaceRaised).padding(Tokens.x5)) { conteudo() }
     }
 }
@@ -511,13 +512,13 @@ fun DialogoTexto(p: PedidoTexto) {
         Spacer(Modifier.height(Tokens.x4))
         BasicTextField(
             v,
-            { v = it },
+            { v = it; Registro.digitou("dialogo", it) },
             Modifier.fillMaxWidth().clip(RoundedCornerShape(Tokens.raioMedium)).background(cores.surfaceOverlay).padding(Tokens.x3).focusRequester(foco),
             textStyle = estilo(Tokens.tipoBody, cores.text),
             singleLine = true,
             cursorBrush = SolidColor(acento),
             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
-            keyboardActions = KeyboardActions(onDone = { ok(); fechar() }),
+            keyboardActions = KeyboardActions(onDone = { gesto("teclado.concluiu") { ok(); fechar() } }),
         )
         Spacer(Modifier.height(Tokens.x5))
         BotoesDialogo(tr("Cancelar"), p.rotulo, fechar, ok)
