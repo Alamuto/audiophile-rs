@@ -96,9 +96,14 @@ class MedidaDoSom {
     }
 }
 
-/** A saída de áudio, com a medida no meio. [aoMedir]: a faixa (`mediaId`), o formato que sai do decodificador e o resultado. */
+/**
+ * A saída de áudio, com a medida no meio e o ganho das faixas em float. [aoMedir]: a faixa (`mediaId`), o formato que sai do
+ * decodificador e o resultado. [emFloat]: a saída aceita float (sem isso, ela passa tudo a 16 bits e o ganho é do
+ * [ProcessadorGanho]).
+ */
 @OptIn(UnstableApi::class)
-class SaidaMedida(sink: AudioSink, private val aoMedir: (String?, String, String) -> Unit) : ForwardingAudioSink(sink) {
+class SaidaMedida(sink: AudioSink, private val emFloat: Boolean, private val ganho: () -> Float, private val aoMedir: (String?, String, String) -> Unit) :
+    ForwardingAudioSink(sink) {
     private val medida = MedidaDoSom()
     private var faixa: String? = null
     private var formato = ""
@@ -106,17 +111,26 @@ class SaidaMedida(sink: AudioSink, private val aoMedir: (String?, String, String
     /** O pedaço que a saída ainda não aceitou inteiro: ela o recebe de novo, e ele já foi contado. */
     private var pendente: ByteBuffer? = null
 
+    /** O que a saída recebe no lugar do `pendente`: tem de ser o mesmo objeto até ela o aceitar inteiro. */
+    private var comGanho: ByteBuffer? = null
+    private val ganhoEmFloat = GanhoEmFloat()
+    private var codificacao = C.ENCODING_INVALID
+
     override fun configure(c: AudioSink.AudioSinkConfig) {
         super.configure(c)
         val f = c.format
         faixa = c.mediaPeriodId?.let { p -> runCatching { c.timeline.getPeriodByUid(p.periodUid, Timeline.Period()).windowIndex.let { c.timeline.getWindow(it, Timeline.Window()).mediaItem.mediaId } }.getOrNull() }
         formato = if (f.sampleMimeType == MimeTypes.AUDIO_RAW) nomeDoFormato(f.pcmEncoding, f.sampleRate, f.channelCount) else "${f.sampleMimeType} direto"
-        medida.comecar(if (f.sampleMimeType == MimeTypes.AUDIO_RAW) f.pcmEncoding else C.ENCODING_INVALID, f.channelCount, f.sampleRate)
+        codificacao = if (f.sampleMimeType == MimeTypes.AUDIO_RAW) f.pcmEncoding else C.ENCODING_INVALID
+        medida.comecar(codificacao, f.channelCount, f.sampleRate)
     }
 
     override fun handleBuffer(b: ByteBuffer, us: Long, n: Int): Boolean {
-        if (b !== pendente) medida.somar(b, us)?.let { aoMedir(faixa, formato, it) }
-        val foi = super.handleBuffer(b, us, n)
+        if (b !== pendente) {
+            medida.somar(b, us)?.let { aoMedir(faixa, formato, it) }
+            comGanho = if (emFloat) ganhoEmFloat.aplicar(b, codificacao, ganho()) else b
+        }
+        val foi = super.handleBuffer(comGanho ?: b, us, n)
         pendente = if (foi) null else b
         return foi
     }

@@ -47,3 +47,32 @@ class ProcessadorGanho : BaseAudioProcessor() {
         saida.flip()
     }
 }
+
+/**
+ * O mesmo ganho para as faixas que saem em float: o Media3 deixa os processadores de som de fora desse caminho, e o
+ * ReplayGain não agia. Roda antes da saída, numa cópia (o pedaço é do decodificador, só para ler).
+ */
+@OptIn(UnstableApi::class)
+class GanhoEmFloat {
+    private var copia: ByteBuffer = ByteBuffer.allocateDirect(0)
+
+    /** Com ganho 1, ou num formato que não se conhece, devolve o próprio `b`: nem um bit muda. */
+    fun aplicar(b: ByteBuffer, codificacao: Int, g: Float): ByteBuffer {
+        if (g == 1f || codificacao != C.ENCODING_PCM_FLOAT && codificacao != C.ENCODING_PCM_24BIT && codificacao != C.ENCODING_PCM_32BIT) return b
+        val v = b.duplicate().order(ByteOrder.LITTLE_ENDIAN)
+        if (copia.capacity() < v.remaining()) copia = ByteBuffer.allocateDirect(v.remaining()).order(ByteOrder.LITTLE_ENDIAN)
+        copia.clear()
+        when (codificacao) {
+            C.ENCODING_PCM_FLOAT -> while (v.remaining() >= 4) copia.putFloat(v.float * g)
+            C.ENCODING_PCM_32BIT -> while (v.remaining() >= 4) copia.putInt((v.int * g.toDouble()).toInt())
+            else ->
+                while (v.remaining() >= 3) {
+                    val x = (v.get().toInt() and 0xff) or (v.get().toInt() and 0xff shl 8) or (v.get().toInt() shl 16)
+                    val y = (x * g.toDouble()).toInt().coerceIn(-8_388_608, 8_388_607)
+                    copia.put(y.toByte()).put((y shr 8).toByte()).put((y shr 16).toByte())
+                }
+        }
+        copia.flip()
+        return copia
+    }
+}

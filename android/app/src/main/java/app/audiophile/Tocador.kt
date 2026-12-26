@@ -1128,6 +1128,8 @@ private class Renderizadores(ctx: Context, private val ganho: ProcessadorGanho, 
                 .setEnableFloatOutput(enableFloatOutput)
                 .setEnableAudioTrackPlaybackParams(enableAudioTrackPlaybackParams)
                 .build(),
+            enableFloatOutput,
+            { ganho.ganho },
             aoMedir,
         )
 }

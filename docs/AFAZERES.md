@@ -41,10 +41,11 @@ Feito: os dois apps anotam tudo o que a pessoa faz e o que eles fazem, sem nomes
   bits; com ela, tom, pico e duração certos na saída gravada). **Falta o celular do relato:** que o FLAC de 16 bits sai com
   "sai=16_bits" e 100%, e que o de 24 vai para `c2.android.flac.decoder`. O DAC USB com bit-perfect não tem como ser
   provado aqui: com ele ligado, o pedido de float é o mesmo de antes.
-- **ReplayGain não age em float: em aberto.** Visto ao provar o relato 21: o Media3 tira os processadores de som do caminho
-  quando a faixa sai em float, e o ganho é um deles; o player mostra o ganho, mas ele não é aplicado. Até a 2.6.1 valia para
-  todo FLAC com o bit-perfect ligado; agora só para os de mais de 16 bits (os de 16 voltaram a ter ganho, então podem soar
-  mais baixos que antes). Falta aplicar o ganho antes da saída também em float.
+- **ReplayGain não agia em float: corrigido.** Visto ao provar o relato 21: o Media3 tira os processadores de som do caminho
+  quando a faixa sai em float, e o ganho é um deles; o player mostrava um ganho que não era aplicado. Até a 2.6.1 valia para
+  todo FLAC com o bit-perfect ligado (o padrão, no Android 14 ou mais novo). Agora o ganho entra antes da saída também em
+  float e em WAV de 24 e 32 bits; com o bit-perfect num DAC USB o ganho é 1 e nenhum bit muda. Medido na saída gravada do
+  emulador. **Para as notas da versão:** com o ReplayGain ligado, os FLAC podem soar mais baixos que antes; é o volume certo.
 - **Nome errado da exceção no registro: corrigido.** O R8 fundia exceções parecidas numa classe só, e um erro do som saía
   com o nome de um da câmera. Agora cada uma fica com a sua (26 a mais no app, 3 KB; o APK ficou do mesmo tamanho).
 - **18, "tentativa de conexão ilegível": sem efeito, origem achada.** Não é o celular nem um estranho: são os relays do
