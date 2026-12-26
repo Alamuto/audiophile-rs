@@ -10,6 +10,27 @@ O que saiu em cada versão, do mais novo para o mais velho, com somas e provas. 
   texto de um erro usa um tipo. Nada muda na tela, fora três consertos: a barra de rolagem larga não cobre mais o fim
   dos títulos em Buscar e no Início, e artista ou aba de nome invisível aparece como "desconhecido".
 
+## 2.6.2 publicada (26/12)
+
+Som estourado e acelerado no celular (relatos 19 e 21) e o ReplayGain em todas as faixas. Notas em `docs/NOTAS-2.6.2.md`. O
+banco continua na versão 19; no PC nada muda.
+
+- **Som:** cada pedaço que o decodificador diz ser float é conferido antes de sair (`8ad583e`).
+- **ReplayGain:** age também em float (`9fcf800`), e cada faixa sai com o seu próprio ganho (`d8df981`).
+
+Provas:
+
+- Commit da versão `2a26ae4`; 1.239 testes e a bancada rápida (2.268 casos), sem falhas; CI verde nos 7 jobs. Montada numa
+  cópia limpa do repositório.
+- PC: zip `d5dc4e0f…a984` (62,8 MiB), `--version` 2.6.2, 0 caminhos locais, bancada fora dos dois programas, assinatura
+  confere, abriu num perfil novo e por cima de um da 2.6.1 (os dois sem músicas).
+- Celular: APK `ac684df6…9835` (só arm64), versionCode 20602, certificado `5132e8c5…89e5`; emulador 2.6.1 → 2.6.2 com a
+  biblioteca preservada. FLAC 16/44,1 saiu em 16 bits e 24/96 em float, os dois com 100% da duração, 0 amostras inválidas e
+  ganho de -6 dB; 1.200 toques aleatórios sem FATAL/ANR (com o APK x86_64 da mesma origem).
+- Rascunho com somas iguais; publicada como latest; downloads do latest iguais aos arquivos locais.
+- Não provado: o celular dos relatos (o decodificador da Samsung foi simulado), DAC USB com bit-perfect, 4G, Android Auto,
+  fone Bluetooth e bateria.
+
 ## 2.6.1 publicada (26/12)
 
 Conserto da queda na tela do PC no celular e o registro completo e anônimo. Notas em `docs/arquivo/notas/NOTAS-2.6.1.md`. O banco
