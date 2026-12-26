@@ -1217,12 +1217,7 @@ impl Casca {
             Acao::AbrirAlbumDaFaixa(id) => self.abrir_album_da_faixa(*id, window, cx),
             Acao::AbrirArtistaDoNome(nome) => self.abrir_artista_do_nome(nome, window, cx),
             Acao::FecharMenu => self.fechar_menu(),
-            Acao::BuscarPara(s) => {
-                self.player.buscar(*s);
-                self.inst.posicao = *s;
-                self.pos_ref = (*s, Instant::now());
-                self.letra.manual_ate = None;
-            }
+            Acao::BuscarPara(s) => self.pular_para(*s),
             Acao::AlternarCapaCheia => self.alternar_capa_cheia(),
             Acao::AlternarMini => crate::telas::mini::alternar(self, window, cx),
             Acao::Dormir(e) => {
@@ -1502,6 +1497,29 @@ impl Casca {
         self.renovar_radio();
         self.atualizar_midia_faixa();
         self.pular_se_oculta();
+    }
+
+    /// Vai para `s` na música. A barra e a letra seguem já, sem esperar o aviso do motor de som.
+    fn pular_para(&mut self, s: f64) {
+        self.player.buscar(s);
+        self.inst.posicao = s;
+        self.pos_ref = (s, Instant::now());
+        self.letra.manual_ate = None;
+    }
+
+    /// O arrasto (ou o clique) numa barra de tempo, ao soltar: não passa por [`Casca::executar`], então registra aqui.
+    pub(crate) fn pular_arrastando(&mut self, s: f64) {
+        use engine::trilha::{self, Valor};
+        trilha::passo(
+            "BuscarPara",
+            &[
+                ("de", Valor::Fixo("clique")),
+                ("alvo", self.cod_atual()),
+                ("em_s", (self.inst.posicao as i64).into()),
+                ("para_s", (s as i64).into()),
+            ],
+        );
+        self.pular_para(s);
     }
 
     /// Posição da música agora, interpolada entre os eventos do player (que chegam a cada ~250 ms).

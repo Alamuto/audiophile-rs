@@ -409,7 +409,8 @@ impl Casca {
             .relative()
             .flex_1()
             .h(px(alt_busca))
-            .cursor_pointer()
+            // sem música não há para onde ir
+            .when(dur.is_some(), |d| d.cursor_pointer())
             .com_papel(Role::Slider, tr!("Posição na música"))
             .aria_value(tempo(pos))
             .aria_numeric_value(pos)

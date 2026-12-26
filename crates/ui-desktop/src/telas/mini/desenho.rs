@@ -480,10 +480,7 @@ impl Casca {
         let (Some(f), Some(d)) = (self.mini.arrasto.take(), self.duracao()) else {
             return;
         };
-        let s = f64::from(f) * d;
-        self.player.buscar(s);
-        self.inst.posicao = s;
-        self.pos_ref = (s, Instant::now());
+        self.pular_arrastando(f64::from(f) * d);
         cx.notify();
     }
 

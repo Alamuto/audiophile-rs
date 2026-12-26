@@ -536,7 +536,8 @@ impl Casca {
                     .gap(px(6.0))
                     .text_color(crate::acesso_ui::tom(t().tom_erro))
                     .child(ico("circle-alert", 14.0, crate::acesso_ui::tom(t().tom_erro)))
-                    .child(e)
+                    // numa linha estreita (ou num idioma comprido) a mensagem quebra em vez de ser cortada
+                    .child(div().flex_1().min_w_0().child(e))
             })
     }
 

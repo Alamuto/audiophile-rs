@@ -698,7 +698,7 @@ impl Casca {
         let catalogo_sel = self.social.sala_sel.is_none();
         let h = self.v("h_social_catalogo", 0.0);
         let catalogo = tipo(div(), t().tipo.callout)
-            .id("social_catalogo")
+            .id("social_sala_catalogo")
             .h(px(alvo(ALTURA_SALA)))
             .px(px(10.0))
             .rounded(px(t().raio.medium))

@@ -731,7 +731,8 @@ impl Casca {
                     .gap(px(8.0))
                     .text_color(v.fraco())
                     .child(Self::girando(14.0, v))
-                    .child(e),
+                    // numa linha estreita (ou num idioma comprido) a mensagem quebra em vez de ser cortada
+                    .child(div().flex_1().min_w_0().child(e)),
             ),
             Recado::Erro(_) => self.linha_erro(),
         }

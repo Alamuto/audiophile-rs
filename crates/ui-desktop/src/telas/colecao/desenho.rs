@@ -2545,17 +2545,19 @@ impl Casca {
             .bg(v.ac_a(if ultimo { 0.0 } else { 0.08 * h }))
             .text_color(if ultimo { v.texto() } else { v.fraco() })
             .font_weight(peso(if ultimo { 600.0 } else { 450.0 }))
-            .when(!ultimo, |d| d.cursor_pointer())
+            // a pasta de agora é só o nome; as de cima são botões
+            .when(!ultimo, |d| {
+                d.cursor_pointer()
+                    .botao_a11y(nome.clone())
+                    .on_hover(ds.cx.ouvir(move |me, e: &bool, _, cx| {
+                        me.alvo(&format!("htr{i}"), "snappy", if *e { 1.0 } else { 0.0 });
+                        cx.notify();
+                    }))
+                    .on_click(ds.cx.ouvir(move |me, _, w, cx| {
+                        me.executar(&Acao::AbrirPasta(destino.clone()), w, cx);
+                    }))
+            })
             .child(nome)
-            .on_hover(ds.cx.ouvir(move |me, e: &bool, _, cx| {
-                me.alvo(&format!("htr{i}"), "snappy", if *e { 1.0 } else { 0.0 });
-                cx.notify();
-            }))
-            .on_click(ds.cx.ouvir(move |me, _, w, cx| {
-                if !ultimo {
-                    me.executar(&Acao::AbrirPasta(destino.clone()), w, cx);
-                }
-            }))
     }
 
     fn linha_pasta(&mut self, i: usize, dir: String, n: usize, ds: &mut Desenho) -> Stateful<Div> {

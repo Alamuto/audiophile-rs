@@ -1552,8 +1552,7 @@ impl Casca {
         if let Some(f) = self.barra.arrastando_busca.take()
             && let Some(d) = self.duracao()
         {
-            self.player.buscar(f as f64 * d);
-            self.inst.posicao = f as f64 * d;
+            self.pular_arrastando(f64::from(f) * d);
         }
         if self.config.arrastando_ajuste.is_some() {
             self.soltar_ajuste();

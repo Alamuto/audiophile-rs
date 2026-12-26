@@ -355,7 +355,7 @@ impl Casca {
             .map_or(Valor::Fixo("?"), |a| trilha::cod("album", &a.chave).into())
     }
 
-    fn cod_atual(&self) -> Valor {
+    pub(crate) fn cod_atual(&self) -> Valor {
         self.atual
             .as_ref()
             .map_or(Valor::Fixo("nada"), |a| codigo::faixa(&a.caminho).into())
