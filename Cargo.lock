@@ -724,7 +724,7 @@ dependencies = [
 
 [[package]]
 name = "audio-bitperfect"
-version = "2.6.1"
+version = "2.6.2"
 dependencies = [
  "symphonia",
  "symphonia-opus",
@@ -1542,7 +1542,7 @@ dependencies = [
 
 [[package]]
 name = "core-audio"
-version = "2.6.1"
+version = "2.6.2"
 dependencies = [
  "core-model",
  "i18n",
@@ -1643,7 +1643,7 @@ dependencies = [
 
 [[package]]
 name = "core-library"
-version = "2.6.1"
+version = "2.6.2"
 dependencies = [
  "blake3",
  "core-model",
@@ -1663,7 +1663,7 @@ dependencies = [
 
 [[package]]
 name = "core-meta"
-version = "2.6.1"
+version = "2.6.2"
 dependencies = [
  "core-model",
  "i18n",
@@ -1679,7 +1679,7 @@ dependencies = [
 
 [[package]]
 name = "core-model"
-version = "2.6.1"
+version = "2.6.2"
 dependencies = [
  "tracing",
  "unicode-normalization",
@@ -1687,7 +1687,7 @@ dependencies = [
 
 [[package]]
 name = "core-pipeline"
-version = "2.6.1"
+version = "2.6.2"
 dependencies = [
  "base64 0.23.1",
  "core-audio",
@@ -1720,7 +1720,7 @@ dependencies = [
 
 [[package]]
 name = "core-store"
-version = "2.6.1"
+version = "2.6.2"
 dependencies = [
  "core-model",
  "rusqlite",
@@ -2370,7 +2370,7 @@ checksum = "66b7e2430c6dff6a955451e2cfc438f09cea1965a9d6f87f7e3b90decc014099"
 
 [[package]]
 name = "engine"
-version = "2.6.1"
+version = "2.6.2"
 dependencies = [
  "aes-gcm",
  "async-channel",
@@ -2618,7 +2618,7 @@ dependencies = [
 
 [[package]]
 name = "feedback"
-version = "2.6.1"
+version = "2.6.2"
 dependencies = [
  "aho-corasick",
  "blake3",
@@ -3688,7 +3688,7 @@ dependencies = [
 
 [[package]]
 name = "gpui-nowplaying"
-version = "2.6.1"
+version = "2.6.2"
 dependencies = [
  "gpui-pre",
  "gpui-pre-platform",
@@ -4509,7 +4509,7 @@ dependencies = [
 
 [[package]]
 name = "i18n"
-version = "2.6.1"
+version = "2.6.2"
 dependencies = [
  "core-model",
  "fluent-bundle",
@@ -5079,7 +5079,7 @@ dependencies = [
 
 [[package]]
 name = "iroh-transfer"
-version = "2.6.1"
+version = "2.6.2"
 dependencies = [
  "blake3",
  "iroh",
@@ -5752,7 +5752,7 @@ dependencies = [
 
 [[package]]
 name = "mobile-ffi"
-version = "2.6.1"
+version = "2.6.2"
 dependencies = [
  "blake3",
  "core-audio",
@@ -8981,7 +8981,7 @@ dependencies = [
 
 [[package]]
 name = "slsk-busca"
-version = "2.6.1"
+version = "2.6.2"
 dependencies = [
  "rpassword",
  "slsk-proto",
@@ -8989,7 +8989,7 @@ dependencies = [
 
 [[package]]
 name = "slsk-client"
-version = "2.6.1"
+version = "2.6.2"
 dependencies = [
  "async-channel",
  "core-model",
@@ -9008,7 +9008,7 @@ dependencies = [
 
 [[package]]
 name = "slsk-login"
-version = "2.6.1"
+version = "2.6.2"
 dependencies = [
  "rpassword",
  "slsk-proto",
@@ -9016,7 +9016,7 @@ dependencies = [
 
 [[package]]
 name = "slsk-net"
-version = "2.6.1"
+version = "2.6.2"
 dependencies = [
  "core-model",
  "fastrand",
@@ -9030,7 +9030,7 @@ dependencies = [
 
 [[package]]
 name = "slsk-proto"
-version = "2.6.1"
+version = "2.6.2"
 dependencies = [
  "flate2",
  "md-5",
@@ -9462,7 +9462,7 @@ dependencies = [
 
 [[package]]
 name = "sync"
-version = "2.6.1"
+version = "2.6.2"
 dependencies = [
  "blake3",
  "core-model",
@@ -10218,7 +10218,7 @@ dependencies = [
 
 [[package]]
 name = "ui-desktop"
-version = "2.6.1"
+version = "2.6.2"
 dependencies = [
  "async-channel",
  "backtrace",

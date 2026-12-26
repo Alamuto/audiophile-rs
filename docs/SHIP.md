@@ -12,7 +12,7 @@ O que saiu em cada versão, do mais novo para o mais velho, com somas e provas. 
 
 ## 2.6.1 publicada (26/12)
 
-Conserto da queda na tela do PC no celular e o registro completo e anônimo. Notas em `docs/NOTAS-2.6.1.md`. O banco
+Conserto da queda na tela do PC no celular e o registro completo e anônimo. Notas em `docs/arquivo/notas/NOTAS-2.6.1.md`. O banco
 continua na versão 19.
 
 - **Queda:** o mesmo pedido entrava duas vezes na lista (`249394f`).

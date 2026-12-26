@@ -1,9 +1,9 @@
 # Lista de afazeres
 
 O que vem a seguir, na ordem, sem datas. O que já saiu está em [SHIP.md](SHIP.md); os itens de 14 a 19/12, com as
-decisões de cada um, em [arquivo/AFAZERES-1.x.md](arquivo/AFAZERES-1.x.md). A versão publicada é a **2.6.1**.
+decisões de cada um, em [arquivo/AFAZERES-1.x.md](arquivo/AFAZERES-1.x.md). A versão publicada é a **2.6.2**.
 
-## Plano depois da 2.6.1
+## Plano depois da 2.6.2
 
 1. **Provar no aparelho e na rede de verdade** (lista abaixo).
 2. **Planejar as outras plataformas** (Linux, macOS, iOS): as reformas saíram na 2.6.0. Antes delas, as três perguntas de
