@@ -245,7 +245,7 @@ linha de comando). Escuta só em 127.0.0.1, porta livre; a senha (24 bytes do ge
 cada abertura e fica em `PERFIL\bancada.json` com a porta. Uma linha JSON por pedido:
 `arvore`, `acao`, `esperar` (até um texto aparecer, com prazo), `estado` (tela, menus, fila, esteira,
 Soulseek, configuração), `captura` (PNG em `PERFIL\capturas`), `casos` (a lista da varredura), `ir` (abre um
-caso como a varredura: `tela:…`, `abrir:…`), `janela` (posição e tamanho), `sair`. `bancada.py app` monta um perfil de
+caso como a varredura: `tela:…`, `abrir:…`), `janela` (posição e tamanho), `cair` (um pânico na linha da interface, para ver o que fica no registro), `sair`. `bancada.py app` monta um perfil de
 teste com biblioteca gerada, abre o app e espera o canal; `bancada.py canal ...` fala com ele.
 
 ## Limites conhecidos

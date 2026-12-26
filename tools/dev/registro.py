@@ -55,7 +55,7 @@ DADO_BOM = re.compile(
     r"Dado\(\"f\", (?:if \(v\) \"sim\" else \"nao\"|v\?\.name \?: \"-\"|v\.name|\"[^\"$]*\"|campo\)|it\)|t\)|t\.chave|s\.toString\(\)|"
     r"chave\)|v\.ifEmpty|x\.javaClass\.simpleName|KeyEvent\.keyCodeToString|android\.view\.KeyEvent\.keyCodeToString|x\.errorCodeName|n\.substringAfterLast|"
     r"t\)|entrada|decodificador|formato|medida|pista|ondeSai\(\)|g\)|tipo\)|id\))|"
-    r"Dado\(\"(?:c\$tipo|t|l|m)\","
+    r"Dado\(\"(?:c\$tipo|t|l|m|k)\","
 )
 # gestos e campos de texto: o registro tem de estar no próprio bloco
 BLOCOS_CEL = [

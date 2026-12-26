@@ -25,4 +25,6 @@ Scripts de teste e de apoio. Como testar (pastas, regras, o que rodar antes de e
 | `folha.py`, `a11y.py` | Monta folha de capturas; lê a árvore de acessibilidade (AccessKit). |
 | `cargo run -p slsk-client --example palco` | Servidor Soulseek falso e uma pessoa que compartilha uma pasta, para testar o app sem a rede de verdade (comandos no topo do arquivo). |
 | `retrato.py` | "Retrato" de um perfil (hash de cada tabela do banco e de cada arquivo) para provar que `migrar desfazer` devolve tudo igual. |
+| `registro.py` | Nada de ação, tarefa ou operação por fora do registro (docs/REGISTRO.md); roda no `antes-de-enviar.ps1` e na CI |
+| `registro-prova.py` | Clica no app do PC pela bancada e confere o registro: origem, resultado e nenhum nome |
 | `i18n_lotes/` | Tradução em lotes (R8.10): `conferir.py` confere um lote contra a fonte (chaves, `{aN}`, linhas), `auditar.py` procura português esquecido, `juntar_todos.py` passa os lotes para `tools/i18n/extrair.py --juntar`. |

@@ -82,11 +82,7 @@ impl Valor {
 
     /// Uma palavra do protocolo (o código de um erro): se não tem jeito disso, é limpa como qualquer texto de fora.
     pub fn chave(t: &str) -> Self {
-        let bom = !t.is_empty()
-            && t.len() <= 40
-            && t.bytes()
-                .all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || b"_.-".contains(&c));
-        if bom {
+        if limpo::de_protocolo(t) {
             Self::Limpo(t.to_owned())
         } else {
             Self::de_fora(t)
@@ -694,7 +690,14 @@ struct Visita {
 
 impl Visit for Visita {
     fn record_debug(&mut self, campo: &Field, valor: &dyn std::fmt::Debug) {
-        // de onde veio uma linha das bibliotecas que usam o `log`: só enche a trilha
+        // de onde veio uma linha das bibliotecas que usam o `log`: só o arquivo diz algo
+        if campo.name() == "log.file" {
+            let f = format!("{valor:?}");
+            let f = f.trim_matches('"').rsplit(['/', '\\']).next().unwrap_or_default();
+            if f.ends_with(".rs") && f.is_ascii() {
+                let _ = write!(self.resto, " em={f}");
+            }
+        }
         if campo.name().starts_with("log.") {
             return;
         }
@@ -708,7 +711,8 @@ impl Visit for Visita {
         let _ = write!(self.resto, " {}={v}", campo.name());
     }
     fn record_u64(&mut self, campo: &Field, v: u64) {
-        let _ = write!(self.resto, " {}={v}", campo.name());
+        let nome = campo.name().strip_prefix("log.").unwrap_or(campo.name());
+        let _ = write!(self.resto, " {nome}={v}");
     }
     fn record_f64(&mut self, campo: &Field, v: f64) {
         let _ = write!(self.resto, " {}={v:.2}", campo.name());
@@ -1375,7 +1379,8 @@ pub fn registrar_queda(rastro: &str) {
                 a.nome
             ));
         }
-        let queda = format!("{h} QUEDA {}.{} {rastro}", sessao(), n + 1);
+        // o motivo de um pânico vem na segunda linha: junto com a primeira, aparece também nos passos
+        let queda = format!("{h} QUEDA {}.{} {}", sessao(), n + 1, rastro.replacen('\n', " ", 1));
         let _ = std::fs::write(p, format!("{t}{queda}\n"));
         // e no registro de sempre, com o que ainda estava na memória: outro relato, dias depois, também conta esta
         let v = std::mem::take(&mut e.pendentes);

@@ -98,8 +98,8 @@ class IdentidadeTest {
     @Test
     fun `o registro diz qual musica sem dizer o nome`() {
         assertEquals("cfaixa", cod("faixa", "pc:/0123456789abcdef").tipo)
-        assertEquals("f", chave("relay").tipo)
-        for (nome in listOf("Zé Ramalho", "É", "Ночь", "Bom Dia")) assertEquals(nome, "l", chave(nome).tipo)
+        assertEquals("k", chave("relay").tipo)
+        for (nome in listOf("Zé Ramalho", "É", "Ночь", "Bom Dia")) assertEquals(nome, "k", chave(nome).tipo)
         assertEquals("t", tamanho("o que a pessoa buscou").tipo)
     }
 

@@ -156,9 +156,10 @@ impl Motor {
 /// Processadores, memória do computador e a deste programa.
 fn maquina() -> String {
     let n = std::thread::available_parallelism().map_or(0, std::num::NonZero::get);
-    let mut t = format!("processadores {n}");
+    let t = format!("processadores {n}");
     #[cfg(windows)]
-    {
+    let t = {
+        let mut t = t;
         #[repr(C)]
         struct Memoria {
             tamanho: u32,
@@ -210,6 +211,7 @@ fn maquina() -> String {
             p.pico >> 20,
             p.privada >> 20
         ));
-    }
+        t
+    };
     t
 }

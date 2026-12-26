@@ -10,6 +10,14 @@ decisões de cada um, em [arquivo/AFAZERES-1.x.md](arquivo/AFAZERES-1.x.md). A v
    chaves em `testes\relatorios\perguntas\divida-i2.md`.
 3. **Resto da R10** (paridade com o SoulSync, sem vídeo): [R10.md](R10.md). O Bemo foi cortado do projeto em 23/12/2026.
 
+## Registro completo (26/12)
+
+Feito: os dois apps anotam tudo o que a pessoa faz e o que eles fazem, sem nomes ([REGISTRO.md](REGISTRO.md)). Falta:
+
+- ver num celular de verdade os sinais que o emulador não dá (Android Auto, fone Bluetooth, DAC, economia de energia do
+  fabricante) e a bateria;
+- conferir com gente as traduções dos dois textos novos do consentimento e da prévia.
+
 ## Relatos de 23 a 25/12 (18, 19 e 20)
 
 - **20, o app caía na tela do PC: corrigido.** Eventos seguidos do mesmo pedido, com a lista relida no meio, usavam uma

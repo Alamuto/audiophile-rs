@@ -38,10 +38,8 @@ fun tamanho(t: String) = Dado("t", t)
 /** Um texto de fora (a mensagem de um erro): ficam as palavras técnicas, o resto vira código. */
 fun limpo(t: String?) = if (t.isNullOrBlank()) Dado("f", "-") else Dado("l", t)
 
-private val CHAVE = Regex("[a-z0-9_./+-]{1,40}")
-
-/** Uma palavra do protocolo ou do sistema (o caminho até o PC, o código de um erro, um formato de som); o que não tem jeito disso é limpo. */
-fun chave(t: String?) = if (t.isNullOrBlank()) Dado("f", "-") else if (CHAVE.matches(t)) Dado("f", t) else limpo(t)
+/** Uma palavra do protocolo ou do sistema (o caminho até o PC, o código de um erro, um formato): a que o núcleo não conhece vira código. */
+fun chave(t: String?) = if (t.isNullOrBlank()) Dado("f", "-") else Dado("k", t)
 
 /** O do Kotlin, e o que falhou fica no registro: uma falha engolida é a primeira a fazer falta num relato. */
 inline fun <T> runCatching(f: () -> T): Result<T> = kotlin.runCatching(f).also { r -> r.exceptionOrNull()?.let(Registro::engolida) }

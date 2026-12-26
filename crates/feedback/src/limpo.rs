@@ -836,7 +836,9 @@ impl Limpo {
             return;
         }
         let f = std::mem::take(&mut self.fora);
-        if self.numero {
+        // o código de um erro do Windows (`0x80070005`) é escrito em hexadecimal
+        let hexa = self.pronto.ends_with("0x") && f.len() <= 8 && f.bytes().all(|c| c.is_ascii_hexdigit());
+        if self.numero || hexa {
             self.pronto.push_str(&f);
         } else if let Some(t) = self.tipo.filter(|_| tipo == "texto") {
             let v = f.trim_matches('"').replace("\\\\", "\\");
@@ -1030,6 +1032,122 @@ fn nua(p: &str) -> &str {
     p.trim_matches(|c: char| "()[]{}:;,.!?\"'`<>".contains(c))
 }
 
+/// As palavras do protocolo dos aparelhos (códigos de erro, caminhos, nomes de operação) e dos formatos de som.
+const PROTOCOLO: &[&str] = &[
+    "aac",
+    "aceitar",
+    "alac",
+    "album",
+    "amar",
+    "amigos",
+    "anterior",
+    "aparelho",
+    "aparelhos",
+    "approval",
+    "arquivo",
+    "audio",
+    "bad",
+    "biblioteca",
+    "busca",
+    "buscar",
+    "cache",
+    "cancelar",
+    "candidato",
+    "capa",
+    "capas",
+    "catalogo",
+    "celular",
+    "colecao",
+    "conferir",
+    "confirmar",
+    "conflict",
+    "de",
+    "default",
+    "defaultdispatcher",
+    "diagnostico",
+    "direto",
+    "dispatcher",
+    "escolher",
+    "estado",
+    "estatisticas",
+    "eu",
+    "eventos",
+    "expired",
+    "faltando",
+    "flac",
+    "fonte",
+    "forbidden",
+    "found",
+    "historico",
+    "ja",
+    "latm",
+    "limited",
+    "local",
+    "main",
+    "manifesto",
+    "medir",
+    "mismatch",
+    "mp4",
+    "mp4a",
+    "mpeg",
+    "nenhum",
+    "no",
+    "not",
+    "novo",
+    "ogg",
+    "opus",
+    "ouvidas",
+    "ouvir",
+    "para",
+    "parear",
+    "pausar",
+    "pc",
+    "pedido",
+    "pedidos",
+    "pedir",
+    "pending",
+    "playlists",
+    "preparar",
+    "previa",
+    "proxima",
+    "quarentena",
+    "rate",
+    "receber",
+    "recebidos",
+    "rede",
+    "relay",
+    "remocao",
+    "revoked",
+    "saude",
+    "selecao",
+    "tenho",
+    "tentar",
+    "tocando",
+    "tocar",
+    "trocar",
+    "video",
+    "volume",
+    "vorbis",
+    "wav",
+    "wishlist",
+    "worker",
+    "x",
+];
+
+/// O texto é uma chave do programa (`soulseek_disconnected`, `audio/opus`, `relay`): cada parte é palavra conhecida
+/// ou número. "Uma palavra em minúsculas" não basta: "sade" também é.
+pub(crate) fn de_protocolo(t: &str) -> bool {
+    !t.is_empty()
+        && t.len() <= 60
+        // quatro números com pontos são um endereço; até três, uma versão
+        && (t.bytes().any(|c| c.is_ascii_alphabetic()) || t.split('.').count() < 4)
+        && t.split(['_', '.', '-', '/', '+']).all(|p| {
+            !p.is_empty()
+                && p.bytes().all(|c| c.is_ascii_lowercase() || c.is_ascii_digit())
+                && (p.len() <= 4 && p.bytes().all(|c| c.is_ascii_digit()) || PROTOCOLO.contains(&p) || tecnica(p))
+        })
+}
+
 fn tecnica(p: &str) -> bool {
     static V: std::sync::OnceLock<std::collections::HashSet<&str>> = std::sync::OnceLock::new();
     let n = nua(p).to_lowercase();
@@ -1080,6 +1198,16 @@ mod testes {
             t.contains("nome: texto:") && t.contains("de_fora: true") && !t.contains("Zé"),
             "{t}"
         );
+    }
+
+    #[test]
+    fn codigo_de_erro_do_windows_fica() {
+        let t = limpar(format_args!(
+            "{} (0x{:08x})",
+            "Acesso negado.".to_owned(),
+            0x8007_0005_u32
+        ));
+        assert!(t.ends_with("(0x80070005)") && !t.contains("Acesso"), "{t}");
     }
 
     /// Um nome feito só de palavras técnicas ainda é um nome.

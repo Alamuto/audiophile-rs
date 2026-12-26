@@ -319,13 +319,18 @@ async fn atender(
                 Err(e) => json!({"ok": false, "erro": e}),
             }
         }
+        // derruba o app na linha da interface, com o mesmo erro do relato 18: o que fica para o relato?
+        "cair" => {
+            let _ = resposta_da_queda(cx);
+            json!({"ok": true})
+        }
         "sair" => {
             let _ = std::fs::remove_file(perfil.join("bancada.json"));
             cx.update(|cx| cx.quit());
             json!({"ok": true})
         }
         outro => {
-            json!({"ok": false, "erro": format!("comando \"{outro}\" (arvore, acao, esperar, estado, captura, casos, ir, janela, sair)")})
+            json!({"ok": false, "erro": format!("comando \"{outro}\" (arvore, acao, esperar, estado, captura, casos, ir, janela, cair, sair)")})
         }
     }
 }
@@ -472,4 +477,13 @@ fn posicionar(hwnd: isize, x: i32, y: i32, largura: i32, altura: i32) -> Result<
 #[cfg(not(windows))]
 fn posicionar(_: isize, _: i32, _: i32, _: i32, _: i32) -> Result<(i32, i32), String> {
     Err("só no Windows".into())
+}
+
+/// Dois empréstimos da mesma célula, na linha da interface.
+fn resposta_da_queda(cx: &mut AsyncApp) -> bool {
+    cx.update(|_| {
+        let c = std::cell::RefCell::new(0);
+        let _um = c.borrow_mut();
+        std::hint::black_box(&c).try_borrow().map(|x| *x).unwrap() == 0
+    })
 }

@@ -56,6 +56,7 @@ fn campos(t: &str) -> Vec<(String, Valor)> {
                 ),
                 "m" => Valor::Limpo(quadros(v)),
                 "t" => Valor::tamanho(v),
+                "k" => Valor::chave(v),
                 "l" => Valor::de_fora(v),
                 c => {
                     let tipo = TIPOS.iter().find(|t| Some(**t) == c.strip_prefix('c'))?;

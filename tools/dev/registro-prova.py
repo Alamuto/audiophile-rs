@@ -42,7 +42,7 @@ def nomes_de(perfil):
 
 
 def main():
-    extra = [a for a in sys.argv[1:] if a != "--so-ler"]
+    extra = [a for a in sys.argv[1:] if a not in ("--so-ler", "--lista")]
     if "--so-ler" not in sys.argv:
         for p in glob.glob(os.path.join(bancada.TMP, "execucao-*")):
             shutil.rmtree(p, ignore_errors=True)
