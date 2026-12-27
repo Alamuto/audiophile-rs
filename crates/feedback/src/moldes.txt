@@ -142,6 +142,7 @@ Não consegui ler esta playlist. Ela precisa ser pública ou não listada.
 Não converteram: {n}. {k}: {m}
 Não deu para desenhar o espectro: {e}
 Não deu para gravar: {e}
+Não deu para guardar: {e}
 Não deu para ler o arquivo
 Não deu para tocar esta faixa ({e})
 Não deu para voltar à cópia
