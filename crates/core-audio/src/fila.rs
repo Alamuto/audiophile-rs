@@ -119,8 +119,8 @@ impl Fila {
         self.ordem.iter().map(|&i| &self.itens[i]).collect()
     }
 
-    fn embaralhar_depois(&mut self, de: usize) {
-        // Fisher-Yates só da parte que ainda não tocou
+    /// Sorteia a ordem da posição `de` em diante (Fisher-Yates). A que toca fica de fora: `de` é a seguinte a ela.
+    fn embaralhar_desde(&mut self, de: usize) {
         for i in (de + 1..self.ordem.len()).rev() {
             let j = de + self.sorteio.proximo(i - de + 1);
             self.ordem.swap(i, j);
@@ -139,7 +139,7 @@ impl Fila {
         let c = comecar.min(self.itens.len() - 1);
         if self.aleatorio {
             self.ordem.swap(0, c);
-            self.embaralhar_depois(0);
+            self.embaralhar_desde(1);
             self.pos = Some(0);
         } else {
             self.pos = Some(c);
@@ -157,10 +157,10 @@ impl Fila {
             self.ordem = (0..self.itens.len()).collect();
             if let Some(a) = atual {
                 self.ordem.swap(0, a);
-                self.embaralhar_depois(0);
+                self.embaralhar_desde(1);
                 self.pos = Some(0);
             } else {
-                self.embaralhar_depois(0);
+                self.embaralhar_desde(0);
             }
         } else {
             self.ordem = (0..self.itens.len()).collect();
@@ -222,12 +222,10 @@ impl Fila {
         let n = itens.len();
         self.itens.extend(itens);
         let novos: Vec<usize> = (base..base + n).collect();
-        let de = self.ordem.len();
         self.ordem.extend(novos);
         if self.aleatorio {
             // sorteados entre o que ainda não tocou
-            let p = self.pos.unwrap_or(0).min(de);
-            self.embaralhar_depois(p);
+            self.embaralhar_desde(self.pos.map_or(0, |p| p + 1));
         }
         if self.pos.is_none() && !self.ordem.is_empty() {
             self.pos = Some(0);

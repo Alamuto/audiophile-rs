@@ -220,6 +220,8 @@ enum TipoMarca {
         formato: FormatoSaida,
         pedido: Pedido,
         etapas: Vec<Etapa>,
+        /// aberta porque alguém pediu (tocar, pular, buscar), e não porque a anterior acabou
+        pedida: bool,
     },
     Fim,
 }
@@ -259,11 +261,12 @@ impl Buffer {
     }
 
     /// Corta tudo a partir da primeira marca de faixa ainda não tocada. Devolve se cortou.
+    /// A pedida que ainda não saiu fica: ela é a que toca, não uma próxima.
     fn cortar_proximas(&mut self) -> bool {
         let Some(i) = self
             .marcas
             .iter()
-            .position(|m| matches!(m.tipo, TipoMarca::Faixa { .. }))
+            .position(|m| matches!(m.tipo, TipoMarca::Faixa { pedida: false, .. }))
         else {
             return false;
         };
@@ -328,6 +331,14 @@ impl Nucleo {
     }
 
     fn mandar(&self, c: &mut Ctrl, cmd: CmdProd) {
+        // a pedida que ainda não foi aberta muda de lugar junto com a fila
+        if let (CmdProd::FilaMudou, Some(agora)) = (&cmd, c.fila.pos()) {
+            for p in &mut c.pendentes {
+                if let CmdProd::Carregar { pos, .. } = p {
+                    *pos = agora;
+                }
+            }
+        }
         c.pendentes.push_back(cmd);
         self.acordar_prod.notify_all();
     }
@@ -1050,11 +1061,16 @@ impl Producao {
                             formato: a.formato,
                             pedido: a.pedido.clone(),
                             etapas: a.etapas.clone(),
+                            pedida: !sozinha,
                         },
                     });
                     drop(b);
                     self.formato = Some((a.formato, a.pedido));
                     self.atual = Some(a.fonte);
+                    // a pedida não abriu e entrou outra no lugar: é nela que a fila está
+                    if tentativas > 0 && !sozinha {
+                        n.ctrl().fila.ir_para(p);
+                    }
                     self.pos_fila = Some(p);
                     self.abrir_depois_de = None;
                     return;
@@ -1143,19 +1159,41 @@ fn produtora(n: &Nucleo) {
                 CmdProd::FilaMudou | CmdProd::Ajustes => {
                     // o que já foi decodificado da faixa seguinte pode estar errado agora
                     let cortou = n.buf.trava().cortar_proximas();
-                    let (pos_tocando, formato) = {
+                    let (pos_tocando, formato, faixa, rg) = {
                         let c = n.ctrl();
-                        (c.fila.pos(), c.formato_tocando.clone())
+                        (c.fila.pos(), c.formato_tocando.clone(), c.faixa.clone(), c.rg)
                     };
-                    p.prox = None;
-                    p.xf = (0, 0);
+                    // a pedida que ainda não saiu, no lugar novo dela
+                    let mut esperando = false;
+                    if let Some(pos) = pos_tocando {
+                        for m in &mut n.buf.trava().marcas {
+                            if let TipoMarca::Faixa { pedida: true, info, .. } = &mut m.tipo {
+                                info.pos_fila = pos;
+                                esperando = true;
+                            }
+                        }
+                    }
                     if cortou {
+                        p.prox = None;
+                        p.xf = (0, 0);
                         p.atual = None;
-                        p.formato = formato;
+                        p.formato = formato.or(p.formato.take());
                         p.abrir_depois_de = pos_tocando;
-                    } else if let Some(f) = &mut p.atual {
-                        let rg = n.ctrl().rg;
-                        f.ganho = ganho_rg(&f.info.item.rg, &rg);
+                    } else {
+                        // no meio de um crossfade, a que entrou já é a que toca, e a mistura segue
+                        for f in [&mut p.atual, &mut p.prox].into_iter().flatten() {
+                            f.ganho = ganho_rg(&f.info.item.rg, &rg);
+                        }
+                        let ultima = p.prox.as_mut().or(p.atual.as_mut());
+                        if let (Some(f), Some(pos)) = (ultima, pos_tocando) {
+                            if esperando {
+                                f.info.pos_fila = pos;
+                            }
+                            // a posição muda com a fila: a próxima se conta de onde a que toca está agora
+                            if esperando || faixa.as_ref() == Some(&f.info) {
+                                p.pos_fila = Some(pos);
+                            }
+                        }
                     }
                 }
                 CmdProd::Parar => {
@@ -1226,6 +1264,7 @@ fn produtora(n: &Nucleo) {
                                 formato: ab.formato,
                                 pedido: ab.pedido,
                                 etapas: ab.etapas,
+                                pedida: false,
                             },
                         });
                         drop(b);
@@ -1412,6 +1451,7 @@ fn saida(n: &Nucleo) {
                         formato: fm,
                         pedido,
                         etapas,
+                        ..
                     } => {
                         if dev.is_none()
                             || formato != Some(fm)
@@ -2187,6 +2227,99 @@ mod testes {
         // 2 s de música com 0,5 s sobrepostos = ~1,5 s
         assert!((72_000..74_000).contains(&quadros), "{quadros}");
         assert_eq!(t.faixas_tocadas(), [0, 1]);
+        let _ = std::fs::remove_dir_all(&d);
+    }
+
+    /// Toca `v` a partir de `de` no ritmo de verdade; devolve o player e, a cada pergunta, os arquivos que já tocaram.
+    fn em_tempo_real(v: &[PathBuf], de: usize, crossfade: f32) -> (Player, impl Fn() -> Vec<PathBuf>) {
+        let mut ab = AbridorNulo::novo(true);
+        ab.taxa_compartilhada = 48_000;
+        let tocou: Arc<Mutex<Vec<PathBuf>>> = Arc::default();
+        let t2 = tocou.clone();
+        let player = Player::novo(Box::new(ab), move |e| {
+            if let EventoAudio::Faixa(Some(i)) = e {
+                t2.lock().unwrap().push(i.item.caminho);
+            }
+        });
+        player.definir_crossfade(crossfade);
+        player.tocar_fila(v.iter().map(|p| item(p)).collect(), de);
+        (player, move || tocou.lock().unwrap().clone())
+    }
+
+    fn ate(quando: impl Fn() -> bool) {
+        let t0 = Instant::now();
+        while !quando() {
+            assert!(t0.elapsed() < Duration::from_secs(20), "tempo esgotado");
+            std::thread::sleep(Duration::from_millis(5));
+        }
+    }
+
+    /// Tirar uma já tocada ou arrastar a que toca muda a posição dela: a próxima é a que a fila mostra.
+    #[test]
+    fn mexer_na_fila_no_meio_da_musica_nao_troca_a_proxima() {
+        let d = dir("player-mexer");
+        let v: Vec<PathBuf> = (0..5).map(|i| d.join(format!("{i}.wav"))).collect();
+        v.iter().for_each(|p| drop(wav(p, 48_000, 2, 16, 48_000 * 3 / 2)));
+        let mexidas: [fn(&Player); 2] = [|p| p.remover_da_fila(0), |p| p.mover_na_fila(1, 3)];
+        for mexer in mexidas {
+            let (p, tocou) = em_tempo_real(&v, 1, 0.0);
+            ate(|| !tocou().is_empty());
+            mexer(&p);
+            let (fila, pos) = p.fila();
+            let certa = &fila[pos.unwrap() + 1].caminho;
+            ate(|| tocou().len() > 1);
+            assert_eq!([&tocou()[0], &tocou()[1]], [&v[1], certa]);
+        }
+        let _ = std::fs::remove_dir_all(&d);
+    }
+
+    /// A que entrou no crossfade já é a que toca: mudar o resto da fila não a derruba.
+    #[test]
+    fn mexer_na_fila_no_meio_do_crossfade_nao_pula_a_que_entrou() {
+        let d = dir("player-xf-mexer");
+        let v: Vec<PathBuf> = (0..3).map(|i| d.join(format!("{i}.wav"))).collect();
+        v.iter().for_each(|p| drop(wav(p, 48_000, 2, 16, 48_000 * 4)));
+        let (p, tocou) = em_tempo_real(&v, 0, 2.0);
+        ate(|| tocou().len() == 2);
+        p.adicionar(vec![item(&v[0])]);
+        // a segunda ainda tem 2 s só dela depois da mistura; derrubada, a terceira entraria no fim da primeira
+        std::thread::sleep(Duration::from_millis(1500));
+        assert_eq!(p.instantaneo().faixa.unwrap().item.caminho, v[1]);
+        ate(|| tocou().len() == 3);
+        assert_eq!(tocou(), v);
+        let _ = std::fs::remove_dir_all(&d);
+    }
+
+    /// O que acabou de ser aberto e ainda não saiu (pausado depois de avançar, ou a saída ainda abrindo) é a que
+    /// toca, não uma próxima: mudar a fila não a pula.
+    #[test]
+    fn mexer_na_fila_antes_de_o_som_sair_nao_pula_a_escolhida() {
+        let d = dir("player-antes");
+        let v: Vec<PathBuf> = (0..3).map(|i| d.join(format!("{i}.wav"))).collect();
+        v.iter().for_each(|p| drop(wav(p, 48_000, 2, 16, 48_000 * 3)));
+        let (p, tocou) = em_tempo_real(&v, 0, 0.0);
+        ate(|| !tocou().is_empty());
+        p.pausar();
+        std::thread::sleep(Duration::from_millis(100));
+        p.buscar(1.0);
+        std::thread::sleep(Duration::from_millis(200));
+        p.adicionar(vec![item(&v[1])]);
+        std::thread::sleep(Duration::from_millis(100));
+        p.tocar();
+        std::thread::sleep(Duration::from_millis(400));
+        assert_eq!(p.instantaneo().faixa.unwrap().item.caminho, v[0]);
+        // e a que foi pedida agora mesmo
+        for espera in [0, 1, 3, 10, 20] {
+            p.ir_para(1);
+            std::thread::sleep(Duration::from_millis(espera));
+            p.definir_repetir(Repetir::Tudo);
+            ate(|| {
+                let i = p.instantaneo();
+                i.posicao < 1.0 && i.faixa.is_some_and(|f| f.item.caminho == v[1])
+            });
+            std::thread::sleep(Duration::from_millis(100));
+        }
+        assert!(!tocou().contains(&v[2]), "pulou a escolhida: {:?}", tocou());
         let _ = std::fs::remove_dir_all(&d);
     }
 
