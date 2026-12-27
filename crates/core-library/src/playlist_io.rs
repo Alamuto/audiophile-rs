@@ -470,7 +470,7 @@ pub fn ler(texto: &str, formato: Formato, origem: Option<&Path>) -> (Option<Stri
                     titulo,
                     artista,
                     album: pega(cal),
-                    duracao_ms: pega(cd).parse::<u64>().map_or(0, |s| s * 1000),
+                    duracao_ms: pega(cd).parse::<u64>().map_or(0, |s| s.saturating_mul(1000)),
                 });
             }
         }
@@ -606,6 +606,12 @@ pub fn nome_de_arquivo(nome: &str, formato: Formato) -> PathBuf {
 #[cfg(test)]
 mod testes {
     use super::*;
+
+    #[test]
+    fn duracao_que_nao_cabe_no_numero() {
+        let (_, v) = ler("titulo,duracao_s\nUm,99999999999999999", Formato::Csv, None);
+        assert_eq!(v[0].duracao_ms, u64::MAX);
+    }
 
     #[test]
     fn porcento_mal_formado_fica_como_esta() {

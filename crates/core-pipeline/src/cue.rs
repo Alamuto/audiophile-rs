@@ -88,7 +88,10 @@ fn tempo(v: &str) -> Option<u64> {
     let mut p = v.trim().split(':');
     let (m, s, f) = (p.next()?, p.next()?, p.next()?);
     let (m, s, f): (u64, u64, u64) = (m.parse().ok()?, s.parse().ok()?, f.parse().ok()?);
-    (s < 60 && f < 75).then_some((m * 60 + s) * 75 + f)
+    if s >= 60 || f >= 75 {
+        return None;
+    }
+    m.checked_mul(60)?.checked_add(s)?.checked_mul(75)?.checked_add(f)
 }
 
 pub fn analisar(conteudo: &str) -> Cue {
@@ -195,6 +198,13 @@ mod testes {
 FILE \"{image}\" WAVE\n  TRACK 01 AUDIO\n    TITLE \"Primeira\"\n    INDEX 01 00:00:00\n  TRACK 02 AUDIO\n\
     TITLE \"Segunda: a volta?\"\n    PERFORMER \"Convidado\"\n    INDEX 00 00:01:50\n    INDEX 01 00:02:00\n\
   TRACK 03 AUDIO\n    TITLE \"Terceira\"\n    INDEX 01 00:03:37\n";
+
+    #[test]
+    fn tempo_que_nao_cabe_no_numero() {
+        let c = analisar("TRACK 01 AUDIO\nINDEX 01 9999999999999999999:00:00");
+        assert_eq!(c.faixas[0].inicio_cd, 0);
+        assert_eq!(tempo("999999999999999999:00:00"), None);
+    }
 
     #[test]
     fn cue_completo() {

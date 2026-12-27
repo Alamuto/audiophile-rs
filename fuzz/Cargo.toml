@@ -1,0 +1,48 @@
+# Fora do workspace de propósito: nada daqui entra nos pacotes, na CI nem no `cargo test` (docs/TESTES.md, "Fuzzing").
+[package]
+name = "fuzz"
+version = "0.0.0"
+publish = false
+edition = "2024"
+
+[package.metadata]
+cargo-fuzz = true
+
+[workspace]
+
+[dependencies]
+libfuzzer-sys = "0.4"
+core-library = { path = "../crates/core-library" }
+core-meta = { path = "../crates/core-meta" }
+core-pipeline = { path = "../crates/core-pipeline" }
+
+[build-dependencies]
+cc = "1"
+
+[[bin]]
+name = "letras"
+path = "alvos/letras.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "playlists"
+path = "alvos/playlists.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "etiquetas"
+path = "alvos/etiquetas.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "ogg_cue"
+path = "alvos/ogg_cue.rs"
+test = false
+doc = false
+bench = false

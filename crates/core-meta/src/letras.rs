@@ -91,7 +91,10 @@ fn tempo(s: &str) -> Option<u64> {
         }
         Some(_) => return None,
     };
-    Some(((h * 60 + m) * 60 + sec) * 1000 + ms)
+    // um tempo que não cabe no número não é um tempo
+    let min = h.checked_mul(60)?.checked_add(m)?;
+    let s = min.checked_mul(60)?.checked_add(sec)?;
+    s.checked_mul(1000)?.checked_add(ms)
 }
 
 /// Separa as palavras com tempo (`<00:12.30>palavra`) do texto de uma linha.
@@ -383,7 +386,7 @@ pub fn interpretar(texto: &str) -> Option<Letra> {
     }
     if tem_tempo {
         // offset positivo adianta a letra (padrão do formato)
-        let ajustar = |t: u64| (t as i64 - offset).max(0) as u64;
+        let ajustar = |t: u64| u64::try_from((i128::from(t) - i128::from(offset)).max(0)).unwrap_or(u64::MAX);
         for l in &mut linhas {
             l.inicio_ms = ajustar(l.inicio_ms);
             for p in &mut l.palavras {
@@ -437,8 +440,8 @@ pub fn progresso_da_linha(linhas: &[Linha], i: usize, ms: u64) -> f32 {
     let Some(l) = linhas.get(i) else { return 0.0 };
     let fim = linhas
         .get(i + 1)
-        .map_or(l.inicio_ms + 4000, |p| p.inicio_ms)
-        .max(l.inicio_ms + 1);
+        .map_or(l.inicio_ms.saturating_add(4000), |p| p.inicio_ms)
+        .max(l.inicio_ms.saturating_add(1));
     if ms <= l.inicio_ms {
         return 0.0;
     }
@@ -589,6 +592,24 @@ mod testes {
         let p = palavras_da_linha(&r, 0);
         assert_eq!(p.iter().map(|x| x.1).collect::<Vec<_>>(), [1000, 1500]);
         assert_eq!(&r[0].texto[p[1].0.clone()], "dois");
+    }
+
+    /// Achado pelo fuzzing: os tempos absurdos davam a volta no número (ou pânico, com as checagens ligadas).
+    #[test]
+    fn tempos_que_nao_cabem_no_numero() {
+        assert_eq!(tempo("6666666666666666:00"), None);
+        assert!(matches!(
+            interpretar("[307445734561825:00]um"),
+            Some(Letra::Simples(_) | Letra::Sincronizada(_))
+        ));
+        let v = sinc(interpretar("[offset:-9223372036854775808]\n[00:01.00]um").unwrap());
+        assert_eq!(v[0].inicio_ms, (1u64 << 63) + 1000);
+        let fim = [Linha {
+            inicio_ms: u64::MAX,
+            texto: "um".into(),
+            palavras: vec![],
+        }];
+        assert_eq!(progresso_da_linha(&fim, 0, u64::MAX), 0.0);
     }
 
     #[test]
