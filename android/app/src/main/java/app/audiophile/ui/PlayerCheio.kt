@@ -152,7 +152,7 @@ fun PlayerCheio(c: Colecao) {
                 BotaoIcone(Icones.chevronDown, tr("Fechar o player"), Color.White, 28.dp) { Ui.player = false }
                 Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
                     val o = origemDoPlayer(c)
-                    Texto(o.tipo.uppercase(), Tokens.tipoMicro, Color.White.copy(alpha = 0.7f))
+                    Texto(o.tipo.uppercase(), Tokens.tipoMicro, Color.White.copy(alpha = 0.85f))
                     Texto(o.nome, Tokens.tipoCaption, Color.White, peso = 600)
                 }
                 BotaoIcone(Icones.ellipsis, tr("Mais ações"), Color.White) { Ui.acoes = Alvo.Faixa(f.caminho) }
@@ -170,7 +170,7 @@ fun PlayerCheio(c: Colecao) {
                     Texto(
                         f.artistas.joinToString(", "),
                         Tokens.tipoBody,
-                        Color.White.copy(alpha = 0.72f),
+                        Color.White.copy(alpha = 0.85f),
                         modifier =
                             Modifier.toque(0.97f, tr("Abrir o artista"), longo = {
                                 c.artistaPorNome[f.artistas.firstOrNull() ?: a.artista]?.let { k -> Ui.acoes = Alvo.Esteira(Alvo.Artista(c, k)) }
@@ -318,9 +318,9 @@ fun Andamento(claro: Boolean = true) {
             Box(Modifier.offset { IntOffset((frac * constraints.maxWidth - 6.dp.toPx()).roundToInt(), 0) }.size(12.dp).clip(CircleShape).background(corBarra))
         }
         Row {
-            Texto(duracao(if (arrasto != null) (arrasto!! * t.durMs).toLong() else t.posMs), Tokens.tipoMicro, corBarra.copy(alpha = 0.7f), numeros = true)
+            Texto(duracao(if (arrasto != null) (arrasto!! * t.durMs).toLong() else t.posMs), Tokens.tipoMicro, corBarra.copy(alpha = 0.85f), numeros = true)
             Spacer(Modifier.weight(1f))
-            Texto("-" + duracao((t.durMs - t.posMs).coerceAtLeast(0)), Tokens.tipoMicro, corBarra.copy(alpha = 0.7f), numeros = true)
+            Texto("-" + duracao((t.durMs - t.posMs).coerceAtLeast(0)), Tokens.tipoMicro, corBarra.copy(alpha = 0.85f), numeros = true)
         }
     }
 }
@@ -420,13 +420,13 @@ private fun Saida(qualidade: String) {
             if (onde != null) EtiquetaClara(if (a.qualidade == Qualidade.Original) onde else "${a.qualidade?.rotulo} · $onde", false)
         }
     }
-    t.saida?.let { Texto(it, Tokens.tipoMicro, Color.White.copy(alpha = 0.6f)) }
+    t.saida?.let { Texto(it, Tokens.tipoMicro, Color.White.copy(alpha = 0.85f)) }
 }
 
 @Composable
 private fun EtiquetaClara(texto: String, destaque: Boolean) {
     if (texto.isBlank()) return
-    val cor = if (destaque) LocalPaleta.current.acento else Color.White.copy(alpha = 0.75f)
+    val cor = if (destaque) LocalPaleta.current.acento else Color.White.copy(alpha = 0.85f)
     Box(Modifier.clip(RoundedCornerShape(Tokens.raioSmall)).background(Color.Black.copy(alpha = 0.25f)).padding(horizontal = 8.dp, vertical = 3.dp)) {
         Texto(texto, Tokens.tipoMicro, cor, numeros = true)
     }
@@ -452,7 +452,7 @@ private fun CartaoLetra(l: LetraInfo, fundo: Color) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Texto(tr("Letra"), Tokens.tipoHeadline, Color.White)
             Spacer(Modifier.weight(1f))
-            Texto(origemDaLetra(l), Tokens.tipoMicro, Color.White.copy(alpha = 0.6f))
+            Texto(origemDaLetra(l), Tokens.tipoMicro, Color.White.copy(alpha = 0.85f))
         }
         Spacer(Modifier.height(Tokens.x3))
         LazyColumn(Modifier.fillMaxWidth().height(232.dp), lista, userScrollEnabled = false) {
@@ -505,7 +505,7 @@ private fun androidx.compose.foundation.layout.RowScope.Atalho(icone: androidx.c
     ) {
         Icon(icone, null, Modifier.size(22.dp), tint = Color.White)
         Spacer(Modifier.height(Tokens.x1))
-        Texto(rotulo, Tokens.tipoMicro, Color.White.copy(alpha = 0.72f), centro = true)
+        Texto(rotulo, Tokens.tipoMicro, Color.White.copy(alpha = 0.85f), centro = true)
     }
 }
 
