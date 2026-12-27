@@ -83,6 +83,11 @@
   "AVISO som.parou_para_carregar": [
    "normal"
   ],
+  "AVISO versao.pela_api res=falhou erro=java.lang.IllegalStateException: HTTP N | app.audiophile.Atualizador.ler(Atualizador.kt) | app.audiophile.Atualizador.pe em=toque.botao": [
+   "aparelho",
+   "normal",
+   "vazia"
+  ],
   "AVISO versao.pela_api res=falhou erro=java.net.UnknownHostException: § | app.audiophile.Atualizador.ler(Atualizador.kt) | app.audiophile.Atualizador.pelaApi(A em=toque.botao": [
    "aparelho",
    "normal",

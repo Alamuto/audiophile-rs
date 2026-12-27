@@ -10,6 +10,30 @@ O que saiu em cada versão, do mais novo para o mais velho, com somas e provas. 
   texto de um erro usa um tipo. Nada muda na tela, fora três consertos: a barra de rolagem larga não cobre mais o fim
   dos títulos em Buscar e no Início, e artista ou aba de nome invisível aparece como "desconhecido".
 
+## 2.6.4 publicada (27/12)
+
+Consertos da fila do PC achados pelos testes avançados (`docs/TESTES.md`). Notas em `docs/NOTAS-2.6.4.md`. O banco continua na
+versão 19.
+
+- **PC:** a próxima é sempre a que a fila mostra; mexer na fila não derruba a que entra no crossfade nem pula a escolhida
+  (`3af3bc6`).
+- **Os dois:** tempos que não cabem no número em letras, CSV e cue (`b49971a`).
+- **Testes:** modelo da fila, fuzzing, mutação e contraste com a cor parada (`a5e9ad3`, `2850cac`, `c514583`, `c561b53`).
+
+Provas (tudo de `94ef53e`):
+
+- `antes-de-enviar.ps1`: completo em `c561b53` (o mesmo código, sem o número da versão), com as bancadas rápidas do PC (2.241
+  casos) e do celular (385), sem falhas; em `94ef53e`, sem as bancadas, 1.254 testes.
+- CI verde nos 7 jobs, o do Android na segunda tentativa: na primeira, a API do GitHub recusou a consulta de versão que a
+  bancada faz de verdade (`HTTP N`). O app já tenta a página nesse caso; a referência da bancada passou a conhecer o aviso.
+- PC: zip `cea9b2e3…14e6` (62,8 MiB), `--version` 2.6.4, 0 caminhos locais, bancada fora dos dois programas, assinatura
+  confere, abriu num perfil novo e por cima de um da 2.6.3 (sem músicas).
+- Celular: APK `004f4af3…8890` (só arm64), versionCode 20604, certificado `5132e8c5…89e5`; no Android 15, 2.6.3 → 2.6.4 com
+  as 65 faixas e 2.400 toques aleatórios sem FATAL/ANR (APK x86_64 da mesma origem). Uma volta anterior caiu com o emulador
+  inteiro, sem causa achada; as duas seguintes, com a mesma semente e outra, passaram.
+- Rascunho com somas iguais; publicada como latest; downloads do latest iguais aos arquivos locais.
+- Não provado: a bancada completa (só em versões x.y) e o que já faltava na 2.6.3 (celular de verdade, 4G, Bluetooth, DAC).
+
 ## 2.6.3 publicada (27/12)
 
 Consertos achados pela bancada do celular, quase todos no app do celular. Notas em `docs/arquivo/notas/NOTAS-2.6.3.md`. O banco continua na
