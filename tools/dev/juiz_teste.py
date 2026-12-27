@@ -89,6 +89,16 @@ class Juiz(unittest.TestCase):
         self.assertEqual(juiz.assinatura(a), juiz.assinatura(b))
         self.assertNotIn("faixa", juiz.assinatura(a))
 
+    def test_o_pc_fora_e_uma_causa_so(self):
+        f = lambda t: juiz.assinatura(reg(t)[0], "toque.botao")
+        a = f("AVISO pc.chamada qual=Eu res=falhou codigo=unavailable motivo=sem contato com o PC: timed out")
+        self.assertEqual(a, f("AVISO pc.chamada qual=Pedir res=falhou codigo=unavailable motivo=sem contato com o PC: closed"))
+        self.assertNotEqual(a, f("AVISO pc.chamada qual=Eu res=falhou codigo=interno motivo=database is locked"))
+
+    def test_cada_aviso_de_erro_tem_a_sua_forma(self):
+        f = lambda t: juiz.assinatura(reg(t)[0], "toque.botao")
+        self.assertNotEqual(f("AVISO aviso.erro texto=O_PC_não_respondeu"), f("AVISO aviso.erro texto=Não_deu_para_salvar"))
+
     def test_laco(self):
         muitas = reg("app pc.ligando", "app repetiu vezes=496 em_s=60 como: pc.ligando tentativa=3")
         self.assertEqual(regras(muitas), ["laco"])
@@ -106,6 +116,17 @@ class Juiz(unittest.TestCase):
         l = [{"caso": "tela:inicio", "registro": {"de": 1, "ate": 2, "gestos": []}}]
         juiz.julgar_processo("nao/existe", l, {}, {}, REF)
         self.assertEqual(l[0]["registro"]["falhas"][0]["regra"], "sem_registro")
+
+    def test_velocidade_do_som_com_a_posicao_aos_saltos(self):
+        """O Android dá a posição de 200 em 200 ms: isso não é som acelerado, e um som acelerado aparece do mesmo jeito."""
+        import bancada_som
+
+        def medida(v):
+            p = [[t, int(t * v) // 200 * 200] for t in range(0, 8_100, 100)]
+            return bancada_som.velocidade_de({"pontos": p, "andou": p[-1][1], "passou": p[-1][0]})
+
+        for v in (0.95, 1.0, 1.09, 2.0):
+            self.assertAlmostEqual(medida(v), v, delta=0.01)
 
 
 if __name__ == "__main__":

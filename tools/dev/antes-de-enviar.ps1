@@ -1,5 +1,5 @@
 # Antes de cada envio ao GitHub (regra do usuário, docs/TESTES.md): formatação, clippy, os testes de código que o
-# envio pode quebrar, a prova de que a bancada não vai aos pacotes e o modo rápido da bancada (docs/BANCADA.md). Para no primeiro que falhar.
+# envio pode quebrar, a prova de que a bancada não vai aos pacotes e o modo rápido das bancadas (docs/BANCADA.md). Para no primeiro que falhar.
 #
 #   pwsh -File tools/dev/antes-de-enviar.ps1 [-Base origin/main] [-Tudo] [-SemBancada]
 #
@@ -40,5 +40,11 @@ if ($Tudo) {
 }
 if (-not $SemBancada) {
     Passo "bancada: modo rápido" { python -X utf8 tools/dev/bancada.py rapido }
+}
+# o celular (docs/BANCADA-CELULAR.md): só quando o envio mexe nele. Precisa do Docker de pé
+$doCelular = @(git diff --name-only $desde -- android tools/android crates/mobile-ffi crates/sync crates/i18n 'tools/dev/bancada-celular.py' tools/dev/juiz.py tools/dev/referencia/celular.json) + @(git ls-files --others --exclude-standard -- android crates/mobile-ffi crates/sync)
+if (-not $SemBancada -and $doCelular.Count) {
+    Passo "celular: testes de unidade" { & "$env:ProgramFiles\Git\bin\bash.exe" tools/android/bancada.sh unidade }
+    Passo "celular: modo rápido da bancada" { python -X utf8 tools/dev/bancada-celular.py rapido }
 }
 Write-Host ("Tudo certo em {0:n0} s: pode enviar." -f ((Get-Date) - $t0).TotalSeconds) -ForegroundColor Green

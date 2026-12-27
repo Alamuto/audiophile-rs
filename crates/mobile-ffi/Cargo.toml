@@ -48,3 +48,4 @@ jni = "0.21"
 [dev-dependencies]
 engine = { path = "../engine" }
 core-pipeline = { path = "../core-pipeline" }
+image = { version = "0.25", default-features = false, features = ["jpeg", "png"] }

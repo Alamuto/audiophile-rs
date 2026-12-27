@@ -12,6 +12,7 @@ Scripts de teste e de apoio. Como testar (pastas, regras, o que rodar antes de e
 | `icone_app.py` | Gera o ícone do app (.ico e PNG) a partir do desenho de `docs/marca/`. |
 | `firewall-testes.ps1` | Antigo, não é mais preciso (os testes ficam no loopback). Pede administrador; `-Desfazer` tira as regras que criou. |
 | `bancada.py` | A bancada da interface ([`docs/BANCADA.md`](../../docs/BANCADA.md)): árvore e ações por nome, sem janela ou no app de verdade pelo canal; varredura e aleatório em muitos cenários; relatório em `testes\relatorios`. Só existe no build com a feature `bancada`. |
+| `bancada-celular.py`, `bancada-emulador.py` | A bancada do app Android ([`docs/BANCADA-CELULAR.md`](../../docs/BANCADA-CELULAR.md)): na JVM do Docker (telas, toques, sorteios) e no emulador (sistema, rede, som, uso longo). |
 | `sem-bancada-no-pacote.py` | Prova que a bancada não vai ao zip do PC nem ao APK (features dos builds, scripts de pacote e, com `--exe`, o binário). Roda no `antes-de-enviar` e no CI. |
 | `gpui_remendos.py` | As nossas mudanças na GPUI comparadas com o original; `--para VERSAO --saida PASTA` as leva para uma versão nova ([`docs/GPUI.md`](../../docs/GPUI.md)). |
 | `perfil.ps1`, `limpar-testes.ps1` | Perfil de teste em `testes\perfis\AAAA-MM-DD-assunto` e limpeza do que ficou velho. Lugar padrão e regras: [`docs/TESTES.md`](../../docs/TESTES.md). |

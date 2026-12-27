@@ -329,12 +329,12 @@ def cmd_referencia(a):
     """`mostrar`: o que mudaria. `gravar`: grava. Sai das últimas rodadas `rapido` e `completo` sem pânico nem fluxo quebrado."""
     rel = []
     for p in sorted((os.path.join(RELATORIOS, x) for x in os.listdir(RELATORIOS)
-                     if re.match(rf"bancada-(rapido|completo{'|varrer' if a.com_varrer else ''})-.*\.json$", x)), reverse=True):
+                     if re.match(rf"bancada-(rapido|completo{'|varrer' if a.com_varrer else ''})-.*\.json$", x)), key=lambda p: re.search(r"\d{4}-[\d-]+", p)[0], reverse=True):
         with open(p, encoding="utf8") as f:
             r = json.load(f)["resumo"]
         # as falhas do próprio registro são o que se está aceitando aqui; as outras, não
-        if r.get("registro", {}).get("casos") and all(x["o_que"].startswith(("registro: erro_novo", "registro: laco", "erro:"))
-                                                       for x in r["ruins"]):
+        if r.get("registro", {}).get("casos") and (a.revisada or all(x["o_que"].startswith(("registro: erro_novo", "registro: laco", "erro:"))
+                                                       for x in r["ruins"])):
             rel.append((os.path.basename(p), r["registro"]))
         if len(rel) >= a.ultimas:
             break
@@ -984,6 +984,7 @@ def principal():
     ap.add_argument("--arvores", action="store_true", help="grava a árvore de cada caso")
     ap.add_argument("--tudo", action="store_true")
     ap.add_argument("--ultimas", type=int, default=5, help="referencia: de quantas rodadas")
+    ap.add_argument("--revisada", action="store_true", help="referencia: aceita a rodada com outras falhas, já olhadas uma a uma")
     ap.add_argument("--com-varrer", action="store_true", help="referencia: conta também as rodadas `varrer`")
     ap.add_argument("--sessao", help="roteiro: qual abertura do app (padrão: a última)")
     ap.add_argument("--so-traduzir", action="store_true", help="roteiro: escreve e não roda")

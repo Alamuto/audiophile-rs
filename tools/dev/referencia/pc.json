@@ -1,111 +1,320 @@
 {
  "erros": {
-  "AVISO Plugins.InstalarVarios res=falhou motivo=plugins/mod.rs": [
-   "disco cheio, vazia",
+  "AVISO Pagina.PedirPopulares res=recusada motivo=esteira/mod.rs": [
    "normal"
+  ],
+  "AVISO Plugins.InstalarVarios res=falhou motivo=plugins/mod.rs": [
+   "disco cheio",
+   "disco cheio, vazia",
+   "disco lento",
+   "normal",
+   "pouca memoria",
+   "rede lenta, soulseek",
+   "rede perda, soulseek",
+   "soulseek"
   ],
   "AVISO Repetidas.SugeridasJa res=falhou motivo=repetidas/mod.rs": [
-   "normal"
+   "disco cheio",
+   "normal",
+   "pouca memoria",
+   "rede lenta, soulseek",
+   "rede perda, soulseek",
+   "soulseek"
   ],
   "AVISO Slsk.Buscar res=recusada motivo=slsk/mod.rs": [
-   "normal"
+   "disco cheio",
+   "disco cheio, vazia",
+   "disco lento",
+   "normal",
+   "pouca memoria",
+   "rede lenta, soulseek",
+   "rede perda, soulseek",
+   "soulseek"
+  ],
+  "AVISO Verificador.Abrir res=recusada motivo=verificador/mod.rs": [
+   "disco lento",
+   "normal",
+   "pouca memoria"
   ],
   "AVISO audio.erro motivo=erro do sistema 123": [
-   "normal"
+   "disco cheio",
+   "disco lento",
+   "normal",
+   "pouca memoria",
+   "rede lenta, soulseek",
+   "rede perda, soulseek",
+   "soulseek"
   ],
   "AVISO audio.erro motivo=erro do sistema 3": [
-   "normal"
+   "disco cheio",
+   "disco lento",
+   "normal",
+   "pouca memoria",
+   "rede lenta, soulseek",
+   "rede perda, soulseek",
+   "soulseek"
   ],
   "AVISO banco.erro onde=fluxos_conferencia.rs": [
+   "disco cheio",
+   "disco cheio, vazia"
+  ],
+  "AVISO banco.erro onde=notificacoes/mod.rs": [
+   "disco cheio",
    "disco cheio, vazia"
   ],
   "AVISO tela.erro onde=aparelhos/mod.rs em=Aparelhos.EscSalvar": [
-   "normal"
+   "disco cheio",
+   "disco cheio, vazia",
+   "normal",
+   "rede lenta, soulseek",
+   "rede perda, soulseek",
+   "soulseek"
   ],
   "AVISO tela.erro onde=aparelhos/mod.rs em=Aparelhos.Permissao": [
-   "normal"
+   "disco cheio, vazia",
+   "disco lento",
+   "normal",
+   "pouca memoria",
+   "soulseek"
   ],
   "AVISO tela.erro onde=aparelhos/mod.rs em=Aparelhos.Permitir": [
-   "normal"
+   "disco cheio, vazia",
+   "disco lento",
+   "normal",
+   "pouca memoria",
+   "soulseek"
   ],
   "AVISO tela.erro onde=aparelhos/mod.rs em=Aparelhos.Recusar": [
-   "normal"
+   "disco cheio, vazia",
+   "disco lento",
+   "normal",
+   "pouca memoria",
+   "soulseek"
   ],
   "AVISO tela.erro onde=aparelhos/mod.rs em=Aparelhos.Revogar": [
-   "normal"
+   "normal",
+   "pouca memoria"
   ],
   "AVISO tela.erro onde=app.rs": [
-   "normal"
+   "disco cheio",
+   "disco lento",
+   "normal",
+   "pouca memoria",
+   "rede lenta, soulseek",
+   "rede perda, soulseek",
+   "soulseek"
   ],
   "AVISO tela.erro onde=barra/mod.rs em=Barra.Radio": [
+   "disco cheio",
    "disco cheio, vazia",
-   "normal"
+   "disco lento",
+   "normal",
+   "pouca memoria",
+   "rede lenta, soulseek",
+   "rede perda, soulseek",
+   "soulseek"
   ],
   "AVISO tela.erro onde=conferir.rs em=Verificador.Melhorar": [
-   "normal"
+   "disco cheio",
+   "disco lento",
+   "normal",
+   "pouca memoria",
+   "rede lenta, soulseek",
+   "rede perda, soulseek",
+   "soulseek"
   ],
   "AVISO tela.erro onde=editor/mod.rs em=Editor.MedirVolume": [
-   "normal"
+   "disco cheio",
+   "disco cheio, vazia",
+   "normal",
+   "soulseek"
   ],
   "AVISO tela.erro onde=esteira/mod.rs em=Catalogo.PedirPlaylist": [
-   "normal"
+   "disco cheio",
+   "disco cheio, vazia",
+   "disco lento",
+   "normal",
+   "pouca memoria",
+   "rede lenta, soulseek",
+   "rede perda, soulseek",
+   "soulseek"
   ],
   "AVISO tela.erro onde=esteira/mod.rs em=Config.Alternar.Esteira": [
-   "normal"
+   "disco cheio",
+   "disco cheio, vazia",
+   "disco lento",
+   "normal",
+   "pouca memoria",
+   "rede lenta, soulseek",
+   "rede perda, soulseek",
+   "soulseek"
   ],
   "AVISO tela.erro onde=esteira/mod.rs em=Esteira.Curar": [
+   "disco cheio, vazia",
+   "disco lento",
+   "normal",
+   "pouca memoria",
+   "rede lenta, soulseek",
+   "rede perda, soulseek"
+  ],
+  "AVISO tela.erro onde=esteira/mod.rs em=Esteira.FormatoProntos": [
+   "normal",
+   "soulseek"
+  ],
+  "AVISO tela.erro onde=esteira/mod.rs em=Esteira.WishlistHoras": [
    "normal"
+  ],
+  "AVISO tela.erro onde=esteira/mod.rs em=Lista.Confirmar": [
+   "disco lento",
+   "normal",
+   "pouca memoria"
   ],
   "AVISO tela.erro onde=esteira/mod.rs em=Lista.PedirQueFalta": [
-   "normal"
+   "disco cheio",
+   "disco cheio, vazia",
+   "disco lento",
+   "normal",
+   "pouca memoria",
+   "rede lenta, soulseek",
+   "rede perda, soulseek",
+   "soulseek"
   ],
   "AVISO tela.erro onde=esteira/mod.rs em=Pagina.BaixarPopular": [
+   "disco cheio",
+   "disco lento",
+   "normal",
+   "pouca memoria",
+   "rede lenta, soulseek",
+   "rede perda, soulseek",
+   "soulseek"
+  ],
+  "AVISO tela.erro onde=esteira/mod.rs em=Pagina.PedirPopulares": [
    "normal"
   ],
   "AVISO tela.erro onde=fluxos_notif.rs": [
+   "disco cheio",
    "disco cheio, vazia",
+   "disco lento",
+   "normal",
+   "pouca memoria",
+   "rede lenta, soulseek",
+   "rede perda, soulseek",
+   "soulseek"
+  ],
+  "AVISO tela.erro onde=integracao.rs": [
+   "disco lento"
+  ],
+  "AVISO tela.erro onde=notificacoes/mod.rs em=Notificacoes.Abrir": [
    "normal"
   ],
   "AVISO tela.erro onde=plugins/mod.rs em=Plugins.InstalarVarios": [
+   "disco cheio",
    "disco cheio, vazia",
-   "normal"
+   "disco lento",
+   "normal",
+   "pouca memoria",
+   "rede lenta, soulseek",
+   "rede perda, soulseek",
+   "soulseek"
+  ],
+  "AVISO tela.erro onde=repetidas/mod.rs": [
+   "normal",
+   "pouca memoria"
   ],
   "AVISO tela.erro onde=repetidas/mod.rs em=Repetidas.Ficar": [
-   "normal"
+   "disco lento",
+   "normal",
+   "pouca memoria",
+   "rede lenta, soulseek",
+   "rede perda, soulseek",
+   "soulseek"
   ],
   "AVISO tela.erro onde=repetidas/mod.rs em=Repetidas.SugeridasJa": [
-   "normal"
+   "disco cheio",
+   "normal",
+   "rede lenta, soulseek",
+   "rede perda, soulseek",
+   "soulseek"
+  ],
+  "AVISO tela.erro onde=slsk/mod.rs": [
+   "normal",
+   "rede lenta, soulseek",
+   "rede perda, soulseek",
+   "soulseek"
   ],
   "AVISO tela.erro onde=slsk/mod.rs em=Slsk.Buscar": [
-   "normal"
+   "disco cheio",
+   "disco cheio, vazia",
+   "disco lento",
+   "normal",
+   "pouca memoria",
+   "rede lenta, soulseek",
+   "rede perda, soulseek",
+   "soulseek"
   ],
   "AVISO tela.erro onde=trecho_ui.rs em=Trecho": [
-   "normal"
+   "disco lento",
+   "normal",
+   "pouca memoria",
+   "rede lenta, soulseek",
+   "rede perda, soulseek",
+   "soulseek"
   ],
   "AVISO tela.erro onde=trecho_ui.rs em=Verificador.Ouvir": [
+   "disco cheio",
    "disco cheio, vazia",
-   "normal"
+   "disco lento",
+   "normal",
+   "pouca memoria",
+   "rede lenta, soulseek",
+   "rede perda, soulseek",
+   "soulseek"
   ],
   "AVISO tela.erro onde=verificacoes/mod.rs em=Verificacoes.Aceitar": [
-   "normal"
+   "disco cheio",
+   "disco lento",
+   "normal",
+   "pouca memoria",
+   "rede lenta, soulseek",
+   "rede perda, soulseek",
+   "soulseek"
   ],
   "AVISO tela.erro onde=verificador/mod.rs": [
-   "normal"
+   "disco lento",
+   "normal",
+   "pouca memoria",
+   "rede lenta, soulseek",
+   "rede perda, soulseek",
+   "soulseek"
+  ],
+  "AVISO tela.erro onde=verificador/mod.rs em=Verificador.Abrir": [
+   "disco lento",
+   "normal",
+   "pouca memoria"
   ]
  },
  "repete": {
-  "Aba.Ativar": 168,
+  "Aba.Ativar": 172,
+  "Aba.Ferramenta.Aparelhos": 16,
+  "Aba.Ferramenta.Comunidade": 10,
   "Aba.Ferramenta.Config": 44,
-  "aperto": 210,
-  "audio.erro": 1995,
-  "audio.evento": 500,
-  "banco.lento": 17,
-  "fundo.acaba": 11,
-  "fundo.comeca": 11,
-  "fundo.demorou": 14,
+  "Aba.Ferramenta.Descobrir": 6,
+  "Aba.Ferramenta.Feedback": 10,
+  "Lista.Selecionar": 6,
+  "aperto": 873,
+  "audio.erro": 490543,
+  "audio.evento": 99490,
+  "audio.faixa": 31,
+  "banco.erro": 6,
+  "banco.lento": 20,
+  "fundo.acaba": 12,
+  "fundo.comeca": 12,
+  "fundo.demorou": 16,
   "interface.atrasou": 25,
   "motor.evento": 10,
   "tela.aviso": 43,
-  "tela.erro": 7
+  "tela.erro": 35,
+  "texto.entrou": 27,
+  "texto.saiu": 27
  }
 }

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A prova de som no celular da pessoa: só os sons gerados que vão dentro. Sem internet, sem as músicas dela, sem as telas do app. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools">
+    <uses-permission android:name="android.permission.INTERNET" tools:node="remove" />
+    <uses-permission android:name="android.permission.ACCESS_LOCAL_NETWORK" tools:node="remove" />
+    <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" tools:node="remove" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" tools:node="remove" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" tools:node="remove" />
+    <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE" tools:node="remove" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" tools:node="remove" />
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" tools:node="remove" />
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" tools:node="remove" />
+    <uses-permission android:name="android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION" tools:node="remove" />
+    <uses-permission android:name="android.permission.CAMERA" tools:node="remove" />
+    <application android:label="Prova de som" tools:replace="android:label">
+        <activity android:name=".Principal" tools:node="remove" />
+        <activity android:name=".fora.ConfigTocar" tools:node="remove" />
+        <activity android:name=".fora.ConfigPedir" tools:node="remove" />
+        <receiver android:name=".fora.Widget" tools:node="remove" />
+        <provider android:name="app.audiophile.bancada.AntesDaProva" android:authorities="${applicationId}.prova" android:exported="false" android:initOrder="1000" />
+        <activity android:name="app.audiophile.bancada.ProvaDoSom" android:exported="true" android:theme="@android:style/Theme.Material.NoActionBar" android:configChanges="orientation|screenSize|uiMode|keyboardHidden">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

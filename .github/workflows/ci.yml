@@ -170,9 +170,7 @@ jobs:
       - run: cargo ndk --platform 26 -t x86_64 -o android/app/src/main/jniLibs build -p mobile-ffi --lib
       - name: Kotlin do UniFFI
         run: |
-          cargo run -q -p mobile-ffi --features bindgen --bin uniffi-bindgen -- generate \
-            --library target/x86_64-linux-android/debug/libaudiophile_nucleo.so \
-            --language kotlin --no-format --out-dir android/app/src/main/java
+          bash tools/android/kotlin-do-nucleo.sh target/x86_64-linux-android/debug/libaudiophile_nucleo.so
           rm -f android/app/src/main/jniLibs/*/libiroh*.so
       - uses: actions/setup-java@v6
         with:
@@ -184,3 +182,24 @@ jobs:
       - working-directory: android
         # o APK de depuração e os testes de unidade do Kotlin (android/app/src/test)
         run: ./gradlew --no-daemon --console=plain assembleDebug testDebugUnitTest
+      # a bancada do celular, modo rápido (docs/BANCADA-CELULAR.md): o app inteiro na JVM, com o núcleo compilado acima
+      - run: python -X utf8 tools/dev/sem-bancada-no-pacote.py --apk android/app/build/outputs/apk/debug/app-debug.apk
+      - name: A bancada do celular
+        env:
+          NO_DOCKER: 1
+          BANCADA_PERFIL_CARGO: dev
+          AUDIOPHILE_TESTES: ${{ runner.temp }}/testes
+        run: |
+          mkdir -p "$AUDIOPHILE_TESTES/tmp/bancada-celular"
+          sudo mkdir -p /perfis && sudo chown "$USER" /perfis
+          sudo ln -s "$GITHUB_WORKSPACE" /src
+          sudo ln -s "$GITHUB_WORKSPACE/target" /target
+          sudo ln -s "$AUDIOPHILE_TESTES/tmp/bancada-celular" /saida
+          python -X utf8 tools/dev/bancada-celular.py rapido --processos 3
+      - if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: bancada-celular
+          path: ${{ runner.temp }}/testes/relatorios
+          if-no-files-found: ignore
+          retention-days: 7

@@ -1,3 +1,4 @@
+import java.util.concurrent.Callable
 import java.util.Properties
 
 plugins {
@@ -56,8 +57,40 @@ android {
         }
     }
 
+    // A bancada no aparelho (docs/BANCADA-CELULAR.md): outro pacote, ao lado do app, com o canal dentro. Só existe com
+    // -Pbancada; o build do app publicado não conhece este tipo (tools/dev/sem-bancada-no-pacote.py)
+    if (project.hasProperty("bancada")) {
+        buildTypes.create("bancada") {
+            initWith(buildTypes.getByName("debug"))
+            applicationIdSuffix = ".bancada"
+            matchingFallbacks += "debug"
+        }
+        sourceSets.getByName("bancada") {
+            kotlin.directories += listOf("src/bancada/java", "src/bancadaEmulador/java")
+            manifest.srcFile("src/bancadaEmulador/AndroidManifest.xml")
+        }
+        // a prova de som que a pessoa instala no celular dela: os sons gerados vão dentro (-Psons=PASTA)
+        buildTypes.create("prova") {
+            initWith(buildTypes.getByName("debug"))
+            applicationIdSuffix = ".prova"
+            matchingFallbacks += "debug"
+        }
+        sourceSets.getByName("prova") {
+            kotlin.directories += listOf("src/bancada/java", "src/bancadaEmulador/java", "src/bancadaProva/java")
+            manifest.srcFile("src/bancadaProva/AndroidManifest.xml")
+            project.findProperty("sons")?.let { assets.directories += it.toString() }
+        }
+    }
+
     // UnstableApi do Media3 é só um aviso do lint; o lint de release não barra o build
     lint { checkReleaseBuilds = false }
+
+    testOptions {
+        unitTests {
+            // a bancada na JVM desenha as telas de verdade
+            isIncludeAndroidResources = project.hasProperty("bancada")
+        }
+    }
 
     // As bibliotecas do núcleo já vêm sem símbolos (tools/android/dentro.sh).
     packaging { jniLibs { keepDebugSymbols += "**/libaudiophile_nucleo.so" } }
@@ -91,4 +124,20 @@ dependencies {
     // R6.6: ações do Tasker (a mesma biblioteca do Auxio Plus)
     implementation("com.joaomgcd:taskerpluginlibrary:0.4.10")
     testImplementation("junit:junit:4.13.2")
+    // a bancada do celular na JVM (docs/BANCADA-CELULAR.md): nada disto vai no APK
+    if (project.hasProperty("bancada")) {
+        testImplementation("org.robolectric:robolectric:4.18.1")
+        testImplementation("androidx.media3:media3-test-utils-robolectric:1.11.1")
+        testImplementation("net.java.dev.jna:jna:5.19.1")
+    }
+}
+
+// A bancada na JVM (docs/BANCADA-CELULAR.md) roda o JUnit direto, um processo por fatia: aqui só se compila e se diz o classpath.
+if (project.hasProperty("bancada")) {
+    android.sourceSets.getByName("test").kotlin.directories += listOf("src/bancada/java", "src/bancadaJvm/java")
+    tasks.register("classpathDaBancada") {
+        val t = tasks.named<Test>("testDebugUnitTest")
+        dependsOn("generateDebugUnitTestConfig", Callable { t.get().classpath })
+        doLast { File("/saida/classpath.txt").writeText(t.get().classpath.asPath) }
+    }
 }

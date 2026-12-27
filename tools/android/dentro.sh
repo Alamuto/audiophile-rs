@@ -15,9 +15,7 @@ rustup target add aarch64-linux-android x86_64-linux-android >/dev/null
 command -v cargo-ndk >/dev/null || cargo install cargo-ndk --locked --version 4.1.2
 SAIDA=/src/android/app/src/main
 cargo ndk --platform 26 -t arm64-v8a -t x86_64 -o "$SAIDA/jniLibs" build -p mobile-ffi --profile release-celular --lib
-cargo run -q -p mobile-ffi --features bindgen --bin uniffi-bindgen -- generate \
-  --library "/target/x86_64-linux-android/release-celular/libaudiophile_nucleo.so" \
-  --language kotlin --no-format --out-dir "$SAIDA/java"
+bash tools/android/kotlin-do-nucleo.sh "/target/x86_64-linux-android/release-celular/libaudiophile_nucleo.so"
 rm -f "$SAIDA"/jniLibs/*/libiroh*.so  # iroh também se declara cdylib; só o núcleo vai no app
 # os metadados do UniFFI moram nos símbolos: gera o Kotlin antes e só então tira os símbolos das cópias
 "$NDK"/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-strip --strip-all "$SAIDA"/jniLibs/*/libaudiophile_nucleo.so

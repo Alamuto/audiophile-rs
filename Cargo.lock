@@ -5764,6 +5764,7 @@ dependencies = [
  "engine",
  "feedback",
  "i18n",
+ "image",
  "iroh",
  "jni 0.21.1",
  "serde_json",

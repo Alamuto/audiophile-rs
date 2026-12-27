@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <!-- nasce antes do app: abre o canal sem que o app saiba da bancada -->
+        <provider android:name="app.audiophile.bancada.Canal" android:authorities="${applicationId}.bancada" android:exported="false" android:initOrder="1000" />
+    </application>
+</manifest>

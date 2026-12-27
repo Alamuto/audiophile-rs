@@ -1,0 +1,90 @@
+{
+ "erros": {
+  "AVISO [core_meta] http servico=lrclib ms=N erro=io: failed to lookup address information: Temporary failure in name resolution": [
+   "aparelho",
+   "normal"
+  ],
+  "AVISO aviso.erro texto=O_PC_não_respondeu em=toque.botao": [
+   "aparelho",
+   "normal",
+   "vazia"
+  ],
+  "AVISO leitura.erro erro=androidx.mediaN.datasource.HttpDataSource$InvalidResponseCodeException: Response code: N | app.audiophile.tocar.FonteDoP": [
+   "aparelho"
+  ],
+  "AVISO leitura.erro erro=java.io.IOException: a faixa não está mais na coleção do PC | app.audiophile.Streaming.decidir(Streaming.kt) | app.audio": [
+   "normal"
+  ],
+  "AVISO leitura.erro erro=java.io.IOException: sem contato com o PC | app.audiophile.Streaming.decidir(Streaming.kt) | app.audiophile.Streaming.or": [
+   "aparelho",
+   "normal"
+  ],
+  "AVISO pc.chamada res=falhou motivo=sem contato com o PC": [
+   "aparelho",
+   "normal",
+   "vazia"
+  ],
+  "AVISO pc.falhou codigo=- erro=kotlinx.coroutines.TimeoutCancellationException: Timed out waiting for N ms | app.audiophile.bancada.PalcoJvm.andar(Roda": [
+   "normal",
+   "vazia"
+  ],
+  "AVISO pc.falhou codigo=unavailable erro=uniffi.audiophile_nucleo.ErroAparelho$Remoto: sem contato com o PC: timed out": [
+   "aparelho"
+  ],
+  "AVISO pc.falhou codigo=unavailable erro=uniffi.audiophile_nucleo.ErroAparelho$Remoto: sem contato com o PC: timed out | app.audiophile.bancada.PalcoJvm.andar(Ro": [
+   "aparelho",
+   "normal",
+   "vazia"
+  ],
+  "AVISO player.sem_som_na_faixa": [
+   "aparelho",
+   "normal"
+  ],
+  "AVISO som.acabou_sem_a_proxima": [
+   "aparelho",
+   "normal"
+  ],
+  "AVISO som.erro codigo=ERROR_CODE_IO_UNSPECIFIED erro=androidx.mediaN.exoplayer.ExoPlaybackException: Source error | Caused by: java.io.IOException: sem contato com o PC | ap": [
+   "aparelho",
+   "normal"
+  ],
+  "AVISO som.parou_para_carregar": [
+   "normal"
+  ],
+  "AVISO versao.pela_api res=falhou erro=java.net.UnknownHostException: § | app.audiophile.Atualizador.ler(Atualizador.kt) | app.audiophile.Atualizador.pelaApi(A em=toque.botao": [
+   "aparelho",
+   "normal",
+   "vazia"
+  ],
+  "AVISO versao.pela_pagina res=falhou erro=java.net.UnknownHostException: § | app.audiophile.Atualizador.pelaPagina(Atualizador.kt) | app.audiophile.Atualizador.ac em=toque.botao": [
+   "aparelho",
+   "normal",
+   "vazia"
+  ],
+  "ERRO nucleo.contexto erro=java.lang.UnsatisfiedLinkError: § | java.base/java.lang.ClassLoader.loadLibrary(ClassLoader.java:N) | java.base/java.lan": [
+   "normal",
+   "vazia"
+  ]
+ },
+ "repete": {
+  "[core_meta]": 11,
+  "ajuste.mudou": 11,
+  "aviso.mostrou": 10,
+  "colecao.leu": 7,
+  "fila.mudou": 1320,
+  "leitura.erro": 49,
+  "leitura.fim": 137,
+  "pc.chamada": 6,
+  "player.deve_tocar": 79,
+  "player.estado": 127,
+  "player.pulou": 45,
+  "player.sem_som_na_faixa": 44,
+  "player.tocando": 87,
+  "som.faixa": 46,
+  "som.fonte": 172,
+  "som.na_saida": 7,
+  "som.pular": 6,
+  "som.tocar_lista": 40,
+  "tela.mudou": 49
+ }
+}

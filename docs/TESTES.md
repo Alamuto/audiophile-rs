@@ -21,6 +21,8 @@ pwsh -File tools/dev/limpar-testes.ps1 [-Dias 7] [-Simular] # apaga perfis, tmp 
 python -X utf8 tools/dev/so-loopback.py                     # testes, exemplos e bancada só no loopback (abaixo)
 pwsh -File tools/dev/antes-de-enviar.ps1                    # ANTES DE CADA ENVIO (abaixo)
 python -X utf8 tools/dev/bancada.py rapido|completo         # a bancada da interface (docs/BANCADA.md)
+python -X utf8 tools/dev/bancada-celular.py rapido|completo # a do app Android, na JVM (docs/BANCADA-CELULAR.md)
+python -X utf8 tools/dev/bancada-emulador.py sistema|rede|som|casos|horas   # a mesma, no emulador
 python -X utf8 tools/dev/bancada.py galeria                 # folha com as capturas (docs/BANCADA.md)
 python -X utf8 tools/dev/bancada.py app / canal arvore      # o app inteiro (build próprio com a feature bancada)
 python -X utf8 tools/dev/sem-bancada-no-pacote.py            # prova que a bancada não vai aos pacotes publicados

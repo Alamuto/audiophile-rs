@@ -15,6 +15,7 @@ O tempo das ações é só medido aqui: quem compara e roda de novo é a bancada
 """
 
 import argparse
+import bisect
 import collections
 import json
 import os
@@ -102,9 +103,15 @@ def assinatura(l, por=None):
     if l.nome.startswith("["):
         # do tracing: [crate] mensagem; o texto traduzido e o do sistema não servem de forma
         return f"{l.tipo} {valor_geral(l.texto)}"
+    if l.nome == "pc.chamada" and str(c.get("motivo", "")).replace("_", " ").startswith("sem contato com o PC"):
+        # com o PC fora falham todas as perguntas, pela mesma causa: qual delas, e quem perguntou, não muda a forma
+        return f"{l.tipo} {l.nome} res=falhou motivo=sem contato com o PC"
     partes = [f"{k}={valor_geral(c[k])}" for k in ("res", "codigo", "servico", "status", "qual", "onde") if k in c]
     if "onde" not in c:
         partes += [f"{k}={valor_geral(c[k])}" for k in ("motivo", "erro") if k in c]
+    if l.nome == "aviso.erro" and "texto" in c:
+        # o molde da frase, sem o que é da pessoa: sem ele, conhecer um aviso de erro esconderia todos os outros
+        partes.append(f"texto={valor_geral(c['texto'])}")
     if por and por != l.nome:
         partes.append("em=" + por)
     return " ".join([l.tipo, l.nome, *partes])
@@ -179,6 +186,13 @@ def falha(regra, o_que, l=None):
     return {"regra": regra, "o_que": o_que, "n": l.n if l else 0}
 
 
+def no_resumo(linhas, i, g):
+    """O que se repete depressa (o volume) sai num resumo só: o clique do meio está contado nele (`vezes=3`)."""
+    nome = str(g.get("alvo", "")).split(".")[-1]
+    comecou = any(l.tipo == "PASSO" and l.nome.startswith(nome + ".") for l in linhas[:i])
+    return comecou and any(l.tipo == "FEITO" and l.nome.startswith(nome + ".") and int(l.campos.get("vezes", 1)) > 1 for l in linhas[i:])
+
+
 def regra_mudo(linhas, gestos):
     """Um clique que chegou a um elemento que o aceita, e nada respondeu."""
     onde = {int(l.campos["n"]): i for i, l in enumerate(linhas) if l.nome == MARCA}
@@ -189,11 +203,19 @@ def regra_mudo(linhas, gestos):
         # um diálogo aberto segura o que é de fora dele: ali o silêncio é o certo
         if g.get("dialogo") and not str(g.get("alvo", "")).startswith("dialogo"):
             continue
+        if FORA_DO_APP.search(str(g.get("alvo", ""))):
+            continue
         i = onde[g["marca"]]
         f = min((x for m, x in onde.items() if m > g["marca"]), default=len(linhas))
-        if all(l.nome in ENTRADA for l in linhas[i + 1:f]):
+        if all(l.nome in ENTRADA for l in linhas[i + 1:f]) and not no_resumo(linhas, i, g):
             v.append(falha("mudo", f"{g['gesto']} em {g.get('alvo') or '?'} não deixou nada no registro", linhas[i]))
     return v
+
+
+# a janela de escolher arquivo ou pasta é do sistema: a ação espera a pessoa o tempo que ela quiser
+ESPERA_A_PESSOA = re.compile(r"\.(Escolher\w*|Arquivo)$")
+# o olho que mostra a senha é da biblioteca de peças: não é uma ação do app
+FORA_DO_APP = re.compile(r"\.suffix\.toggle-mask$")
 
 
 def regra_sem_fim(linhas):
@@ -220,7 +242,7 @@ def regra_sem_fim(linhas):
         for l in linhas:
             fim[l.sessao] = l
         for (s, _), l in andando.items():
-            if fim[s].ms() - l.ms() > ANDANDO_MAX_S * 1000:
+            if fim[s].ms() - l.ms() > ANDANDO_MAX_S * 1000 and not ESPERA_A_PESSOA.search(l.nome):
                 v.append(falha("sem_fim", f"{l.nome} ainda andava depois de {ANDANDO_MAX_S} s", l))
     return v
 
@@ -229,7 +251,9 @@ def mostrou(l):
     """Uma linha que quer dizer: a pessoa viu alguma coisa."""
     return l.nome in ("tela.erro", "tela.aviso", "aviso.mostrou") or (
         re.search(r"(aviso|dialogo|erro|tela|folha):", l.campos.get("mudou", "")) is not None) or (
-        l.nome == "tela.mudou")
+        l.nome == "tela.mudou") or (
+        # o cartão da atualização diz "Procurando…" e depois o que deu
+        l.nome == "versao.procurou" and l.campos.get("sozinho") == "nao")
 
 
 def regra_calada(linhas, inteiro):
@@ -334,8 +358,10 @@ def tempo_em_texto(linhas, op=None):
 # --- a bancada ------------------------------------------------------------------------------------
 
 def condicao_de(cenario, opcoes):
-    """O que muda os erros que se esperam: o disco, a rede, o Soulseek falso, a biblioteca vazia."""
+    """O que muda os erros que se esperam: o disco, a rede, o Soulseek falso, a biblioteca vazia, um aparelho Android de verdade."""
     p = []
+    if opcoes.get("aparelho"):
+        p.append("aparelho")
     if cenario.get("disco", "normal") != "normal":
         p.append("disco " + cenario["disco"])
     if opcoes.get("rede", "cortada") != "cortada":
@@ -360,16 +386,26 @@ def julgar_processo(logs, linhas, cenario, opcoes, ref):
         casos[0]["registro"] = {"falhas": [falha("sem_registro", "o processo não deixou registro")]}
         return
     onde = {int(l.campos["n"]): i for i, l in enumerate(reg) if l.nome == MARCA}
+    marcas = sorted(onde)
+
+    def comeca(n):
+        """Onde começa a marca `n`; se ela se perdeu no giro do arquivo, a seguinte que sobrou."""
+        k = bisect.bisect_left(marcas, n)
+        return onde[marcas[k]] if k < len(marcas) else len(reg)
+
     cond = condicao_de(cenario, opcoes)
     escala = opcoes.get("passos", 0) / 120
     for k, c in enumerate(casos):
         r = c["registro"]
         # do fim do caso anterior ao fim deste; o que sobra no arquivo é do último
-        i = onde.get(r["de"], len(reg)) if k else 0
-        f = len(reg) if k + 1 == len(casos) else onde.get(casos[k + 1]["registro"]["de"], len(reg))
+        i = comeca(r["de"]) if k else 0
+        f = len(reg) if k + 1 == len(casos) else comeca(casos[k + 1]["registro"]["de"])
         pedaco = reg[i:f]
         quebrou = "panico" in c or "travou" in c
         v = julgar(pedaco, r["gestos"], cond, ref, escala, reg)
+        if cenario.get("reduzido") is False:
+            # com as animações ligadas o clique pode cair na página que está saindo
+            v["falhas"] = [x for x in v["falhas"] if x["regra"] != "mudo"]
         if quebrou:
             # quem caiu no meio não terminou nada: a queda é a falha, o resto é consequência
             v["falhas"] = [x for x in v["falhas"] if x["regra"] == "laco"]
