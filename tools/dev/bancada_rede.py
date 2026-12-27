@@ -206,13 +206,14 @@ def sem_laco_de_reconexao(ap, pc):
     n, _ = tentativas(ap, d, n0)
     pc.ligar()
     exigir(n <= 8, f"{n} tentativas em 40 s")
-    r = cedo_demais(os.path.join(d, "logs"))
-    exigir(not r, f"disse que esperaria e tentou antes: {r[:3]}")
     ligado(ap, 90)
     _, n1 = tentativas(ap, d, 0)
     time.sleep(20)
     n, _ = tentativas(ap, d, n1)
     exigir(n <= 2, f"ligado, mudou de estado {n} vezes em 20 s")
+    # no fim: a tentativa que estava presa quando o PC voltou também já disse no que deu
+    r = cedo_demais(os.path.join(d, "logs"))
+    exigir(not r, f"disse que esperaria e tentou antes: {r[:3]}")
 
 
 def pc_cai_no_som_que_vem_dele(ap, pc):
