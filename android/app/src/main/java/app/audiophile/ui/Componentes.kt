@@ -42,6 +42,8 @@ import androidx.compose.ui.semantics.onLongClick
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import app.audiophile.Colecao
@@ -119,11 +121,22 @@ fun BotaoTocar(tocando: Boolean, tamanho: Dp = 56.dp, acao: () -> Unit) {
     }
 }
 
+/**
+ * A altura de uma linha ou de um botão, com a letra do sistema na conta: com a letra grande, os textos de uma linha de
+ * altura fixa saíam cortados ao meio (achado pela bancada do celular). Na letra normal nada muda.
+ */
+@Composable
+@androidx.compose.runtime.ReadOnlyComposable
+fun comLetra(d: Dp): Dp = d * (1f + (LocalDensity.current.fontScale - 1f).coerceAtLeast(0f) * 0.4f)
+
+/** Quantas capas cabem lado a lado: com a letra grande do Android, três deixavam duas letras de cada nome. */
+internal val capasPorLinha: Int get() = if (estado.letraGrande) 2 else 3
+
 @Composable
 fun Chip(texto: String, ativo: Boolean, acao: () -> Unit) {
     val view = LocalView.current
     Box(
-        Modifier.height(32.dp)
+        Modifier.height(comLetra(32.dp))
             .clip(RoundedCornerShape(Tokens.raioPill))
             .background(if (ativo) acento else cores.peca)
             .toque(0.94f, texto) {
@@ -181,7 +194,7 @@ fun LinhaFaixa(
     val oculta = f.caminho in estado.prefs.faixasOcultas
     val toca = estado.streaming.tocavel(f)
     Row(
-        Modifier.fillMaxWidth().height(64.dp)
+        Modifier.fillMaxWidth().height(comLetra(64.dp))
             .background(if (selecionada) acento.copy(alpha = 0.18f) else Color.Transparent)
             .alpha(if (oculta || !toca) 0.45f else 1f)
             .toque(0.98f, null, aoSegurar ?: { acoesDaFaixa(c, i) }, cod("faixa", f.caminho), { if (toca) aoTocar() else Ui.avisar(tr("Sem contato com o PC: esta faixa não está no celular")) }).padding(start = Tokens.x4),
@@ -191,7 +204,7 @@ fun LinhaFaixa(
             Capa(c.albuns[f.album.toInt()].capa, Modifier.size(48.dp))
             Spacer(Modifier.width(Tokens.x3))
         } else if (numero != null) {
-            Box(Modifier.width(28.dp), contentAlignment = Alignment.CenterStart) {
+            Box(Modifier.widthIn(min = 28.dp), contentAlignment = Alignment.CenterStart) {
                 if (tocando) Icon(Icones.audioLines, null, Modifier.size(16.dp), tint = acento)
                 else Texto("$numero", Tokens.tipoCallout, cores.textMuted, numeros = true)
             }
@@ -295,7 +308,7 @@ fun Vazio(icone: ImageVector, titulo: String, texto: String, rotulo: String? = n
         if (rotulo != null && acao != null) {
             Spacer(Modifier.height(Tokens.x6))
             Box(
-                Modifier.height(48.dp).clip(RoundedCornerShape(Tokens.raioPill)).background(cores.text).toque(rotulo = rotulo, acao = acao).padding(horizontal = Tokens.x8),
+                Modifier.height(comLetra(48.dp)).clip(RoundedCornerShape(Tokens.raioPill)).background(cores.text).toque(rotulo = rotulo, acao = acao).padding(horizontal = Tokens.x8),
                 contentAlignment = Alignment.Center,
             ) {
                 Texto(rotulo, Tokens.tipoHeadline, cores.bg)

@@ -115,6 +115,10 @@ internal fun LazyListScope.ajustesDeOuvir(nav: Navegacao, ctx: Context, escolher
 @Composable
 internal fun AvisoDoPc() {
     val pc = estado.pc
+    if (pc.pareado && !estado.redeLocal) Quadro {
+        Texto(tr("O Android está bloqueando a rede de casa para o Audiophile. Sem essa permissão, a música do PC só chega pela internet."), Tokens.tipoCallout, linhas = 8, modifier = Modifier.padding(bottom = Tokens.x3))
+        BotaoPequeno(tr("Permitir acesso")) { estado.pedirRedeLocal(true) {} }
+    }
     val s = estado.streaming
     val t =
         when {

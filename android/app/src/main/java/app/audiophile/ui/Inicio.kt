@@ -215,7 +215,7 @@ private fun FolhaPersonalizarInicio(c: Colecao, aoFechar: () -> Unit) {
             items(ordem.size, key = { ordem[it] }) { n ->
                 val k = ordem[n]
                 val visivel = k !in p.inicioOcultas
-                Row(Modifier.fillMaxWidth().height(52.dp).padding(horizontal = Tokens.x4), verticalAlignment = Alignment.CenterVertically) {
+                Row(Modifier.fillMaxWidth().height(comLetra(52.dp)).padding(horizontal = Tokens.x4), verticalAlignment = Alignment.CenterVertically) {
                     Icon(if (visivel) Icones.eye else Icones.eyeOff, null, Modifier.size(20.dp).toque(0.9f, if (visivel) tr("Esconder") else tr("Mostrar")) {
                         p.inicioOcultas = if (visivel) p.inicioOcultas + k else p.inicioOcultas - k
                     }, tint = if (visivel) acento else cores.textFaint)
@@ -258,7 +258,7 @@ private fun FolhaPersonalizarInicio(c: Colecao, aoFechar: () -> Unit) {
 /** Uma linha de menu numa folha: ícone e texto. */
 @Composable
 fun LinhaMenu(icone: androidx.compose.ui.graphics.vector.ImageVector, texto: String, acao: () -> Unit) {
-    Row(Modifier.fillMaxWidth().height(52.dp).toque(0.98f, texto, acao = acao).padding(horizontal = Tokens.x4), verticalAlignment = Alignment.CenterVertically) {
+    Row(Modifier.fillMaxWidth().height(comLetra(52.dp)).toque(0.98f, texto, acao = acao).padding(horizontal = Tokens.x4), verticalAlignment = Alignment.CenterVertically) {
         Icon(icone, null, Modifier.size(22.dp), tint = cores.textMuted)
         Spacer(Modifier.width(Tokens.x4))
         Texto(texto, Tokens.tipoBody)
@@ -281,7 +281,7 @@ private fun Atalhos(c: Colecao, nav: Navegacao) {
             Row(horizontalArrangement = Arrangement.spacedBy(Tokens.x2)) {
                 for (it in par) {
                     Row(
-                        Modifier.weight(1f).height(56.dp).clip(RoundedCornerShape(Tokens.raioSmall)).background(cores.surfaceOverlay).toque(0.97f, it.titulo, acao = it.abrir),
+                        Modifier.weight(1f).height(comLetra(56.dp)).clip(RoundedCornerShape(Tokens.raioSmall)).background(cores.surfaceOverlay).toque(0.97f, it.titulo, acao = it.abrir),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         when {
@@ -395,7 +395,7 @@ private fun SeloPc(nav: Navegacao) {
 private fun CartaoSeuAno(nav: Navegacao) {
     val ano = Calendar.getInstance().get(Calendar.YEAR)
     Row(
-        Modifier.padding(horizontal = Tokens.x4).padding(top = Tokens.x6).fillMaxWidth().height(88.dp)
+        Modifier.padding(horizontal = Tokens.x4).padding(top = Tokens.x6).fillMaxWidth().height(comLetra(88.dp))
             .clip(RoundedCornerShape(Tokens.raioCard))
             .background(Brush.linearGradient(listOf(acento, acento.copy(alpha = 0.35f), cores.surfaceRaised)))
             .toque(0.98f, tr("Abrir suas estatísticas")) { nav.abrir(Tela.Estatisticas) }

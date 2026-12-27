@@ -105,8 +105,11 @@ class RegistroDoPlayer : AnalyticsListener {
     override fun onAudioInputFormatChanged(t: EventTime, f: Format, r: DecoderReuseEvaluation?) =
         Registro.i("som.formato", "tipo" vale chave(f.sampleMimeType), "hz" vale f.sampleRate, "canais" vale f.channelCount, "bitrate" vale f.bitrate, "pcm" vale f.pcmEncoding, "aproveita" vale (r?.result ?: -1))
 
-    override fun onAudioUnderrun(t: EventTime, tamanho: Int, dura: Long, parado: Long) =
-        Registro.w("som.faltou_na_saida", null, "buffer" vale tamanho, "dura_ms" vale dura, "parado_ms" vale parado, "em_s" vale t.eventPlaybackPositionMs / 1000)
+    override fun onAudioUnderrun(t: EventTime, tamanho: Int, dura: Long, parado: Long) {
+        // já lendo a seguinte: esta acabou e a outra não chegou (o PC sumiu). Diferente de faltar som no meio da música
+        if (t.windowIndex != t.currentWindowIndex) Registro.w("som.acabou_sem_a_proxima", null, "buffer" vale tamanho, "dura_ms" vale dura, "parado_ms" vale parado, "em_s" vale t.eventPlaybackPositionMs / 1000)
+        else Registro.w("som.faltou_na_saida", null, "buffer" vale tamanho, "dura_ms" vale dura, "parado_ms" vale parado, "em_s" vale t.eventPlaybackPositionMs / 1000)
+    }
 
     override fun onAudioSinkError(t: EventTime, x: Exception) = Registro.w("som.saida", x)
 

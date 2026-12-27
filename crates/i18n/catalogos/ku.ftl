@@ -1760,6 +1760,10 @@ t-694fb982 = Niha pîve
 # tr: Di daneyên mobîl de muzik heta 96 kbps tê
 t-e3c57706 = Di daneyên mobîl de muzik heta 96 kbps tê
 
+# pt: O Android está bloqueando a rede de casa para o Audiophile. Sem essa permissão, a música do PC só chega pela internet.
+# tr: Android tora malê ji bo Audiophile asteng dike. Bêyî vê destûrê, muzîka PC'yê tenê bi rêya înternetê tê.
+t-195b601a = Android tora malê ji bo Audiophile asteng dike. Bêyî vê destûrê, muzîka PC'yê tenê bi rêya înternetê tê.
+
 # pt: O Audiophile do PC é anterior à 2.0 e não manda a coleção. Atualize o programa no PC: até lá, tudo continua como era.
 # tr: Audiophile li PC ji 2.0 kevntir e û berhevokê nasîne. Bernameyê li PC nû bike: heta wê demê, her tişt wek berê dixebite.
 t-aa31648a = Audiophile li PC ji 2.0 kevntir e û berhevokê nasîne. Bernameyê li PC nû bike: heta wê demê, her tişt wek berê dixebite.

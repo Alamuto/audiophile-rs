@@ -44,6 +44,7 @@ import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
@@ -205,6 +206,63 @@ class Navegacao {
         }
         if (topo != Tela.Pc) abrir(Tela.Pc)
     }
+
+    /** Em texto, para voltar a ela depois de girar, de trocar a letra do sistema ou de o Android tirar o app da memória. */
+    fun guardar(): ArrayList<String> = ArrayList(listOf(aba.name) + Aba.entries.map { a -> pilhas.getValue(a).drop(1).joinToString("\u001e", transform = ::escrita) })
+
+    companion object {
+        fun de(v: List<String>) =
+            Navegacao().apply {
+                aba = Aba.entries.firstOrNull { it.name == v.firstOrNull() } ?: Aba.Inicio
+                for ((a, s) in Aba.entries.zip(v.drop(1))) pilhas.getValue(a).addAll(s.split('\u001e').mapNotNull(::lida))
+            }
+
+        val Guarda = androidx.compose.runtime.saveable.listSaver<Navegacao, String>({ it.guardar() }, ::de)
+    }
+}
+
+private val TELAS_SEM_DADOS =
+    listOf(
+        Tela.Amadas, Tela.Estatisticas, Tela.Configuracoes, Tela.LerQr, Tela.Pc, Tela.Escolha, Tela.EscolhaConferir, Tela.Conexao, Tela.Historico, Tela.Feedback, Tela.Guia,
+        Tela.ImportarAuxio, Tela.Descobrir,
+    ).associateBy { it::class.java.name.substringAfterLast('$') }
+
+/** Uma tela em texto: o tipo e o que ela mostra. */
+internal fun escrita(t: Tela): String =
+    when (t) {
+        is Tela.Album -> listOf("Album", t.qual.titulo, t.qual.artista, t.qual.faixa)
+        is Tela.Artista -> listOf("Artista", t.nome)
+        is Tela.Faixa -> listOf("Faixa", t.caminho)
+        is Tela.Genero -> listOf("Genero", t.nome)
+        is Tela.Categoria -> listOf("Categoria", t.chave)
+        is Tela.Playlist -> listOf("Playlist", "${t.id}")
+        is Tela.Pedido -> listOf("Pedido", t.id)
+        is Tela.Faltando -> listOf("Faltando", t.artista)
+        is Tela.EscolhaLista -> listOf("EscolhaLista", t.tipo)
+        is Tela.EscolhaAlbum -> listOf("EscolhaAlbum", t.pasta)
+        is Tela.ConfigGrupo -> listOf("ConfigGrupo", t.g)
+        Tela.Raiz, Tela.Amadas, Tela.Estatisticas, Tela.Configuracoes, Tela.LerQr, Tela.Pc, Tela.Escolha, Tela.EscolhaConferir, Tela.Conexao, Tela.Historico, Tela.Feedback, Tela.Guia,
+        Tela.ImportarAuxio, Tela.Descobrir -> listOf(t::class.java.name.substringAfterLast('$'))
+    }.joinToString("\u001f")
+
+/** `null`: um texto de outra versão do app, que esta não conhece. */
+internal fun lida(s: String): Tela? {
+    val v = s.split('\u001f')
+    val a = v.getOrNull(1) ?: return TELAS_SEM_DADOS[v[0]]
+    return when (v[0]) {
+        "Album" -> if (v.size == 4) Tela.Album(QualAlbum(a, v[2], v[3])) else null
+        "Artista" -> Tela.Artista(a)
+        "Faixa" -> Tela.Faixa(a)
+        "Genero" -> Tela.Genero(a)
+        "Categoria" -> Tela.Categoria(a)
+        "Playlist" -> a.toLongOrNull()?.let { Tela.Playlist(it) }
+        "Pedido" -> Tela.Pedido(a)
+        "Faltando" -> Tela.Faltando(a)
+        "EscolhaLista" -> Tela.EscolhaLista(a)
+        "EscolhaAlbum" -> Tela.EscolhaAlbum(a)
+        "ConfigGrupo" -> Tela.ConfigGrupo(a)
+        else -> null
+    }
 }
 
 /** A tela do que ainda está na coleção; o que saiu dela com a tela aberta deixa um aviso no lugar. */
@@ -219,7 +277,7 @@ fun App() {
     val ctxMov = androidx.compose.ui.platform.LocalContext.current
     app.audiophile.tema.Tokens.reduzido = estado.prefs.movimentoReduzido ||
         android.provider.Settings.Global.getFloat(ctxMov.contentResolver, android.provider.Settings.Global.ANIMATOR_DURATION_SCALE, 1f) == 0f
-    val nav = remember { Navegacao() }
+    val nav = androidx.compose.runtime.saveable.rememberSaveable(saver = Navegacao.Guarda) { Navegacao() }
     Ui.nav = nav
     // a conexão nasce no relay e passa ao direto em segundos: a faixa pausada já fica pronta na qualidade do caminho novo
     androidx.compose.runtime.LaunchedEffect(estado.pc.ligacao) {
@@ -242,8 +300,15 @@ fun App() {
     AoVoltar(nav.podeVoltar) { nav.voltar() }
 
     val tocando = estado.tocador.atual != null
-    val barra = 64.dp + WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
-    val baixo = barra + (if (tocando) 64.dp else 0.dp) + Tokens.x4
+    // a faixa saiu da coleção com o player aberto: sem isto ele seguia "aberto" sem aparecer, e o voltar não fazia nada
+    LaunchedEffect(tocando, c != null) {
+        if (c != null && !tocando) {
+            Ui.player = false
+            Ui.letra = false
+        }
+    }
+    val barra = comLetra(64.dp) + WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
+    val baixo = barra + (if (tocando) comLetra(60.dp) + 4.dp else 0.dp) + Tokens.x4
     val pad = PaddingValues(bottom = baixo)
 
     Box(Modifier.fillMaxSize().background(cores.bg)) {
@@ -380,7 +445,7 @@ private fun BarraAbas(nav: Navegacao) {
     Row(
         Modifier.fillMaxWidth()
             .windowInsetsPadding(WindowInsets.navigationBars)
-            .height(64.dp),
+            .height(comLetra(64.dp)),
         horizontalArrangement = Arrangement.SpaceEvenly,
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -418,7 +483,7 @@ private fun MiniPlayer(c: Colecao) {
     Box(
         Modifier.padding(horizontal = Tokens.x2)
             .fillMaxWidth()
-            .height(60.dp)
+            .height(comLetra(60.dp))
             .clip(RoundedCornerShape(Tokens.raioMedium))
             .background(cor.fundo)
             // R7.8: segurar abre as ações da faixa
@@ -460,7 +525,8 @@ private fun MiniPlayer(c: Colecao) {
                 Texto(if (t.esperandoPc) tr("Esperando o PC…") else t.erro ?: f.artistas.joinToString(", "), Tokens.tipoCaption, Color.White.copy(alpha = 0.72f))
             }
             // R7.8: o "+" (pôr numa playlist) fica sempre; o outro botão é o escolhido nos ajustes
-            BotaoIcone(Icones.circlePlus, tr("Adicionar a uma playlist"), Color.White) {
+            // com a letra muito grande, o título fica com o lugar dele (o "+" está também no player cheio)
+            if (!estado.letraGrande) BotaoIcone(Icones.circlePlus, tr("Adicionar a uma playlist"), Color.White) {
                 view.tato(Tato.Tique)
                 Ui.paraPlaylist = listOf(f.caminho)
             }

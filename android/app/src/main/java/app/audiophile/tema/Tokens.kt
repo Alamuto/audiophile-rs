@@ -80,6 +80,7 @@ object Tokens {
     const val msPulse = 1600
     const val msStagger = 30
     const val msEnterOffset = 10
+    const val msToast = 8000
     val curvaEmphasized = CubicBezierEasing(0.2f, 0.0f, 0.0f, 1.0f)
     val curvaDecelerate = CubicBezierEasing(0.05f, 0.7f, 0.1f, 1.0f)
     val curvaAccelerate = CubicBezierEasing(0.3f, 0.0f, 0.8f, 0.15f)

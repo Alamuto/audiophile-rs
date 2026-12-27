@@ -37,6 +37,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
 import app.audiophile.Colecao
 import app.audiophile.estado
@@ -84,7 +85,7 @@ fun TelaEstatisticas(c: Colecao, nav: Navegacao, pad: PaddingValues) {
     }
     LazyColumn(Modifier.fillMaxSize().background(Brush.verticalGradient(0f to acento.copy(alpha = 0.3f), 0.3f to cores.bg)), contentPadding = pad) {
         item(key = "topo") {
-            Row(Modifier.windowInsetsPadding(WindowInsets.statusBars).height(56.dp).padding(horizontal = Tokens.x1), verticalAlignment = Alignment.CenterVertically) {
+            Row(Modifier.windowInsetsPadding(WindowInsets.statusBars).height(comLetra(56.dp)).padding(horizontal = Tokens.x1), verticalAlignment = Alignment.CenterVertically) {
                 BotaoIcone(Icones.arrowLeft, tr("Voltar")) { nav.voltar() }
                 Texto(tr("Suas estatísticas"), Tokens.tipoHeadline)
             }
@@ -105,10 +106,16 @@ fun TelaEstatisticas(c: Colecao, nav: Navegacao, pad: PaddingValues) {
                 Texto("${x.ms.toLong() / 60_000}", Tokens.tipoDisplay, numeros = true)
                 Texto(tr("minutos ouvidos"), Tokens.tipoCallout, cores.textMuted)
                 Spacer(Modifier.height(Tokens.x4))
-                Row(horizontalArrangement = Arrangement.spacedBy(Tokens.x3)) {
-                    Numero("${x.reproducoes}", tr("reproduções"), Modifier.weight(1f))
-                    Numero("${x.faixasDistintas}", tr("faixas únicas"), Modifier.weight(1f))
-                    Numero("${x.diasSeguidos}", if (x.diasSeguidos == 1u) tr("dia seguido") else tr("dias seguidos"), Modifier.weight(1f))
+                val numeros = listOf(
+                    "${x.reproducoes}" to tr("reproduções"),
+                    "${x.faixasDistintas}" to tr("faixas únicas"),
+                    "${x.diasSeguidos}" to if (x.diasSeguidos == 1u) tr("dia seguido") else tr("dias seguidos"),
+                )
+                // três lado a lado não cabem com a letra grande: sobravam só as reticências
+                if (LocalDensity.current.fontScale > 1.3f) {
+                    Column(verticalArrangement = Arrangement.spacedBy(Tokens.x3)) { for ((n, o) in numeros) Numero(n, o, Modifier.fillMaxWidth()) }
+                } else {
+                    Row(horizontalArrangement = Arrangement.spacedBy(Tokens.x3)) { for ((n, o) in numeros) Numero(n, o, Modifier.weight(1f)) }
                 }
             }
         }
@@ -161,7 +168,7 @@ private fun androidx.compose.foundation.lazy.LazyListScope.ranking(
     val max = linhas.maxOf { it.vezes }.toFloat().coerceAtLeast(1f)
     itemsIndexed(linhas.take(5), key = { n, k -> "r-$titulo-$n-${k.chave}" }) { n, k ->
         val (capa, redonda, abrir) = resolver(k)
-        Row(Modifier.fillMaxWidth().height(64.dp).toque(0.98f, k.nome, acao = abrir).padding(horizontal = Tokens.x4), verticalAlignment = Alignment.CenterVertically) {
+        Row(Modifier.fillMaxWidth().height(comLetra(64.dp)).toque(0.98f, k.nome, acao = abrir).padding(horizontal = Tokens.x4), verticalAlignment = Alignment.CenterVertically) {
             Texto("${n + 1}", Tokens.tipoHeadline, if (n == 0) acento else cores.textMuted, numeros = true, modifier = Modifier.width(28.dp))
             Capa(capa, Modifier.size(48.dp), redonda = redonda, icone = if (redonda) Icones.userRound else Icones.disc3)
             Spacer(Modifier.width(Tokens.x3))
@@ -200,7 +207,13 @@ private fun Grafico(titulo: String, valores: List<Int>, rotulos: List<String>) {
         }
         Spacer(Modifier.height(Tokens.x1))
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(3.dp)) {
-            for (r in rotulos) Texto(r, Tokens.tipoMicro, cores.textFaint, modifier = Modifier.weight(1f))
+            // o rótulo ocupa também as colunas sem rótulo que vêm depois: numa só (24 horas), "12h" não cabe
+            var n = 0
+            while (n < rotulos.size) {
+                val fim = (n + 1 until rotulos.size).firstOrNull { rotulos[it].isNotEmpty() } ?: rotulos.size
+                Texto(rotulos[n], Tokens.tipoMicro, cores.textFaint, modifier = Modifier.weight((fim - n).toFloat()))
+                n = fim
+            }
         }
     }
 }

@@ -114,9 +114,15 @@ impl Celular {
             cursor: 0,
         };
         let me = Self::conectar(dir, rede, pc).await?;
-        let v = me.cliente.parear(&convite, nome, tipo).await?;
-        gravar_json(&dir.join(PC), &me.pc())?;
-        Ok((me, v))
+        let r = me.cliente.parear(&convite, nome, tipo).await;
+        match r.and_then(|v| gravar_json(&dir.join(PC), &me.pc()).map(|()| v)) {
+            Ok(v) => Ok((me, v)),
+            Err(e) => {
+                // o ponto que não vai ser usado se despede: largado, o iroh reclama e o PC espera por ele à toa
+                me.encerrar().await;
+                Err(e)
+            }
+        }
     }
 
     /// Abre o aparelho já pareado.

@@ -234,11 +234,11 @@ fun TelaBiblioteca(c: Colecao, nav: Navegacao, pad: PaddingValues) {
                     }
                 }
                 if (grade && !organizar) {
-                    for (trio in albunsSoltos.chunked(3)) {
+                    for (trio in albunsSoltos.chunked(capasPorLinha)) {
                         item(key = "g${trio.first()}") {
                             Row(Modifier.padding(horizontal = Tokens.x4, vertical = Tokens.x2), horizontalArrangement = Arrangement.spacedBy(Tokens.x3)) {
                                 for (i in trio) Box(Modifier.weight(1f)) { CartaoAlbum(c, i, null, longo = { Ui.acoes = Alvo.Album(c, i) }) { nav.abrir(Tela.Album(c, i)) } }
-                                repeat(3 - trio.size) { Spacer(Modifier.weight(1f)) }
+                                repeat(capasPorLinha - trio.size) { Spacer(Modifier.weight(1f)) }
                             }
                         }
                     }
@@ -310,7 +310,7 @@ private fun FichaBaixadas(ligada: Boolean, acao: () -> Unit) {
     val fundo by androidx.compose.animation.animateColorAsState(if (ligada) acento else cores.peca, label = "baixadas")
     val cor = if (ligada) app.audiophile.tema.LocalPaleta.current.sobreAcento else cores.text
     Row(
-        Modifier.height(34.dp).clip(CircleShape).background(fundo).toque(0.95f, tr("Baixadas"), acao = acao).padding(horizontal = Tokens.x3),
+        Modifier.height(comLetra(34.dp)).clip(CircleShape).background(fundo).toque(0.95f, tr("Baixadas"), acao = acao).padding(horizontal = Tokens.x3),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(Icones.circleArrowDown, null, Modifier.size(16.dp), tint = cor)
@@ -323,7 +323,7 @@ private fun FichaBaixadas(ligada: Boolean, acao: () -> Unit) {
 @Composable
 fun LinhaColecao(titulo: String, apoio: String, capa: @Composable (Modifier) -> Unit, etiqueta: String? = null, longo: (() -> Unit)? = null, abrir: () -> Unit) {
     Row(
-        Modifier.fillMaxWidth().height(80.dp).toque(0.98f, titulo, longo, acao = abrir).padding(horizontal = Tokens.x4),
+        Modifier.fillMaxWidth().height(comLetra(80.dp)).toque(0.98f, titulo, longo, acao = abrir).padding(horizontal = Tokens.x4),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         capa(Modifier.size(64.dp))

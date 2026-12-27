@@ -1760,6 +1760,10 @@ t-694fb982 = Đo ngay
 # tr: Khi dùng dữ liệu di động, nhạc tối đa 96 kbps
 t-e3c57706 = Khi dùng dữ liệu di động, nhạc tối đa 96 kbps
 
+# pt: O Android está bloqueando a rede de casa para o Audiophile. Sem essa permissão, a música do PC só chega pela internet.
+# tr: Android đang chặn Audiophile truy cập mạng trong nhà. Nếu không có quyền này, nhạc từ PC chỉ đến được qua internet.
+t-195b601a = Android đang chặn Audiophile truy cập mạng trong nhà. Nếu không có quyền này, nhạc từ PC chỉ đến được qua internet.
+
 # pt: O Audiophile do PC é anterior à 2.0 e não manda a coleção. Atualize o programa no PC: até lá, tudo continua como era.
 # tr: Audiophile trên PC cũ hơn 2.0 nên không gửi được bộ sưu tập. Hãy cập nhật ứng dụng trên PC: cho đến lúc đó, mọi thứ vẫn hoạt động như trước.
 t-aa31648a = Audiophile trên PC cũ hơn 2.0 nên không gửi được bộ sưu tập. Hãy cập nhật ứng dụng trên PC: cho đến lúc đó, mọi thứ vẫn hoạt động như trước.

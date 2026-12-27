@@ -34,7 +34,13 @@ import uniffi.audiophile_nucleo.abrirBiblioteca
 data class QualAlbum(val titulo: String, val artista: String, val faixa: String)
 
 /** A coleção do núcleo (um lote) mais os índices que as telas usam. */
-class Colecao(val info: ColecaoInfo, recentesCaminhos: List<String>) {
+class Colecao(val info: ColecaoInfo, private val recentesCaminhos: List<String>) {
+    /** Esta coleção com o coração destas faixas já trocado: a tela muda na hora, antes de o núcleo reler tudo. */
+    fun comAmor(caminhos: Collection<String>, amada: Boolean): Colecao {
+        val quais = caminhos.toHashSet()
+        return Colecao(info.copy(faixas = info.faixas.map { if (it.amada != amada && it.caminho in quais) it.copy(amada = amada) else it }), recentesCaminhos)
+    }
+
     val faixas: List<FaixaInfo> get() = info.faixas
     val albuns: List<AlbumInfo> get() = info.albuns
     val artistas: List<ArtistaInfo> get() = info.artistas
@@ -124,6 +130,9 @@ data class Varredura(val fase: FaseVarredura, val feitos: Int, val total: Int)
 
 /** O estado do app: dura o processo inteiro (a Activity vai e volta, a música não para). */
 class Estado(private val ctx: Context) {
+    /** A letra do Android está bem maior que o normal: cabe menos lado a lado. */
+    val letraGrande: Boolean get() = ctx.resources.configuration.fontScale > 1.4f
+
     val escopo = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate + AcaoNaTarefa())
     val bib: Biblioteca? =
         runCatching { abrirBiblioteca(ctx.filesDir.absolutePath) }.onFailure { Registro.e("biblioteca.abrir", it) }.getOrNull()
@@ -139,6 +148,12 @@ class Estado(private val ctx: Context) {
 
     /** A Activity liga isto ao pedido de permissão do sistema. */
     var pedirPermissao: () -> Unit = {}
+
+    /** Android 17: `false` enquanto a pessoa não deixa o app falar com a rede de casa. Antes dele, sempre `true`. */
+    var redeLocal by mutableStateOf(true)
+
+    /** Pede a rede de casa e chama de volta com ou sem ela; `true`: a pessoa tocou no botão, e quem já negou vai às configurações. */
+    var pedirRedeLocal: (Boolean, () -> Unit) -> Unit = { _, depois -> depois() }
     val prefs = Preferencias(ctx)
     val tocador = Tocador(ctx, this)
     val pc = Pc(ctx, this)
@@ -342,6 +357,8 @@ class Estado(private val ctx: Context) {
 
     fun amar(caminhos: List<String>, amada: Boolean) {
         val b = bib ?: return
+        // numa coleção grande a releitura leva segundos, e o coração parecia não ter ouvido o toque
+        colecao = colecao?.comAmor(caminhos, amada)
         escopo.launch {
             withContext(Dispatchers.IO) { runCatching { b.amar(caminhos, amada) }.onFailure { Registro.w("amei.falhou", it) } }
             recarregar()

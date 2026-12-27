@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -35,7 +36,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -62,8 +65,11 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.semantics.paneTitle
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.media3.common.Player
@@ -122,7 +128,7 @@ fun PlayerCheio(c: Colecao) {
         ) {
             // a barra de cima: arrastar para baixo fecha
             Row(
-                Modifier.fillMaxWidth().height(56.dp).pointerInput(Unit) {
+                Modifier.fillMaxWidth().height(comLetra(56.dp)).pointerInput(Unit) {
                     detectVerticalDragGestures(
                         onDragEnd = {
                             if (desce.value > fechar) {
@@ -205,7 +211,9 @@ private fun CapaDeslizante(c: Colecao, hash: String?) {
     val view = LocalView.current
     val escopo = app.audiophile.ui.escopoDaTela()
     val dx = remember { Animatable(0f) }
-    BoxWithConstraints(Modifier.fillMaxWidth().aspectRatio(1f)) {
+    // deitado, um quadrado da largura toda tomava a tela e empurrava os botões para fora
+    val teto = (LocalConfiguration.current.screenHeightDp * 0.55f).dp
+    BoxWithConstraints(Modifier.fillMaxWidth().wrapContentWidth().widthIn(max = teto).aspectRatio(1f)) {
         val largura = constraints.maxWidth.toFloat()
         val raio = if (estado.prefs.cantosRedondos) Tokens.raioCard else 2.dp
         val vizinho = if (dx.value < 0) t.caminhos.getOrNull(t.pos + 1) else t.caminhos.getOrNull(t.pos - 1)
@@ -447,7 +455,8 @@ private fun Atalhos(caminho: String, texto: String) {
     val t = estado.tocador
     val view = LocalView.current
     val ctx = androidx.compose.ui.platform.LocalContext.current
-    Row(Modifier.fillMaxWidth()) {
+    // com a letra grande, cinco numa linha só deixavam reticências
+    FlowRow(Modifier.fillMaxWidth(), maxItemsInEachRow = if (LocalDensity.current.fontScale > 1.3f) 3 else 5) {
         Atalho(Icones.speaker, tr("Dispositivos")) {
             view.tato(Tato.Tique)
             abrirSaidas(ctx)
@@ -484,13 +493,13 @@ private fun androidx.compose.foundation.layout.RowScope.Atalho(icone: androidx.c
     }
 }
 
-/** O seletor de saída do sistema (Android 14+), o painel de mídia, ou o Bluetooth. */
+/** O seletor de saída do sistema (Android 14+), o painel de mídia (Android 10+), ou o Bluetooth. */
 private fun abrirSaidas(ctx: android.content.Context) {
     if (Build.VERSION.SDK_INT >= 34 && runCatching { android.media.MediaRouter2.getInstance(ctx).showSystemOutputSwitcher() }.getOrDefault(false)) return
     val painel = android.content.Intent("com.android.settings.panel.action.MEDIA_OUTPUT")
         .putExtra("com.android.settings.panel.extra.PACKAGE_NAME", ctx.packageName)
         .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
-    if (runCatching { ctx.startActivity(painel) }.isSuccess) return
+    if (Build.VERSION.SDK_INT >= 29 && runCatching { ctx.startActivity(painel) }.isSuccess) return
     runCatching { ctx.startActivity(android.content.Intent(android.provider.Settings.ACTION_BLUETOOTH_SETTINGS).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)) }
 }
 
@@ -507,10 +516,10 @@ private fun LetraCheia(l: LetraInfo, fundo: Color) {
     val escopo = app.audiophile.ui.escopoDaTela()
     val desce = remember { Animatable(0f) }
     val fechar = with(LocalDensity.current) { 140.dp.toPx() }
-    Box(Modifier.fillMaxSize().offset { IntOffset(0, desce.value.roundToInt()) }.background(lerpEscuro(fundo))) {
+    Box(Modifier.fillMaxSize().offset { IntOffset(0, desce.value.roundToInt()) }.background(lerpEscuro(fundo)).semantics { paneTitle = tr("Letra") }) {
         Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.statusBars).windowInsetsPadding(WindowInsets.navigationBars)) {
             Row(
-                Modifier.fillMaxWidth().height(56.dp).padding(horizontal = Tokens.x2).pointerInput(Unit) {
+                Modifier.fillMaxWidth().height(comLetra(56.dp)).padding(horizontal = Tokens.x2).pointerInput(Unit) {
                     detectVerticalDragGestures(
                         onDragEnd = {
                             if (desce.value > fechar) {

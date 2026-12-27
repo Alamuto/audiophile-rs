@@ -1760,6 +1760,10 @@ t-694fb982 = Jetzt messen
 # tr: Im Mobilfunknetz kommt die Musik mit bis zu 96 kbps
 t-e3c57706 = Im Mobilfunknetz kommt die Musik mit bis zu 96 kbps
 
+# pt: O Android está bloqueando a rede de casa para o Audiophile. Sem essa permissão, a música do PC só chega pela internet.
+# tr: Android blockiert das Heimnetz für Audiophile. Ohne diese Berechtigung kommt die Musik vom PC nur über das Internet.
+t-195b601a = Android blockiert das Heimnetz für Audiophile. Ohne diese Berechtigung kommt die Musik vom PC nur über das Internet.
+
 # pt: O Audiophile do PC é anterior à 2.0 e não manda a coleção. Atualize o programa no PC: até lá, tudo continua como era.
 # tr: Der Audiophile auf dem PC ist älter als 2.0 und schickt die Sammlung nicht. Aktualisiere das Programm auf dem PC: bis dahin bleibt alles wie vorher.
 t-aa31648a = Der Audiophile auf dem PC ist älter als 2.0 und schickt die Sammlung nicht. Aktualisiere das Programm auf dem PC: bis dahin bleibt alles wie vorher.

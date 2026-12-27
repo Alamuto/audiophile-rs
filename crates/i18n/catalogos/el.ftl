@@ -1760,6 +1760,10 @@ t-694fb982 = Μέτρηση τώρα
 # tr: Με δεδομένα κινητού, η μουσική έρχεται έως 96 kbps
 t-e3c57706 = Με δεδομένα κινητού, η μουσική έρχεται έως 96 kbps
 
+# pt: O Android está bloqueando a rede de casa para o Audiophile. Sem essa permissão, a música do PC só chega pela internet.
+# tr: Το Android αποκλείει το οικιακό δίκτυο για το Audiophile. Χωρίς αυτή την άδεια, η μουσική από τον υπολογιστή έρχεται μόνο μέσω διαδικτύου.
+t-195b601a = Το Android αποκλείει το οικιακό δίκτυο για το Audiophile. Χωρίς αυτή την άδεια, η μουσική από τον υπολογιστή έρχεται μόνο μέσω διαδικτύου.
+
 # pt: O Audiophile do PC é anterior à 2.0 e não manda a coleção. Atualize o programa no PC: até lá, tudo continua como era.
 # tr: Το Audiophile στο PC είναι παλαιότερο από το 2.0 και δεν στέλνει τη συλλογή. Ενημερώστε το πρόγραμμα στο PC: μέχρι τότε, όλα συνεχίζουν όπως πριν.
 t-aa31648a = Το Audiophile στο PC είναι παλαιότερο από το 2.0 και δεν στέλνει τη συλλογή. Ενημερώστε το πρόγραμμα στο PC: μέχρι τότε, όλα συνεχίζουν όπως πριν.

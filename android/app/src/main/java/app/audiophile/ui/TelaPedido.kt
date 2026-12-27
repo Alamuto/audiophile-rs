@@ -1,16 +1,11 @@
 package app.audiophile.ui
 
-import app.audiophile.runCatching
-import app.audiophile.trf
-import app.audiophile.mensagemRemota
-import app.audiophile.semRepetir
-import app.audiophile.tr
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.background
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -26,6 +21,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
@@ -40,11 +36,16 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.dp
 import app.audiophile.estado
+import app.audiophile.mensagemRemota
+import app.audiophile.runCatching
+import app.audiophile.semRepetir
 import app.audiophile.tema.Icones
 import app.audiophile.tema.Texto
 import app.audiophile.tema.Tokens
 import app.audiophile.tema.acento
 import app.audiophile.tema.cores
+import app.audiophile.tr
+import app.audiophile.trf
 import kotlinx.coroutines.delay
 import org.json.JSONArray
 import org.json.JSONObject
@@ -106,7 +107,7 @@ fun TelaPedido(id: String, nav: Navegacao, pad: PaddingValues) {
 
     LazyColumn(Modifier.fillMaxSize().background(cores.bg), contentPadding = pad) {
         item(key = "topo") {
-            Row(Modifier.windowInsetsPadding(WindowInsets.statusBars).height(56.dp).padding(horizontal = Tokens.x1), verticalAlignment = Alignment.CenterVertically) {
+            Row(Modifier.windowInsetsPadding(WindowInsets.statusBars).height(comLetra(56.dp)).padding(horizontal = Tokens.x1), verticalAlignment = Alignment.CenterVertically) {
                 BotaoIcone(Icones.arrowLeft, tr("Voltar")) { nav.voltar() }
                 Texto(tr("Pedido"), Tokens.tipoHeadline)
             }
@@ -173,7 +174,7 @@ fun TelaPedido(id: String, nav: Navegacao, pad: PaddingValues) {
             }
         }
         item(key = "acoes") {
-            Row(Modifier.padding(Tokens.x4), horizontalArrangement = Arrangement.spacedBy(Tokens.x2)) {
+            FlowRow(Modifier.padding(Tokens.x4), horizontalArrangement = Arrangement.spacedBy(Tokens.x2), verticalArrangement = Arrangement.spacedBy(Tokens.x2)) {
                 if (est !in finais) Chip(tr("Cancelar"), false) { pc.acaoPedido("cancelar", id, tr("Pedido cancelado")) }
                 if (est in setOf("erro", "sem_resultado", "cancelado")) Chip(tr("Tentar de novo"), true) { pc.acaoPedido("tentar_de_novo", id, tr("Tentando de novo")) }
                 if (est == "quarentena") Chip(tr("Aceitar assim mesmo"), true) { pc.acaoPedido("aceitar_quarentena", id, tr("Aceito")) }
@@ -262,7 +263,7 @@ fun TelaFaltando(artista: String, nav: Navegacao, pad: PaddingValues) {
     val albuns = r?.optJSONArray("albums")?.let { a -> List(a.length()) { a.getJSONObject(it) } }?.semRepetir { it.optString("mbid") + it.optString("title") }
     LazyColumn(Modifier.fillMaxSize().background(cores.bg), contentPadding = pad) {
         item(key = "topo") {
-            Row(Modifier.windowInsetsPadding(WindowInsets.statusBars).height(56.dp).padding(horizontal = Tokens.x1), verticalAlignment = Alignment.CenterVertically) {
+            Row(Modifier.windowInsetsPadding(WindowInsets.statusBars).height(comLetra(56.dp)).padding(horizontal = Tokens.x1), verticalAlignment = Alignment.CenterVertically) {
                 BotaoIcone(Icones.arrowLeft, tr("Voltar")) { nav.voltar() }
                 Texto(trf("O que falta de {artista}", "artista" to artista), Tokens.tipoHeadline)
             }

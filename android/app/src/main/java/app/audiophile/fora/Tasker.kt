@@ -35,6 +35,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import app.audiophile.Principal
 import app.audiophile.estado
 import app.audiophile.tema.Tema
@@ -133,7 +135,7 @@ class ConfigPedir : ComponentActivity(), TaskerPluginConfig<PedirInput> {
                     BasicTextField(
                         consulta,
                         { consulta = it; Registro.digitou("tasker", it) },
-                        Modifier.fillMaxWidth().clip(RoundedCornerShape(Tokens.raioMedium)).background(cores.surfaceOverlay).padding(Tokens.x3),
+                        Modifier.fillMaxWidth().clip(RoundedCornerShape(Tokens.raioMedium)).background(cores.surfaceOverlay).padding(Tokens.x3).semantics { contentDescription = tr("Pedir ao PC") },
                         textStyle = estilo(Tokens.tipoBody, cores.text),
                         cursorBrush = SolidColor(cores.text),
                         singleLine = true,

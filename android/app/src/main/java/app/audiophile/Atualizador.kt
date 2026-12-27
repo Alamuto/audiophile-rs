@@ -131,7 +131,7 @@ object Atualizador {
         val v = r.getOrNull()
         situacao =
             when {
-                r.isFailure -> if (silencioso) Situacao.Parado else Situacao.Falhou(r.exceptionOrNull()?.message ?: tr("sem conexão"))
+                r.isFailure -> if (silencioso) Situacao.Parado else Situacao.Falhou(motivo(r.exceptionOrNull(), tr("sem conexão")))
                 v != null && maisNova(v.nome, versaoInstalada(ctx)) -> Situacao.Disponivel(v)
                 else -> if (silencioso) Situacao.Parado else Situacao.EmDia
             }
@@ -202,7 +202,7 @@ object Atualizador {
         val f = arquivo.getOrElse {
             Registro.w("versao.download", it)
             Registro.falhou(it)
-            situacao = if (it is CancellationException) Situacao.Disponivel(v) else Situacao.Falhou(it.message ?: tr("falhou o download"))
+            situacao = if (it is CancellationException) Situacao.Disponivel(v) else Situacao.Falhou(motivo(it, tr("falhou o download")))
             return
         }
         situacao = Situacao.Instalando(v)
@@ -223,6 +223,13 @@ object Atualizador {
         }
         ok.onFailure { Registro.w("versao.instalar", it); situacao = Situacao.Falhou(it.message ?: tr("o Android recusou a instalação")) }
     }
+
+    /** Sem rede, a mensagem do sistema vem em inglês e fala do servidor: a pessoa só precisa saber que está sem conexão. */
+    private fun motivo(x: Throwable?, senao: String): String =
+        when (x) {
+            is java.net.UnknownHostException, is java.net.SocketException, is java.net.SocketTimeoutException -> tr("sem conexão")
+            else -> x?.message ?: senao
+        }
 
     internal fun terminou(ok: Boolean, msg: String?) {
         situacao = if (ok) Situacao.Parado else Situacao.Falhou(msg ?: tr("a instalação não terminou"))

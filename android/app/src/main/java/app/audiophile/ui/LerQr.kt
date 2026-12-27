@@ -98,7 +98,7 @@ fun TelaLerQr(nav: Navegacao) {
                 Texto(tr("Use “Colar o link” na aba PC, ou permita a câmera nas configurações do Android."), Tokens.tipoCallout, Color.White.copy(alpha = 0.7f), centro = true, linhas = 3)
             }
         }
-        Row(Modifier.windowInsetsPadding(WindowInsets.statusBars).height(56.dp).padding(horizontal = Tokens.x1), verticalAlignment = Alignment.CenterVertically) {
+        Row(Modifier.windowInsetsPadding(WindowInsets.statusBars).height(comLetra(56.dp)).padding(horizontal = Tokens.x1), verticalAlignment = Alignment.CenterVertically) {
             BotaoIcone(Icones.x, tr("Fechar"), Color.White) { nav.voltar() }
         }
         Texto(situacao, Tokens.tipoCallout, Color.White, centro = true, linhas = 3, modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 96.dp, start = Tokens.x6, end = Tokens.x6))

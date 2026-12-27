@@ -58,6 +58,8 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import app.audiophile.Colecao
@@ -234,7 +236,7 @@ fun BotaoGrande(icone: ImageVector, rotulo: String, cheio: Boolean, acao: () -> 
     val view = LocalView.current
     val cor = if (cheio) LocalPaleta.current.sobreAcento else cores.text
     Row(
-        Modifier.fillMaxWidth().height(52.dp).clip(RoundedCornerShape(Tokens.raioPill))
+        Modifier.fillMaxWidth().height(comLetra(52.dp)).clip(RoundedCornerShape(Tokens.raioPill))
             .then(if (cheio) Modifier.background(acento) else Modifier.border(Tokens.tracoHairline, cores.outline, RoundedCornerShape(Tokens.raioPill)))
             .toque(0.97f, rotulo) {
                 view.tato(Tato.Confirmar)
@@ -337,7 +339,7 @@ private fun Pedir(nav: Navegacao) {
         Texto(tr("Pedir música"), Tokens.tipoHeadline)
         Spacer(Modifier.height(Tokens.x3))
         Row(
-            Modifier.fillMaxWidth().height(48.dp).clip(RoundedCornerShape(Tokens.raioSmall)).background(cores.surfaceOverlay).padding(horizontal = Tokens.x3),
+            Modifier.fillMaxWidth().height(comLetra(48.dp)).clip(RoundedCornerShape(Tokens.raioSmall)).background(cores.surfaceOverlay).padding(horizontal = Tokens.x3),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Icon(Icones.search, null, Modifier.size(20.dp), tint = cores.textMuted)
@@ -347,7 +349,7 @@ private fun Pedir(nav: Navegacao) {
                 BasicTextField(
                     termo,
                     { termo = it; Registro.digitou("pedido", it) },
-                    Modifier.fillMaxWidth(),
+                    Modifier.fillMaxWidth().semantics { contentDescription = tr("Artista e álbum, ou um link") },
                     singleLine = true,
                     textStyle = estilo(Tokens.tipoBody, cores.text),
                     cursorBrush = SolidColor(acento),
@@ -586,7 +588,7 @@ private fun Sincronia(nav: Navegacao) {
 @Composable
 fun LinhaChave(rotulo: String, valor: Boolean, mudar: (Boolean) -> Unit) {
     // a linha toda liga e desliga, como nas Configurações
-    Row(Modifier.fillMaxWidth().height(44.dp).toque(0.99f, rotulo) { mudar(!valor) }, verticalAlignment = Alignment.CenterVertically) {
+    Row(Modifier.fillMaxWidth().height(comLetra(44.dp)).toque(0.99f, rotulo) { mudar(!valor) }, verticalAlignment = Alignment.CenterVertically) {
         Texto(rotulo, Tokens.tipoCallout, modifier = Modifier.weight(1f))
         Chave(valor, mudar)
     }

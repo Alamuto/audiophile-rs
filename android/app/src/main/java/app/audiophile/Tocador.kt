@@ -24,6 +24,7 @@ import androidx.media3.common.MediaItem
 import androidx.media3.common.MediaMetadata
 import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
+import androidx.media3.common.Tracks
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.exoplayer.DecoderReuseEvaluation
 import androidx.media3.exoplayer.DefaultLoadControl
@@ -293,9 +294,28 @@ class Tocador(private val ctx: Context, private val e: Estado) {
                         return
                     }
                     if (idAtual != null && x.errorCode in ERROS_DE_REDE && semOPc()) return
-                    erro = trf("Não deu para tocar esta faixa ({e})", "e" to x.errorCodeName)
-                    // pula a faixa quebrada em vez de parar a fila inteira
-                    if (player.hasNextMediaItem()) {
+                    naoToca(x.errorCodeName)
+                }
+
+                // o aparelho não sabe ler este formato: o Media3 não dá erro, a faixa "toca" muda com o relógio andando
+                override fun onTracksChanged(t: Tracks) {
+                    if (t.isEmpty || t.isTypeSupported(C.TRACK_TYPE_AUDIO) || app.audiophile.tocar.ganchosDoSom?.semLeitores == true) return
+                    val tocava = player.playWhenReady
+                    player.stop()
+                    naoToca(PlaybackException.getErrorCodeName(PlaybackException.ERROR_CODE_DECODING_FORMAT_UNSUPPORTED), tocava)
+                }
+
+                private var falhasSeguidas = 0
+
+                override fun onIsPlayingChanged(toca: Boolean) {
+                    if (toca) falhasSeguidas = 0
+                }
+
+                /** Diz e pula a faixa quebrada, em vez de parar a fila inteira. */
+                private fun naoToca(codigo: String, seguir: Boolean = true) {
+                    erro = trf("Não deu para tocar esta faixa ({e})", "e" to codigo)
+                    // com "repetir todas" e nenhuma que toque, a fila daria voltas para sempre
+                    if (seguir && ++falhasSeguidas < minOf(player.mediaItemCount, 20) && player.hasNextMediaItem()) {
                         player.seekToNextMediaItem()
                         player.prepare()
                         player.play()
@@ -325,7 +345,8 @@ class Tocador(private val ctx: Context, private val e: Estado) {
     // ── o som, para o registro: relato de "estourado e acelerado" que o registro de antes não deixava explicar ──
 
     private var entrada = "?"
-    private var decodificador = "?"
+    internal var decodificador = "?"
+        private set
     private var pista = "?"
 
     /** Vem da linha do áudio; as partes do player chegam pela principal, na ordem. */
@@ -523,7 +544,10 @@ class Tocador(private val ctx: Context, private val e: Estado) {
     /** Limpa o que vem depois da atual. */
     fun limparASeguir() {
         val n = player.mediaItemCount
-        if (pos + 1 < n) player.removeMediaItems(pos + 1, n)
+        if (pos + 1 >= n) return
+        // a ordem de antes de embaralhar também esquece o que saiu: senão, desembaralhar traria tudo de volta
+        caminhos.drop(pos + 1).forEach { original = original - it }
+        player.removeMediaItems(pos + 1, n)
     }
 
     // ── R7.10: timer para dormir (o mesmo do computador) ──
@@ -550,7 +574,8 @@ class Tocador(private val ctx: Context, private val e: Estado) {
             else -> {
                 val ate = System.currentTimeMillis() + minutos * 60_000L
                 dormirAte = ate
-                dormirJob = e.escopo.launch {
+                // o relógio não é a continuação do toque: a ação termina já, e não daqui a meia hora
+                dormirJob = e.escopo.launch(AcaoNaTarefa()) {
                     while (isActive) {
                         val falta = ate - System.currentTimeMillis()
                         if (falta <= 0) break
@@ -1126,7 +1151,7 @@ private val ERROS_DE_REDE =
 @OptIn(UnstableApi::class)
 private class Renderizadores(ctx: Context, private val ganho: ProcessadorGanho, private val ganhos: GanhoDasFaixas, private val aoMedir: (String?, String, String) -> Unit, private val aoCorrigir: (String, FilaConferida.Acao) -> Unit) :
     DefaultRenderersFactory(ctx) {
-    override fun getCodecAdapterFactory() = FabricaConferida(super.getCodecAdapterFactory(), aoCorrigir)
+    override fun getCodecAdapterFactory() = FabricaConferida(super.getCodecAdapterFactory().let { app.audiophile.tocar.ganchosDoSom?.fabrica(it) ?: it }, aoCorrigir)
 
     override fun buildAudioRenderers(
         context: Context,
@@ -1139,6 +1164,8 @@ private class Renderizadores(ctx: Context, private val ganho: ProcessadorGanho, 
         out: ArrayList<Renderer>,
     ) {
         out.add(RenderizadorDeAudio(context, codecAdapterFactory, mediaCodecSelector, enableDecoderFallback, eventHandler, eventListener, audioSink))
+        // o Android 8.0 é o único que não traz decodificador de FLAC
+        if (Build.VERSION.SDK_INT < 27) out.add(app.audiophile.tocar.RenderizadorFlac(eventHandler, eventListener, audioSink))
     }
 
     override fun buildAudioSink(context: Context, enableFloatOutput: Boolean, enableAudioTrackPlaybackParams: Boolean): AudioSink =
@@ -1147,7 +1174,8 @@ private class Renderizadores(ctx: Context, private val ganho: ProcessadorGanho, 
                 .setAudioProcessors(arrayOf(ganho))
                 .setEnableFloatOutput(enableFloatOutput)
                 .setEnableAudioTrackPlaybackParams(enableAudioTrackPlaybackParams)
-                .build(),
+                .build()
+                .let { app.audiophile.tocar.ganchosDoSom?.saida(it) ?: it },
             enableFloatOutput,
             ganho,
             ganhos,

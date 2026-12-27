@@ -1,14 +1,12 @@
 package app.audiophile.ui
 
-import app.audiophile.runCatching
-import app.audiophile.trf
-import app.audiophile.tr
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -38,11 +36,14 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
 import app.audiophile.Colecao
 import app.audiophile.estado
+import app.audiophile.runCatching
 import app.audiophile.tema.Icones
 import app.audiophile.tema.Texto
 import app.audiophile.tema.Tokens
 import app.audiophile.tema.acento
 import app.audiophile.tema.cores
+import app.audiophile.tr
+import app.audiophile.trf
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import uniffi.audiophile_nucleo.CreditoInfo
@@ -176,11 +177,11 @@ fun TelaArtista(c: Colecao, i: Int, nav: Navegacao, pad: PaddingValues) {
         } else {
             val l = grupos[aba - 1]
             if (l.isEmpty()) item(key = "nada") { Vazio(Icones.disc3, tr("Nada aqui"), tr("Este artista não tem lançamentos deste tipo na coleção.")) }
-            for (trio in l.chunked(3)) {
+            for (trio in l.chunked(capasPorLinha)) {
                 item(key = "t${trio.first()}") {
                     Row(Modifier.padding(horizontal = Tokens.x4, vertical = Tokens.x2), horizontalArrangement = Arrangement.spacedBy(Tokens.x3)) {
                         for (al in trio) Box(Modifier.weight(1f)) { CartaoAlbum(c, al, null, c.albuns[al].ano.takeIf { it > 0u }?.toString()) { nav.abrir(Tela.Album(c, al)) } }
-                        repeat(3 - trio.size) { Spacer(Modifier.weight(1f)) }
+                        repeat(capasPorLinha - trio.size) { Spacer(Modifier.weight(1f)) }
                     }
                 }
             }
@@ -248,7 +249,7 @@ fun TelaFaixa(c: Colecao, i: Int, nav: Navegacao, pad: PaddingValues) {
                 Texto(al.titulo, Tokens.tipoCallout, cores.textMuted, modifier = Modifier.weight(1f, fill = false).toque(0.97f, tr("Álbum")) { nav.abrir(Tela.Album(c, f.album.toInt())) })
             }
             Spacer(Modifier.height(Tokens.x3))
-            Row(horizontalArrangement = Arrangement.spacedBy(Tokens.x2)) {
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(Tokens.x2), verticalArrangement = Arrangement.spacedBy(Tokens.x2)) {
                 Chip(tr("Tocar"), true) {
                     val l = c.faixasDoAlbum(f.album.toInt())
                     estado.tocador.tocarDaLista(c, l, i, doPai = true, de = origemDe(c, Alvo.Album(c, f.album.toInt())))

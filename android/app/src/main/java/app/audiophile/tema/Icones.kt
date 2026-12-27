@@ -9,8 +9,11 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.addPathNodes
 import androidx.compose.ui.unit.dp
 
+/** O que aponta para trás ou para a frente vira de lado em árabe, hebraico, persa e urdu, como o resto da tela. */
+private val VIRAM = setOf("arrow-left", "chevron-left", "chevron-right", "send")
+
 private fun icone(nome: String, cheio: Boolean, vararg d: String): ImageVector {
-    val b = ImageVector.Builder(nome, 24.dp, 24.dp, 24f, 24f)
+    val b = ImageVector.Builder(nome, 24.dp, 24.dp, 24f, 24f, autoMirror = nome in VIRAM)
     for (p in d) {
         b.addPath(
             pathData = addPathNodes(p),

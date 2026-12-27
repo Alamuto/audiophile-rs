@@ -379,6 +379,10 @@ aviso: {fam} -> {alvo} recomprime um áudio que já tem perdas
 bandeja: janela invisível não abriu
 biblioteca.json: {err}
 bitrate baixo
+bits de menos
+bloco curto
+bloco maior que o dito
+bloco sem tamanho
 bloqueado em bloqueio.toml
 bloqueio.toml do app
 busca muito seguida; espere uns segundos
@@ -392,6 +396,7 @@ calcular o período
 caminho direto pelos endereços do PC
 caminho inválido
 caminho longo demais
+canal de tipo {tipo}
 canal dos aparelhos ligado
 canal dos aparelhos: {e}
 cancelado antes de começar
@@ -548,6 +553,7 @@ faixas tiradas da coleção nunca voltam sozinhas
 falha ao gravar o que foi achado: {}
 falha ao rever pasta
 falha contida em {onde}
+falhou o download
 falhou, sem sinal conhecido
 falso {b} bits: as amostras usam só {u} bits
 falta a consulta ou o candidato
@@ -578,6 +584,7 @@ formato definido ao abrir
 formato desconhecido
 formato do mixer
 formato fora do que o FLAC grava aqui: {taxa} Hz, {canais} canais, {bits} bits
+formato mudou no meio
 formato não reconhecido ou arquivo danificado: {0}
 formatos misturados na pasta
 funcionou no último uso
@@ -875,6 +882,7 @@ ouvir: não converti: {e}
 ouvir: não preparei uma faixa: {e}
 ouvir: uma conversão parou; sigo para a próxima
 pareamento desligado
+parte curta
 passa a entrar sozinho ao abrir
 pasta com faixas
 pasta concluída ({origem})
@@ -892,6 +900,7 @@ posição depois do fim
 posta acima
 posto na wishlist (usuário)
 precisa do ffmpeg para este formato
+previsão inválida
 procurando no site do link e nos plugins
 procurar os links: {e}
 provável MP3 160 kbps ou AAC
@@ -899,6 +908,7 @@ provável MP3 320 kbps / Opus / AAC alto
 provável MP3 de 96–112 kbps ou menos
 página Ogg com CRC errado
 página Ogg sem a assinatura OggS
+quadro cortado
 quadro grande demais
 quadro grande demais ({0} bytes)
 quadro inválido: {0}
@@ -911,6 +921,7 @@ repetiu vezes={} em_s={} como: {}
 resposta grande demais ({n} bytes)
 resposta inesperada: {0}
 resposta sem número
+restos de tipo {largo}
 runtime do núcleo
 saída de som
 saídas extras: etiquetas não guardadas
@@ -919,6 +930,7 @@ saídas extras: sem a biblioteca, lendo os arquivos
 saídas extras: {n} faixas convertidas
 scrobbles no Last.fm
 sem MD5
+sem a marca do quadro
 sem ano
 sem aparelho
 sem cache
@@ -932,6 +944,7 @@ sem contato com o PC: {e}
 sem faixas legíveis
 sem ffmpeg para medir o volume
 sem nome
+sem o começo do arquivo
 sem outra cópia da mesma pasta; escolha outra fonte
 sem pasta de recebidos para os downloads ([esteira] recebidos)
 sem perdas {} bits/{khz} kHz

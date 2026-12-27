@@ -66,11 +66,15 @@ fun corDoGenero(nome: String): Color {
     return Color(android.graphics.Color.HSVToColor(floatArrayOf(h.toFloat(), 0.62f, 0.62f)))
 }
 
+/** O que a última busca achou, para a volta. */
+private var ultimaBusca: Pair<String, Achados>? = null
+
 @OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
 @Composable
 fun TelaBuscar(c: Colecao, nav: Navegacao, pad: PaddingValues) {
     var termo by rememberSaveable { mutableStateOf("") }
-    var achados by remember { mutableStateOf<Achados?>(null) }
+    // ao voltar de um álbum os resultados já estão lá: sem isto a tela mostrava Explorar por um instante e perdia a rolagem
+    var achados by remember { mutableStateOf(ultimaBusca?.takeIf { it.first == termo }?.second) }
     var filtroBusca by rememberSaveable { mutableStateOf(FiltroBusca.Tudo) }
     val foco = LocalFocusManager.current
     LaunchedEffect(termo, c) {
@@ -78,8 +82,9 @@ fun TelaBuscar(c: Colecao, nav: Navegacao, pad: PaddingValues) {
             achados = null
             return@LaunchedEffect
         }
-        delay(60) // junta as teclas rápidas; a busca no núcleo leva poucos milissegundos
+        if (achados == null || ultimaBusca?.first != termo) delay(60) // junta as teclas rápidas; a busca no núcleo leva poucos milissegundos
         achados = withContext(Dispatchers.IO) { runCatching { estado.bib?.buscar(termo, 30u) }.getOrNull() }
+        ultimaBusca = achados?.let { termo to it }
     }
 
     val nestaColecao = remember(achados, c) { achados?.let { Encontrados(c, it) } }
@@ -94,7 +99,7 @@ fun TelaBuscar(c: Colecao, nav: Navegacao, pad: PaddingValues) {
         stickyHeader(key = "campo") {
             Box(Modifier.background(cores.bg).padding(horizontal = Tokens.x4, vertical = Tokens.x2)) {
                 Row(
-                    Modifier.fillMaxWidth().height(48.dp).clip(RoundedCornerShape(Tokens.raioSmall)).background(cores.text).padding(horizontal = Tokens.x3),
+                    Modifier.fillMaxWidth().height(comLetra(48.dp)).clip(RoundedCornerShape(Tokens.raioSmall)).background(cores.text).padding(horizontal = Tokens.x3),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Icon(Icones.search, null, Modifier.size(22.dp), tint = cores.bg)
@@ -193,7 +198,7 @@ fun androidx.compose.foundation.lazy.LazyListScope.generos(c: Colecao, nav: Nave
 private fun CartaoGenero(c: Colecao, i: Int, modifier: Modifier, abrir: () -> Unit) {
     val g = c.info.generos[i]
     val capa = g.faixas.firstNotNullOfOrNull { c.albuns[c.faixas[it.toInt()].album.toInt()].capa }
-    Box(modifier.height(100.dp).clip(RoundedCornerShape(Tokens.raioSmall)).background(corDoGenero(g.nome)).toque(0.97f, g.nome, acao = abrir)) {
+    Box(modifier.height(comLetra(100.dp)).clip(RoundedCornerShape(Tokens.raioSmall)).background(corDoGenero(g.nome)).toque(0.97f, g.nome, acao = abrir)) {
         Texto(g.nome, Tokens.tipoHeadline, Color.White, linhas = 2, modifier = Modifier.padding(Tokens.x3).fillMaxWidth(0.7f))
         // a capa inclinada no canto, como um disco saindo da pilha
         Capa(capa, Modifier.align(Alignment.BottomEnd).offset(x = 16.dp, y = 8.dp).size(68.dp).rotate(25f), raio = 4.dp)

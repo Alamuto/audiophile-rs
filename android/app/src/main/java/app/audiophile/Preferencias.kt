@@ -237,6 +237,8 @@ class Preferencias(ctx: Context) {
     var pedidosDoTasker by bool("pedidos_do_tasker", false)
 
     // ── 1.0.1: atualizador ──
+    /** O pedido da rede de casa (Android 17) já apareceu sozinho para quem tinha o PC pareado. */
+    var redeLocalPedida by bool("rede_local_pedida", false)
     var atualizarAoAbrir by bool("atualizar_ao_abrir", true)
     var atualizacaoUltimaProcura by longo("atualizacao_ultima", 0L)
 

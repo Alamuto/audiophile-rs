@@ -1760,6 +1760,10 @@ t-694fb982 = Измери сега
 # tr: При мобилни данни музиката идва до 96 kbps
 t-e3c57706 = При мобилни данни музиката идва до 96 kbps
 
+# pt: O Android está bloqueando a rede de casa para o Audiophile. Sem essa permissão, a música do PC só chega pela internet.
+# tr: Android блокира домашната мрежа за Audiophile. Без това разрешение музиката от компютъра идва само през интернет.
+t-195b601a = Android блокира домашната мрежа за Audiophile. Без това разрешение музиката от компютъра идва само през интернет.
+
 # pt: O Audiophile do PC é anterior à 2.0 e não manda a coleção. Atualize o programa no PC: até lá, tudo continua como era.
 # tr: Audiophile на PC е по-стар от 2.0 и не изпраща колекцията. Актуализирай приложението на PC: дотогава всичко работи както преди.
 t-aa31648a = Audiophile на PC е по-стар от 2.0 и не изпраща колекцията. Актуализирай приложението на PC: дотогава всичко работи както преди.

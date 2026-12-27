@@ -1760,6 +1760,10 @@ t-694fb982 = 지금 측정
 # tr: 모바일 데이터에서는 음악이 최대 96 kbps로 전송됩니다
 t-e3c57706 = 모바일 데이터에서는 음악이 최대 96 kbps로 전송됩니다
 
+# pt: O Android está bloqueando a rede de casa para o Audiophile. Sem essa permissão, a música do PC só chega pela internet.
+# tr: Android가 Audiophile의 집 네트워크 접근을 막고 있습니다. 이 권한이 없으면 PC의 음악은 인터넷으로만 전달됩니다.
+t-195b601a = Android가 Audiophile의 집 네트워크 접근을 막고 있습니다. 이 권한이 없으면 PC의 음악은 인터넷으로만 전달됩니다.
+
 # pt: O Audiophile do PC é anterior à 2.0 e não manda a coleção. Atualize o programa no PC: até lá, tudo continua como era.
 # tr: PC의 Audiophile이 2.0 이전 버전이라 컬렉션을 보내지 않습니다. PC에서 앱을 업데이트하세요. 그 전까지는 모든 것이 전과 같이 작동합니다.
 t-aa31648a = PC의 Audiophile이 2.0 이전 버전이라 컬렉션을 보내지 않습니다. PC에서 앱을 업데이트하세요. 그 전까지는 모든 것이 전과 같이 작동합니다.

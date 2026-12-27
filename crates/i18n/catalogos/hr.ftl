@@ -1760,6 +1760,10 @@ t-694fb982 = Izmjeri sada
 # tr: Na mobilnom podatkovnom prometu glazba ide do 96 kbps
 t-e3c57706 = Na mobilnom podatkovnom prometu glazba ide do 96 kbps
 
+# pt: O Android está bloqueando a rede de casa para o Audiophile. Sem essa permissão, a música do PC só chega pela internet.
+# tr: Android blokira kućnu mrežu za Audiophile. Bez ove dozvole glazba s računala stiže samo putem interneta.
+t-195b601a = Android blokira kućnu mrežu za Audiophile. Bez ove dozvole glazba s računala stiže samo putem interneta.
+
 # pt: O Audiophile do PC é anterior à 2.0 e não manda a coleção. Atualize o programa no PC: até lá, tudo continua como era.
 # tr: Audiophile na PC-ju je stariji od 2.0 i ne šalje kolekciju. Ažuriraj aplikaciju na PC-ju: dotad sve radi kao prije.
 t-aa31648a = Audiophile na PC-ju je stariji od 2.0 i ne šalje kolekciju. Ažuriraj aplikaciju na PC-ju: dotad sve radi kao prije.

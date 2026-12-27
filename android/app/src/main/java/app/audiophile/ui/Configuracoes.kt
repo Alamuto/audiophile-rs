@@ -1,13 +1,5 @@
 package app.audiophile.ui
 
-import app.audiophile.runCatching
-import app.audiophile.vale
-import app.audiophile.trf
-import app.audiophile.Registro
-import app.audiophile.tr
-import app.audiophile.trChave
-import app.audiophile.Idioma
-import app.audiophile.nomeIdioma
 import android.net.Uri
 import android.os.Environment
 import android.provider.DocumentsContract
@@ -38,8 +30,10 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -58,12 +52,16 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import app.audiophile.AcaoDaBarra
 import app.audiophile.AcentoEscolhido
-import app.audiophile.tema.Combinacao
+import app.audiophile.Idioma
 import app.audiophile.ModoCapas
 import app.audiophile.ModoGanho
+import app.audiophile.Registro
 import app.audiophile.TemaEscolhido
 import app.audiophile.TocarDe
 import app.audiophile.estado
+import app.audiophile.nomeIdioma
+import app.audiophile.runCatching
+import app.audiophile.tema.Combinacao
 import app.audiophile.tema.Icones
 import app.audiophile.tema.Tato
 import app.audiophile.tema.Texto
@@ -71,6 +69,10 @@ import app.audiophile.tema.Tokens
 import app.audiophile.tema.acento
 import app.audiophile.tema.cores
 import app.audiophile.tema.tato
+import app.audiophile.tr
+import app.audiophile.trChave
+import app.audiophile.trf
+import app.audiophile.vale
 import kotlin.math.roundToInt
 import uniffi.audiophile_nucleo.versao
 
@@ -107,7 +109,7 @@ fun TelaConfiguracoes(nav: Navegacao, pad: PaddingValues, grupo: String? = null)
 
     LazyColumn(Modifier.fillMaxSize().background(cores.bg), contentPadding = pad) {
         item(key = "topo") {
-            Row(Modifier.windowInsetsPadding(WindowInsets.statusBars).height(56.dp).padding(horizontal = Tokens.x1), verticalAlignment = Alignment.CenterVertically) {
+            Row(Modifier.windowInsetsPadding(WindowInsets.statusBars).height(comLetra(56.dp)).padding(horizontal = Tokens.x1), verticalAlignment = Alignment.CenterVertically) {
                 BotaoIcone(Icones.arrowLeft, tr("Voltar")) { nav.voltar() }
                 Texto(grupo?.let { g -> GRUPOS.first { it.chave == g }.titulo.let(::tr) } ?: tr("Configurações"), Tokens.tipoHeadline)
             }
@@ -338,10 +340,10 @@ private fun <T> FolhaEscolha(e: Escolha<T>, fechar: () -> Unit) {
     val view = LocalView.current
     Folha("Escolha", fechar) {
         Texto(e.titulo, Tokens.tipoTitle2, modifier = Modifier.padding(horizontal = Tokens.x4, vertical = Tokens.x2))
-        Column(Modifier.padding(bottom = Tokens.x6)) {
+        Column(Modifier.verticalScroll(rememberScrollState()).padding(bottom = Tokens.x6)) {
             for (o in e.opcoes) {
                 Row(
-                    Modifier.fillMaxWidth().height(52.dp).toque(0.98f, e.rotulo(o)) {
+                    Modifier.fillMaxWidth().height(comLetra(52.dp)).toque(0.98f, e.rotulo(o)) {
                         view.tato(Tato.Confirmar)
                         e.aoEscolher(o)
                         fechar()
@@ -405,7 +407,7 @@ internal fun Interruptor(icone: ImageVector, titulo: String, sub: String?, valor
 
 @Composable
 private fun LinhaPasta(caminho: String, tirar: () -> Unit) {
-    Row(Modifier.fillMaxWidth().height(52.dp).padding(start = Tokens.x4 + 22.dp + Tokens.x4, end = Tokens.x1), verticalAlignment = Alignment.CenterVertically) {
+    Row(Modifier.fillMaxWidth().height(comLetra(52.dp)).padding(start = Tokens.x4 + 22.dp + Tokens.x4, end = Tokens.x1), verticalAlignment = Alignment.CenterVertically) {
         Icon(Icones.folderOpen, null, Modifier.size(18.dp), tint = cores.textMuted)
         Spacer(Modifier.width(Tokens.x2))
         Texto(caminho.removePrefix(Environment.getExternalStorageDirectory().absolutePath).ifBlank { "/" }, Tokens.tipoCallout, modifier = Modifier.weight(1f))
@@ -467,7 +469,7 @@ private fun Fichas() {
         for ((n, nome) in ordem.withIndex()) {
             val f = Filtro.entries.firstOrNull { it.name == nome } ?: continue
             val visivel = nome in p.abas
-            Row(Modifier.padding(start = 22.dp + Tokens.x4).height(44.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Tokens.x1)) {
+            Row(Modifier.padding(start = 22.dp + Tokens.x4).height(comLetra(44.dp)), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Tokens.x1)) {
                 Chip(f.rotulo, visivel) {
                     p.abas = if (visivel) (p.abas - nome).ifEmpty { p.abas } else ordem.filter { it in p.abas || it == nome }
                 }

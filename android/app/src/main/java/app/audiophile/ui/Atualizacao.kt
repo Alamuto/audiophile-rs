@@ -118,9 +118,9 @@ fun EstadoAtualizacao() {
 }
 
 @Composable
-private fun BotaoPequeno(rotulo: String, acao: () -> Unit) {
+internal fun BotaoPequeno(rotulo: String, acao: () -> Unit) {
     Box(
-        Modifier.height(40.dp).clip(RoundedCornerShape(Tokens.raioPill)).background(cores.text).toque(rotulo = rotulo, acao = acao).padding(horizontal = Tokens.x5),
+        Modifier.height(comLetra(40.dp)).clip(RoundedCornerShape(Tokens.raioPill)).background(cores.text).toque(rotulo = rotulo, acao = acao).padding(horizontal = Tokens.x5),
         contentAlignment = Alignment.Center,
     ) {
         Texto(rotulo, Tokens.tipoCallout, cores.bg, peso = 600)

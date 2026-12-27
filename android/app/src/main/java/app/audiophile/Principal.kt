@@ -25,6 +25,13 @@ import app.audiophile.ui.coresDaCapa
 import com.google.common.util.concurrent.ListenableFuture
 import kotlinx.coroutines.launch
 
+/** `Manifest.permission.ACCESS_LOCAL_NETWORK`, do Android 17. */
+private const val REDE_LOCAL = "android.permission.ACCESS_LOCAL_NETWORK"
+
+// fora da Activity: girar a tela com a pergunta aberta cria outra, e é ela que recebe a resposta
+private var depoisDaRede: (() -> Unit)? = null
+private var insistiu = false
+
 class Principal : ComponentActivity() {
     private val permissao =
         if (Build.VERSION.SDK_INT >= 33) Manifest.permission.READ_MEDIA_AUDIO else Manifest.permission.READ_EXTERNAL_STORAGE
@@ -40,17 +47,41 @@ class Principal : ComponentActivity() {
         }
     private val pedirNotificacao = registerForActivityResult(ActivityResultContracts.RequestPermission()) {}
 
+    private val pedirRede =
+        registerForActivityResult(ActivityResultContracts.RequestPermission()) { ok ->
+            verRedeLocal()
+            // negou de vez antes: o sistema responde sem perguntar nada
+            if (!ok && insistiu && !shouldShowRequestPermissionRationale(REDE_LOCAL)) {
+                runCatching { startActivity(Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS, android.net.Uri.fromParts("package", packageName, null))) }
+            }
+            depoisDaRede?.invoke()
+            depoisDaRede = null
+        }
+
+    private fun verRedeLocal() {
+        val pode = Build.VERSION.SDK_INT < 37 || checkSelfPermission(REDE_LOCAL) == PackageManager.PERMISSION_GRANTED
+        val ganhou = pode && !estado.redeLocal
+        estado.redeLocal = pode
+        if (ganhou) estado.pc.redeMudou()
+    }
+
     /** Liga a Activity à sessão: é o que põe o serviço (e a notificação) de pé. */
     private var controle: ListenableFuture<MediaController>? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         estado.pedirPermissao = { pedir.launch(permissao) }
+        estado.pedirRedeLocal = { insistir, depois ->
+            insistiu = insistir
+            depoisDaRede = depois
+            pedirRede.launch(REDE_LOCAL)
+        }
         val tinha = estado.permissao
         estado.permissao = checkSelfPermission(permissao) == PackageManager.PERMISSION_GRANTED
         // a cada abertura fria, uma varredura incremental (só lê o que mudou)
         if (estado.permissao && !tinha) estado.varrer()
-        tratar(intent)
+        // a Activity que renasce (girou, voltou da memória) traz o mesmo pedido de antes: já foi atendido
+        if (savedInstanceState == null) tratar(intent)
         // 1.0.1: procura atualização ao abrir, no máximo uma vez por dia (silencioso: só aparece se houver)
         val p0 = estado.prefs
         if (p0.atualizarAoAbrir && System.currentTimeMillis() - p0.atualizacaoUltimaProcura > 24 * 3_600_000L) {
@@ -89,7 +120,13 @@ class Principal : ComponentActivity() {
     override fun onStart() {
         super.onStart()
         controle = MediaController.Builder(this, SessionToken(this, ComponentName(this, ServicoTocador::class.java))).buildAsync()
+        verRedeLocal()
         estado.pc.voltouAFrente()
+        // quem já tinha o PC antes do Android 17: pergunta uma vez; depois, fica o aviso na tela do PC
+        if (!estado.redeLocal && estado.pc.pareado && estado.permissao && !estado.prefs.redeLocalPedida) {
+            estado.prefs.redeLocalPedida = true
+            estado.pedirRedeLocal(false) {}
+        }
     }
 
     override fun onStop() {

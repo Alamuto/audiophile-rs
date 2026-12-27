@@ -1760,6 +1760,10 @@ t-694fb982 = همین حالا اندازه بگیر
 # tr: با داده موبایل، موسیقی با حداکثر ۹۶ kbps می‌آید
 t-e3c57706 = با داده موبایل، موسیقی با حداکثر ۹۶ kbps می‌آید
 
+# pt: O Android está bloqueando a rede de casa para o Audiophile. Sem essa permissão, a música do PC só chega pela internet.
+# tr: اندروید شبکهٔ خانه را برای Audiophile مسدود کرده است. بدون این مجوز، موسیقی رایانه فقط از طریق اینترنت می‌رسد.
+t-195b601a = اندروید شبکهٔ خانه را برای Audiophile مسدود کرده است. بدون این مجوز، موسیقی رایانه فقط از طریق اینترنت می‌رسد.
+
 # pt: O Audiophile do PC é anterior à 2.0 e não manda a coleção. Atualize o programa no PC: até lá, tudo continua como era.
 # tr: نسخه Audiophile روی کامپیوتر از ۲.۰ قدیمی‌تر است و مجموعه را نمی‌فرستد. برنامه را روی کامپیوتر به‌روز کنید: تا آن زمان، همه‌چیز مثل قبل کار می‌کند.
 t-aa31648a = نسخه Audiophile روی کامپیوتر از ۲.۰ قدیمی‌تر است و مجموعه را نمی‌فرستد. برنامه را روی کامپیوتر به‌روز کنید: تا آن زمان، همه‌چیز مثل قبل کار می‌کند.

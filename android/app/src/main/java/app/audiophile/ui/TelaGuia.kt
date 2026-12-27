@@ -151,7 +151,7 @@ private fun CartaoPasso(p: PassoGuia, f: FatosGuia, aberto: Boolean, tocar: () -
             Modifier.fillMaxWidth().heightIn(min = 60.dp).toque(0.99f, titulo(p) + if (feito) ", " + tr("Feito") else "", acao = tocar).padding(horizontal = Tokens.x4, vertical = Tokens.x3),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Box(Modifier.size(30.dp).clip(CircleShape).background(fundo), contentAlignment = Alignment.Center) {
+            Box(Modifier.size(comLetra(30.dp)).clip(CircleShape).background(fundo), contentAlignment = Alignment.Center) {
                 if (feito) Icon(Icones.check, null, Modifier.size(16.dp), tint = Tokens.tomOk)
                 else Texto("${p.ordinal + 1}", Tokens.tipoCallout, cores.textMuted, peso = 700)
             }
@@ -291,7 +291,7 @@ fun CartaoGuia(nav: Navegacao) {
         Spacer(Modifier.height(Tokens.x1))
         Texto(tr("O tutorial liga este celular ao seu PC e traz a primeira música. Depois, ele fica em Você › Tutorial."), Tokens.tipoCallout, cores.textMuted, linhas = 6)
         Spacer(Modifier.height(Tokens.x3))
-        Row(horizontalArrangement = Arrangement.spacedBy(Tokens.x2)) {
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(Tokens.x2), verticalArrangement = Arrangement.spacedBy(Tokens.x2)) {
             Chip(tr("Começar"), true) { nav.abrir(Tela.Guia) }
             Chip(tr("Agora não"), false) { Guia.lembrete = false }
         }

@@ -1760,6 +1760,10 @@ t-694fb982 = 立即測量
 # tr: 使用行動數據時，音樂最高 96 kbps
 t-e3c57706 = 使用行動數據時，音樂最高 96 kbps
 
+# pt: O Android está bloqueando a rede de casa para o Audiophile. Sem essa permissão, a música do PC só chega pela internet.
+# tr: Android 正在封鎖 Audiophile 存取家用網路。沒有這項權限，電腦上的音樂只能透過網際網路傳來。
+t-195b601a = Android 正在封鎖 Audiophile 存取家用網路。沒有這項權限，電腦上的音樂只能透過網際網路傳來。
+
 # pt: O Audiophile do PC é anterior à 2.0 e não manda a coleção. Atualize o programa no PC: até lá, tudo continua como era.
 # tr: 電腦上的 Audiophile 版本早於 2.0，不會傳送收藏。請在電腦上更新應用程式。在此之前，一切維持原樣。
 t-aa31648a = 電腦上的 Audiophile 版本早於 2.0，不會傳送收藏。請在電腦上更新應用程式。在此之前，一切維持原樣。

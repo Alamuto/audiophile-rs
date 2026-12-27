@@ -128,7 +128,7 @@ fun TelaImportarAuxio(nav: Navegacao, pad: PaddingValues) {
 
     LazyColumn(Modifier.fillMaxSize().background(cores.bg), contentPadding = pad) {
         item(key = "topo") {
-            Row(Modifier.windowInsetsPadding(WindowInsets.statusBars).height(56.dp).padding(horizontal = Tokens.x1), verticalAlignment = Alignment.CenterVertically) {
+            Row(Modifier.windowInsetsPadding(WindowInsets.statusBars).height(comLetra(56.dp)).padding(horizontal = Tokens.x1), verticalAlignment = Alignment.CenterVertically) {
                 BotaoIcone(Icones.arrowLeft, tr("Voltar")) { nav.voltar() }
                 Texto(tr("Trazer do Auxio Plus"), Tokens.tipoHeadline)
             }

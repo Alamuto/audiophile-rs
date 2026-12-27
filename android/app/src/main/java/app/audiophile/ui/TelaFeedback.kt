@@ -96,7 +96,7 @@ fun TelaFeedback(nav: Navegacao, pad: PaddingValues) {
     val f = Feedback
     LazyColumn(Modifier.fillMaxSize().background(cores.bg).imePadding(), contentPadding = pad) {
         item(key = "topo") {
-            Row(Modifier.windowInsetsPadding(WindowInsets.statusBars).height(56.dp).padding(horizontal = Tokens.x1), verticalAlignment = Alignment.CenterVertically) {
+            Row(Modifier.windowInsetsPadding(WindowInsets.statusBars).height(comLetra(56.dp)).padding(horizontal = Tokens.x1), verticalAlignment = Alignment.CenterVertically) {
                 BotaoIcone(Icones.arrowLeft, tr("Voltar")) { nav.voltar() }
                 Texto(tr("Feedback"), Tokens.tipoHeadline)
             }
@@ -218,7 +218,7 @@ private fun Campo(valor: String, rotulo: String, dica: String, altura: Dp, email
 @Composable
 private fun BotaoLargo(rotulo: String, modifier: Modifier = Modifier.fillMaxWidth(), ativo: Boolean = true, secundario: Boolean = false, acao: () -> Unit) {
     Box(
-        modifier.height(48.dp)
+        modifier.height(comLetra(48.dp))
             .alpha(if (ativo) 1f else 0.5f)
             .clip(RoundedCornerShape(Tokens.raioPill))
             .background(if (secundario) cores.surfaceOverlay else acento)

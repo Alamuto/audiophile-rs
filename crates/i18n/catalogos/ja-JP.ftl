@@ -1760,6 +1760,10 @@ t-694fb982 = 今すぐ測定
 # tr: モバイルデータでは、音楽は最大96 kbpsで届きます
 t-e3c57706 = モバイルデータでは、音楽は最大96 kbpsで届きます
 
+# pt: O Android está bloqueando a rede de casa para o Audiophile. Sem essa permissão, a música do PC só chega pela internet.
+# tr: Android が Audiophile の自宅ネットワークへのアクセスをブロックしています。この権限がないと、PC の音楽はインターネット経由でしか届きません。
+t-195b601a = Android が Audiophile の自宅ネットワークへのアクセスをブロックしています。この権限がないと、PC の音楽はインターネット経由でしか届きません。
+
 # pt: O Audiophile do PC é anterior à 2.0 e não manda a coleção. Atualize o programa no PC: até lá, tudo continua como era.
 # tr: PCのAudiophileは2.0より前のバージョンのため、コレクションを送信しません。PCのアプリを更新してください。それまでは従来どおり動作します。
 t-aa31648a = PCのAudiophileは2.0より前のバージョンのため、コレクションを送信しません。PCのアプリを更新してください。それまでは従来どおり動作します。

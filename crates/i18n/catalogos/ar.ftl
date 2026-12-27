@@ -1760,6 +1760,10 @@ t-694fb982 = قِس الآن
 # tr: على بيانات الهاتف، تصل الموسيقى بسرعة تصل إلى 96 kbps
 t-e3c57706 = على بيانات الهاتف، تصل الموسيقى بسرعة تصل إلى 96 kbps
 
+# pt: O Android está bloqueando a rede de casa para o Audiophile. Sem essa permissão, a música do PC só chega pela internet.
+# tr: يحظر Android شبكة المنزل عن Audiophile. من دون هذا الإذن لا تصل موسيقى الحاسوب إلا عبر الإنترنت.
+t-195b601a = يحظر Android شبكة المنزل عن Audiophile. من دون هذا الإذن لا تصل موسيقى الحاسوب إلا عبر الإنترنت.
+
 # pt: O Audiophile do PC é anterior à 2.0 e não manda a coleção. Atualize o programa no PC: até lá, tudo continua como era.
 # tr: نسخة Audiophile على الكمبيوتر أقدم من 2.0 ولا ترسل المجموعة. حدّث البرنامج على الكمبيوتر: حتى ذلك الحين، كل شيء يعمل كما كان.
 t-aa31648a = نسخة Audiophile على الكمبيوتر أقدم من 2.0 ولا ترسل المجموعة. حدّث البرنامج على الكمبيوتر: حتى ذلك الحين، كل شيء يعمل كما كان.

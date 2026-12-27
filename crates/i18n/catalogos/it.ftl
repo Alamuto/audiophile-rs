@@ -1760,6 +1760,10 @@ t-694fb982 = Misura ora
 # tr: Sui dati mobili, la musica arriva fino a 96 kbps
 t-e3c57706 = Sui dati mobili, la musica arriva fino a 96 kbps
 
+# pt: O Android está bloqueando a rede de casa para o Audiophile. Sem essa permissão, a música do PC só chega pela internet.
+# tr: Android sta bloccando la rete di casa per Audiophile. Senza questa autorizzazione, la musica del PC arriva solo da internet.
+t-195b601a = Android sta bloccando la rete di casa per Audiophile. Senza questa autorizzazione, la musica del PC arriva solo da internet.
+
 # pt: O Audiophile do PC é anterior à 2.0 e não manda a coleção. Atualize o programa no PC: até lá, tudo continua como era.
 # tr: L'Audiophile sul PC è precedente alla 2.0 e non invia la collezione. Aggiorna il programma sul PC: fino ad allora tutto resta com'era.
 t-aa31648a = L'Audiophile sul PC è precedente alla 2.0 e non invia la collezione. Aggiorna il programma sul PC: fino ad allora tutto resta com'era.

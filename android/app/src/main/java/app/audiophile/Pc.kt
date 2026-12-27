@@ -56,6 +56,12 @@ enum class Ligacao(val rotuloPt: String) {
     val rotulo: String get() = app.audiophile.tr(rotuloPt)
 }
 
+/** Por onde se procura o PC. Só a bancada muda: ela não sai do computador (docs/BANCADA-CELULAR.md). */
+internal var redeDoAparelho = RedeAparelho.INTERNET
+
+/** Onde o PC atende, ao parear: vazio, ele é achado pela rede. Só a bancada muda. */
+internal var enderecosDoPc = emptyList<String>()
+
 /**
  * O PC, visto do celular: parear (QR, link ou colar), pedir música, acompanhar os pedidos pelos eventos,
  * controlar o que toca no PC, receber a música sincronizada e mandar estatísticas e playlists. Tudo pelo
@@ -391,7 +397,7 @@ class Pc(private val ctx: Context, private val e: Estado) {
     private suspend fun aparelho(): Aparelho =
         travaAp.withLock {
             ap?.let { return it }
-            val a = abrirAparelho(pasta, RedeAparelho.INTERNET)
+            val a = abrirAparelho(pasta, redeDoAparelho)
             ap = a
             meuId = runCatching { a.id() }.getOrNull()
             // aberto por uma tarefa de fundo: alguém tem de fechar depois
@@ -579,8 +585,10 @@ class Pc(private val ctx: Context, private val e: Estado) {
     /** Pareia com o link do QR (`audiophile:parear?...`), sem perguntar: as telas chamam [pedirParaParear]. */
     fun parear(link: String, aoTerminar: (String?) -> Unit) {
         e.escopo.launch {
+            // sem a rede de casa ainda dá para parear pelo relay: a resposta, seja qual for, não impede
+            if (!e.redeLocal) kotlinx.coroutines.suspendCancellableCoroutine { c -> e.pedirRedeLocal(false) { if (c.isActive) c.resumeWith(Result.success(Unit)) } }
             val nome = e.prefs.nomeAparelho.ifBlank { Build.MODEL.ifBlank { tr("Celular") } }
-            val r = runCatching { parearAparelho(pasta, RedeAparelho.INTERNET, link.trim(), nome, "celular", emptyList(), Registro.op.toUInt()) }
+            val r = runCatching { parearAparelho(pasta, redeDoAparelho, link.trim(), nome, "celular", enderecosDoPc, Registro.op.toUInt()) }
             r.onSuccess {
                 val velho = ap
                 // outro PC: a coleção, a escolha e o som do anterior não valem para este
@@ -664,6 +672,8 @@ class Pc(private val ctx: Context, private val e: Estado) {
     /** 1.0.1: o álbum inteiro da coleção do PC neste aparelho, já na próxima sincronização (que começa agora). */
     fun receberAlbum(artista: String, album: String) {
         e.escopo.launch {
+            // num aparelho que ainda não recebeu nada, a primeira rodada monta a escolha do zero e apagava este álbum dela
+            if (!escolha.prontaParaReceber()) return@launch Ui.avisarErro(tr("O PC não respondeu"))
             val r = runCatching { chamar(JSONObject().put("op", "receber_album").put("artista", artista).put("album", album)) }
             r.onFailure {
                 tratar(it)
@@ -676,6 +686,11 @@ class Pc(private val ctx: Context, private val e: Estado) {
             }
             val k = uniffi.audiophile_nucleo.chaveAlbum(artista, album)
             if (k.isNotEmpty()) e.prefs.albunsInteiros = (e.prefs.albunsInteiros + k).distinct()
+            // pedir um álbum liga o receber, como em "Baixar": desligado, a rodada não fazia nada e ele nunca vinha
+            if (!e.prefs.sincronizar) {
+                e.prefs.sincronizar = true
+                Sincronizacao.agendar(ctx, e.prefs, agora = false)
+            }
             Ui.avisar(trf("Recebendo {album} inteiro do PC ({n})", "album" to album, "n" to plural(j.optInt("tracks"), tr("faixa"), tr("faixas"))))
             Sincronizacao.agoraPeloUsuario(ctx)
         }

@@ -78,7 +78,7 @@ fun BoasVindas(nav: Navegacao, fechar: () -> Unit) {
     ) {
         Column(Modifier.fillMaxSize()) {
             // os pontinhos do passo e o pular
-            Row(Modifier.fillMaxWidth().height(48.dp), verticalAlignment = Alignment.CenterVertically) {
+            Row(Modifier.fillMaxWidth().height(comLetra(48.dp)), verticalAlignment = Alignment.CenterVertically) {
                 for (i in 0..3) {
                     Box(
                         Modifier.padding(end = 6.dp)
@@ -207,7 +207,7 @@ private fun Cabeca(icone: ImageVector?, titulo: String, texto: String) {
 @Composable
 private fun Botao(rotulo: String, secundario: Boolean = false, acao: () -> Unit) {
     Box(
-        Modifier.height(48.dp)
+        Modifier.height(comLetra(48.dp))
             .clip(RoundedCornerShape(Tokens.raioPill))
             .background(if (secundario) cores.surfaceOverlay else cores.text)
             .toque(rotulo = rotulo, acao = acao)

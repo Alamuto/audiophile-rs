@@ -158,7 +158,7 @@ private fun ParDeCartoes(a: @Composable (Modifier) -> Unit, b: (@Composable (Mod
 
 @Composable
 private fun CartaoExplorar(nome: String, sub: String, icone: ImageVector, modifier: Modifier, abrir: () -> Unit) {
-    Box(modifier.height(100.dp).clip(RoundedCornerShape(Tokens.raioSmall)).background(corDoGenero(nome)).toque(0.97f, nome, acao = abrir)) {
+    Box(modifier.height(comLetra(100.dp)).clip(RoundedCornerShape(Tokens.raioSmall)).background(corDoGenero(nome)).toque(0.97f, nome, acao = abrir)) {
         Column(Modifier.padding(Tokens.x3).fillMaxWidth(0.78f)) {
             Texto(nome, Tokens.tipoHeadline, Color.White, linhas = 2)
             Texto(sub, Tokens.tipoCaption, Color.White.copy(alpha = 0.8f))
@@ -183,11 +183,11 @@ fun TelaCategoria(c: Colecao, chave: String, nav: Navegacao, pad: PaddingValues)
         Acoes(faixas, c, null, null, Alvo.Faixas(tituloCategoria(chave), faixas.map { c.faixas[it].caminho }))
     }) {
         if (albuns.isEmpty()) item(key = "vazio") { Vazio(iconeCategoria(chave), tr("Nada aqui por enquanto"), subtituloCategoria(chave)) }
-        for (trio in albuns.chunked(3)) {
+        for (trio in albuns.chunked(capasPorLinha)) {
             item(key = "c${trio.first()}") {
                 Row(Modifier.padding(horizontal = Tokens.x4, vertical = Tokens.x2), horizontalArrangement = Arrangement.spacedBy(Tokens.x3)) {
                     for (al in trio) Box(Modifier.weight(1f)) { CartaoAlbum(c, al, null) { nav.abrir(Tela.Album(c, al)) } }
-                    repeat(3 - trio.size) { Spacer(Modifier.weight(1f)) }
+                    repeat(capasPorLinha - trio.size) { Spacer(Modifier.weight(1f)) }
                 }
             }
         }

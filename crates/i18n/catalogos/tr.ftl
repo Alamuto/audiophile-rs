@@ -1760,6 +1760,10 @@ t-694fb982 = Şimdi ölç
 # tr: Mobil veride müzik en fazla 96 kbps ile gelir
 t-e3c57706 = Mobil veride müzik en fazla 96 kbps ile gelir
 
+# pt: O Android está bloqueando a rede de casa para o Audiophile. Sem essa permissão, a música do PC só chega pela internet.
+# tr: Android, Audiophile için ev ağını engelliyor. Bu izin olmadan bilgisayardaki müzik yalnızca internet üzerinden gelir.
+t-195b601a = Android, Audiophile için ev ağını engelliyor. Bu izin olmadan bilgisayardaki müzik yalnızca internet üzerinden gelir.
+
 # pt: O Audiophile do PC é anterior à 2.0 e não manda a coleção. Atualize o programa no PC: até lá, tudo continua como era.
 # tr: PC'deki Audiophile 2.0'dan eski ve koleksiyonu göndermiyor. PC'deki programı güncelleyin: o zamana kadar her şey eskisi gibi çalışır.
 t-aa31648a = PC'deki Audiophile 2.0'dan eski ve koleksiyonu göndermiyor. PC'deki programı güncelleyin: o zamana kadar her şey eskisi gibi çalışır.

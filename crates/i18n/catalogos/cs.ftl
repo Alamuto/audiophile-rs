@@ -1760,6 +1760,10 @@ t-694fb982 = Změřit teď
 # tr: Na mobilních datech hudba jde až 96 kbps
 t-e3c57706 = Na mobilních datech hudba jde až 96 kbps
 
+# pt: O Android está bloqueando a rede de casa para o Audiophile. Sem essa permissão, a música do PC só chega pela internet.
+# tr: Android blokuje aplikaci Audiophile domácí síť. Bez tohoto oprávnění se hudba z PC dostane do telefonu jen přes internet.
+t-195b601a = Android blokuje aplikaci Audiophile domácí síť. Bez tohoto oprávnění se hudba z PC dostane do telefonu jen přes internet.
+
 # pt: O Audiophile do PC é anterior à 2.0 e não manda a coleção. Atualize o programa no PC: até lá, tudo continua como era.
 # tr: Audiophile na PC je starší než 2.0 a kolekci neposílá. Aktualizujte aplikaci v PC: do té doby vše funguje jako dřív.
 t-aa31648a = Audiophile na PC je starší než 2.0 a kolekci neposílá. Aktualizujte aplikaci v PC: do té doby vše funguje jako dřív.

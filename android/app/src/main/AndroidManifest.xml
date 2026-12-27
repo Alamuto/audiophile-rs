@@ -4,6 +4,8 @@
 
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- Android 17: sem ela, o sistema recusa todo pacote para a rede de casa, e o PC só seria alcançado pelo relay -->
+    <uses-permission android:name="android.permission.ACCESS_LOCAL_NETWORK" />
     <uses-permission android:name="android.permission.VIBRATE" />
     <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
@@ -86,7 +88,7 @@
         </receiver>
 
         <!-- R7.14: capas para o Android Auto (só leitura, só capas) -->
-        <provider android:name=".fora.ProvedorCapas" android:authorities="app.audiophile.capas" android:exported="true" />
+        <provider android:name=".fora.ProvedorCapas" android:authorities="${applicationId}.capas" android:exported="true" />
 
         <!-- ações do Tasker (e do Locale) -->
         <activity android:name=".fora.ConfigTocar" android:exported="true" android:label="@string/tasker_tocar" android:theme="@android:style/Theme.Translucent.NoTitleBar">

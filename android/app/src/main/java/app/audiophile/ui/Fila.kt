@@ -81,7 +81,7 @@ fun FolhaFila(c: Colecao) {
     val t = estado.tocador
     val view = LocalView.current
     Folha("Fila", { Ui.fila = false }, cheia = true) {
-        val altura = 64.dp
+        val altura = comLetra(64.dp)
         val alturaPx = with(LocalDensity.current) { altura.toPx() }
         var arrastando by remember { mutableStateOf<Int?>(null) }
         var dy by remember { mutableFloatStateOf(0f) }
@@ -250,7 +250,7 @@ private fun LinhaFila(c: Colecao, caminho: String, atual: Boolean, alca: Modifie
     val i = c.porCaminho[caminho]
     val f = i?.let { c.faixas[it] }
     Row(
-        Modifier.fillMaxWidth().height(64.dp).toque(0.98f, null, alvo = cod("faixa", caminho), acao = aoTocar).padding(start = Tokens.x4, end = Tokens.x1),
+        Modifier.fillMaxWidth().height(comLetra(64.dp)).toque(0.98f, null, alvo = cod("faixa", caminho), acao = aoTocar).padding(start = Tokens.x4, end = Tokens.x1),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Capa(f?.let { it.capa ?: c.albuns[it.album.toInt()].capa }, Modifier.size(44.dp))

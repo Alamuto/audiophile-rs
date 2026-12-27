@@ -6,7 +6,7 @@ import android.app.Application
 lateinit var estado: Estado
     private set
 
-class Aplicacao : Application() {
+open class Aplicacao : Application() {
     override fun onCreate() {
         super.onCreate()
         // primeiro: o que falhar ao montar o resto também é anotado

@@ -1760,6 +1760,10 @@ t-694fb982 = Mät nu
 # tr: På mobildata kommer musiken med upp till 96 kbps
 t-e3c57706 = På mobildata kommer musiken med upp till 96 kbps
 
+# pt: O Android está bloqueando a rede de casa para o Audiophile. Sem essa permissão, a música do PC só chega pela internet.
+# tr: Android blockerar hemnätverket för Audiophile. Utan den här behörigheten kommer musiken från datorn bara via internet.
+t-195b601a = Android blockerar hemnätverket för Audiophile. Utan den här behörigheten kommer musiken från datorn bara via internet.
+
 # pt: O Audiophile do PC é anterior à 2.0 e não manda a coleção. Atualize o programa no PC: até lá, tudo continua como era.
 # tr: Audiophile på datorn är äldre än 2.0 och skickar inte samlingen. Uppdatera programmet på datorn: tills dess fungerar allt som förut.
 t-aa31648a = Audiophile på datorn är äldre än 2.0 och skickar inte samlingen. Uppdatera programmet på datorn: tills dess fungerar allt som förut.

@@ -12,7 +12,7 @@ use std::collections::HashMap;
 use std::path::{Path, PathBuf};
 use std::sync::{Arc, Mutex, MutexGuard};
 
-use core_library::colecao::{Colecao, TipoArtista};
+use core_library::colecao::{ALBUM_DESCONHECIDO, ARTISTA_DESCONHECIDO, Colecao, GENERO_DESCONHECIDO, TipoArtista};
 use core_library::{capas, varredura};
 use core_meta::letras::{Letra, Linha, Origem};
 use core_meta::lrclib::Palavras;
@@ -380,6 +380,15 @@ pub fn voltar_a_copia(dados: String, arquivo: String) -> Result<(), ErroBibliote
 
 fn u(v: &[usize]) -> Vec<u32> {
     v.iter().map(|&i| i as u32).collect()
+}
+
+/// O nome como a tela mostra: música sem etiqueta não vira um cartão em branco (no PC, `visivel_ou`).
+fn visivel(nome: &str, padrao: &'static str) -> String {
+    if nome.trim().is_empty() {
+        i18n::tr(padrao).to_owned()
+    } else {
+        nome.to_owned()
+    }
 }
 
 fn das_faixas(c: &core_library::colecao::Colecao, v: &[usize]) -> Vec<String> {
@@ -807,8 +816,8 @@ impl Biblioteca {
                 .albuns
                 .iter()
                 .map(|a| AlbumInfo {
-                    titulo: a.titulo.clone(),
-                    artista: a.artista.clone(),
+                    titulo: visivel(&a.titulo, ALBUM_DESCONHECIDO),
+                    artista: visivel(&a.artista, ARTISTA_DESCONHECIDO),
                     ano: a.ano,
                     faixas: u(&a.faixas),
                     duracao_ms: a.duracao_ms,
@@ -825,7 +834,7 @@ impl Biblioteca {
                 .iter()
                 .map(|a| ArtistaInfo {
                     foto: fotos.get(&core_store::dobrar(&a.nome)).cloned(),
-                    nome: a.nome.clone(),
+                    nome: visivel(&a.nome, ARTISTA_DESCONHECIDO),
                     albuns: u(&a.albuns),
                     faixas: u(&a.faixas),
                 })
@@ -834,7 +843,7 @@ impl Biblioteca {
                 .generos
                 .iter()
                 .map(|g| GeneroInfo {
-                    nome: g.nome.clone(),
+                    nome: visivel(&g.nome, GENERO_DESCONHECIDO),
                     faixas: u(&g.faixas),
                 })
                 .collect(),
@@ -1352,6 +1361,30 @@ mod testes {
         soltar.send(()).unwrap();
         assert_eq!(t.join().unwrap().novos, 1);
         assert_eq!(bib.colecao().unwrap().faixas.len(), 2);
+        let _ = std::fs::remove_dir_all(&base);
+    }
+
+    /// Música sem etiqueta nenhuma: álbum, artista e gênero têm nome na tela (achado pela bancada do celular).
+    #[test]
+    fn sem_etiqueta_nao_fica_em_branco() {
+        let base = std::env::temp_dir().join(format!("ffi-sem-etiqueta-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&base);
+        let musica = base.join("Music");
+        std::fs::create_dir_all(&musica).unwrap();
+        std::fs::write(musica.join("gravacao.wav"), wav(500)).unwrap();
+        let bib = abrir_biblioteca(base.join("dados").to_string_lossy().into_owned()).unwrap();
+        bib.varrer(vec![musica.to_string_lossy().into_owned()], false, Arc::new(Mudo))
+            .unwrap();
+        let c = bib.colecao().unwrap();
+        assert_eq!((c.albuns.len(), c.artistas.len(), c.generos.len()), (1, 1, 1));
+        for n in [
+            &c.albuns[0].titulo,
+            &c.albuns[0].artista,
+            &c.artistas[0].nome,
+            &c.generos[0].nome,
+        ] {
+            assert!(!n.trim().is_empty(), "{:?} {:?}", c.albuns, c.generos);
+        }
         let _ = std::fs::remove_dir_all(&base);
     }
 

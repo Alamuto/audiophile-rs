@@ -1760,6 +1760,10 @@ t-694fb982 = Nu meten
 # tr: Op mobiele data komt de muziek tot 96 kbps
 t-e3c57706 = Op mobiele data komt de muziek tot 96 kbps
 
+# pt: O Android está bloqueando a rede de casa para o Audiophile. Sem essa permissão, a música do PC só chega pela internet.
+# tr: Android blokkeert het thuisnetwerk voor Audiophile. Zonder deze toestemming komt de muziek van de pc alleen via internet binnen.
+t-195b601a = Android blokkeert het thuisnetwerk voor Audiophile. Zonder deze toestemming komt de muziek van de pc alleen via internet binnen.
+
 # pt: O Audiophile do PC é anterior à 2.0 e não manda a coleção. Atualize o programa no PC: até lá, tudo continua como era.
 # tr: De Audiophile op de pc is ouder dan 2.0 en stuurt de collectie niet. Update het programma op de pc: tot die tijd blijft alles zoals het was.
 t-aa31648a = De Audiophile op de pc is ouder dan 2.0 en stuurt de collectie niet. Update het programma op de pc: tot die tijd blijft alles zoals het was.

@@ -1760,6 +1760,10 @@ t-694fb982 = Zmierz teraz
 # tr: Przy transmisji komórkowej muzyka idzie do 96 kbps
 t-e3c57706 = Przy transmisji komórkowej muzyka idzie do 96 kbps
 
+# pt: O Android está bloqueando a rede de casa para o Audiophile. Sem essa permissão, a música do PC só chega pela internet.
+# tr: Android blokuje aplikacji Audiophile dostęp do sieci domowej. Bez tego uprawnienia muzyka z komputera dociera tylko przez internet.
+t-195b601a = Android blokuje aplikacji Audiophile dostęp do sieci domowej. Bez tego uprawnienia muzyka z komputera dociera tylko przez internet.
+
 # pt: O Audiophile do PC é anterior à 2.0 e não manda a coleção. Atualize o programa no PC: até lá, tudo continua como era.
 # tr: Audiophile na PC jest starszy niż 2.0 i nie wysyła kolekcji. Zaktualizuj aplikację na PC: do tego czasu wszystko działa jak dotąd.
 t-aa31648a = Audiophile na PC jest starszy niż 2.0 i nie wysyła kolekcji. Zaktualizuj aplikację na PC: do tego czasu wszystko działa jak dotąd.

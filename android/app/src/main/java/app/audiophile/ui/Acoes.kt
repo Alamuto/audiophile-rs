@@ -40,6 +40,8 @@ import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
@@ -282,7 +284,7 @@ fun FolhaAcoes(c: Colecao, alvo: Alvo) {
             val p = pagina
             if (p != null) {
                 Row(
-                    Modifier.fillMaxWidth().height(52.dp).toque(0.98f, tr("Voltar")) { view.tato(Tato.Tique); pagina = null }.padding(horizontal = Tokens.x4),
+                    Modifier.fillMaxWidth().height(comLetra(52.dp)).toque(0.98f, tr("Voltar")) { view.tato(Tato.Tique); pagina = null }.padding(horizontal = Tokens.x4),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Icon(Icones.chevronLeft, null, Modifier.size(22.dp), tint = cores.text)
@@ -292,7 +294,7 @@ fun FolhaAcoes(c: Colecao, alvo: Alvo) {
             }
             for (a in p?.second ?: lista) {
                 Row(
-                    Modifier.fillMaxWidth().height(52.dp).toque(0.98f, a.rotulo) {
+                    Modifier.fillMaxWidth().height(comLetra(52.dp)).toque(0.98f, a.rotulo) {
                         view.tato(Tato.Confirmar)
                         if (a.pagina != null) {
                             pagina = a.rotulo to a.pagina
@@ -386,7 +388,7 @@ fun FolhaParaPlaylist(caminhos: List<String>) {
                             BasicTextField(
                                 nome,
                                 { nome = it; Registro.digitou("playlist_nova", it) },
-                                Modifier.fillMaxWidth().focusRequester(foco),
+                                Modifier.fillMaxWidth().focusRequester(foco).semantics { contentDescription = tr("Nome da playlist") },
                                 textStyle = estilo(Tokens.tipoBody, cores.text),
                                 singleLine = true,
                                 cursorBrush = SolidColor(acento),
@@ -420,7 +422,7 @@ fun FolhaParaPlaylist(caminhos: List<String>) {
 
 @Composable
 fun LinhaSimples(icone: ImageVector, titulo: String, sub: String?, acao: () -> Unit) {
-    Row(Modifier.fillMaxWidth().height(60.dp).toque(0.98f, titulo, acao = acao).padding(horizontal = Tokens.x4), verticalAlignment = Alignment.CenterVertically) {
+    Row(Modifier.fillMaxWidth().height(comLetra(60.dp)).toque(0.98f, titulo, acao = acao).padding(horizontal = Tokens.x4), verticalAlignment = Alignment.CenterVertically) {
         Box(Modifier.size(44.dp).clip(RoundedCornerShape(4.dp)).background(cores.surfaceOverlay), contentAlignment = Alignment.Center) {
             Icon(icone, null, Modifier.size(22.dp), tint = cores.textMuted)
         }
@@ -475,7 +477,7 @@ fun DialogoDetalhes(c: Colecao, caminho: String) {
 @Composable
 fun Dialogo(aoFechar: () -> Unit, conteudo: @Composable () -> Unit) {
     Dialog({ gesto("dialogo.fechou_por_fora") { aoFechar() } }) {
-        Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(Tokens.raioLarge)).background(cores.surfaceRaised).padding(Tokens.x5)) { conteudo() }
+        Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(Tokens.raioLarge)).background(cores.surfaceRaised).verticalScroll(rememberScrollState()).padding(Tokens.x5)) { conteudo() }
     }
 }
 
@@ -513,7 +515,7 @@ fun DialogoTexto(p: PedidoTexto) {
         BasicTextField(
             v,
             { v = it; Registro.digitou("dialogo", it) },
-            Modifier.fillMaxWidth().clip(RoundedCornerShape(Tokens.raioMedium)).background(cores.surfaceOverlay).padding(Tokens.x3).focusRequester(foco),
+            Modifier.fillMaxWidth().clip(RoundedCornerShape(Tokens.raioMedium)).background(cores.surfaceOverlay).padding(Tokens.x3).focusRequester(foco).semantics { contentDescription = p.titulo },
             textStyle = estilo(Tokens.tipoBody, cores.text),
             singleLine = true,
             cursorBrush = SolidColor(acento),

@@ -1760,6 +1760,10 @@ t-694fb982 = מדוד עכשיו
 # tr: בנתוני סלולר, המוזיקה מגיעה בקצב של עד 96 kbps
 t-e3c57706 = בנתוני סלולר, המוזיקה מגיעה בקצב של עד 96 kbps
 
+# pt: O Android está bloqueando a rede de casa para o Audiophile. Sem essa permissão, a música do PC só chega pela internet.
+# tr: Android חוסם את הרשת הביתית עבור Audiophile. בלי ההרשאה הזו, המוזיקה מהמחשב מגיעה רק דרך האינטרנט.
+t-195b601a = Android חוסם את הרשת הביתית עבור Audiophile. בלי ההרשאה הזו, המוזיקה מהמחשב מגיעה רק דרך האינטרנט.
+
 # pt: O Audiophile do PC é anterior à 2.0 e não manda a coleção. Atualize o programa no PC: até lá, tudo continua como era.
 # tr: Audiophile במחשב ישן מגרסה 2.0 ולא שולח את האוסף. עדכנו את התוכנה במחשב: עד אז, הכול עובד כמו קודם.
 t-aa31648a = Audiophile במחשב ישן מגרסה 2.0 ולא שולח את האוסף. עדכנו את התוכנה במחשב: עד אז, הכול עובד כמו קודם.

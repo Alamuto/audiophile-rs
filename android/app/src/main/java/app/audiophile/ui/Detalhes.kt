@@ -89,7 +89,7 @@ private fun BarraTopo(lista: LazyListState, titulo: String, cor: Color, nav: Nav
         // 1.0.1: opaca (o fundo sólido por baixo da cor da capa, que tem transparência): o que rola não
         // aparece através dela
         Box(Modifier.matchParentSize().graphicsLayer { alpha = alfa }.background(cores.bg).background(cor))
-        Row(Modifier.windowInsetsPadding(WindowInsets.statusBars).height(56.dp).padding(horizontal = Tokens.x1), verticalAlignment = Alignment.CenterVertically) {
+        Row(Modifier.windowInsetsPadding(WindowInsets.statusBars).height(comLetra(56.dp)).padding(horizontal = Tokens.x1), verticalAlignment = Alignment.CenterVertically) {
             BotaoIcone(Icones.arrowLeft, tr("Voltar")) { nav.voltar() }
             Texto(titulo, Tokens.tipoHeadline, modifier = Modifier.weight(1f).graphicsLayer { alpha = alfa })
         }
@@ -212,7 +212,7 @@ fun TelaAlbum(c: Colecao, i: Int, nav: Navegacao, pad: PaddingValues) {
     }
     androidx.compose.animation.AnimatedVisibility(
         sel.isNotEmpty(),
-        Modifier.align(Alignment.BottomCenter).padding(bottom = pad.calculateBottomPadding()),
+        Modifier.align(Alignment.BottomCenter).padding(bottom = pad.calculateBottomPadding() + Ui.alturaAviso),
         enter = androidx.compose.animation.slideInVertically { it } + androidx.compose.animation.fadeIn(),
         exit = androidx.compose.animation.slideOutVertically { it } + androidx.compose.animation.fadeOut(),
     ) { BarraSelecao(c, sel.toList()) { sel.clear() } }
@@ -233,11 +233,11 @@ fun TelaGenero(c: Colecao, i: Int, nav: Navegacao, pad: PaddingValues) {
         }
         Acoes(faixas, c, null, null, Alvo.Faixas(g.nome, faixas.map { c.faixas[it].caminho }))
     }) {
-        for (trio in albuns.chunked(3)) {
+        for (trio in albuns.chunked(capasPorLinha)) {
             item(key = "g${trio.first()}") {
                 Row(Modifier.padding(horizontal = Tokens.x4, vertical = Tokens.x2), horizontalArrangement = Arrangement.spacedBy(Tokens.x3)) {
                     for (al in trio) Box(Modifier.weight(1f)) { CartaoAlbum(c, al, null) { nav.abrir(Tela.Album(c, al)) } }
-                    repeat(3 - trio.size) { Spacer(Modifier.weight(1f)) }
+                    repeat(capasPorLinha - trio.size) { Spacer(Modifier.weight(1f)) }
                 }
             }
         }
@@ -305,7 +305,7 @@ fun TelaPlaylist(c: Colecao, id: Long, nav: Navegacao, pad: PaddingValues) {
             if (!editando) {
                 LinhaFaixa(c, f) { estado.tocador.tocarDaLista(c, faixas, f, de = origemDe(c, Alvo.Playlist(id))) }
             } else {
-                Row(Modifier.fillMaxWidth().height(64.dp).padding(start = Tokens.x4), verticalAlignment = Alignment.CenterVertically) {
+                Row(Modifier.fillMaxWidth().height(comLetra(64.dp)).padding(start = Tokens.x4), verticalAlignment = Alignment.CenterVertically) {
                     Capa(c.albuns[c.faixas[f].album.toInt()].capa, Modifier.size(44.dp))
                     Spacer(Modifier.width(Tokens.x3))
                     Column(Modifier.weight(1f)) {
@@ -316,8 +316,8 @@ fun TelaPlaylist(c: Colecao, id: Long, nav: Navegacao, pad: PaddingValues) {
                         view.tato(Tato.Tique)
                         estado.playlist { it.definirFaixasDaPlaylist(id, nova); null }
                     }
-                    if (n > 0) BotaoIcone(Icones.chevronLeft, tr("Subir"), cores.textMuted, 20.dp) { mudar(p.faixas.toMutableList().apply { add(n - 1, removeAt(n)) }) }
-                    if (n < p.faixas.lastIndex) BotaoIcone(Icones.chevronRight, tr("Descer"), cores.textMuted, 20.dp) { mudar(p.faixas.toMutableList().apply { add(n + 1, removeAt(n)) }) }
+                    if (n > 0) BotaoIcone(Icones.chevronUp, tr("Subir"), cores.textMuted, 20.dp) { mudar(p.faixas.toMutableList().apply { add(n - 1, removeAt(n)) }) }
+                    if (n < p.faixas.lastIndex) BotaoIcone(Icones.chevronDown, tr("Descer"), cores.textMuted, 20.dp) { mudar(p.faixas.toMutableList().apply { add(n + 1, removeAt(n)) }) }
                     BotaoIcone(Icones.x, tr("Tirar da playlist"), cores.textMuted, 20.dp) { mudar(p.faixas.toMutableList().apply { removeAt(n) }) }
                 }
             }

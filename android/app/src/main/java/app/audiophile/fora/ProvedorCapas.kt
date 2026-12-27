@@ -18,7 +18,10 @@ import kotlinx.coroutines.withTimeoutOrNull
  * Só leitura, só capas: o hash é validado (hex) e o caminho vem do núcleo, nunca da URI.
  */
 class ProvedorCapas : ContentProvider() {
-    override fun onCreate() = true
+    override fun onCreate(): Boolean {
+        autoridade = "${context!!.packageName}.capas"
+        return true
+    }
 
     private fun arquivo(uri: Uri): File? {
         val partes = uri.pathSegments
@@ -49,8 +52,11 @@ class ProvedorCapas : ContentProvider() {
     override fun update(uri: Uri, v: ContentValues?, s: String?, a: Array<out String>?) = 0
 
     companion object {
+        /** A do pacote instalado: a bancada instala outro ao lado do app. */
+        private var autoridade = "app.audiophile.capas"
+
         /** A URI que a sessão de mídia publica para a capa `hash`. */
         fun uri(hash: String, grande: Boolean): Uri =
-            Uri.parse("content://app.audiophile.capas/${if (grande) "g" else "p"}/$hash")
+            Uri.parse("content://$autoridade/${if (grande) "g" else "p"}/$hash")
     }
 }

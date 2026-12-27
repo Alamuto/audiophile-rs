@@ -10,6 +10,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -108,7 +109,7 @@ fun TelaVoce(c: Colecao, nav: Navegacao, pad: PaddingValues) {
                     val id = pc.meuId
                     Texto(if (id != null) trf("ID {v}…", "v" to id.take(12)) else tr("Este celular"), Tokens.tipoCaption, cores.textMuted)
                     Spacer(Modifier.height(Tokens.x2))
-                    Row(horizontalArrangement = Arrangement.spacedBy(Tokens.x2)) {
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(Tokens.x2), verticalArrangement = Arrangement.spacedBy(Tokens.x2)) {
                         Pilula(Icones.pencil, tr("Editar")) {
                             Ui.texto = PedidoTexto(tr("Nome deste aparelho"), nome, tr("Salvar")) { n ->
                                 estado.prefs.nomeAparelho = n.trim()
@@ -281,7 +282,7 @@ fun TelaHistorico(c: Colecao, nav: Navegacao, pad: PaddingValues) {
     val porDia = remember(h) { (h ?: emptyList()).groupBy { Instant.ofEpochSecond(it.quando).atZone(z).toLocalDate() } }
     LazyColumn(Modifier.fillMaxSize().background(cores.bg), contentPadding = pad) {
         item(key = "topo") {
-            Row(Modifier.windowInsetsPadding(WindowInsets.statusBars).height(56.dp).padding(horizontal = Tokens.x1), verticalAlignment = Alignment.CenterVertically) {
+            Row(Modifier.windowInsetsPadding(WindowInsets.statusBars).height(comLetra(56.dp)).padding(horizontal = Tokens.x1), verticalAlignment = Alignment.CenterVertically) {
                 BotaoIcone(Icones.arrowLeft, tr("Voltar")) { nav.voltar() }
                 Texto(tr("Histórico"), Tokens.tipoHeadline)
             }
@@ -291,8 +292,9 @@ fun TelaHistorico(c: Colecao, nav: Navegacao, pad: PaddingValues) {
         }
         for ((dia, lista) in porDia) {
             item(key = "d$dia") {
-                Row(Modifier.fillMaxWidth().padding(start = Tokens.x4, end = Tokens.x4, top = Tokens.x5, bottom = Tokens.x1), verticalAlignment = Alignment.Bottom) {
-                    Texto(rotuloDia(dia), Tokens.tipoTitle2, modifier = Modifier.weight(1f))
+                // na mesma linha se couber; com a letra grande, a conta desce
+                FlowRow(Modifier.fillMaxWidth().padding(start = Tokens.x4, end = Tokens.x4, top = Tokens.x5, bottom = Tokens.x1), horizontalArrangement = Arrangement.SpaceBetween, itemVerticalAlignment = Alignment.Bottom) {
+                    Texto(rotuloDia(dia), Tokens.tipoTitle2)
                     val min = lista.sumOf { it.tocadoMs.toLong() } / 60_000
                     Texto("${plural(lista.size, tr("faixa"), tr("faixas"))} · $min min", Tokens.tipoCaption, cores.textMuted)
                 }

@@ -9,11 +9,25 @@ import androidx.media3.common.Timeline
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.exoplayer.audio.AudioSink
 import androidx.media3.exoplayer.audio.ForwardingAudioSink
+import androidx.media3.exoplayer.mediacodec.MediaCodecAdapter
 import app.audiophile.runCatching
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
 import java.util.Locale
 import kotlin.math.abs
+
+/** Onde uma prova põe um decodificador que mente e um medidor na saída. No app é sempre `null`. */
+@OptIn(UnstableApi::class)
+interface GanchosDoSom {
+    /** Fora do Android não há decodificador nenhum: ali não se prova o som, e a falta deles não é erro da faixa. */
+    val semLeitores: Boolean get() = false
+
+    fun fabrica(dentro: MediaCodecAdapter.Factory): MediaCodecAdapter.Factory
+
+    fun saida(dentro: AudioSink): AudioSink
+}
+
+internal var ganchosDoSom: GanchosDoSom? = null
 
 /**
  * Confere o primeiro segundo de cada faixa como ele sai do decodificador, para o registro. Um formato lido errado (16 bits
