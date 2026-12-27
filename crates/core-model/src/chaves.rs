@@ -188,6 +188,8 @@ mod testes {
         assert_eq!(album("Beyoncé", "Ñ & ø"), "beyonce|no");
         assert_eq!(album("Beyonce\u{301}", "X"), album("Beyoncé", "X"));
         assert_eq!(album("x", "(1999)"), "");
+        // o que vem depois dos parênteses conta; um que fecha sem abrir não atrapalha
+        assert_eq!(album("x", "Um (Ao [Vivo] 2) Dois) (y) Três"), "x|umdoistres");
         assert_eq!(artista("Sigur Rós"), "sigurros");
         assert_eq!(album_sem_edicao("Back To Oakland (Remastered 2004)"), "back to oakland");
         assert_eq!(titulo("Canção [Ao Vivo]"), "cancao");

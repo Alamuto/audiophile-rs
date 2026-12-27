@@ -190,5 +190,25 @@ mod testes {
         assert!(!parecido("Outro", "Album"));
         assert!(!parecido("", "Album"));
         assert!(parecido("the beatles abbey road", "beatles abbey road the"));
+        // sem caber inteira: três de quatro palavras bastam, duas de três não
+        assert!(parecido("um dois tres quatro", "um dois tres"));
+        assert!(!parecido("um dois tres", "um dois"));
+    }
+
+    #[test]
+    fn o_que_se_ve() {
+        for s in ["a", " é ", "が", "🎵", ".", "\u{200b}x"] {
+            assert!(visivel(s), "{s:?}");
+        }
+        for s in [
+            "",
+            " \t\n",
+            "\u{0}\u{7f}",
+            "\u{200b}\u{200e}",
+            "\u{ad}",
+            "\u{2060} \u{feff}",
+        ] {
+            assert!(!visivel(s), "{s:?}");
+        }
     }
 }
