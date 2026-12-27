@@ -360,7 +360,12 @@ class Estado(private val ctx: Context) {
         // numa coleção grande a releitura leva segundos, e o coração parecia não ter ouvido o toque
         colecao = colecao?.comAmor(caminhos, amada)
         escopo.launch {
-            withContext(Dispatchers.IO) { runCatching { b.amar(caminhos, amada) }.onFailure { Registro.w("amei.falhou", it) } }
+            withContext(Dispatchers.IO) { runCatching { b.amar(caminhos, amada) } }
+                // a releitura abaixo devolve o coração ao que está guardado: sem dizer por quê, ele mudava e voltava sozinho
+                .onFailure {
+                    Registro.w("amei.falhou", it)
+                    app.audiophile.ui.Ui.avisarErro(trf("Não deu para guardar: {e}", "e" to it.message))
+                }
             recarregar()
             streaming.mandar()
         }
