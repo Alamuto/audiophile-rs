@@ -63,6 +63,40 @@ a bancada leem o `netstat -ano` e falham se um programa de `target\` escutar for
 (`tools/dev/vigia_portas.py`; sozinho, olha uma vez). `firewall-testes.ps1` deixou de ser preciso (o script continua em `tools/dev/`; quem já criou as
 regras tira com `-Desfazer`).
 
+## Testes avançados (fora da CI e do envio)
+
+Três técnicas para o que ninguém pensou em testar. O que elas acham vira teste comum, que roda sempre.
+
+**Por modelo** (roda sempre, 0,2 s): `crates/core-audio/tests/fila_modelo.rs` sorteia sequências de pedidos à fila e compara cada passo
+com um modelo simples. A que falha sai encurtada, com a semente. Mais do que as 20 mil de sempre:
+
+```powershell
+$env:FILA_MODELO = 2000000; cargo test -p core-audio --test fila_modelo     # ~15 s
+```
+
+**Fuzzing** (`fuzz/`, com `cargo install cargo-fuzz`): entradas estragadas nos leitores do que vem de fora, guiadas pelo que cada uma
+alcança no código. Alvos: `letras`, `playlists`, `etiquetas` (arquivos de música), `ogg_cue`. Compila em ~5 min; depois, por alvo:
+
+```powershell
+python -X utf8 fuzz/sementes.py ..\testes\tmp\fuzz       # sementes inventadas, uma pasta por alvo
+$env:RUSTC_BOOTSTRAP = 1                                  # as opções de cobertura, sem instalar o Rust noturno
+cargo fuzz run -s none --no-trace-compares letras ..\testes\tmp\fuzz\letras -- -max_total_time=300 -timeout=5 -rss_limit_mb=600 -handle_winexcept=0
+```
+
+- `-s none`: sem o AddressSanitizer, que aqui pouco acrescenta (o código é Rust seguro). `fuzz/cobertura.c` dá ao ligador do Windows o que
+  viria com ele.
+- `--no-trace-compares` e `-handle_winexcept=0`: sem os dois, no Windows, um pânico cercado (`sem_panico`) derruba o programa.
+- As contas são conferidas (estouro de número é pânico). No app publicado elas dão a volta em silêncio: um valor errado, não uma queda.
+- A entrada que falha fica em `fuzz/artifacts/ALVO/`; `cargo fuzz run … ALVO ARQUIVO` a repete.
+
+**Mutação** (com `cargo install cargo-mutants`): troca pedaços do código e vê se algum teste percebe. Só numa árvore à parte
+(`git worktree add`), porque `--in-place` mexe nos fontes dela; sem `--in-place` ele copiaria o repositório inteiro.
+
+```powershell
+cargo mutants --in-place -p core-model -f crates/core-model/src/chaves.rs --timeout 30
+cargo mutants --in-place -p core-audio -f crates/core-audio/src/fila.rs --timeout 30 -- --lib --test fila_modelo -- --skip player::
+```
+
 ## Regras
 
 - Desktop só com `--portatil PASTA`; CLI só com `--dados PASTA`. Nunca o perfil, o banco ou a config real.

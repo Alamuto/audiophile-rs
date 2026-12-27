@@ -539,4 +539,60 @@ mod testes {
         f.limpar();
         assert!(f.atual().is_none());
     }
+
+    #[test]
+    fn a_semente_decide_o_sorteio() {
+        let sorteada = |semente| {
+            let mut f = Fila::com_semente(semente);
+            f.definir(itens(20), 0);
+            f.ligar_aleatorio(true);
+            ids(&f)
+        };
+        assert_eq!(sorteada(42), sorteada(42));
+        assert_ne!(sorteada(42), sorteada(44));
+    }
+
+    #[test]
+    fn devolver_depois_de_avancar_nao_troca_a_que_toca() {
+        let mut f = Fila::default();
+        let mut v = itens(6);
+        v[2].bloco = 7;
+        v[3].bloco = 7;
+        f.definir(v, 0);
+        let fora = f.remover_bloco_guardando(7);
+        f.ir_para(2);
+        assert_eq!(f.atual().unwrap().id, 4);
+        f.devolver(fora.clone());
+        assert_eq!((ids(&f), f.pos()), (vec![0, 1, 2, 3, 4, 5], Some(4)));
+        // a fila foi esvaziada antes do Desfazer
+        f.limpar();
+        f.devolver(fora);
+        assert_eq!((ids(&f), f.pos()), (vec![2, 3], Some(0)));
+    }
+
+    #[test]
+    fn consertar_so_mexe_no_que_quebrou() {
+        let casos = [
+            // (ordem, posição) e como fica, com 3 itens
+            (vec![2, 0, 1], Some(1), vec![2, 0, 1], Some(1)),
+            (vec![2, 0, 1], Some(9), vec![2, 0, 1], Some(2)),
+            (vec![2, 0], Some(1), vec![0, 1, 2], Some(1)),
+            (vec![2, 0, 0], None, vec![0, 1, 2], None),
+            (vec![2, 0, 3], Some(0), vec![0, 1, 2], Some(0)),
+            (vec![2, 0, 1, 1], Some(3), vec![0, 1, 2], Some(2)),
+        ];
+        for (ordem, pos, certa, certo) in casos {
+            let mut f = Fila::default();
+            f.definir(itens(3), 0);
+            (f.ordem, f.pos) = (ordem, pos);
+            f.consertar();
+            assert_eq!((f.ordem, f.pos), (certa, certo));
+        }
+        let mut vazia = Fila {
+            pos: Some(0),
+            ..Fila::default()
+        };
+        vazia.consertar();
+        assert_eq!(vazia.pos, None);
+    }
 }

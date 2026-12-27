@@ -371,3 +371,44 @@ fn a_fila_faz_o_que_o_modelo_diz() {
         }
     }
 }
+
+/// Cada música tem a mesma chance em cada lugar: sem isto, um sorteio que não sorteia passaria pelo modelo.
+fn por_igual(mut sorteada: impl FnMut() -> Vec<(i64, u32)>) {
+    const N: usize = 5;
+    const VEZES: usize = 20_000;
+    let mut conta = [[0usize; N]; N];
+    for _ in 0..VEZES {
+        // a posição 0 é a que toca, sempre a de número 0
+        for (lugar, (id, _)) in sorteada()[1..].iter().enumerate() {
+            conta[lugar][*id as usize - 1] += 1;
+        }
+    }
+    let certo = VEZES / N;
+    assert!(
+        conta.iter().flatten().all(|&n| n.abs_diff(certo) < certo / 10),
+        "{conta:?}"
+    );
+}
+
+#[test]
+fn o_aleatorio_sorteia_por_igual() {
+    let v: Vec<_> = (0..6).map(|i| (i, 0)).collect();
+    let mut f = Fila::com_semente(1);
+    por_igual(|| {
+        f.ligar_aleatorio(false);
+        f.definir(itens(&v), 0);
+        f.ligar_aleatorio(true);
+        ordem_de(&f)
+    });
+}
+
+#[test]
+fn embaralhar_o_bloco_sorteia_por_igual() {
+    let v: Vec<_> = (0..6).map(|i| (i, 1)).collect();
+    let mut f = Fila::com_semente(1);
+    por_igual(|| {
+        f.definir(itens(&v), 0);
+        f.embaralhar_bloco(1);
+        ordem_de(&f)
+    });
+}
