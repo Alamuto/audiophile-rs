@@ -242,7 +242,9 @@ def regra_sem_fim(linhas):
         for l in linhas:
             fim[l.sessao] = l
         for (s, _), l in andando.items():
-            if fim[s].ms() - l.ms() > ANDANDO_MAX_S * 1000 and not ESPERA_A_PESSOA.search(l.nome):
+            # a bancada do celular esperou por elas antes de fechar: quem ainda anda não acaba mais
+            acabou = fim[s].nome == "bancada.acabou"
+            if (acabou or fim[s].ms() - l.ms() > ANDANDO_MAX_S * 1000) and not ESPERA_A_PESSOA.search(l.nome):
                 v.append(falha("sem_fim", f"{l.nome} ainda andava depois de {ANDANDO_MAX_S} s", l))
     return v
 

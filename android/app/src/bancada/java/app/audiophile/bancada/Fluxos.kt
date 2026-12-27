@@ -1,5 +1,6 @@
 package app.audiophile.bancada
 
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.text.AnnotatedString
@@ -22,6 +23,8 @@ object Fluxos {
         "fila_sorteada" to ::filaSorteada,
         "fila_na_mao" to ::filaNaMao,
         "playlist_inteira" to ::playlistInteira,
+        "fila_inteira" to ::filaInteira,
+        "pular_na_musica" to ::pularNaMusica,
         "amar" to ::amar,
         "busca" to ::busca,
         "volta_da_busca" to ::voltaDaBusca,
@@ -199,6 +202,46 @@ object Fluxos {
         m.p.naTela { estado.playlist { b -> b.apagarPlaylist(id); null } }
         esperar(m, "a playlist apagada continua na lista") { estado.playlists.none { it.id == id } }
         m.assentar()
+    }
+
+    /** Tocar tudo o que há no aparelho e limpar pela tela: nenhuma ação pode prender a tela, por maior que seja a fila. */
+    private fun filaInteira(m: Motor) {
+        comecar(m)
+        val todas = m.p.naTela { estado.colecao!!.faixas.filter { estado.streaming.noCelular(it) }.map { it.caminho } }
+        fun semPrender(o: String, f: () -> Unit) {
+            val t = System.nanoTime()
+            f()
+            val ms = (System.nanoTime() - t) / 1_000_000
+            exigir(ms < 5_000) { "$o prendeu a tela por $ms ms com ${todas.size} faixas" }
+        }
+        semPrender("tocar tudo") { m.p.naTela { estado.tocador.tocarCaminhos(todas, 0, false) } }
+        m.assentar()
+        m.p.naTela { Ui.player = true; Ui.fila = true }
+        m.assentar()
+        semPrender("limpar a fila") { m.tocarEm("Limpar") }
+        m.assentar()
+        exigir(fila(m).size == 1) { "limpar deixou ${fila(m).size} de ${todas.size}" }
+    }
+
+    /** Pular na barra de tempo: a mesma faixa, a mesma fila, noutro ponto. */
+    private fun pularNaMusica(m: Motor) {
+        comecar(m)
+        val v = daqui(m, 6)
+        m.p.naTela { estado.tocador.tocarCaminhos(v, 1, false); Ui.player = true }
+        m.assentar()
+        ate(m) { m.p.naTela { estado.tocador.durMs > 0 } }
+        m.p.naTela { if (estado.tocador.tocando) estado.tocador.alternar() }
+        val q = m.assentar()
+        val barra = q.pecas.firstOrNull { it.desliza && it.rotulo.startsWith(app.audiophile.tr("Posição na música")) } ?: throw Falhou("não há a barra de tempo")
+        val y = barra.area.center.y
+        val pontos = listOf(0.6f, 0.2f)
+        for (k in pontos) {
+            m.arrastar(q.janela, Offset(barra.area.left + barra.area.width * 0.4f, y), Offset(barra.area.left + barra.area.width * k, y), segura = true)
+            m.assentar()
+            val (pos, dur) = m.p.naTela { estado.tocador.player.currentPosition to estado.tocador.durMs }
+            exigir(kotlin.math.abs(pos - dur * k) < dur * 0.05f + 500) { "pulei para ${(k * 100).toInt()}% de $dur ms e estou em $pos" }
+            exigir(fila(m) == v && atual(m) == v[1]) { "pular na música mexeu na fila: ${v.size} viraram ${fila(m).size}" }
+        }
     }
 
     private fun amar(m: Motor) {

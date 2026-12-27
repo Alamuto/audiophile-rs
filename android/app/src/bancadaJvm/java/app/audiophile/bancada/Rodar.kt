@@ -5,6 +5,7 @@ import android.content.Intent
 import android.os.Looper
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.session.MediaSessionService
+import app.audiophile.Registro
 import app.audiophile.Aplicacao
 import app.audiophile.Principal
 import app.audiophile.estado
@@ -78,6 +79,11 @@ class PalcoJvm(override val saida: File, private val tela: org.robolectric.andro
             val f = folha?.takeIf { it.width >= v.width && it.height >= v.height } ?: android.graphics.Bitmap.createBitmap(v.width, v.height, android.graphics.Bitmap.Config.ARGB_8888).also { folha = it }
             v.draw(android.graphics.Canvas(f))
         }
+    }
+
+    override fun imagem(): android.graphics.Bitmap? {
+        desenhar()
+        return folha
     }
 
     private var deitado = false
@@ -154,6 +160,15 @@ class Rodar {
                 break
             }
         }
+        // o que a última tela deixou andando tem 10 s de verdade para acabar; o que sobrar, o juiz reprova
+        for (i in 0 until 100) {
+            if (registro.andando().isEmpty()) break
+            palco.andar(100)
+            Thread.sleep(100)
+            registro.colher()
+        }
+        Registro.i("bancada.acabou")
+        registro.colher()
         dizer(JSONObject().put("fim", true))
         Runtime.getRuntime().halt(0)
     }
@@ -163,6 +178,21 @@ class Rodar {
 class Colhedor(private val logs: File, private val fora: File) {
     private var li = 0L
     private var cabeca = ""
+
+    /** As ações que disseram "andando" e ainda não disseram no que deram. */
+    fun andando(): Set<String> {
+        val abertas = LinkedHashSet<String>()
+        if (fora.exists()) fora.forEachLine { l ->
+            val op = OP.find(l)?.value
+            if (op != null && RES.containsMatchIn(l)) if ("res=andando" in l) abertas += op else abertas -= op
+        }
+        return abertas
+    }
+
+    private companion object {
+        val OP = Regex(" op=\\d+")
+        val RES = Regex(" res=")
+    }
 
     fun colher() {
         val f = File(logs, "trilha.txt")

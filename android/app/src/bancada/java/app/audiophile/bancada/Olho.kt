@@ -1,5 +1,10 @@
 package app.audiophile.bancada
 
+import androidx.compose.ui.unit.dp
+import app.audiophile.ui.Ui
+import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.graphics.compositeOver
+import androidx.compose.ui.graphics.Color
 import android.view.View
 import android.view.ViewGroup
 import androidx.compose.ui.geometry.Rect
@@ -208,6 +213,71 @@ object Olho {
             }
         }
         if (q.escritos.isEmpty() && q.pecas.isEmpty()) v += Problema("tela_vazia", "", "nada à vista")
+        return v
+    }
+
+    private fun luz(c: Int): Double {
+        fun x(v: Int) = (v / 255.0).let { if (it <= 0.04045) it / 12.92 else Math.pow((it + 0.055) / 1.055, 2.4) }
+        return 0.2126 * x(c shr 16 and 255) + 0.7152 * x(c shr 8 and 255) + 0.0722 * x(c and 255)
+    }
+
+    /** O canto de cima e o de baixo do texto têm a mesma cor de fundo? */
+    private fun mesmoFundo(b: android.graphics.Bitmap, a: Rect): Boolean {
+        fun comum(y: Int): Int {
+            val m = HashMap<Int, Int>()
+            for (x in a.left.toInt().coerceAtLeast(0) until minOf(a.right.toInt(), b.width)) m.merge(b.getPixel(x, y.coerceIn(0, b.height - 1)), 1, Int::plus)
+            return m.maxByOrNull { it.value }?.key ?: 0
+        }
+        val (c, d) = comum(a.top.toInt() + 1) to comum(a.bottom.toInt() - 1)
+        return listOf(16, 8, 0).all { kotlin.math.abs((c shr it and 255) - (d shr it and 255)) <= 24 }
+    }
+
+    /** O texto que mal se lê (WCAG AA: 4,5; 3 nas letras grandes), pelo que está desenhado: o fundo é a cor que mais aparece em volta. */
+    fun contrastes(q: Quadro, b: android.graphics.Bitmap): List<Problema> {
+        val v = ArrayList<Problema>()
+        val sp = q.densidade * (q.escritos.firstNotNullOfOrNull { it.layout?.layoutInput?.density?.fontScale } ?: 1f)
+        // a lista passa por trás da barra de baixo, esmaecendo: o que está ali se lê rolando
+        val barra = q.escritos.filter { it.area.top > q.janela.height * 0.75f && !rola(it.no, true) }.minOfOrNull { it.area.top - 48 * q.densidade } ?: Float.MAX_VALUE
+        for (e in q.escritos) {
+            val i = e.layout?.layoutInput ?: continue
+            if (e.area.bottom > barra && rola(e.no, true)) continue
+            // só o que está inteiro à vista e ligado: o apagado de propósito fica de fora, como na regra
+            if (e.area.width < e.inteira.width - 1 || e.area.height < e.inteira.height - 1) continue
+            if (generateSequence(e.no) { it.parent }.any { it.config.contains(SemanticsProperties.Disabled) }) continue
+            val cor = i.style.color
+            if (cor.alpha == 0f || !cor.toString().contains("sRGB")) continue
+            // metade sob um aviso, ou no esmaecido do fim da lista: o fundo de cima não é o de baixo
+            if (Ui.alturaAviso > 0.dp && e.area.bottom > q.janela.height - (Ui.alturaAviso.value + 160) * q.densidade) continue
+            if (!mesmoFundo(b, e.area)) continue
+            val conta = HashMap<Int, Int>()
+            var n = 0
+            var y = e.area.top.toInt().coerceAtLeast(0)
+            while (y < minOf(e.area.bottom.toInt(), b.height)) {
+                var x = e.area.left.toInt().coerceAtLeast(0)
+                while (x < minOf(e.area.right.toInt(), b.width)) {
+                    conta.merge(b.getPixel(x, y), 1, Int::plus)
+                    n++
+                    x += 2
+                }
+                y += 2
+            }
+            val (fundo, quantos) = conta.maxByOrNull { it.value } ?: continue
+            // capa ou degradê por baixo: não há um fundo só para comparar
+            if (quantos < n * 0.4) continue
+            val f = Color(fundo)
+            val tinta = cor.compositeOver(f)
+            // só o que está mesmo desenhado com essa cor: o que um aviso cobre, ou o que a tela apaga de propósito, não conta
+            val t = tinta.toArgb()
+            fun perto(c: Int) = listOf(16, 8, 0).all { kotlin.math.abs((c shr it and 255) - (t shr it and 255)) <= 10 }
+            if (conta.entries.sumOf { if (perto(it.key)) it.value else 0 } < 8) continue
+            val (l1, l2) = luz(t) to luz(fundo)
+            val c = (maxOf(l1, l2) + 0.05) / (minOf(l1, l2) + 0.05)
+            // o cabeçalho que fica grudado no alto cobre a lista que passa por trás dele
+            if (c < 1.1 && q.pecas.any { it.area.overlaps(e.area) && !parente(it.no, e.no) && itemDaLista(it.no) !== itemDaLista(e.no) }) continue
+            val letra = i.style.fontSize.value
+            val grande = letra * sp / q.densidade >= 24 || letra * sp / q.densidade >= 18.5 && (i.style.fontWeight?.weight ?: 400) >= 700
+            if (c < (if (grande) 3.0 else 4.5) - 0.05) v += Problema("pouco_contraste", e.texto, "contraste %.1f".format(java.util.Locale.ROOT, c))
+        }
         return v
     }
 

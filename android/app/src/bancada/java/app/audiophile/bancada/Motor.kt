@@ -43,6 +43,9 @@ interface Palco {
     /** Onde ninguém desenha a tela sozinho (a JVM): o Compose só acerta o lugar das camadas ao desenhar. */
     fun desenhar() {}
 
+    /** A janela de cima como imagem, se este palco a tem de graça (para medir o contraste do que se vê). */
+    fun imagem(): android.graphics.Bitmap? = null
+
     /** O voltar do sistema, onde há um. `false`: a tecla vai direto à janela. */
     fun voltar(): Boolean = false
 
@@ -184,7 +187,7 @@ class Motor(val p: Palco) {
 
     private fun conferir(q: Quadro) {
         val tela = p.naTela { onde().let { d -> d.toString(); nomeDaqui() } }
-        for (x in if (q.parado) p.naTela { Olho.problemas(q) } else emptyList()) {
+        for (x in if (q.parado) p.naTela { Olho.problemas(q) + (p.imagem()?.let { Olho.contrastes(q, it) } ?: emptyList()) } else emptyList()) {
             val k = "${x.tipo}|$tela|${x.onde}"
             problemas[k]?.let { it.put("vezes", it.getInt("vezes") + 1) }
                 ?: problemas.put(k, JSONObject().put("tipo", x.tipo).put("tela", tela).put("onde", x.onde.take(80)).put("texto", x.texto).put("vezes", 1).put("marca", marca)).also {
