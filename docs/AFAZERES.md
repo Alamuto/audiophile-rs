@@ -1,9 +1,9 @@
 # Lista de afazeres
 
 O que vem a seguir, na ordem, sem datas. O que já saiu está em [SHIP.md](SHIP.md); os itens de 14 a 19/12, com as
-decisões de cada um, em [arquivo/AFAZERES-1.x.md](arquivo/AFAZERES-1.x.md). A versão publicada é a **2.6.3**.
+decisões de cada um, em [arquivo/AFAZERES-1.x.md](arquivo/AFAZERES-1.x.md). A versão publicada é a **2.6.4**.
 
-## Plano depois da 2.6.3
+## Plano depois da 2.6.4
 
 1. **Provar no aparelho e na rede de verdade** (lista abaixo).
 2. **Planejar as outras plataformas** (Linux, macOS, iOS): as reformas saíram na 2.6.0. Antes delas, as três perguntas de
@@ -74,7 +74,7 @@ Feito: os dois apps anotam tudo o que a pessoa faz e o que eles fazem, sem nomes
 - **Plugins:** o navegador dos plugins com um navegador de verdade e downloads reais.
 
 - **Testes avançados (27/12):** fuzzing, teste por modelo e mutação rodaram ([TESTES.md](TESTES.md)); os consertos da fila, das
-  letras, do CSV, do cue e da medição de contraste ainda não saíram numa versão. Ficou em aberto:
+  letras, do CSV e do cue saíram na 2.6.4. Ficou em aberto:
   - fila do PC, vistos só na leitura do código: acrescentar no último meio segundo da última faixa pode não tocar; mexer na fila
     com o crossfade já preparado pode cortar o fim da atual; janelas de milissegundos entre a saída do som e a mudança da fila;
     ligar e desligar o aleatório desfaz o "tocar em seguida" e a ordem arrastada;

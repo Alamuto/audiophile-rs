@@ -12,7 +12,7 @@ O que saiu em cada versão, do mais novo para o mais velho, com somas e provas. 
 
 ## 2.6.3 publicada (27/12)
 
-Consertos achados pela bancada do celular, quase todos no app do celular. Notas em `docs/NOTAS-2.6.3.md`. O banco continua na
+Consertos achados pela bancada do celular, quase todos no app do celular. Notas em `docs/arquivo/notas/NOTAS-2.6.3.md`. O banco continua na
 versão 19.
 
 - **Celular:** abre no Android 8, FLAC com som no Android 8.0, rede local no Android 17, formato que o aparelho não lê avisa
