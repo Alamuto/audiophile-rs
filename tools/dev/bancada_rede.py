@@ -211,6 +211,8 @@ def pedido_espera_o_pc(ap, pc):
     pc.matar()
     esperar(lambda: pc_visto(ap)["ligacao"] != "Ok", "o app não percebeu que o PC sumiu", 60)
     ap.falar({"o": "pc_pedir", "consulta": f"Lontra Azul {time.time():.0f}"})
+    # a tentativa leva alguns segundos; quando ela desiste, a pessoa tem de ver que o pedido ficou guardado
+    esperar(lambda: pc_visto(ap)["aviso"], "o pedido foi para a fila e a tela não disse nada", 60)
     esperar(lambda: pc_visto(ap)["na_fila"] == 1, "o pedido feito sem o PC não ficou na fila", 30)
     # nem fechar o app perde o pedido
     ap.sh(f"am force-stop {PACOTE}")

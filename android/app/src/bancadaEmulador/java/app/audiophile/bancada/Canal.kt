@@ -198,7 +198,7 @@ class Canal : ContentProvider() {
     private fun pcDeAgora(): JSONObject {
         val p = estado.pc
         val faixas = estado.colecao?.faixas.orEmpty()
-        return JSONObject().put("pareado", p.info != null).put("ligacao", p.ligacao.name).put("caminho", p.caminho).put("sumiu", p.sumiu).put("na_fila", p.naFila).put("motivo_fila", p.motivoFila ?: "")
+        return JSONObject().put("pareado", p.info != null).put("ligacao", p.ligacao.name).put("caminho", p.caminho).put("sumiu", p.sumiu).put("na_fila", p.naFila).put("aviso", app.audiophile.ui.Ui.aviso ?: "").put("motivo_fila", p.motivoFila ?: "")
             .put("sincronizando", p.sincronizando).put("erro_sync", p.erroSync ?: "").put("erro", p.erro ?: "").put("pedidos", p.pedidos.size)
             .put("do_pc", faixas.count { it.doPc }).put("aqui", faixas.count { it.local != null || !it.doPc })
     }
