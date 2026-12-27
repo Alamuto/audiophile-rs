@@ -36,13 +36,17 @@ de N, `fluxo:NOME` é um roteiro com o fim conferido, `aleatorio:SEMENTE:PASSOS`
 ## O que cada peça faz
 
 - `Olho.kt` lê a árvore de semântica: peça sem nome para o leitor de tela, alvo menor que 40 dp, texto cortado sem
-  reticências, texto fora da tela, um em cima do outro, tela vazia.
+  reticências, texto fora da tela, um em cima do outro, tela vazia. Na JVM mede também o contraste do que está desenhado
+  (4,5; 3 nas letras grandes), nos três temas. As cores secundárias seguem os mínimos do PC, em `tools/android/gerar.py`.
 - `Motor.kt` toca, arrasta, escreve e volta; depois de cada caso cobra que voltar leve ao Início, que a fila e o que a
   tela diz tocar concordem, e que a coleção não tenha sumido.
 - `Cabo.kt` fica entre o app e o PC: corta, atrasa, treme e perde pacotes, com semente. O PC é o motor do programa
   (`crates/mobile-ffi/examples/bancada.rs`), preso a 127.0.0.1.
 - `Som.kt` entra por `ganchosDoSom` (no app, sempre `null`): um medidor na saída (altura, pico, ritmo de cada canal) e um
   decodificador que diz uma coisa e faz outra, como o do Galaxy que motivou a 2.6.2.
+- Tarefa que a pessoa começou e nunca acaba: no fim do processo a JVM dá 10 s às que ainda andam; a que sobrar reprova.
+- `sistema` e `rede` julgam também o registro da rodada inteira (`julgar_rodada`): ação sem fim, falha que a tela não mostrou,
+  erro que ninguém conhece. A tela parada por um instante depende do peso da máquina e sai só como medida.
 - `tools/dev/referencia/celular.json` guarda os avisos já conhecidos de cada condição; um erro novo reprova.
 
 ## A prova de som no celular da pessoa
@@ -64,6 +68,14 @@ no arquivo pronto; o `antes-de-enviar.ps1` e o CI rodam.
   uma chamada que só existe do Android 9 em diante; `tools/android/kotlin-do-nucleo.sh` a troca ao gerar.
 - Formato que o aparelho não lê (prova `sem_leitor`): o app diz, pula, e para depois de uma volta sem nada tocável.
 - Na JVM o relógio é de mentira e não há decodificador: `som.parou_para_carregar` ali é esperado e está na referência.
+
+## A prova da bancada
+
+Em 27/12/2026, 25 defeitos plantados numa cópia à parte: os 5 que já aconteceram de verdade (chave repetida, posição velha,
+decodificador que mente, laço de reconexão, endereço direto ignorado) foram todos achados, e 19 dos 20 inventados. Na primeira
+passada escaparam 12. Nove viraram conferências que valem para o app inteiro, e não só para aquele defeito. Em dois a prova
+escolhida era a errada (o endereço direto é de `sync --test canal`; o pulo, de `fluxo:pular_na_musica`). O que falta, um botão
+desenhado com 32 dp, não chega à pessoa: o Compose estica a área de toque para 48 dp.
 
 ## Limites, ditos às claras
 
