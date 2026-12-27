@@ -253,6 +253,8 @@ object Fluxos {
         m.assentar()
         m.tocarEm(if (antes) "Tirar das amadas" else "Amar")
         esperar(m, "o coração não mudou") { amada() != antes }
+        // a tela muda antes de guardar: conta o que ficou guardado, que é o que a pessoa reencontra ao reabrir
+        esperar(m, "o coração mudou na tela e não ficou guardado") { estado.bib!!.colecao().faixas.first { it.caminho == c }.amada != antes }
         m.assentar()
         m.tocarEm(if (antes) "Amar" else "Tirar das amadas")
         esperar(m, "o coração não voltou") { amada() == antes }
