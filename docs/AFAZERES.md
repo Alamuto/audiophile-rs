@@ -73,8 +73,13 @@ Feito: os dois apps anotam tudo o que a pessoa faz e o que eles fazem, sem nomes
 - **Sino:** avisos vindos da Esteira, do Soulseek e do celular de verdade.
 - **Plugins:** o navegador dos plugins com um navegador de verdade e downloads reais.
 
-- **Contraste medido no meio da animação (27/12):** a cor da capa entra animada (`coresDaCapa`), e a bancada do celular só
-  espera os textos pararem. No CI isso dá um aviso falso de vez em quando (`ver:playlist`, 3,4). Esperar também a cor parar.
+- **Testes avançados (27/12):** fuzzing, teste por modelo e mutação rodaram ([TESTES.md](TESTES.md)); os consertos da fila, das
+  letras, do CSV, do cue e da medição de contraste ainda não saíram numa versão. Ficou em aberto:
+  - fila do PC, vistos só na leitura do código: acrescentar no último meio segundo da última faixa pode não tocar; mexer na fila
+    com o crossfade já preparado pode cortar o fim da atual; janelas de milissegundos entre a saída do som e a mudança da fila;
+    ligar e desligar o aleatório desfaz o "tocar em seguida" e a ordem arrastada;
+  - `lofty` 0.25.5: um opus estragado estoura uma conta lá dentro; o app segura e o arquivo aparece como ilegível;
+  - sem fuzzing: mensagens dos plugins, canal PC↔celular e importação do Spotify. Sem teste por modelo: a sincronia.
 - **Bancada do celular (27/12):** os 25 defeitos plantados foram conferidos (24 achados; [BANCADA-CELULAR.md](BANCADA-CELULAR.md)).
   Com a versão final não terminaram a rodada completa na JVM, os sorteios no emulador, as horas de uso, nem nada no Android 8
   e no 17. A prova de som (`bancada.sh prova`) ainda não foi instalada no celular da pessoa.
