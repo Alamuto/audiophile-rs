@@ -161,6 +161,7 @@ class Rodar {
             }
         }
         // o que a última tela deixou andando tem 10 s de verdade para acabar; o que sobrar, o juiz reprova
+        registro.colher()
         for (i in 0 until 100) {
             if (registro.andando().isEmpty()) break
             palco.andar(100)
@@ -195,6 +196,8 @@ class Colhedor(private val logs: File, private val fora: File) {
     }
 
     fun colher() {
+        // as linhas esperam um pouco na memória antes de ir ao disco
+        uniffi.audiophile_nucleo.trilhaGravar()
         val f = File(logs, "trilha.txt")
         if (!f.exists()) return
         val b = f.readBytes()
