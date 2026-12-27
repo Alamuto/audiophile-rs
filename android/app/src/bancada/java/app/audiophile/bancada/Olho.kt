@@ -233,8 +233,9 @@ object Olho {
     }
 
     /** O texto que mal se lê (WCAG AA: 4,5; 3 nas letras grandes), pelo que está desenhado: o fundo é a cor que mais aparece em volta. */
-    fun contrastes(q: Quadro, b: android.graphics.Bitmap): List<Problema> {
+    fun contrastes(q: Quadro, b: android.graphics.Bitmap): Leitura {
         val v = ArrayList<Problema>()
+        val cores = ArrayList<Triple<Int, Int, Int>>()
         val sp = q.densidade * (q.escritos.firstNotNullOfOrNull { it.layout?.layoutInput?.density?.fontScale } ?: 1f)
         // a lista passa por trás da barra de baixo, esmaecendo: o que está ali se lê rolando
         val barra = q.escritos.filter { it.area.top > q.janela.height * 0.75f && !rola(it.no, true) }.minOfOrNull { it.area.top - 48 * q.densidade } ?: Float.MAX_VALUE
@@ -270,6 +271,7 @@ object Olho {
             val t = tinta.toArgb()
             fun perto(c: Int) = listOf(16, 8, 0).all { kotlin.math.abs((c shr it and 255) - (t shr it and 255)) <= 10 }
             if (conta.entries.sumOf { if (perto(it.key)) it.value else 0 } < 8) continue
+            cores += Triple(e.no.id, fundo, t)
             val (l1, l2) = luz(t) to luz(fundo)
             val c = (maxOf(l1, l2) + 0.05) / (minOf(l1, l2) + 0.05)
             // o cabeçalho que fica grudado no alto cobre a lista que passa por trás dele
@@ -278,7 +280,7 @@ object Olho {
             val grande = letra * sp / q.densidade >= 24 || letra * sp / q.densidade >= 18.5 && (i.style.fontWeight?.weight ?: 400) >= 700
             if (c < (if (grande) 3.0 else 4.5) - 0.05) v += Problema("pouco_contraste", e.texto, "contraste %.1f".format(java.util.Locale.ROOT, c))
         }
-        return v
+        return Leitura(cores, v)
     }
 
     /** As barras de baixo e de cima flutuam sobre a lista: passar por trás delas é o desenho. */
@@ -310,3 +312,6 @@ object Olho {
 }
 
 class Problema(val tipo: String, val onde: String, val texto: String)
+
+/** Uma medida de contraste: os problemas, e de que cores (o texto, o fundo, a tinta) eles saíram. */
+class Leitura(val cores: List<Triple<Int, Int, Int>>, val problemas: List<Problema>)

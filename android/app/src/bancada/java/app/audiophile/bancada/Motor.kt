@@ -185,9 +185,27 @@ class Motor(val p: Palco) {
 
     fun tocarPeca(q: Quadro, x: Peca) = agir(q, x, "tocar", Random(0))
 
+    /**
+     * O contraste com a cor parada: a cor da capa muda numa mola depois que o lugar das coisas já parou. Só vale quando duas
+     * leituras seguidas dão as mesmas cores; a que não para em 3 s é julgada como está, para nada passar sem ser visto.
+     */
+    private fun contrastes(q0: Quadro): List<Problema> {
+        var q = q0
+        var a = p.naTela { p.imagem()?.let { Olho.contrastes(q, it) } } ?: return emptyList()
+        for (i in 0 until 30) {
+            p.andar(100)
+            q = olhar()
+            val b = p.naTela { p.imagem()?.let { Olho.contrastes(q, it) } } ?: break
+            val parou = b.cores == a.cores
+            a = b
+            if (parou) break
+        }
+        return a.problemas
+    }
+
     private fun conferir(q: Quadro) {
         val tela = p.naTela { onde().let { d -> d.toString(); nomeDaqui() } }
-        for (x in if (q.parado) p.naTela { Olho.problemas(q) + (p.imagem()?.let { Olho.contrastes(q, it) } ?: emptyList()) } else emptyList()) {
+        for (x in if (q.parado) p.naTela { Olho.problemas(q) } + contrastes(q) else emptyList()) {
             val k = "${x.tipo}|$tela|${x.onde}"
             problemas[k]?.let { it.put("vezes", it.getInt("vezes") + 1) }
                 ?: problemas.put(k, JSONObject().put("tipo", x.tipo).put("tela", tela).put("onde", x.onde.take(80)).put("texto", x.texto).put("vezes", 1).put("marca", marca)).also {
