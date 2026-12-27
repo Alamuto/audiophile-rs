@@ -153,7 +153,7 @@ private fun CartaoDescobrir(c: Colecao, fi: Int, onda: OndaInfo?, decorrido: Flo
                     Texto(f.titulo, Tokens.tipoTitle1, Color.White, linhas = 2)
                     Texto(f.artistas.joinToString(", "), Tokens.tipoBody, Color.White.copy(alpha = 0.85f))
                     val info = listOfNotNull(a.titulo, a.ano.takeIf { it > 0u }?.toString(), f.generos.firstOrNull()).joinToString(" · ")
-                    Texto(info, Tokens.tipoCaption, Color.White.copy(alpha = 0.65f))
+                    Texto(info, Tokens.tipoCaption, Color.White.copy(alpha = 0.8f))
                 }
                 Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(Tokens.x3)) {
                     AcaoRedonda(if (f.amada) Icones.heartFill else Icones.heart, if (f.amada) tr("Amei") else tr("Amar"), f.amada) { estado.amar(listOf(f.caminho), !f.amada) }

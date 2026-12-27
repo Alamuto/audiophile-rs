@@ -546,7 +546,14 @@ class Tocador(private val ctx: Context, private val e: Estado) {
         val n = player.mediaItemCount
         if (pos + 1 >= n) return
         // a ordem de antes de embaralhar também esquece o que saiu: senão, desembaralhar traria tudo de volta
-        caminhos.drop(pos + 1).forEach { original = original - it }
+        // de uma vez: tirar uma por uma copiava a lista inteira a cada faixa, e com milhares a tela congelava
+        val fora = HashMap<String, Int>()
+        for (i in pos + 1 until caminhos.size) fora.merge(caminhos[i], 1, Int::plus)
+        original = original.filter { c ->
+            val k = fora[c] ?: 0
+            if (k > 0) fora[c] = k - 1
+            k == 0
+        }
         player.removeMediaItems(pos + 1, n)
     }
 

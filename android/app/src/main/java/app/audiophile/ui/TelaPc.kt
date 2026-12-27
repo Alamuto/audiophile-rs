@@ -74,6 +74,7 @@ import app.audiophile.tema.Tato
 import app.audiophile.tema.Texto
 import app.audiophile.tema.Tokens
 import app.audiophile.tema.acento
+import app.audiophile.tema.acentoTexto
 import app.audiophile.tema.cores
 import app.audiophile.tema.estilo
 import app.audiophile.tema.tato
@@ -413,7 +414,7 @@ private fun TocandoNoPc() {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Icon(Icones.speaker, null, Modifier.size(20.dp), tint = acento)
             Spacer(Modifier.width(Tokens.x2))
-            Texto(tr("Tocando no PC"), Tokens.tipoCaption, acento, peso = 600)
+            Texto(tr("Tocando no PC"), Tokens.tipoCaption, acentoTexto, peso = 600)
         }
         Spacer(Modifier.height(Tokens.x2))
         if (titulo.isBlank()) {

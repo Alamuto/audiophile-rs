@@ -11,6 +11,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
@@ -34,7 +35,28 @@ val Figtree =
 data class Paleta(val c: Cores, val acento: Color) {
     /** Texto e ícones sobre o acento: branco ou quase preto, o que contrastar mais. */
     val sobreAcento: Color
-        get() = if (acento.luminance() > 0.42f) Color(0xFF0E0F12) else Color.White
+        get() = Color(0xFF0E0F12).let { if (contraste(it, acento) > contraste(Color.White, acento)) it else Color.White }
+
+    /** O acento como texto: o mesmo tom, legível sobre qualquer superfície do tema (o laranja sumia no branco). */
+    val acentoTexto: Color by lazy(LazyThreadSafetyMode.NONE) { sobreOTema(acento) }
+
+    /** Uma cor escrita direto no tema (não por cima de capa ou do player), com o contraste mínimo. */
+    fun sobreOTema(cor: Color): Color =
+        listOf(c.bg, c.surface, c.surfaceRaised, c.surfaceOverlay).fold(cor) { x, f -> legivel(x, f, 5.4f) }
+}
+
+/** O contraste entre duas cores opacas (WCAG 2.2). */
+fun contraste(a: Color, b: Color): Float {
+    val (x, y) = a.luminance() to b.luminance()
+    return (maxOf(x, y) + 0.05f) / (minOf(x, y) + 0.05f)
+}
+
+/** Aproxima `cor` do branco ou do preto só até se ler sobre `outra` (serve para o texto e para o fundo). */
+fun legivel(cor: Color, outra: Color, minimo: Float = 4.6f): Color {
+    if (contraste(cor, outra) >= minimo) return cor
+    val alvo = if (outra.luminance() < 0.18f) Color.White else Color.Black
+    for (i in 1..20) lerp(cor, alvo, i / 20f).let { if (contraste(it, outra) >= minimo) return it }
+    return alvo
 }
 
 val LocalPaleta = staticCompositionLocalOf { Paleta(Tokens.temaDark, Tokens.acentoPadrao) }
@@ -44,6 +66,9 @@ val cores: Cores
 
 val acento: Color
     @Composable get() = LocalPaleta.current.acento
+
+val acentoTexto: Color
+    @Composable get() = LocalPaleta.current.acentoTexto
 
 @Composable
 fun Tema(acentoAlvo: Color, papeis: Cores = Tokens.temaDark, conteudo: @Composable () -> Unit) {
@@ -82,10 +107,12 @@ fun Texto(
     numeros: Boolean = false,
     centro: Boolean = false,
 ) {
+    // as cores de aviso são as mesmas nos três temas: como texto, o tom se ajusta ao fundo
+    val tinta = if (cor == Tokens.tomOk || cor == Tokens.tomWarn || cor == Tokens.tomError) LocalPaleta.current.sobreOTema(cor) else cor
     BasicText(
         texto,
         modifier,
-        style = estilo(d, cor, peso, numeros).let { if (centro) it.copy(textAlign = TextAlign.Center) else it },
+        style = estilo(d, tinta, peso, numeros).let { if (centro) it.copy(textAlign = TextAlign.Center) else it },
         maxLines = linhas,
         overflow = TextOverflow.Ellipsis,
     )

@@ -43,6 +43,7 @@ import app.audiophile.tema.Icones
 import app.audiophile.tema.Texto
 import app.audiophile.tema.Tokens
 import app.audiophile.tema.acento
+import app.audiophile.tema.acentoTexto
 import app.audiophile.tema.cores
 import app.audiophile.tr
 import app.audiophile.trf
@@ -221,7 +222,7 @@ private fun Candidato(k: JSONObject, escolher: Boolean, aoEscolher: () -> Unit) 
                 Texto(k.optString("artista"), Tokens.tipoCaption, cores.textMuted)
             }
             Column(horizontalAlignment = Alignment.End) {
-                Texto("%.0f".format(k.optDouble("nota", 0.0)), Tokens.tipoTitle2, acento, numeros = true)
+                Texto("%.0f".format(k.optDouble("nota", 0.0)), Tokens.tipoTitle2, acentoTexto, numeros = true)
                 Texto(trf("confiança {conf}", "conf" to conf), Tokens.tipoMicro, corConf)
             }
         }

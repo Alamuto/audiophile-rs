@@ -42,6 +42,7 @@ import app.audiophile.estado
 import app.audiophile.tema.Icones
 import app.audiophile.tema.Texto
 import app.audiophile.tema.Tokens
+import app.audiophile.tema.LocalPaleta
 import app.audiophile.tema.acento
 import app.audiophile.tema.cores
 import java.util.Calendar
@@ -394,18 +395,21 @@ private fun SeloPc(nav: Navegacao) {
 @Composable
 private fun CartaoSeuAno(nav: Navegacao) {
     val ano = Calendar.getInstance().get(Calendar.YEAR)
+    // o degradê vai para o lado contrário da tinta: o texto se lê em qualquer tema e com qualquer acento
+    val tinta = LocalPaleta.current.sobreAcento
+    val longe = androidx.compose.ui.graphics.lerp(acento, if (tinta == androidx.compose.ui.graphics.Color.White) androidx.compose.ui.graphics.Color.Black else androidx.compose.ui.graphics.Color.White, 0.35f)
     Row(
         Modifier.padding(horizontal = Tokens.x4).padding(top = Tokens.x6).fillMaxWidth().height(comLetra(88.dp))
             .clip(RoundedCornerShape(Tokens.raioCard))
-            .background(Brush.linearGradient(listOf(acento, acento.copy(alpha = 0.35f), cores.surfaceRaised)))
+            .background(Brush.linearGradient(listOf(acento, longe)))
             .toque(0.98f, tr("Abrir suas estatísticas")) { nav.abrir(Tela.Estatisticas) }
             .padding(horizontal = Tokens.x4),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(Modifier.weight(1f)) {
-            Texto(trf("Seu {ano} em música", "ano" to ano), Tokens.tipoHeadline, androidx.compose.ui.graphics.Color.White)
-            Texto(tr("O que, quanto e quando você ouviu"), Tokens.tipoCaption, androidx.compose.ui.graphics.Color.White.copy(alpha = 0.8f))
+            Texto(trf("Seu {ano} em música", "ano" to ano), Tokens.tipoHeadline, tinta)
+            Texto(tr("O que, quanto e quando você ouviu"), Tokens.tipoCaption, tinta)
         }
-        Icon(Icones.chartBar, null, Modifier.size(28.dp), tint = androidx.compose.ui.graphics.Color.White)
+        Icon(Icones.chartBar, null, Modifier.size(28.dp), tint = tinta)
     }
 }

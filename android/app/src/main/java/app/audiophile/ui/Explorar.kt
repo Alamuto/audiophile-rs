@@ -37,6 +37,7 @@ import app.audiophile.tema.Icones
 import app.audiophile.tema.Texto
 import app.audiophile.tema.Tokens
 import app.audiophile.tema.acento
+import app.audiophile.tema.acentoTexto
 import app.audiophile.tema.cores
 
 /*
@@ -161,7 +162,7 @@ private fun CartaoExplorar(nome: String, sub: String, icone: ImageVector, modifi
     Box(modifier.height(comLetra(100.dp)).clip(RoundedCornerShape(Tokens.raioSmall)).background(corDoGenero(nome)).toque(0.97f, nome, acao = abrir)) {
         Column(Modifier.padding(Tokens.x3).fillMaxWidth(0.78f)) {
             Texto(nome, Tokens.tipoHeadline, Color.White, linhas = 2)
-            Texto(sub, Tokens.tipoCaption, Color.White.copy(alpha = 0.8f))
+            Texto(sub, Tokens.tipoCaption, Color.White)
         }
         Box(
             Modifier.align(Alignment.BottomEnd).padding(Tokens.x3).size(36.dp).clip(CircleShape).background(Color.White.copy(alpha = 0.18f)),
@@ -213,7 +214,7 @@ fun AbasResultado(aberta: FiltroBusca, contagem: (FiltroBusca) -> Int?, escolher
                     Texto(f.rotulo, Tokens.tipoBody, if (sel) cores.text else cores.textMuted)
                     contagem(f)?.let {
                         Spacer(Modifier.width(Tokens.x1))
-                        Texto("$it", Tokens.tipoCaption, if (sel) acento else cores.textMuted)
+                        Texto("$it", Tokens.tipoCaption, if (sel) acentoTexto else cores.textMuted)
                     }
                 }
                 Spacer(Modifier.height(Tokens.x2))

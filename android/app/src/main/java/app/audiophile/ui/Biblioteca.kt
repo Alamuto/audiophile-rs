@@ -45,6 +45,7 @@ import app.audiophile.tema.Tato
 import app.audiophile.tema.Texto
 import app.audiophile.tema.Tokens
 import app.audiophile.tema.acento
+import app.audiophile.tema.acentoTexto
 import app.audiophile.tema.cores
 import app.audiophile.tema.tato
 import java.text.Collator
@@ -208,7 +209,7 @@ fun TelaBiblioteca(c: Colecao, nav: Navegacao, pad: PaddingValues) {
                     ) {
                         Icon(if (organizar) Icones.check else Icones.pin, null, Modifier.size(16.dp), tint = if (organizar) acento else cores.text)
                         Spacer(Modifier.width(Tokens.x1))
-                        Texto(if (organizar) tr("Pronto") else tr("Organizar"), Tokens.tipoCaption, if (organizar) acento else cores.text, peso = 600)
+                        Texto(if (organizar) tr("Pronto") else tr("Organizar"), Tokens.tipoCaption, if (organizar) acentoTexto else cores.text, peso = 600)
                     }
                 }
                 if (filtro == Filtro.Albuns && !organizar) {

@@ -29,9 +29,9 @@ data class Cores(
 }
 
 object Tokens {
-    val temaDark = Cores(bg = Color(0xFF0E0F12), surface = Color(0xFF16181D), surfaceRaised = Color(0xFF1D2027), surfaceOverlay = Color(0xFF252932), outline = Color(0xFF2E333D), text = Color(0xFFECEDEF), textMuted = Color(0xFFA3A8B3), textFaint = Color(0xFF6C7280), scrim = Color(0xB3000000))
-    val temaLight = Cores(bg = Color(0xFFF6F6F8), surface = Color(0xFFFFFFFF), surfaceRaised = Color(0xFFFFFFFF), surfaceOverlay = Color(0xFFFFFFFF), outline = Color(0xFFE2E4E9), text = Color(0xFF15171C), textMuted = Color(0xFF555B66), textFaint = Color(0xFF8A909B), scrim = Color(0x4D000000))
-    val temaBlack = Cores(bg = Color(0xFF000000), surface = Color(0xFF0A0A0B), surfaceRaised = Color(0xFF121214), surfaceOverlay = Color(0xFF1A1A1D), outline = Color(0xFF232327), text = Color(0xFFF2F2F3), textMuted = Color(0xFF9EA2AA), textFaint = Color(0xFF62666E), scrim = Color(0xCC000000))
+    val temaDark = Cores(bg = Color(0xFF0E0F12), surface = Color(0xFF16181D), surfaceRaised = Color(0xFF1D2027), surfaceOverlay = Color(0xFF252932), outline = Color(0xFF2E333D), text = Color(0xFFECEDEF), textMuted = Color(0xFFA6ABB6), textFaint = Color(0xFF989FAD), scrim = Color(0xB3000000))
+    val temaLight = Cores(bg = Color(0xFFF6F6F8), surface = Color(0xFFFFFFFF), surfaceRaised = Color(0xFFFFFFFF), surfaceOverlay = Color(0xFFFFFFFF), outline = Color(0xFFE2E4E9), text = Color(0xFF15171C), textMuted = Color(0xFF555B66), textFaint = Color(0xFF5E646E), scrim = Color(0x4D000000))
+    val temaBlack = Cores(bg = Color(0xFF000000), surface = Color(0xFF0A0A0B), surfaceRaised = Color(0xFF121214), surfaceOverlay = Color(0xFF1A1A1D), outline = Color(0xFF232327), text = Color(0xFFF2F2F3), textMuted = Color(0xFF9EA2AA), textFaint = Color(0xFF8E929A), scrim = Color(0xCC000000))
 
     val tomOk = Color(0xFF2E9E5B)
     val tomWarn = Color(0xFFD08A1C)

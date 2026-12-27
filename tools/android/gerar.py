@@ -54,6 +54,52 @@ def cor(h: str) -> str:
     return f"Color(0x{(a + rgb).upper()})"
 
 
+def _linear(v: float) -> float:
+    return v / 12.92 if v <= 0.04045 else ((v + 0.055) / 1.055) ** 2.4
+
+
+def _gama(v: float) -> float:
+    v = min(max(v, 0.0), 1.0)
+    return 12.92 * v if v <= 0.0031308 else 1.055 * v ** (1 / 2.4) - 0.055
+
+
+def _rgb(h: str) -> list[float]:
+    h = h.lstrip("#")
+    return [int(h[i : i + 2], 16) / 255 for i in (0, 2, 4)]
+
+
+def contraste(a: str, b: str) -> float:
+    x, y = (sum(k * _linear(v) for k, v in zip((0.2126, 0.7152, 0.0722), _rgb(c))) for c in (a, b))
+    return (max(x, y) + 0.05) / (min(x, y) + 0.05)
+
+
+def legivel(c: str, fundo: str, minimo: float) -> str:
+    """O mesmo tom, mais claro ou mais escuro até se ler sobre `fundo` (o `legivel` do PC, cor.rs)."""
+    r, g, b = map(_linear, _rgb(c))
+    l = (0.41222146 * r + 0.53633255 * g + 0.051445995 * b) ** (1 / 3)
+    m = (0.2119035 * r + 0.6806995 * g + 0.10739696 * b) ** (1 / 3)
+    s = (0.08830246 * r + 0.28171885 * g + 0.6299787 * b) ** (1 / 3)
+    luz = 0.21045426 * l + 0.7936178 * m - 0.004072047 * s
+    a = 1.9779985 * l - 2.4285922 * m + 0.4505937 * s
+    z = 0.025904037 * l + 0.78277177 * m - 0.80867577 * s
+    passo = 0.01 if contraste(fundo, "#000000") < 4.6 else -0.01
+    while contraste(c, fundo) < minimo and 0 < luz < 1:
+        luz += passo
+        l, m, s = ((luz + k * a + j * z) ** 3 for k, j in ((0.39633778, 0.21580376), (-0.105561346, -0.06385417), (-0.08948418, -1.2914855)))
+        tom = (4.0767417 * l - 3.3077116 * m + 0.23096994 * s, -1.268438 * l + 2.6097574 * m - 0.34131938 * s, -0.0041960863 * l - 0.7034186 * m + 1.7076147 * s)
+        c = "#" + "".join(f"{round(_gama(v) * 255):02X}" for v in tom)
+    return c
+
+
+def legiveis(tema: dict) -> dict:
+    """Os textos secundários com contraste sobre todas as superfícies, com os mesmos mínimos do PC (acesso_ui.rs)."""
+    tema = dict(tema)
+    for papel, minimo in (("text-muted", 6.2), ("text-faint", 5.4)):
+        for f in ("bg", "surface", "surface-raised", "surface-overlay"):
+            tema[papel] = legivel(tema[papel], tema[f], minimo)
+    return tema
+
+
 def camelo(s: str) -> str:
     p = re.split(r"[-_ ]", s)
     return p[0] + "".join(x[:1].upper() + x[1:] for x in p[1:])
@@ -95,6 +141,7 @@ def tokens() -> str:
         "object Tokens {",
     ]
     for nome, tema in t["theme"].items():
+        tema = legiveis(tema)
         args = ", ".join(f"{camelo(p)} = {cor(tema[p])}" for p in papeis)
         o.append(f"    val tema{pascal(nome)} = Cores({args})")
     o.append("")

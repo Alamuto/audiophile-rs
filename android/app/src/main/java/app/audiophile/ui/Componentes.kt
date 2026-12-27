@@ -54,6 +54,7 @@ import app.audiophile.tema.Tato
 import app.audiophile.tema.Texto
 import app.audiophile.tema.Tokens
 import app.audiophile.tema.acento
+import app.audiophile.tema.acentoTexto
 import app.audiophile.tema.cores
 import app.audiophile.tema.tato
 
@@ -211,7 +212,7 @@ fun LinhaFaixa(
             Spacer(Modifier.width(Tokens.x2))
         }
         Column(Modifier.weight(1f)) {
-            Texto(f.titulo, Tokens.tipoBody, if (tocando) acento else cores.text)
+            Texto(f.titulo, Tokens.tipoBody, if (tocando) acentoTexto else cores.text)
             Row(verticalAlignment = Alignment.CenterVertically) {
                 if (f.amada) {
                     Icon(Icones.heartFill, tr("Amada"), Modifier.size(12.dp), tint = acento)

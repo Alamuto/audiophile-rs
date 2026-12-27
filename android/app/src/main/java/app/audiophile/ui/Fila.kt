@@ -48,6 +48,7 @@ import app.audiophile.tema.Tato
 import app.audiophile.tema.Texto
 import app.audiophile.tema.Tokens
 import app.audiophile.tema.acento
+import app.audiophile.tema.acentoTexto
 import app.audiophile.tema.cores
 import app.audiophile.tema.tato
 import kotlin.math.roundToInt
@@ -233,7 +234,7 @@ private fun CabecaBloco(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(Modifier.weight(1f)) {
-            Texto(quando, Tokens.tipoMicro, if (quando == tr("TOCANDO DE")) acento else cores.textMuted)
+            Texto(quando, Tokens.tipoMicro, if (quando == tr("TOCANDO DE")) acentoTexto else cores.textMuted)
             Texto(nome, Tokens.tipoHeadline)
         }
         if (restantes > 0) {
@@ -256,7 +257,7 @@ private fun LinhaFila(c: Colecao, caminho: String, atual: Boolean, alca: Modifie
         Capa(f?.let { it.capa ?: c.albuns[it.album.toInt()].capa }, Modifier.size(44.dp))
         Spacer(Modifier.width(Tokens.x3))
         Column(Modifier.weight(1f)) {
-            Texto(f?.titulo ?: java.io.File(caminho).nameWithoutExtension, Tokens.tipoBody, if (atual) acento else cores.text)
+            Texto(f?.titulo ?: java.io.File(caminho).nameWithoutExtension, Tokens.tipoBody, if (atual) acentoTexto else cores.text)
             Texto(f?.artistas?.joinToString(", ") ?: "", Tokens.tipoCaption, cores.textMuted)
         }
         if (alca != null) {

@@ -68,8 +68,13 @@ import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.semantics.ProgressBarRangeInfo
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.paneTitle
+import androidx.compose.ui.semantics.progressBarRangeInfo
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.setProgress
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.media3.common.Player
@@ -268,9 +273,20 @@ fun Andamento(claro: Boolean = true) {
     val frac = arrasto ?: if (t.durMs > 0) (t.posMs.toFloat() / t.durMs).coerceIn(0f, 1f) else 0f
     val grosso by animateFloatAsState(if (arrasto != null) 6f else 4f, Tokens.snappy(), label = "barra")
     val corBarra = if (claro) Color.White else app.audiophile.tema.cores.text
+    val nome = tr("Posição na música")
     Column {
         BoxWithConstraints(
             Modifier.fillMaxWidth().height(28.dp)
+                // para o leitor de tela: o que é, onde está, e avançar ou voltar sem precisar mirar
+                .semantics {
+                    contentDescription = nome
+                    stateDescription = "${duracao(t.posMs)} / ${duracao(t.durMs)}"
+                    progressBarRangeInfo = ProgressBarRangeInfo(frac, 0f..1f)
+                    setProgress { v ->
+                        gesto("gesto.pulou_para", "parte" vale (v * 100).toInt()) { t.irPara((v.coerceIn(0f, 1f) * t.durMs).toLong()) }
+                        true
+                    }
+                }
                 .pointerInput(t.durMs) {
                     detectTapGestures { o ->
                         view.tato(Tato.Tique)

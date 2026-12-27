@@ -522,7 +522,7 @@ private fun MiniPlayer(c: Colecao) {
             Column(Modifier.weight(1f)) {
                 Texto(f.titulo, Tokens.tipoCallout, Color.White, peso = 600)
                 // o que impede a música de tocar toma o lugar do artista
-                Texto(if (t.esperandoPc) tr("Esperando o PC…") else t.erro ?: f.artistas.joinToString(", "), Tokens.tipoCaption, Color.White.copy(alpha = 0.72f))
+                Texto(if (t.esperandoPc) tr("Esperando o PC…") else t.erro ?: f.artistas.joinToString(", "), Tokens.tipoCaption, Color.White.copy(alpha = 0.85f))
             }
             // R7.8: o "+" (pôr numa playlist) fica sempre; o outro botão é o escolhido nos ajustes
             // com a letra muito grande, o título fica com o lugar dele (o "+" está também no player cheio)

@@ -41,6 +41,7 @@ import app.audiophile.tema.Icones
 import app.audiophile.tema.Texto
 import app.audiophile.tema.Tokens
 import app.audiophile.tema.acento
+import app.audiophile.tema.acentoTexto
 import app.audiophile.tema.cores
 import app.audiophile.tr
 import app.audiophile.trf
@@ -97,7 +98,7 @@ fun AbasSublinhadas(abas: List<Triple<String, ImageVector?, Int?>>, aberta: Int,
                     Texto(rotulo, Tokens.tipoBody, if (sel) cores.text else cores.textMuted)
                     if (n != null) {
                         Spacer(Modifier.width(Tokens.x1))
-                        Texto("$n", Tokens.tipoCaption, if (sel) acento else cores.textMuted)
+                        Texto("$n", Tokens.tipoCaption, if (sel) acentoTexto else cores.textMuted)
                     }
                 }
                 Spacer(Modifier.height(Tokens.x2))
@@ -201,7 +202,7 @@ private fun Destaque(c: Colecao, al: Int, mais: Boolean, abrir: () -> Unit) {
             Capa(a.capa, Modifier.size(88.dp), raio = Tokens.raioSmall)
             Spacer(Modifier.width(Tokens.x3))
             Column(Modifier.weight(1f)) {
-                Texto(if (mais) tr("O QUE VOCÊ MAIS TOCA") else tr("CHEGOU POR ÚLTIMO"), Tokens.tipoMicro, acento)
+                Texto(if (mais) tr("O QUE VOCÊ MAIS TOCA") else tr("CHEGOU POR ÚLTIMO"), Tokens.tipoMicro, acentoTexto)
                 Texto(a.titulo, Tokens.tipoHeadline, linhas = 2)
                 Texto(listOfNotNull(a.ano.takeIf { it > 0u }?.toString(), plural(a.faixas.size, tr("faixa"), tr("faixas"))).joinToString(" · "), Tokens.tipoCaption, cores.textMuted)
             }
@@ -234,7 +235,7 @@ fun TelaFaixa(c: Colecao, i: Int, nav: Navegacao, pad: PaddingValues) {
     TelaColecao(f.titulo, cor.fundo, nav, pad, {
         CapaGrande(f.capa ?: al.capa)
         Column(Modifier.padding(horizontal = Tokens.x4)) {
-            Texto(if (oculta) tr("FAIXA · ESCONDIDA") else tr("FAIXA"), Tokens.tipoMicro, acento)
+            Texto(if (oculta) tr("FAIXA · ESCONDIDA") else tr("FAIXA"), Tokens.tipoMicro, acentoTexto)
             Texto(f.titulo, Tokens.tipoTitle1, linhas = 3)
             Spacer(Modifier.height(Tokens.x1))
             Row(verticalAlignment = Alignment.CenterVertically) {

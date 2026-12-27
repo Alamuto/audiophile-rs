@@ -54,6 +54,7 @@ import app.audiophile.tema.Icones
 import app.audiophile.tema.Texto
 import app.audiophile.tema.Tokens
 import app.audiophile.tema.cores
+import app.audiophile.tema.legivel
 import app.audiophile.tema.estilo
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -63,7 +64,7 @@ import uniffi.audiophile_nucleo.Achados
 /** A cor de um gênero: sempre a mesma para o mesmo nome, em tons que aguentam texto branco. */
 fun corDoGenero(nome: String): Color {
     val h = ((nome.lowercase().hashCode() % 360) + 360) % 360
-    return Color(android.graphics.Color.HSVToColor(floatArrayOf(h.toFloat(), 0.62f, 0.62f)))
+    return legivel(Color(android.graphics.Color.HSVToColor(floatArrayOf(h.toFloat(), 0.62f, 0.62f))), Color.White)
 }
 
 /** O que a última busca achou, para a volta. */

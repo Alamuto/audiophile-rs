@@ -1,5 +1,8 @@
 package app.audiophile.ui
 
+import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.graphics.compositeOver
+import app.audiophile.tema.legivel
 import app.audiophile.trf
 import app.audiophile.tr
 import androidx.compose.ui.draw.clip
@@ -68,16 +71,19 @@ fun TelaColecao(
     corpo: LazyListScope.() -> Unit,
 ) {
     val lista = rememberLazyListState()
+    // o que se escreve por cima tem a cor do tema: no claro a cor da capa clareia, no escuro escurece se for preciso
+    val c = cores
+    val fundo = remember(corFundo, c) { legivel(corFundo.compositeOver(c.bg), if (c.bg.luminance() > 0.5f) c.textMuted else c.text) }
     Box(Modifier.fillMaxSize().background(cores.bg)) {
         LazyColumn(Modifier.fillMaxSize(), lista, contentPadding = pad) {
             item(key = "cabeca") {
-                Box(Modifier.fillMaxWidth().background(Brush.verticalGradient(listOf(corFundo, corFundo.copy(alpha = 0.55f), cores.bg)))) {
+                Box(Modifier.fillMaxWidth().background(Brush.verticalGradient(listOf(fundo, fundo.copy(alpha = 0.55f), cores.bg)))) {
                     Column(Modifier.windowInsetsPadding(WindowInsets.statusBars).padding(top = 56.dp)) { cabeca() }
                 }
             }
             corpo()
         }
-        BarraTopo(lista, titulo, corFundo, nav)
+        BarraTopo(lista, titulo, fundo, nav)
     }
 }
 

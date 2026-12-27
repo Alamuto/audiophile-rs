@@ -45,6 +45,7 @@ import app.audiophile.tema.Icones
 import app.audiophile.tema.Texto
 import app.audiophile.tema.Tokens
 import app.audiophile.tema.acento
+import app.audiophile.tema.acentoTexto
 import app.audiophile.tema.cores
 import java.util.Calendar
 import java.util.TimeZone
@@ -169,7 +170,7 @@ private fun androidx.compose.foundation.lazy.LazyListScope.ranking(
     itemsIndexed(linhas.take(5), key = { n, k -> "r-$titulo-$n-${k.chave}" }) { n, k ->
         val (capa, redonda, abrir) = resolver(k)
         Row(Modifier.fillMaxWidth().height(comLetra(64.dp)).toque(0.98f, k.nome, acao = abrir).padding(horizontal = Tokens.x4), verticalAlignment = Alignment.CenterVertically) {
-            Texto("${n + 1}", Tokens.tipoHeadline, if (n == 0) acento else cores.textMuted, numeros = true, modifier = Modifier.width(28.dp))
+            Texto("${n + 1}", Tokens.tipoHeadline, if (n == 0) acentoTexto else cores.textMuted, numeros = true, modifier = Modifier.width(28.dp))
             Capa(capa, Modifier.size(48.dp), redonda = redonda, icone = if (redonda) Icones.userRound else Icones.disc3)
             Spacer(Modifier.width(Tokens.x3))
             Column(Modifier.weight(1f)) {

@@ -55,6 +55,7 @@ import app.audiophile.tema.Tato
 import app.audiophile.tema.Texto
 import app.audiophile.tema.Tokens
 import app.audiophile.tema.acento
+import app.audiophile.tema.acentoTexto
 import app.audiophile.tema.cores
 import app.audiophile.tema.estilo
 import app.audiophile.tema.tato
@@ -307,8 +308,8 @@ fun FolhaAcoes(c: Colecao, alvo: Alvo) {
                 ) {
                     Icon(a.icone, null, Modifier.size(22.dp), tint = if (a.marcada) acento else cores.textMuted)
                     Spacer(Modifier.width(Tokens.x4))
-                    Texto(a.rotulo, Tokens.tipoBody, if (a.marcada) acento else cores.text, modifier = Modifier.weight(1f))
-                    if (a.sub != null) Texto(a.sub, Tokens.tipoCaption, if (a.pagina != null) acento else cores.textMuted)
+                    Texto(a.rotulo, Tokens.tipoBody, if (a.marcada) acentoTexto else cores.text, modifier = Modifier.weight(1f))
+                    if (a.sub != null) Texto(a.sub, Tokens.tipoCaption, if (a.pagina != null) acentoTexto else cores.textMuted)
                     if (a.pagina != null) {
                         Spacer(Modifier.width(Tokens.x2))
                         Icon(Icones.chevronRight, null, Modifier.size(18.dp), tint = cores.textMuted)

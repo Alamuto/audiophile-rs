@@ -67,6 +67,7 @@ import app.audiophile.tema.Tato
 import app.audiophile.tema.Texto
 import app.audiophile.tema.Tokens
 import app.audiophile.tema.acento
+import app.audiophile.tema.acentoTexto
 import app.audiophile.tema.cores
 import app.audiophile.tema.tato
 import app.audiophile.tr
@@ -359,7 +360,7 @@ private fun <T> FolhaEscolha(e: Escolha<T>, fechar: () -> Unit) {
                         Box(Modifier.size(20.dp).clip(CircleShape).background(Color(o.cor)))
                         Spacer(Modifier.width(Tokens.x3))
                     }
-                    Texto(e.rotulo(o), Tokens.tipoBody, if (o == e.atual) acento else cores.text, modifier = Modifier.weight(1f))
+                    Texto(e.rotulo(o), Tokens.tipoBody, if (o == e.atual) acentoTexto else cores.text, modifier = Modifier.weight(1f))
                     if (o == e.atual) Icon(Icones.check, null, Modifier.size(20.dp), tint = acento)
                 }
             }
@@ -368,7 +369,7 @@ private fun <T> FolhaEscolha(e: Escolha<T>, fechar: () -> Unit) {
 }
 
 internal fun LazyListScope.secao(t: String) {
-    item(key = "s-$t") { Texto(t, Tokens.tipoHeadline, acento, modifier = Modifier.padding(start = Tokens.x4, top = Tokens.x6, bottom = Tokens.x2)) }
+    item(key = "s-$t") { Texto(t, Tokens.tipoHeadline, acentoTexto, modifier = Modifier.padding(start = Tokens.x4, top = Tokens.x6, bottom = Tokens.x2)) }
 }
 
 @Composable
@@ -423,7 +424,7 @@ private fun Deslizante(titulo: String, valor: Float, min: Float, max: Float, uni
     Column(Modifier.padding(start = Tokens.x4 + 22.dp + Tokens.x4, end = Tokens.x4, top = Tokens.x1, bottom = Tokens.x2)) {
         Row {
             Texto(titulo, Tokens.tipoCallout, modifier = Modifier.weight(1f))
-            Texto("%+.1f $unidade".format(v), Tokens.tipoCallout, acento, numeros = true)
+            Texto("%+.1f $unidade".format(v), Tokens.tipoCallout, acentoTexto, numeros = true)
         }
         BoxWithConstraints(
             Modifier.fillMaxWidth().height(32.dp)

@@ -70,6 +70,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.disabled
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
@@ -89,6 +90,7 @@ import app.audiophile.tema.Tato
 import app.audiophile.tema.Texto
 import app.audiophile.tema.Tokens
 import app.audiophile.tema.acento
+import app.audiophile.tema.acentoTexto
 import app.audiophile.tema.cores
 import app.audiophile.tema.estilo
 import app.audiophile.tema.tato
@@ -217,7 +219,7 @@ private fun Recado(icone: ImageVector, texto: String, cor: Color = Tokens.tomWar
         Spacer(Modifier.width(Tokens.x3))
         Column(Modifier.weight(1f)) {
             Texto(texto, Tokens.tipoCallout, linhas = 6)
-            if (rotulo != null) Texto(rotulo, Tokens.tipoCallout, acento, peso = 600, modifier = Modifier.toque(0.96f, rotulo, acao = acao).padding(vertical = Tokens.x2))
+            if (rotulo != null) Texto(rotulo, Tokens.tipoCallout, acentoTexto, peso = 600, modifier = Modifier.toque(0.96f, rotulo, acao = acao).padding(vertical = Tokens.x2))
         }
     }
 }
@@ -410,7 +412,7 @@ private fun EstadoDoCatalogo(c: CatalogoPc?) {
             esc.erroCatalogo != null -> {
                 val escopo = app.audiophile.ui.escopoDaTela()
                 Texto(trf("A lista do PC não veio: {motivo}", "motivo" to esc.erroCatalogo), Tokens.tipoCaption, Tokens.tomError, linhas = 3)
-                Texto(tr("Tentar de novo"), Tokens.tipoCallout, acento, peso = 600, modifier = Modifier.toque(0.96f, tr("Tentar de novo")) { escopo.launch { esc.carregarCatalogo() } }.padding(vertical = Tokens.x2))
+                Texto(tr("Tentar de novo"), Tokens.tipoCallout, acentoTexto, peso = 600, modifier = Modifier.toque(0.96f, tr("Tentar de novo")) { escopo.launch { esc.carregarCatalogo() } }.padding(vertical = Tokens.x2))
             }
         }
         if (c != null && c.fora > 0) {
@@ -550,7 +552,7 @@ private fun FolhaConferir(fechar: () -> Unit) {
                 Texto(tr("Conferir a escolha"), Tokens.tipoTitle2, linhas = 2)
                 Texto(resumoDaEscolha(esc.rascunho), Tokens.tipoCallout, cores.textMuted, linhas = 5, modifier = Modifier.padding(top = Tokens.x1, bottom = Tokens.x3))
             }
-            if (esc.juntou) item { Texto(tr("A escolha também mudou no PC. Juntei as duas: confira antes de aplicar."), Tokens.tipoCallout, acento, linhas = 4, modifier = Modifier.padding(bottom = Tokens.x2)) }
+            if (esc.juntou) item { Texto(tr("A escolha também mudou no PC. Juntei as duas: confira antes de aplicar."), Tokens.tipoCallout, acentoTexto, linhas = 4, modifier = Modifier.padding(bottom = Tokens.x2)) }
             if (p == null || !parado || esc.estadoPrevia != EstadoPrevia.Pronta) {
                 item {
                     Texto(esc.erroPrevia ?: tr("Fazendo a conta no PC…"), Tokens.tipoCallout, if (esc.erroPrevia != null) Tokens.tomError else cores.text, linhas = 4)
@@ -576,7 +578,7 @@ private fun FolhaConferir(fechar: () -> Unit) {
                     LinhaPrevia(Icones.trash2, tr("Saem do celular"), musicas(n) + " · " + tam(p.optLong("sair_bytes")), Tokens.tomError)
                     Texto(tr("No PC elas continuam, e voltam se você as escolher de novo. O que não veio do PC não é tocado."), Tokens.tipoCaption, cores.textMuted, linhas = 4)
                     Row(Modifier.toque(0.98f, tr("Ver quais")) { verSaida = !verSaida }.padding(vertical = Tokens.x3), verticalAlignment = Alignment.CenterVertically) {
-                        Texto(if (verSaida) tr("Esconder a lista") else tr("Ver quais"), Tokens.tipoCallout, acento, peso = 600)
+                        Texto(if (verSaida) tr("Esconder a lista") else tr("Ver quais"), Tokens.tipoCallout, acentoTexto, peso = 600)
                         Spacer(Modifier.width(Tokens.x1))
                         val giro by animateFloatAsState(if (verSaida) 180f else 0f, Tokens.snappy(), label = "giro")
                         Icon(Icones.chevronDown, null, Modifier.size(18.dp).graphicsLayer { rotationZ = giro }, tint = acento)
@@ -605,7 +607,7 @@ private fun FolhaConferir(fechar: () -> Unit) {
                     n > 0 -> trf("Tirar {n} e aplicar", "n" to musicas(n))
                     else -> tr("Aplicar")
                 }
-            Box(Modifier.alpha(if (pronta && !aplicando) 1f else 0.5f)) {
+            Box(Modifier.alpha(if (pronta && !aplicando) 1f else 0.5f).semantics { if (!pronta || aplicando) disabled() }) {
                 BotaoGrande(if (n > 0) Icones.trash2 else Icones.check, rotulo, true) {
                     if (!pronta || aplicando) return@BotaoGrande
                     aplicando = true
@@ -781,7 +783,7 @@ private fun LazyListScope.marcarTodos(n: Int, todos: Boolean, deUmaVez: Boolean,
             Texto(qtd(n, tr("resultado"), tr("resultados")), Tokens.tipoCaption, cores.textMuted, numeros = true, modifier = Modifier.weight(1f))
             if (!deUmaVez) return@Row
             val r = if (todos) tr("Desmarcar todos") else tr("Marcar todos")
-            Texto(r, Tokens.tipoCallout, acento, peso = 600, modifier = Modifier.toque(0.96f, r) { view.tato(Tato.Confirmar); mudar() }.padding(Tokens.x3))
+            Texto(r, Tokens.tipoCallout, acentoTexto, peso = 600, modifier = Modifier.toque(0.96f, r) { view.tato(Tato.Confirmar); mudar() }.padding(Tokens.x3))
         }
     }
 

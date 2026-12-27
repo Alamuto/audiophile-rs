@@ -28,7 +28,7 @@ import uniffi.audiophile_nucleo.LetraInfo
 import uniffi.audiophile_nucleo.LinhaLetra
 
 /** Quanto da cor cheia têm as palavras que ainda não foram cantadas. */
-private const val APAGADA = 0.45f
+private const val APAGADA = 0.6f
 
 /** O tempo de uma palavra acender (o mesmo do PC). */
 private const val ACENDER_MS = 140
