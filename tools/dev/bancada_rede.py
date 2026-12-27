@@ -99,6 +99,28 @@ def tentativas(ap, dir_, desde):
     return len(v) - desde, len(v)
 
 
+def cedo_demais(logs):
+    """As tentativas que não respeitaram a espera que o app anunciou (`de_novo_em_s`): (esperou s, disse s). Um PC que não
+    responde prende cada tentativa por 15 s, e só contar tentativas não vê o laço."""
+    import juiz
+
+    v, fora, falhou = [], None, False
+    for l in juiz.ler_pasta(logs):
+        if l.nome == "pc.ligacao":
+            # ao perder uma conexão boa o app tenta na hora, de propósito: a espera vale depois de uma tentativa que falhou
+            fora = l if l.campos.get("estado") == "Fora" and falhou else None
+        elif l.nome in ("pc.rede_mudou", "pc.acordou"):
+            fora = None
+        elif fora and l.nome == "pc.chamada" and l.campos.get("qual") == "Eu" and l.sessao == fora.sessao:
+            esperou, disse = (l.ms() - float(l.campos["ms"]) - fora.ms()) / 1000, float(fora.campos["de_novo_em_s"])
+            if esperou < disse * 0.7:
+                v.append((round(esperou, 1), disse))
+            fora = None
+        if l.nome == "pc.chamada" and l.campos.get("qual") == "Eu":
+            falhou = l.campos.get("res") != "ok"
+    return v
+
+
 # ── provas ──
 
 
@@ -184,6 +206,8 @@ def sem_laco_de_reconexao(ap, pc):
     n, _ = tentativas(ap, d, n0)
     pc.ligar()
     exigir(n <= 8, f"{n} tentativas em 40 s")
+    r = cedo_demais(os.path.join(d, "logs"))
+    exigir(not r, f"disse que esperaria e tentou antes: {r[:3]}")
     ligado(ap, 90)
     _, n1 = tentativas(ap, d, 0)
     time.sleep(20)

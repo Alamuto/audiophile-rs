@@ -4,10 +4,25 @@
    "aparelho",
    "normal"
   ],
+  "AVISO amei.falhou erro=uniffi.audiophile_nucleo.ErroBiblioteca$Falhou: § database or disk is full | app.audiophile.Estado$amar$N$N.invokeSuspen em=toque.botao": [
+   "aparelho"
+  ],
   "AVISO aviso.erro texto=O_PC_não_respondeu em=toque.botao": [
    "aparelho",
    "normal",
    "vazia"
+  ],
+  "AVISO catalogo.falhou erro=uniffi.audiophile_nucleo.ErroAparelho$Remoto: sem contato com o PC": [
+   "aparelho, rede cai"
+  ],
+  "AVISO escolha.catalogo erro=uniffi.audiophile_nucleo.ErroAparelho$Remoto: sem contato com o PC": [
+   "aparelho, rede cai"
+  ],
+  "AVISO leitura.erro erro=androidx.mediaN.datasource.FileDataSource$FileDataSourceException: java.io.FileNotFoundException: §: open failed: EACCES": [
+   "aparelho"
+  ],
+  "AVISO leitura.erro erro=androidx.mediaN.datasource.FileDataSource$FileDataSourceException: java.io.FileNotFoundException: §: open failed: ENOENT": [
+   "aparelho"
   ],
   "AVISO leitura.erro erro=androidx.mediaN.datasource.HttpDataSource$InvalidResponseCodeException: Response code: N | app.audiophile.tocar.FonteDoP": [
    "aparelho"
@@ -19,8 +34,15 @@
    "aparelho",
    "normal"
   ],
+  "AVISO ouvidas.mandar erro=uniffi.audiophile_nucleo.ErroAparelho$Remoto: sem contato com o PC": [
+   "aparelho, rede cai"
+  ],
+  "AVISO pc.chamada res=falhou codigo=soulseek_disconnected qual=Pedir motivo=o PC não está conectado ao Soulseek": [
+   "aparelho, rede cai"
+  ],
   "AVISO pc.chamada res=falhou motivo=sem contato com o PC": [
    "aparelho",
+   "aparelho, rede cai",
    "normal",
    "vazia"
   ],
@@ -28,13 +50,17 @@
    "normal",
    "vazia"
   ],
-  "AVISO pc.falhou codigo=unavailable erro=uniffi.audiophile_nucleo.ErroAparelho$Remoto: sem contato com o PC: timed out": [
-   "aparelho"
-  ],
-  "AVISO pc.falhou codigo=unavailable erro=uniffi.audiophile_nucleo.ErroAparelho$Remoto: sem contato com o PC: timed out | app.audiophile.bancada.PalcoJvm.andar(Ro": [
+  "AVISO pc.falhou codigo=unavailable erro=uniffi.audiophile_nucleo.ErroAparelho$Remoto: sem contato com o PC": [
    "aparelho",
+   "aparelho, rede cai",
    "normal",
    "vazia"
+  ],
+  "AVISO pc.falhou codigo=unavailable erro=uniffi.audiophile_nucleo.ErroAparelho$Remoto: transferência caiu": [
+   "aparelho, rede cai"
+  ],
+  "AVISO pc.nao_pareou erro=uniffi.audiophile_nucleo.ErroAparelho$Remoto: sem contato com o PC": [
+   "aparelho, rede cai"
   ],
   "AVISO player.sem_som_na_faixa": [
    "aparelho",
@@ -43,6 +69,12 @@
   "AVISO som.acabou_sem_a_proxima": [
    "aparelho",
    "normal"
+  ],
+  "AVISO som.erro codigo=ERROR_CODE_IO_FILE_NOT_FOUND erro=androidx.mediaN.exoplayer.ExoPlaybackException: Source error | Caused by: androidx.mediaN.datasource.FileDataSource$File": [
+   "aparelho"
+  ],
+  "AVISO som.erro codigo=ERROR_CODE_IO_NO_PERMISSION erro=androidx.mediaN.exoplayer.ExoPlaybackException: Source error | Caused by: androidx.mediaN.datasource.FileDataSource$File": [
+   "aparelho"
   ],
   "AVISO som.erro codigo=ERROR_CODE_IO_UNSPECIFIED erro=androidx.mediaN.exoplayer.ExoPlaybackException: Source error | Caused by: java.io.IOException: sem contato com o PC | ap": [
    "aparelho",

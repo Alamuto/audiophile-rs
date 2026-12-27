@@ -214,6 +214,8 @@ def botoes_da_notificacao(ap):
     time.sleep(1)
     m = re.search(r"description=(.*)", sessao(ap))
     exigir(m and m.group(1) != t1, "a notificação ficou com a faixa anterior")
+    certo = ap.estado()["titulo"]
+    exigir(certo and m.group(1).startswith(certo), f"toca “{certo}” e a notificação diz “{m.group(1)[:80]}”")
     exigir(b["fila"] == a["fila"], "os botões mexeram na fila")
 
 
@@ -364,7 +366,8 @@ def provar(a, ap, provas, dir_, nome, antes=lambda: None):
             try:
                 antes()
                 f()
-                r.pop("ruim", None)
+                if "ruim" in r:
+                    r["primeira"] = r.pop("ruim")
                 break
             except (Ruim, RuntimeError, ConnectionError, KeyError, ValueError, IndexError) as x:
                 r["ruim"] = str(x) if isinstance(x, Ruim) else f"{type(x).__name__}: {x}"
@@ -382,7 +385,7 @@ def provar(a, ap, provas, dir_, nome, antes=lambda: None):
             ap.limpar_quedas()
         r["s"] = round(time.time() - t, 1)
         res.append(r)
-        print(f"  {'RUIM ' if 'ruim' in r or 'queda' in r else 'ok   '}{quem} {r['s']} s {'(só na 2ª vez) ' if r.get('vezes') == 1 and 'ruim' not in r else ''}{r.get('ruim', '')[:400]}")
+        print(f"  {'RUIM ' if 'ruim' in r or 'queda' in r else 'ok   '}{quem} {r['s']} s {'(só na 2ª vez: ' + r['primeira'][:120] + ') ' if 'primeira' in r else ''}{r.get('ruim', '')[:400]}")
         if "queda" in r:
             print("       " + " ⏎ ".join(x.split(": ", 1)[-1].strip() for x in r["queda"].splitlines()[:14])[:700])
         try:
@@ -391,8 +394,14 @@ def provar(a, ap, provas, dir_, nome, antes=lambda: None):
             ap.abrir()
     ap.registro(dir_)
     # o registro da rodada: ação sem fim, falha muda, laço
-    linhas = [{"caso": nome, "ms": 0}]
-    juiz.julgar_processo(os.path.join(dir_, "logs"), linhas, {"faixas": 600}, {"aparelho": True}, juiz.referencia("celular") or {"erros": {}, "repete": {}})
+    cond = juiz.condicao_de({}, {"aparelho": True, "rede": "cai"} if nome == "rede" else {"aparelho": True})
+    falhas, lentas = juiz.julgar_rodada(os.path.join(dir_, "logs"), cond, juiz.referencia("celular"))
+    for x in falhas:
+        print(f"  RUIM registro ({cond}): {x['regra']}: {x['o_que'][:300]}")
+    if lentas:
+        print(f"  medida: a tela ficou parada {len(lentas)}× (depende do peso da máquina)")
+    if falhas:
+        res.append({"prova": "registro", "s": 0, "ruim": "; ".join(sorted({x["regra"] for x in falhas})), "falhas": falhas})
     ruins = [r for r in res if "ruim" in r or "queda" in r]
     print(f"{nome}, Android {ap.api}: {len(res)} provas em {time.time() - t0:.0f} s, {len(ruins)} ruins; {dir_}")
     with open(os.path.join(a.relatorios, f"bancada-celular-{nome}-{ap.api}-{datetime.datetime.now():%Y-%m-%d-%H%M%S}.json"), "w", encoding="utf8") as f:

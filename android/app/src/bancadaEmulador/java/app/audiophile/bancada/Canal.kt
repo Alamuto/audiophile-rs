@@ -145,7 +145,7 @@ class Canal : ContentProvider() {
         return JSONObject().put("pronto", estado.colecao != null && palco.tela != null).put("faixas", estado.colecao?.faixas?.size ?: -1)
             .put("aba", nav?.aba?.name ?: "").put("pilha", nav?.pilha?.size ?: 0).put("tela", nav?.let { app.audiophile.ui.nomeDaTela(it.topo, it.aba) } ?: "")
             .put("player", Ui.player).put("folhas", app.audiophile.ui.folhas.size)
-            .put("fila", JSONArray(t.caminhos)).put("pos", t.pos).put("ms", t.player.currentPosition).put("tocando", t.player.isPlaying).put("quer", t.player.playWhenReady)
+            .put("fila", JSONArray(t.caminhos)).put("pos", t.pos).put("titulo", t.atual?.let { estado.colecao!!.faixas[it].titulo } ?: "").put("ms", t.player.currentPosition).put("tocando", t.player.isPlaying).put("quer", t.player.playWhenReady)
             .put("embaralhado", t.embaralhado).put("repetir", t.repetir).put("erro", t.erro ?: "").put("permissao", estado.permissao)
     }
 

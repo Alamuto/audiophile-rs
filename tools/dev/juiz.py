@@ -92,6 +92,8 @@ def valor_geral(v):
     so = re.search(r"\(?os error (\d+)\)?|\b(0x[0-9a-fA-F]{8})\b", v)
     if so:
         return "erro do sistema " + (so[1] or so[2])
+    # o PC fora de alcance chega com o motivo da rede (timed out, connection lost…), que é sorte de quem chamava na hora
+    v = re.sub(r"(ErroAparelho\$Remoto: (?:sem contato com o PC|transferência caiu)).*", r"\1", v)
     v = CODIGO.sub("§", v)
     v = re.sub(r"\.(rs|kt):\d+", r".\1", v)
     return re.sub(r"\d+", "N", v)[:120]
@@ -417,6 +419,17 @@ def julgar_processo(logs, linhas, cenario, opcoes, ref):
         v["condicao"] = cond
         v["mapa"] = mapa_dos_cliques(pedaco, r["gestos"])
         c["registro"] = v
+
+
+def julgar_rodada(logs, cond, ref):
+    """As provas do emulador não têm um caso por marca: julga o registro inteiro da rodada. Devolve (falhas, medidas): a tela
+    parada depende do peso da máquina, e a medida é só dita."""
+    reg = ler_pasta(logs)
+    if not reg:
+        return [falha("sem_registro", "a rodada não deixou registro")], []
+    f = regra_sem_fim(reg) + regra_calada(reg, reg) + regra_erro_novo(reg, cond, ref, reg)[0]
+    lenta = [x for x in f if re.search(r"AVISO tela\.(parada|voltou)", x["o_que"])]
+    return [x for x in f if x not in lenta], lenta
 
 
 # --- sozinho --------------------------------------------------------------------------------------

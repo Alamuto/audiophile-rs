@@ -117,6 +117,17 @@ class Juiz(unittest.TestCase):
         juiz.julgar_processo("nao/existe", l, {}, {}, REF)
         self.assertEqual(l[0]["registro"]["falhas"][0]["regra"], "sem_registro")
 
+    def test_a_rodada_inteira_do_emulador_tambem_e_julgada(self):
+        import tempfile
+
+        with tempfile.TemporaryDirectory() as d:
+            with open(os.path.join(d, "trilha.txt"), "w", encoding="utf8") as f:
+                f.write("27/12 13:56:03.317 ERRO krmf.40 [iroh] Endpoint dropped without calling close\n27/12 13:56:04.000 AVISO krmf.41 tela.parada ha_ms=1000\n")
+            ruins, lentas = juiz.julgar_rodada(d, "aparelho", REF)
+            self.assertEqual([x["regra"] for x in ruins], ["erro_novo"])
+            self.assertEqual(len(lentas), 1)
+        self.assertEqual(juiz.julgar_rodada("nao/existe", "aparelho", REF)[0][0]["regra"], "sem_registro")
+
     def test_velocidade_do_som_com_a_posicao_aos_saltos(self):
         """O Android dá a posição de 200 em 200 ms: isso não é som acelerado, e um som acelerado aparece do mesmo jeito."""
         import bancada_som
