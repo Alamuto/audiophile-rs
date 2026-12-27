@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBars
@@ -169,7 +170,15 @@ private fun androidx.compose.foundation.lazy.LazyListScope.ranking(
     val max = linhas.maxOf { it.vezes }.toFloat().coerceAtLeast(1f)
     itemsIndexed(linhas.take(5), key = { n, k -> "r-$titulo-$n-${k.chave}" }) { n, k ->
         val (capa, redonda, abrir) = resolver(k)
-        Row(Modifier.fillMaxWidth().height(comLetra(64.dp)).toque(0.98f, k.nome, acao = abrir).padding(horizontal = Tokens.x4), verticalAlignment = Alignment.CenterVertically) {
+        val vezes = plural(k.vezes.toInt(), tr("vez"), tr("vezes"))
+        val minutos = "${k.ms.toLong() / 60_000} min"
+        // com letra grande a contagem ao lado comia o nome inteiro: ela desce, e a linha cresce o que precisar
+        val embaixo = estado.letraGrande
+        Row(
+            Modifier.fillMaxWidth().then(if (embaixo) Modifier.heightIn(min = comLetra(64.dp)) else Modifier.height(comLetra(64.dp)))
+                .toque(0.98f, k.nome, acao = abrir).padding(horizontal = Tokens.x4, vertical = if (embaixo) Tokens.x2 else 0.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
             Texto("${n + 1}", Tokens.tipoHeadline, if (n == 0) acentoTexto else cores.textMuted, numeros = true, modifier = Modifier.width(28.dp))
             Capa(capa, Modifier.size(48.dp), redonda = redonda, icone = if (redonda) Icones.userRound else Icones.disc3)
             Spacer(Modifier.width(Tokens.x3))
@@ -180,11 +189,14 @@ private fun androidx.compose.foundation.lazy.LazyListScope.ranking(
                 Box(Modifier.fillMaxWidth().height(4.dp).clip(RoundedCornerShape(2.dp)).background(cores.surfaceOverlay)) {
                     Box(Modifier.fillMaxWidth(f).fillMaxHeight().background(if (n == 0) acento else cores.textMuted))
                 }
+                if (embaixo) Texto("$vezes · $minutos", Tokens.tipoCaption, cores.textMuted, linhas = 2, numeros = true, modifier = Modifier.padding(top = 4.dp))
             }
-            Spacer(Modifier.width(Tokens.x3))
-            Column(horizontalAlignment = Alignment.End) {
-                Texto(plural(k.vezes.toInt(), tr("vez"), tr("vezes")), Tokens.tipoCaption, numeros = true)
-                Texto("${k.ms.toLong() / 60_000} min", Tokens.tipoMicro, cores.textFaint, numeros = true)
+            if (!embaixo) {
+                Spacer(Modifier.width(Tokens.x3))
+                Column(horizontalAlignment = Alignment.End) {
+                    Texto(vezes, Tokens.tipoCaption, numeros = true)
+                    Texto(minutos, Tokens.tipoMicro, cores.textFaint, numeros = true)
+                }
             }
         }
     }
