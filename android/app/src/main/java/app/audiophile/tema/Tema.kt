@@ -35,7 +35,8 @@ val Figtree =
 data class Paleta(val c: Cores, val acento: Color) {
     /** Texto e ícones sobre o acento: branco ou quase preto, o que contrastar mais. */
     val sobreAcento: Color
-        get() = Color(0xFF0E0F12).let { if (contraste(it, acento) > contraste(Color.White, acento)) it else Color.White }
+        // num tom médio de capa nem o branco nem o quase-preto chegam a 4,5; entre o branco e o preto, um sempre chega
+        get() = Color(0xFF0E0F12).let { t -> if (contraste(t, acento) >= 4.5f) t else listOf(Color.White, Color.Black).maxBy { contraste(it, acento) } }
 
     /** O acento como texto: o mesmo tom, legível sobre qualquer superfície do tema (o laranja sumia no branco). */
     val acentoTexto: Color by lazy(LazyThreadSafetyMode.NONE) { sobreOTema(acento) }
