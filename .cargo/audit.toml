@@ -1,0 +1,3 @@
+# Exceções do `cargo audit`; o motivo de cada uma está em deny.toml.
+[advisories]
+ignore = ["RUSTSEC-2026-0724"] # zbus 5, só Linux

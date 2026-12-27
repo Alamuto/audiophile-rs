@@ -12,7 +12,7 @@ O que saiu em cada versão, do mais novo para o mais velho, com somas e provas. 
 
 ## 2.6.2 publicada (26/12)
 
-Som estourado e acelerado no celular (relatos 19 e 21) e o ReplayGain em todas as faixas. Notas em `docs/NOTAS-2.6.2.md`. O
+Som estourado e acelerado no celular (relatos 19 e 21) e o ReplayGain em todas as faixas. Notas em `docs/arquivo/notas/NOTAS-2.6.2.md`. O
 banco continua na versão 19; no PC nada muda.
 
 - **Som:** cada pedaço que o decodificador diz ser float é conferido antes de sair (`8ad583e`).

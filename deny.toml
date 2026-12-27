@@ -30,6 +30,9 @@ ignore = [
     { id = "RUSTSEC-2026-0580", reason = "heapless 0.8 via flacenc 0.5.1, sem versão corrigida" },
     { id = "RUSTSEC-2026-0581", reason = "heapless 0.8 via flacenc 0.5.1, sem versão corrigida" },
     { id = "RUSTSEC-2026-0582", reason = "heapless 0.8 via flacenc 0.5.1, sem versão corrigida" },
+    # zbus 5 (D-Bus, só no Linux): o conserto só existe na 6.9, e accesskit_unix, ashpd e atspi ainda pedem a 5. Não entra
+    # no app do Windows nem no do Android; reavaliar antes de publicar para Linux. Repetido em .cargo/audit.toml.
+    { id = "RUSTSEC-2026-0724", reason = "zbus 5 via accesskit_unix/ashpd, só Linux, sem versão corrigida" },
 ]
 
 [licenses]
