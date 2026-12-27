@@ -10,6 +10,30 @@ O que saiu em cada versão, do mais novo para o mais velho, com somas e provas. 
   texto de um erro usa um tipo. Nada muda na tela, fora três consertos: a barra de rolagem larga não cobre mais o fim
   dos títulos em Buscar e no Início, e artista ou aba de nome invisível aparece como "desconhecido".
 
+## 2.6.3 publicada (27/12)
+
+Consertos achados pela bancada do celular, quase todos no app do celular. Notas em `docs/NOTAS-2.6.3.md`. O banco continua na
+versão 19.
+
+- **Celular:** abre no Android 8, FLAC com som no Android 8.0, rede local no Android 17, formato que o aparelho não lê avisa
+  e pula, girar não perde a tela, receber álbum, fila limpa, letra grande, contraste e leitor de tela (`b6e7470`, `3d38f81`,
+  `ab3c968`, `2a46bbe`, `7df5742`, `5e20851`).
+- **PC:** pular na barra de tempo (`7c3e40e`), rádio com fila enorme e contraste (`2a1905d`).
+- **zbus** (`352eaa4`): a 6 foi para a 6.9; a 5, só do Linux, não tem conserto e ficou como exceção em `deny.toml`.
+
+Provas:
+
+- CI verde nos 7 jobs em `5e20851`, o do Android na segunda tentativa (a primeira mediu um contraste, provavelmente no meio da animação). O `antes-de-enviar.ps1` não rodou nesta versão (decisão do usuário, por memória): só as
+  checagens leves. A bancada completa não rodou com a versão final.
+- PC (montado de `352eaa4`; depois dele só mudou Kotlin): zip `444cda69…b76b` (62,8 MiB), `--version` 2.6.3, 0 caminhos
+  locais, bancada fora dos dois programas, assinatura confere, abriu num perfil novo e por cima de um da 2.6.2 (sem músicas).
+- Celular (de `5e20851`): APK `e5037a15…c8b1` (só arm64), versionCode 20603, certificado `5132e8c5…89e5`; 1.200 toques
+  aleatórios sem FATAL/ANR no Android 15 (APK x86_64 da mesma origem). Na montagem anterior, que só difere numa cor: 2.6.2 →
+  2.6.3 com as 67 faixas, FLAC 16/44,1 em 16 bits e 24/96 em float, 100% da duração, 0 amostras inválidas, ganho de -6 dB.
+- Rascunho com somas iguais; publicada como latest; downloads do latest iguais aos arquivos locais.
+- Não provado: Android 8 e 17 depois dos últimos consertos, um celular de verdade (o som no Galaxy com bit-perfect ligado),
+  DAC USB, 4G, Android Auto, fone Bluetooth e bateria.
+
 ## 2.6.2 publicada (26/12)
 
 Som estourado e acelerado no celular (relatos 19 e 21) e o ReplayGain em todas as faixas. Notas em `docs/arquivo/notas/NOTAS-2.6.2.md`. O

@@ -73,6 +73,8 @@ Feito: os dois apps anotam tudo o que a pessoa faz e o que eles fazem, sem nomes
 - **Sino:** avisos vindos da Esteira, do Soulseek e do celular de verdade.
 - **Plugins:** o navegador dos plugins com um navegador de verdade e downloads reais.
 
+- **Contraste medido no meio da animação (27/12):** a cor da capa entra animada (`coresDaCapa`), e a bancada do celular só
+  espera os textos pararem. No CI isso dá um aviso falso de vez em quando (`ver:playlist`, 3,4). Esperar também a cor parar.
 - **Bancada do celular (27/12):** os 25 defeitos plantados foram conferidos (24 achados; [BANCADA-CELULAR.md](BANCADA-CELULAR.md)).
   Com a versão final não terminaram a rodada completa na JVM, os sorteios no emulador, as horas de uso, nem nada no Android 8
   e no 17. A prova de som (`bancada.sh prova`) ainda não foi instalada no celular da pessoa.
