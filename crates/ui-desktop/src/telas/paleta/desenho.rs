@@ -231,10 +231,14 @@ impl Casca {
                         .left_0()
                         .size_full()
                         .bg(hsla(com_alfa(v.p.scrim, pvc)))
-                        .on_click(ds.cx.ouvir(|me, _, w, cx| {
-                            me.fechar_paleta_com(w, cx);
-                            cx.notify();
-                        })),
+                        // só do mouse: pelo teclado quem fecha é o Esc
+                        .on_mouse_up(
+                            MouseButton::Left,
+                            ds.cx.ouvir(|me, _, w, cx| {
+                                me.fechar_paleta_com(w, cx);
+                                cx.notify();
+                            }),
+                        ),
                 )
                 .child(painel)
                 .into_any_element(),

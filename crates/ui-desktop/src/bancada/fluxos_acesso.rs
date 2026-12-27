@@ -113,9 +113,12 @@ fn gestos_no_automatico(b: &mut Bancada) -> Result<(), String> {
     if !feitas.is_empty() {
         return Err(format!("rolar com o dedo acionou {feitas:?}"));
     }
+    let mut muitas = false;
+    b.com_casca(|me, _, _| muitas = me.colecao.as_ref().is_some_and(|c| c.faixas.len() > 20));
     match y_de(b, &l.nome) {
         // a linha pode ter saído de cena (a lista é virtual); à vista, tem de ter subido
-        Some(y) if y > l.area[1] - 40.0 => {
+        // com uma música só não há para onde rolar
+        Some(y) if y > l.area[1] - 40.0 && muitas => {
             return Err(format!("o dedo andou 90 px e a linha foi de {} para {y}", l.area[1]));
         }
         _ => {}

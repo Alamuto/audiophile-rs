@@ -170,8 +170,12 @@ impl Casca {
                 );
                 linha
                     .when(falhou, |d| {
-                        d.child(ico("wifi-off", 16.0, v.tenue()))
-                            .child(div().flex_1().child(tr!("A busca parou no meio. Confira a internet.")))
+                        d.child(ico("wifi-off", 16.0, v.tenue())).child(
+                            div()
+                                .flex_1()
+                                .min_w_0()
+                                .child(tr!("A busca parou no meio. Confira a internet.")),
+                        )
                     })
                     .child(botao)
                     .into_any_element()

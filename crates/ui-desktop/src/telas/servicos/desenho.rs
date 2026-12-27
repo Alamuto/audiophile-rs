@@ -596,7 +596,7 @@ impl Casca {
                         .flex_none()
                         .rounded_full()
                         .bg(v.ac_a(0.14))
-                        .text_color(v.ac())
+                        .text_color(v.ac_no_tom(0.14))
                         .font_weight(peso(700.0))
                         .flex()
                         .items_center()
@@ -633,11 +633,11 @@ impl Casca {
             .h(px(24.0))
             .rounded_full()
             .bg(v.ac_a(0.08 + 0.08 * h))
-            .text_color(v.ac())
+            .text_color(v.ac_no_tom(0.16))
             .font_weight(peso(600.0))
             .cursor_pointer()
             .child(rotulo.to_owned())
-            .child(ico("arrow-up-right", 11.0, v.ac()))
+            .child(ico("arrow-up-right", 11.0, v.ac_no_tom(0.16)))
             .on_hover(ds.cx.ouvir(move |me, e: &bool, _, cx| {
                 me.alvo(&format!("h_{id}"), "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();

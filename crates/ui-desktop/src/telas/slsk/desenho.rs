@@ -487,7 +487,7 @@ impl Casca {
                                 .items_center()
                                 .justify_center()
                                 .bg(if sel { v.ac() } else { v.ac_a(0.14) })
-                                .text_color(if sel { V::h(v.sobre) } else { v.ac() })
+                                .text_color(if sel { V::h(v.sobre) } else { v.ac_no_tom(0.14) })
                                 .font_features(tnum())
                                 .child(formatar_num(n as u64)),
                         )
@@ -569,7 +569,7 @@ impl Casca {
         self.alvo(&k_chave, "snappy", if ligada { 1.0 } else { 0.0 });
         let k = self.v(&k_chave, if ligada { 1.0 } else { 0.0 }).clamp(0.0, 1.0);
         let fundo = cor::misturar(v.p.surface_raised, v.acento, 0.06 * h + 0.16 * k);
-        let frente = hsla(cor::misturar(v.p.text_muted, v.acento, k));
+        let frente = v.tinta_ficha(fundo, k);
         tipo(div(), t().tipo.callout)
             .id(id)
             .h(px(32.0))

@@ -290,7 +290,8 @@ impl Casca {
             .collect();
         let abas = self.abas_sublinhadas("art_aba", abas, aba, |i| Acao::Pagina(AcaoPagina::AbaArtista(i)), ds);
 
-        let util = largura;
+        // a barra de rolagem tem o lugar dela, ao lado dos cartões
+        let util = largura - crate::acesso_ui::trilho();
         let cols = ((util + VAO) / (self.cartao_min() + VAO)).floor().max(3.0) as usize;
         let w = (util - VAO * (cols as f32 - 1.0)) / cols as f32;
         let mut corpo = div().flex().flex_col().gap(px(30.0)).pt(px(8.0));
@@ -794,7 +795,7 @@ impl Casca {
                         .child(tr!("Nada parecido na coleção."))
                 } else {
                     let l = info.parecidas.clone();
-                    self.faixas_grade(&l, largura, l.len(), ds)
+                    self.faixas_grade(&l, largura - crate::acesso_ui::trilho(), l.len(), ds)
                 }
             }
         };

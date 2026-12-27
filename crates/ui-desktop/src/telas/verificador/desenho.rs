@@ -504,8 +504,14 @@ impl Casca {
                         .items_center()
                         .justify_center()
                         .gap(px(10.0))
+                        .px(px(16.0))
                         .child(ico("circle-alert", 18.0, crate::acesso_ui::tom(t().tom_erro)))
-                        .child(tipo(div(), t().tipo.callout).text_color(v.fraco()).child(motivo)),
+                        .child(
+                            tipo(div(), t().tipo.callout)
+                                .min_w_0()
+                                .text_color(v.fraco())
+                                .child(motivo),
+                        ),
                 )
             }
             _ => {

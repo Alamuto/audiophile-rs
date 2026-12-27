@@ -1648,7 +1648,7 @@ impl Casca {
             let chave = format!("h_pl_filtro_{i}");
             let h = self.v(&chave, 0.0);
             let (fundo, texto) = if sel {
-                (hsla(self.acento()), V::h(cor::sobre_ui(self.acento())))
+                (hsla(self.acento()), V::h(cor::sobre(self.acento())))
             } else {
                 (hsla(cor::misturar(v.p.surface_raised, v.acento, 0.10 * h)), v.texto())
             };
@@ -2305,7 +2305,7 @@ impl Casca {
                             .bg(if sel { v.ac_a(0.16) } else { hsla(v.p.surface_raised) })
                             .border_1()
                             .border_color(if sel { v.ac_a(0.5) } else { v.borda() })
-                            .text_color(if sel { v.ac() } else { v.fraco() })
+                            .text_color(if sel { v.ac_no_tom(0.16) } else { v.fraco() })
                             .font_weight(peso(600.0))
                             .cursor_pointer()
                             .child(rot)
@@ -2504,6 +2504,7 @@ impl Casca {
         for (i, (nome, _)) in Regras::modelos().into_iter().enumerate() {
             let chave = format!("h_rgm{i}");
             let h = self.v(&chave, 0.0);
+            let fundo = cor::misturar(v.p.surface_raised, v.acento, 0.06 + 0.10 * h);
             modelos =
                 modelos.child(
                     tipo(div(), t().tipo.caption)
@@ -2514,8 +2515,8 @@ impl Casca {
                         .flex()
                         .items_center()
                         .gap(px(5.0))
-                        .bg(v.ac_a(0.06 + 0.10 * h))
-                        .text_color(if h > 0.5 { v.ac() } else { v.fraco() })
+                        .bg(hsla(fundo))
+                        .text_color(v.tinta_ficha(fundo, h))
                         .cursor_pointer()
                         .child(ico("sparkles", 12.0, v.ac()))
                         .child(nome)

@@ -224,7 +224,8 @@ fn fazer(b: &mut Bancada, pasta: &Path) -> Result<(), String> {
 
     let arv = b.arvore();
     let (curta, comprida) = (arv.achar("linha-0")?.area, arv.achar("linha-1")?.area);
-    if comprida[3] < curta[3] * 1.5 {
+    // numa janela larguíssima (4K) ela cabe inteira numa linha só, e o corte é do olhar geral da bancada
+    if comprida[2] < 1800.0 && comprida[3] < curta[3] * 1.5 {
         return Err(format!(
             "a linha comprida devia quebrar: {comprida:?}, a curta {curta:?}"
         ));

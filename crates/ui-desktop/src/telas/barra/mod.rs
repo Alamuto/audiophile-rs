@@ -307,18 +307,14 @@ impl Casca {
             bloco,
         };
         radio.evitar.ids.insert(a.id);
-        // tira o que vinha depois da atual (de trás para a frente, para os índices não mudarem)
-        if let Some(p) = self.tocando.fila_pos {
-            for i in (p + 1..self.tocando.fila_itens.len()).rev() {
-                self.player.remover_da_fila(i);
-            }
-        }
         let novas = self.lote_da_radio(fi, &mut radio);
         let n = novas.len();
         if n == 0 {
             self.recusar(tr!("Não achei faixas parecidas na biblioteca"));
             return;
         }
+        // só agora: sem parecidas, a fila fica como estava
+        self.player.cortar_depois();
         self.player.adicionar(novas);
         self.avisar(trf!("{a0}: {n} faixas a seguir", a0 = radio.nome, n = n), false);
         self.barra.radio = Some(radio);

@@ -32,7 +32,7 @@ impl Casca {
             .rounded_full()
             .border_1()
             .border_color(if ligada { v.ac() } else { v.borda() })
-            .when(ligada, |d| d.bg(v.ac_a(0.16)).text_color(v.ac()))
+            .when(ligada, |d| d.bg(v.ac_a(0.16)).text_color(v.ac_no_tom(0.16)))
             .cursor_pointer()
             .hover(move |s| s.bg(fundo))
             .child(i18n::traduzir(rotulo).to_string())
@@ -99,7 +99,7 @@ impl Casca {
                     .gap(px(8.0))
                     .text_color(crate::acesso_ui::tom(t().tom_erro))
                     .child(ico("circle-alert", 14.0, crate::acesso_ui::tom(t().tom_erro)))
-                    .child(r),
+                    .child(div().flex_1().min_w_0().child(r)),
             );
         } else if exemplos.is_empty() {
             quadro = quadro.child(

@@ -130,6 +130,24 @@ impl V {
     pub(crate) fn ac_a(&self, a: f32) -> Hsla {
         hsla(com_alfa(self.acento, a))
     }
+    /// O acento como texto sobre um fundo tingido dele mesmo (`ac_a(a)`): o fundo mais claro come o contraste.
+    pub(crate) fn ac_no_tom(&self, a: f32) -> Hsla {
+        let c = com_alfa(self.acento, a);
+        let sobre = |f: Cor| std::array::from_fn(|i| if i == 3 { 1.0 } else { c[i] * a + f[i] * (1.0 - a) });
+        let mut t = self.acento;
+        for f in [self.p.surface, self.p.surface_raised, self.p.surface_overlay] {
+            t = cor::legivel(t, sobre(f), 4.6);
+        }
+        hsla(t)
+    }
+    /// O texto de uma ficha que liga e desliga: do apagado ao acento, legível no fundo dela.
+    pub(crate) fn tinta_ficha(&self, fundo: Cor, k: f32) -> Hsla {
+        hsla(cor::legivel(
+            cor::misturar(self.p.text_muted, self.acento, k),
+            fundo,
+            4.6,
+        ))
+    }
 }
 
 /// Peso dos tokens no peso que existe: a Figtree vai embutida em 400, 500, 600 e 700.
@@ -472,6 +490,7 @@ impl Casca {
             .id(id)
             .relative()
             .flex_none()
+            .max_w_full()
             .opacity(0.42)
             .child(b)
             .child(

@@ -511,13 +511,19 @@ impl Casca {
                     }
                 }),
             );
+        // a barra pega a cor da capa enquanto toca e volta ao cinza na pausa
+        self.alvo("barra_cor", "gentle", if tocando { 1.0 } else { 0.0 });
+        let k = self.v("barra_cor", 0.0);
+        let fundo = cor::misturar(v.p.surface, v.acento, (if self.escuro() { 0.16 } else { 0.10 }) * k);
+        // o texto apagado é feito para o fundo sem tinta: na barra tingida ele sumia
+        let apagado = cor::legivel(v.p.text_faint, fundo, 4.6);
         // retorno R9, item 21: a largura dos tempos segue a duração ("1:02:34" não cabe em 40 px)
         let w_tempo = if dur.is_some_and(|d| d >= 3600.0) { 56.0 } else { 40.0 };
         let tempo_txt = |s: String| {
             tipo(div(), t().tipo.caption)
                 .w(px(w_tempo))
                 .flex_none()
-                .text_color(v.tenue())
+                .text_color(hsla(apagado))
                 .font_features(tnum())
                 .child(s)
         };
@@ -586,6 +592,7 @@ impl Casca {
             } else {
                 (v.p.text_faint, format!("{khz} kHz"), "speaker", tr!("Compartilhado"))
             };
+            let cor_s = cor::legivel(cor_s, cor::misturar(fundo, cor_s, 0.12), 4.6);
             let dica: SharedString = format!(
                 "{nome}: {}",
                 s.caminho.iter().map(|e| e.rotulo()).collect::<Vec<_>>().join("  →  ")
@@ -830,10 +837,6 @@ impl Casca {
             .gap(px(4.0))
             .children(ordenar_pecas(&lay.acoes, pecas_acao));
 
-        // a barra pega a cor da capa enquanto toca e volta ao cinza na pausa
-        self.alvo("barra_cor", "gentle", if tocando { 1.0 } else { 0.0 });
-        let k = self.v("barra_cor", 0.0);
-        let fundo = cor::misturar(v.p.surface, v.acento, (if self.escuro() { 0.16 } else { 0.10 }) * k);
         div()
             .relative()
             .h(px(altura_barra()))

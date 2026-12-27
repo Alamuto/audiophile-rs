@@ -647,6 +647,17 @@ impl Player {
         }
     }
 
+    /// Tira de uma vez tudo o que vem depois da atual. Devolve quantos saíram.
+    pub fn cortar_depois(&self) -> usize {
+        let k = self.com(|n, c| {
+            let k = c.fila.cortar_depois();
+            n.mandar(c, CmdProd::FilaMudou);
+            k
+        });
+        self.n.avisar(EventoAudio::Fila);
+        k
+    }
+
     /// R7.8: tira o resto de um bloco da fila (o que toca agora continua). Devolve quantos saíram.
     pub fn remover_bloco(&self, bloco: u32) -> usize {
         let n_fora = self.com(|n, c| {

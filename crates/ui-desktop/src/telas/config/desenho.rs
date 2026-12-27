@@ -768,6 +768,7 @@ impl Casca {
                          cp: CampoEq,
                          cx: &mut Context<Self>| {
                 let passo = |id2: (&'static str, usize), icone: &'static str, s: i32, cx: &mut Context<Self>| {
+                    let nome = format!("{rotulo} {}", if s < 0 { "−" } else { "+" });
                     div()
                         .id(id2)
                         .size(px(26.0))
@@ -778,6 +779,7 @@ impl Casca {
                         .cursor_pointer()
                         .hover(|st| st.bg(hsla(com_alfa(v.p.text, 0.10))))
                         .child(ico(icone, 13.0, v.fraco()))
+                        .botao_a11y(nome)
                         .on_click(cx.ouvir(move |me, _, w, cx| {
                             me.executar(&Acao::Config(AcaoConfig::Eq(AcaoEq::Passo(sel, cp, s))), w, cx);
                         }))
@@ -1703,7 +1705,13 @@ impl Casca {
             ds,
             c(AcaoConfig::AbrirTemas),
         );
-        let botoes = div().flex().gap(px(8.0)).child(novo).child(abrir);
+        let botoes = div()
+            .flex()
+            .flex_wrap()
+            .justify_end()
+            .gap(px(8.0))
+            .child(novo)
+            .child(abrir);
         let fazer = self.linha_cfg(Rotulo::novo("cfg_pacote_fazer", "file-pen", tr!("Fazer o seu"), tr!("Cria um tokens.toml (cores, fontes) e um layout.toml (posição das peças) comentados; salve e o app aplica na hora")),
             Some(botoes.into_any_element()),
             None,

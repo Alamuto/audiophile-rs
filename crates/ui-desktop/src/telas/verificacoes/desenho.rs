@@ -487,7 +487,8 @@ impl Casca {
     ) -> Stateful<Div> {
         let v = ds.v;
         let k = if ligada { 1.0 } else { 0.0 };
-        let frente = hsla(cor::misturar(v.p.text_muted, v.acento, k));
+        let fundo = cor::misturar(v.p.surface_raised, v.acento, 0.16 * k);
+        let frente = v.tinta_ficha(fundo, k);
         tipo(div(), t().tipo.caption)
             .id(ElementId::from(id))
             .h(px(t().esp("x6") + t().esp("x1")))
@@ -499,7 +500,7 @@ impl Casca {
             .gap(px(t().esp("x1")))
             .cursor_pointer()
             .when(!habilitada, |d| d.opacity(0.5))
-            .bg(hsla(cor::misturar(v.p.surface_raised, v.acento, 0.16 * k)))
+            .bg(hsla(fundo))
             .border_1()
             .border_color(hsla(cor::misturar(v.p.outline, v.acento, 0.6 * k)))
             .text_color(frente)

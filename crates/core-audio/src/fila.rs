@@ -290,6 +290,28 @@ impl Fila {
         era_atual
     }
 
+    /// Tira de uma vez tudo o que vem depois da atual (sem atual, nada sai). Devolve quantos saíram.
+    pub fn cortar_depois(&mut self) -> usize {
+        let Some(p) = self.pos else { return 0 };
+        let fora = self.ordem.split_off((p + 1).min(self.ordem.len()));
+        if fora.is_empty() {
+            return 0;
+        }
+        let mut fica = vec![true; self.itens.len()];
+        fora.iter().for_each(|&i| fica[i] = false);
+        // o lugar novo de cada item que fica: quantos ficam antes dele
+        let mut novo = Vec::with_capacity(fica.len());
+        let mut k = 0;
+        for &f in &fica {
+            novo.push(k);
+            k += usize::from(f);
+        }
+        self.ordem.iter_mut().for_each(|i| *i = novo[*i]);
+        let mut f = fica.iter();
+        self.itens.retain(|_| f.next().copied().unwrap_or(true));
+        fora.len()
+    }
+
     /// Move um item na ordem de tocar (arrastar na fila).
     pub fn mover(&mut self, de: usize, para: usize) {
         if de >= self.ordem.len() || para >= self.ordem.len() || de == para {
@@ -388,6 +410,26 @@ mod testes {
 
     fn ids(f: &Fila) -> Vec<i64> {
         f.em_ordem().iter().map(|i| i.id).collect()
+    }
+
+    #[test]
+    fn cortar_depois_tira_o_resto_de_uma_vez() {
+        let mut f = Fila::default();
+        f.definir(itens(8), 2);
+        // fora da ordem dos itens, como no embaralhado
+        f.mover(3, 7);
+        f.mover(0, 5);
+        let p = f.pos().unwrap();
+        let esperado = ids(&f)[..=p].to_vec();
+        assert_eq!(f.cortar_depois(), 7 - p);
+        assert_eq!((ids(&f), f.pos()), (esperado, Some(p)));
+        assert_eq!(f.cortar_depois(), 0);
+        assert_eq!(Fila::default().cortar_depois(), 0);
+        // a fila inteira de uma biblioteca enorme: tirar uma por uma congelava a tela por minutos
+        f.definir(itens(500_000), 0);
+        let t = std::time::Instant::now();
+        assert_eq!(f.cortar_depois(), 499_999);
+        assert!(t.elapsed().as_secs() < 5, "{:?}", t.elapsed());
     }
 
     #[test]

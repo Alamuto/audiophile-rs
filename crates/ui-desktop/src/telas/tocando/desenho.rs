@@ -136,29 +136,30 @@ impl Casca {
         let id_atual = a.id;
         let cfg_toc = self.motor.config().tocando.clone();
         let h_alb = self.v("h_alb_toc", 0.0);
+        let nome_alb = [
+            if cfg_toc.mostrar_album {
+                a.album.clone()
+            } else {
+                String::new()
+            },
+            if cfg_toc.mostrar_ano && a.ano > 0 {
+                a.ano.to_string()
+            } else {
+                String::new()
+            },
+        ]
+        .into_iter()
+        .filter(|s| !s.is_empty())
+        .collect::<Vec<_>>()
+        .join(" · ");
+        // sem álbum nem ano para mostrar não há o que clicar
+        let sem_album = nome_alb.is_empty();
         let album = tipo(div(), t().tipo.body)
             .id("toc_album")
             .text_color(hsla(cor::misturar(v.p.text_faint, v.acento, h_alb)))
             .cursor_pointer()
             .truncate()
-            .child(
-                [
-                    if cfg_toc.mostrar_album {
-                        a.album.clone()
-                    } else {
-                        String::new()
-                    },
-                    if cfg_toc.mostrar_ano && a.ano > 0 {
-                        a.ano.to_string()
-                    } else {
-                        String::new()
-                    },
-                ]
-                .into_iter()
-                .filter(|s| !s.is_empty())
-                .collect::<Vec<_>>()
-                .join(" · "),
-            )
+            .child(nome_alb)
             .on_hover(ds.cx.ouvir(|me, e: &bool, _, cx| {
                 me.alvo("h_alb_toc", "snappy", if *e { 1.0 } else { 0.0 });
                 cx.notify();
@@ -251,7 +252,7 @@ impl Casca {
                         ds.cx,
                     ))
                     .child(artista)
-                    .child(album)
+                    .children((!sem_album).then_some(album))
                     .child(avaliar)
                     .child(div().mt(px(14.0)).child(self.caminho_do_sinal(&a, v))),
             );

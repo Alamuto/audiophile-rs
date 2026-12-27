@@ -1881,7 +1881,7 @@ impl Casca {
         self.alvo(&k_chave, "snappy", if ligada { 1.0 } else { 0.0 });
         let k = self.v(&k_chave, if ligada { 1.0 } else { 0.0 }).clamp(0.0, 1.0);
         let fundo = cor::misturar(v.p.surface_raised, v.acento, 0.05 * h + 0.16 * k);
-        let frente = hsla(cor::misturar(v.p.text_muted, v.acento, k));
+        let frente = v.tinta_ficha(fundo, k);
         tipo(div(), t().tipo.caption)
             .id(ElementId::from(id))
             .h(px(28.0))

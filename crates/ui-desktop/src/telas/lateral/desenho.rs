@@ -515,7 +515,8 @@ impl Casca {
                 .child(
                     tipo(div(), t().tipo.caption)
                         .truncate()
-                        .text_color(v.tenue())
+                        // na linha escolhida o fundo é tingido: o texto miúdo sobe um tom
+                        .text_color(if sel { v.fraco() } else { v.tenue() })
                         .child(sub),
                 )
         };
@@ -639,9 +640,14 @@ impl Casca {
                             .child(barra(72.0, 9.0)),
                     )
             }
-            Linha::Vazio(msg) => base
-                .pl(px(34.0))
-                .child(tipo(div(), t().tipo.caption).text_color(v.tenue()).child(*msg)),
+            Linha::Vazio(msg) => base.pl(px(34.0)).child(
+                tipo(div(), t().tipo.caption)
+                    .flex_1()
+                    .min_w_0()
+                    .truncate()
+                    .text_color(v.tenue())
+                    .child(*msg),
+            ),
             Linha::Pasta(id, nivel) => {
                 let aberta = self.listas.abertas.contains(id);
                 let nome = self.listas.pasta(*id).map(|p| p.nome.clone()).unwrap_or_default();
